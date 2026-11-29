@@ -15,7 +15,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import { fileURLToPath } from 'node:url'
-import { createCatalogStore, countKinds } from './catalog.js'
+import { createCatalogStore, countKinds, catalogFreshness } from './catalog.js'
 import { createColourStore, validateAnswer, readBody, FEELINGS } from './colour.js'
 import { createRelay, RelayError } from './relay.js'
 import { createStatic, json, clientIp, createLimiter, securityHeaders } from './http.js'
@@ -84,6 +84,7 @@ function catalogPayload() {
     loadedAt: state.loadedAt,
     upstreamAt: state.upstreamAt,
     origin: state.origin,
+    freshness: catalogFreshness(state),
     counts: countKinds(state.cameras),
     sources: state.sources,
     cameras,
@@ -184,7 +185,7 @@ const ROUTES = {
       ok: state.cameras.length > 0,
       version: VERSION,
       uptime_s: Math.round((Date.now() - STARTED) / 1000),
-      catalogue: { origin: state.origin, loadedAt: state.loadedAt, upstreamAt: state.upstreamAt, ...countKinds(state.cameras) },
+      catalogue: { origin: state.origin, loadedAt: state.loadedAt, upstreamAt: state.upstreamAt, freshness: catalogFreshness(state), ...countKinds(state.cameras) },
       relay: relay.stats(),
       colour: { answers: colour.total, plates: colour.board().length },
       memory_mb: Math.round(process.memoryUsage().rss / 1e6),

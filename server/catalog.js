@@ -154,6 +154,16 @@ export function buildCatalog(payload, { floodDashBase = 'http://127.0.0.1:8340' 
   return { cameras, relayMap, sources, upstreamAt: payload?.fetched_at ?? null }
 }
 
+/** Freshness is separate from readiness: a saved list remains usable during outages. */
+export function catalogFreshness(state, now = Date.now()) {
+  const ages = [state.loadedAt, state.upstreamAt].map((value) => {
+    const time = typeof value === 'string' ? Date.parse(value) : NaN
+    return Number.isFinite(time) && time <= now ? Math.floor((now - time) / 1000) : null
+  })
+  const age_s = ages.includes(null) ? null : Math.max(...ages)
+  return { state: age_s === null ? 'unknown' : age_s > 30 * 60 ? 'stale' : 'fresh', age_s }
+}
+
 export function countKinds(cameras) {
   const out = { video: 0, still: 0, view: 0, off: 0, total: cameras.length }
   for (const c of cameras) out[c.k] = (out[c.k] ?? 0) + 1

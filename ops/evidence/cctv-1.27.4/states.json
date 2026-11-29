@@ -1,0 +1,140 @@
+[
+  {
+    "width": 390,
+    "lang": "en",
+    "selected": {
+      "text": "\n    สามแยกถนนเทพคุณากร มุ่งหน้าวงเวียน\n    \n    Live video · GISTDA · BMA / DOH / iTIC road cameras · 13.6689, 101.0551\n    \n    Point the machineView at owner ↗",
+      "top": 675.046875,
+      "bottom": 827.03125
+    },
+    "focus": {
+      "focused": true,
+      "outline": "solid"
+    },
+    "empty": "No camera matches these filters",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "lang": "th",
+    "selected": {
+      "text": "\n    สามแยกถนนเทพคุณากร มุ่งหน้าวงเวียน\n    \n    วิดีโอสด · GISTDA · กล้องถนน กทม./ทล./iTIC · 13.6689, 101.0551\n    \n    ให้เครื่องมองดูที่เจ้าของ ↗",
+      "top": 689.59375,
+      "bottom": 841.578125
+    },
+    "focus": {
+      "focused": true,
+      "outline": "solid"
+    },
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "lang": "zh",
+    "selected": {
+      "text": "\n    สามแยกถนนเทพคุณากร มุ่งหน้าวงเวียน\n    \n    Live video · GISTDA · BMA / DOH / iTIC road cameras · 13.6689, 101.0551\n    \n    Point the machineView at owner ↗",
+      "top": 718.84375,
+      "bottom": 870.828125
+    },
+    "focus": {
+      "focused": true,
+      "outline": "solid"
+    },
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "width": 1024,
+    "lang": "en",
+    "selected": {
+      "text": "\n    สามแยกถนนเทพคุณากร มุ่งหน้าวงเวียน\n    \n    Live video · GISTDA · BMA / DOH / iTIC road cameras · 13.6689, 101.0551\n    \n    Point the machineView at owner ↗",
+      "top": 702.390625,
+      "bottom": 858.078125
+    },
+    "focus": {
+      "focused": true,
+      "outline": "solid"
+    },
+    "empty": "No camera matches these filters",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "width": 1024,
+    "lang": "th",
+    "selected": {
+      "text": "\n    สามแยกถนนเทพคุณากร มุ่งหน้าวงเวียน\n    \n    วิดีโอสด · GISTDA · กล้องถนน กทม./ทล./iTIC · 13.6689, 101.0551\n    \n    ให้เครื่องมองดูที่เจ้าของ ↗",
+      "top": 704.5,
+      "bottom": 840.59375
+    },
+    "focus": {
+      "focused": true,
+      "outline": "solid"
+    },
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "width": 1024,
+    "lang": "zh",
+    "selected": {
+      "text": "\n    สามแยกถนนเทพคุณากร มุ่งหน้าวงเวียน\n    \n    Live video · GISTDA · BMA / DOH / iTIC road cameras · 13.6689, 101.0551\n    \n    Point the machineView at owner ↗",
+      "top": 746.1875,
+      "bottom": 901.875
+    },
+    "focus": {
+      "focused": true,
+      "outline": "solid"
+    },
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "lang": "en",
+    "selected": {
+      "text": "\n    สามแยกถนนเทพคุณากร มุ่งหน้าวงเวียน\n    \n    Live video · GISTDA · BMA / DOH / iTIC road cameras · 13.6689, 101.0551\n    \n    Point the machineView at owner ↗",
+      "top": 702.390625,
+      "bottom": 841.171875
+    },
+    "focus": {
+      "focused": true,
+      "outline": "solid"
+    },
+    "empty": "No camera matches these filters",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "lang": "th",
+    "selected": {
+      "text": "\n    สามแยกถนนเทพคุณากร มุ่งหน้าวงเวียน\n    \n    วิดีโอสด · GISTDA · กล้องถนน กทม./ทล./iTIC · 13.6689, 101.0551\n    \n    ให้เครื่องมองดูที่เจ้าของ ↗",
+      "top": 704.5,
+      "bottom": 843.28125
+    },
+    "focus": {
+      "focused": true,
+      "outline": "solid"
+    },
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "lang": "zh",
+    "selected": {
+      "text": "\n    สามแยกถนนเทพคุณากร มุ่งหน้าวงเวียน\n    \n    Live video · GISTDA · BMA / DOH / iTIC road cameras · 13.6689, 101.0551\n    \n    Point the machineView at owner ↗",
+      "top": 746.1875,
+      "bottom": 884.96875
+    },
+    "focus": {
+      "focused": true,
+      "outline": "solid"
+    },
+    "errors": [],
+    "overflow": false
+  }
+]

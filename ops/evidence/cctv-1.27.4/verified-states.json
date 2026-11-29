@@ -1,0 +1,411 @@
+[
+  {
+    "width": 390,
+    "lang": "en",
+    "selected": {
+      "top": 643.84375,
+      "bottom": 795.828125
+    },
+    "focus": true,
+    "menu": "true",
+    "expanded": true,
+    "errorName": "The upstream stream failed",
+    "afterError": {
+      "overflow": false,
+      "width": 390,
+      "offenders": [
+        {
+          "tag": "TABLE",
+          "cls": "table",
+          "right": 653.140625
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 653.140625
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 653.140625
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 408.328125
+        },
+        {
+          "tag": "SPAN",
+          "cls": "en",
+          "right": 396.328125
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 480.328125
+        },
+        {
+          "tag": "SPAN",
+          "cls": "en",
+          "right": 468.328125
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 561.9375
+        }
+      ]
+    },
+    "afterFullscreen": {
+      "overflow": false,
+      "width": 390,
+      "offenders": [
+        {
+          "tag": "TABLE",
+          "cls": "table",
+          "right": 653.140625
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 653.140625
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 653.140625
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 408.328125
+        },
+        {
+          "tag": "SPAN",
+          "cls": "en",
+          "right": 396.328125
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 480.328125
+        },
+        {
+          "tag": "SPAN",
+          "cls": "en",
+          "right": 468.328125
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 561.9375
+        }
+      ]
+    },
+    "geometry": {
+      "overflow": false,
+      "width": 390,
+      "offenders": [
+        {
+          "tag": "TABLE",
+          "cls": "table",
+          "right": 653.140625
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 653.140625
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 653.140625
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 408.328125
+        },
+        {
+          "tag": "SPAN",
+          "cls": "en",
+          "right": 396.328125
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 480.328125
+        },
+        {
+          "tag": "SPAN",
+          "cls": "en",
+          "right": 468.328125
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 561.9375
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "width": 390,
+    "lang": "th",
+    "selected": {
+      "top": 658.390625,
+      "bottom": 810.375
+    },
+    "focus": true,
+    "menu": null,
+    "expanded": null,
+    "errorName": null,
+    "afterError": null,
+    "afterFullscreen": null,
+    "geometry": {
+      "overflow": false,
+      "width": 390,
+      "offenders": [
+        {
+          "tag": "TABLE",
+          "cls": "table",
+          "right": 564.34375
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 564.34375
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 564.34375
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 438.15625
+        },
+        {
+          "tag": "SPAN",
+          "cls": "th",
+          "right": 426.15625
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 509.515625
+        },
+        {
+          "tag": "SPAN",
+          "cls": "th",
+          "right": 497.515625
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 564.34375
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "width": 390,
+    "lang": "zh",
+    "selected": {
+      "top": 687.640625,
+      "bottom": 839.625
+    },
+    "focus": true,
+    "menu": null,
+    "expanded": null,
+    "errorName": null,
+    "afterError": null,
+    "afterFullscreen": null,
+    "geometry": {
+      "overflow": false,
+      "width": 390,
+      "offenders": [
+        {
+          "tag": "TABLE",
+          "cls": "table",
+          "right": 653.140625
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 653.140625
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 653.140625
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 408.328125
+        },
+        {
+          "tag": "SPAN",
+          "cls": "en",
+          "right": 396.328125
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 480.328125
+        },
+        {
+          "tag": "SPAN",
+          "cls": "en",
+          "right": 468.328125
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 561.9375
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "width": 1024,
+    "lang": "en",
+    "selected": {
+      "top": 690.390625,
+      "bottom": 846.078125
+    },
+    "focus": true,
+    "menu": null,
+    "expanded": true,
+    "errorName": "The upstream stream failed",
+    "afterError": {
+      "overflow": false,
+      "width": 1024,
+      "offenders": []
+    },
+    "afterFullscreen": {
+      "overflow": false,
+      "width": 1024,
+      "offenders": []
+    },
+    "geometry": {
+      "overflow": false,
+      "width": 1024,
+      "offenders": []
+    },
+    "errors": []
+  },
+  {
+    "width": 1024,
+    "lang": "th",
+    "selected": {
+      "top": 692.5,
+      "bottom": 828.59375
+    },
+    "focus": true,
+    "menu": null,
+    "expanded": null,
+    "errorName": null,
+    "afterError": null,
+    "afterFullscreen": null,
+    "geometry": {
+      "overflow": false,
+      "width": 1024,
+      "offenders": []
+    },
+    "errors": []
+  },
+  {
+    "width": 1024,
+    "lang": "zh",
+    "selected": {
+      "top": 734.1875,
+      "bottom": 889.875
+    },
+    "focus": true,
+    "menu": null,
+    "expanded": null,
+    "errorName": null,
+    "afterError": null,
+    "afterFullscreen": null,
+    "geometry": {
+      "overflow": false,
+      "width": 1024,
+      "offenders": []
+    },
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "lang": "en",
+    "selected": {
+      "top": 690.390625,
+      "bottom": 829.171875
+    },
+    "focus": true,
+    "menu": null,
+    "expanded": true,
+    "errorName": "The upstream stream failed",
+    "afterError": {
+      "overflow": false,
+      "width": 1440,
+      "offenders": []
+    },
+    "afterFullscreen": {
+      "overflow": false,
+      "width": 1440,
+      "offenders": []
+    },
+    "geometry": {
+      "overflow": false,
+      "width": 1440,
+      "offenders": []
+    },
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "lang": "th",
+    "selected": {
+      "top": 692.5,
+      "bottom": 831.28125
+    },
+    "focus": true,
+    "menu": null,
+    "expanded": null,
+    "errorName": null,
+    "afterError": null,
+    "afterFullscreen": null,
+    "geometry": {
+      "overflow": false,
+      "width": 1440,
+      "offenders": []
+    },
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "lang": "zh",
+    "selected": {
+      "top": 734.1875,
+      "bottom": 872.96875
+    },
+    "focus": true,
+    "menu": null,
+    "expanded": null,
+    "errorName": null,
+    "afterError": null,
+    "afterFullscreen": null,
+    "geometry": {
+      "overflow": false,
+      "width": 1440,
+      "offenders": []
+    },
+    "errors": []
+  }
+]

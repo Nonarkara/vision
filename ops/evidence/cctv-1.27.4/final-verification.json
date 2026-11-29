@@ -1,0 +1,32 @@
+[
+  {
+    "width": 390,
+    "selected": {
+      "top": 687.640625,
+      "bottom": 839.625
+    },
+    "zoom": "×2",
+    "expanded": true,
+    "overflow": true
+  },
+  {
+    "width": 1024,
+    "selected": {
+      "top": 746.1875,
+      "bottom": 901.875
+    },
+    "zoom": "×2",
+    "expanded": true,
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "selected": {
+      "top": 746.1875,
+      "bottom": 884.96875
+    },
+    "zoom": "×2",
+    "expanded": true,
+    "overflow": false
+  }
+]

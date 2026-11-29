@@ -178,3 +178,15 @@ Production is unaffected (runtime is on the internal disk). Only `npm run deploy
 เหตุการณ์จริง 4–5 ต.ค. 2569: FloodDash ค้างนานราว 13 ชั่วโมง รายชื่อกล้องจึงไม่อัปเดต แต่เว็บไซต์ยังให้บริการด้วยรายชื่อล่าสุดจากดิสก์ได้ตามที่ออกแบบไว้ บทเรียน: การแคช promise ต้องมีกำหนดเวลาเสมอ
 
 ถ้าหน้านับกล้องขึ้น 502/504: โมเดลไม่ได้พัง เจ้าของกล้องไม่ส่งภาพหรืออุโมงค์เขียนสถานะทับ หลังปล่อยเวอร์ชันนี้ ทั้ง `127.0.0.1:8430` และโดเมนสาธารณะต้องตอบ 424 พร้อม `content-security-policy` ถ้าในเครื่องเป็น 424 แต่ข้างนอกยังเป็นหน้า Cloudflare ให้รีสตาร์ตอุโมงค์และตรวจว่า ingress ชี้ `http://127.0.0.1:8430`
+
+### Catalogue age and retained-log analysis (1.27.4)
+
+`/api/health` keeps `ok` as readiness (a nonempty usable catalogue) and separately reports `catalogue.freshness`: `fresh`, `stale`, or `unknown`, plus `age_s`. Age follows the older of `loadedAt` and `upstreamAt`; either missing, invalid or future date means unknown. Over 30 minutes means stale. A successful local read of an old upstream snapshot therefore cannot certify freshness. `/api/cameras` includes the same freshness object; it is a fetch-time snapshot, while the map's visible age advances in the browser. Neither timestamp is the camera image's capture time.
+
+Reproduce the retained-event analysis without reading or saving camera imagery:
+
+```sh
+python3 scripts/analyze-catalogue-logs.py "$HOME/Library/Application Support/Vision/logs" /Volumes/Data/agent-scratch/vision-analysis/catalogue.json
+```
+
+The denominator is logged refresh attempts, not wall-clock uptime. Missing events, restarts and development iterations limit comparison. Raw images, long-term detection results and learner outcomes are not collected by this server; do not infer them from catalogue counts.

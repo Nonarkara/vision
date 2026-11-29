@@ -71,7 +71,7 @@
 .legend { list-style: none; margin: 0; padding: 12px 16px 0; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--gray); }
 .legend li { display: flex; align-items: center; }
 .map-hint { margin: 0; padding: 8px 16px 0; color: var(--gray); }
-.picked { display: flex; flex-direction: column; gap: 4px; font-family: var(--sans); min-height: 7.5em; }
+.picked { display: flex; flex-direction: column; gap: 4px; font-family: var(--sans); }
 html[data-lang="th"] .picked { font-family: var(--thai); }
 .picked .micro { color: var(--gray); }
 .picked-name { font-size: var(--body); font-weight: 600; }
@@ -117,8 +117,9 @@ html[data-lang="th"] .picked { font-family: var(--thai); }
 .pager { background: transparent; align-items: center; margin-top: 16px; }
 .pager-at { padding: 0 16px; font-size: var(--micro); }
 
-/* C. The bench */
-.cam-bench-wrap { gap: 0; }
+/* A. The bench */
+.cam-bench-wrap { gap: 0; grid-template-columns: minmax(0, 1fr); }
+.cam-bench-wrap > * { min-width: 0; }
 .cam-bench-wrap .specimen-bar { padding: 8px 16px; }
 /* On a phone the bar is tall; sticking it would cover the picture it describes. */
 @media (max-width: 760px) { .cam-bench-wrap .specimen-bar { position: static; } }
@@ -143,12 +144,19 @@ html[data-lang="th"] .picked { font-family: var(--thai); }
 .opening-map .opening-note { padding: 0 var(--gutter) 24px; }
 .opening-map .opening-note .lede { font-size: var(--read); line-height: 1.5; }
 .opening-map .opening-note .prose { font-size: var(--read); line-height: 1.5; margin-top: 16px; }
-.opening-map .map-view { height: clamp(380px, calc(100svh - var(--rail-height) - 200px), 760px); min-height: 380px; }
+.opening-map .map-view { height: clamp(380px, calc(100svh - var(--rail-height) - 352px), 760px); min-height: 380px; }
 @media (max-width: 900px) {
   .opening-map { grid-template-columns: minmax(0,1fr); grid-template-areas: "text" "stage" "note"; grid-template-rows: auto; }
   .opening-map .opening-note .prose { margin-bottom: 0; }
 }
 
-@media (max-width: 900px) { .opening-map .map-view { height: min(108vw, 500px); min-height: 340px; } }
+@media (max-width: 900px) { .opening-map .map-view { height: min(79vw, 370px); min-height: 280px; } }
 /* Map navigation is quiet instrument chrome; its buttons form one readable group. */
 .map-tools .btn { background: var(--quiet); color: var(--quiet-text); }
+
+/* A selection and its action belong at the map's exit, before the legend. */
+.opening-map { min-height: 0; }
+.camera-paths { background: transparent; gap: 4px; margin-block: 12px; }
+.camera-paths .btn { font-size: var(--micro); }
+[data-catalog-summary] { margin: 0; }
+.picked:empty { display: none; }

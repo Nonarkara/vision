@@ -207,3 +207,14 @@ test('reopening a webcam publishes its release before waiting for permission', a
   assert.equal(await reopening, null)
   specimen.close()
 })
+
+test('a refused camera clears the opening label when no picture is available', async () => {
+  const name = { textContent: '' }
+  const bar = { classList: { contains: () => false }, querySelector: (s) => s === '[data-specimen-name]' ? name : null }
+  globalThis.fetch = async () => new Response(JSON.stringify({ error: 'Owner unavailable' }), { status: 424, headers: { 'content-type': 'application/json' } })
+  const specimen = createSpecimen({ bar, refreshStills: false })
+  await assert.rejects(specimen.useCamera(camera))
+  assert.doesNotMatch(name.textContent, /Opening camera/)
+  assert.match(name.textContent, /Owner unavailable/)
+  specimen.close()
+})

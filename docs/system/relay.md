@@ -92,3 +92,11 @@ Copy the shape, not just the code: **ids not URLs; allow-lists not block-lists; 
 กฎที่บังคับด้วยโค้ด: **เก็บในหน่วยความจำเท่านั้น ไม่เกิน 30 วินาที** ไม่เขียนลงดิสก์ · ผู้ขอส่งได้แค่ "รหัสกล้อง" ไม่ใช่ URL จึงสั่งให้เซิร์ฟเวอร์ไปดึงที่อื่นไม่ได้ · ไม่ตามการเปลี่ยนเส้นทาง (redirect) · ยอมรับเฉพาะไฟล์ภาพไม่เกิน 4 MB · ดึงพร้อมกันไม่เกิน 4 รายการ และไม่เกิน 2 ต่อโฮสต์ · โฮสต์ที่ล้มเหลวติดกัน 8 ครั้งจะถูกพัก 3 นาที · จำกัดอัตราต่อผู้ใช้ และบันทึกล็อกเฉพาะรหัสกล้อง สถานะ และเวลา ไม่บันทึกภาพหรือที่อยู่ของผู้ชม
 
 ผลคือผู้ชมร้อยคนที่ดูกล้องตัวเดียวกัน ทำให้เจ้าของกล้องรับคำขอแค่ครั้งเดียวต่อ 30 วินาที
+
+## Retry and observation lifetimes (1.27.4)
+
+An unusable frame response is remembered for 30 seconds per camera and source URL, so a retry does not immediately ask the owner again. These error records contain no imagery and are bounded to 240 entries. A changed catalogue URL bypasses both positive and negative caches, including an old in-flight request; an obsolete pull cannot overwrite the current observation.
+
+An owner's HTTP 429 rests that host immediately until its `Retry-After` time (seconds or HTTP date); absent or invalid guidance uses the three-minute rest. Concurrent responses cannot shorten a rest already requested by the owner. Other per-camera failures do not rest the whole host.
+
+Frame-health observations expire after ten minutes. Expiry invalidates the serialized catalogue, removing old `h:0` flags so recovered cameras can be sampled again. These are recent observations, not a permanent camera-health history. The earlier description of retaining health for an entire process session is superseded.

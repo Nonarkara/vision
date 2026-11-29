@@ -1250,3 +1250,717 @@ Removed PDF toolbar's empty row:52px in all languages rather than100px on phone,
 ### 1.27.3 — 2026-11-06 Bangkok · 4fc9db8
 
 Staged unsupervised scene choices after automatic collection, where they support exploration. Phone390 Collect now ends773.1px versus852.6px; public bounded24-frame collection produced10/14 groups and restored scene choices; no overflow/errors. Final detached release gate441tests/27pages/105refs/99modules/93imports/17pairings; changed-module URL gate passed. Independent lifecycle/screenshot review approved. Public preprint renders page1/5, stamp1.27.3,0overflow/errors; public PDF SHA256e8f43cf434aadc707fa21f7313cfcf8899f5e16a0ff435119dfd2f750f34b0a7 matches repository. Local/public health ok:true1.27.3,3244entries,loaded18:20:49/upstream18:18:06UTC5Nov (fresh at check); relay idle,memory43–44MB. AppPID90924; tunnelPID985 unchanged/running/never exited. Other agent's gesture log preserved. Remaining: human comprehension/home-safety effectiveness unmeasured; proposed study, English preprint not peer reviewed, no whole-site or PDF/UA certification claim.
+
+
+### Monitoring — 2026-11-06 01:26 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3244entries,origin flooddash. Loaded01:20:49/upstream01:18:06 Bangkok (about5/8minutes old); startup refresh succeeded. Memory settled30–31MB;relay idle,no resting hosts. AppPID90924 running,last exit0;tunnelPID985 running/never exited. Last app refresh warning remains5Nov03:26 Bangkok. Tunnel feature-selector DNS timeout6Nov00:37 did not interrupt public health; older reconnect recovered,upgrade advisory alone warrants no intervention. Prior release already reported; no new actionable fault. Preserved healthy services and other agent’s gesture log; no restart,upgrade,camera probing/capture/permission,training,UI change or machine-wide monitoring.
+
+
+### Monitoring — 2026-11-06 02:22 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3244entries,origin flooddash. Loaded/upstream02:20:50 Bangkok (about1.5minutes old); all six scheduled refreshes since previous check succeeded. Brief3242 listing recovered next cycle. Memory38–39MB;relay idle,no resting hosts. AppPID90924 running,last exit0;tunnelPID985 running/never exited. App/tunnel warning tails unchanged; public health succeeds. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-06 03:31 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3244entries,origin flooddash. Loaded03:30:50/upstream03:26:51 Bangkok (under1/5minutes old); all seven scheduled refreshes since previous check succeeded. Brief3242 listing recovered next cycle. Memory48MB;relay idle,no resting hosts. AppPID90924 running,last exit0;tunnelPID985 running/never exited. Warning tails unchanged; public health succeeds. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-06 04:31 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3244entries,origin flooddash. Loaded04:30:49/upstream04:28:40 Bangkok (under1/3minutes old). Two refresh timeouts04:01/04:11 retained last good catalogue;04:20 and04:30 refreshes succeeded,so no sustained stale condition remains. Tunnel QUIC retries03:49 recovered all four connections within the minute; current public health succeeds. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. Memory62–63MB;relay idle,no resting hosts. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring; recovered transient failures need no user action.
+
+
+### Monitoring — 2026-11-06 05:36 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3244entries,origin flooddash. Loaded/upstream05:30:51 Bangkok (about5.5minutes old); all six scheduled refreshes since previous check succeeded. Memory20–22MB after normal reclamation;relay idle,no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. App/tunnel log tails show no new warnings or failures. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-06 06:40 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3242entries,origin flooddash. Loaded06:30:49/upstream06:26:28 Bangkok (about9.5/14minutes old,within expected refresh window); all six completed scheduled refreshes since previous check succeeded. Catalogue count fluctuated3240–3244 upstream,no refresh fault. Memory18–20MB;relay idle,no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. One tunnel connection retried05:39:58 and registered05:40:08; current public health succeeds. No new app warning. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-06 07:43 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3244entries,origin flooddash. Loaded/upstream07:40:51 Bangkok (about2.5minutes old); all seven completed scheduled refreshes since previous check succeeded. Catalogue returned3244 upstream. Memory22–23MB;relay idle,no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. App/tunnel warning tails unchanged; public health succeeds. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-06 08:42 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3244entries,origin flooddash. Loaded/upstream08:40:54 Bangkok (about1minute old); all six scheduled refreshes since previous check succeeded. Memory19–23MB;relay idle,no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. App/tunnel warning tails unchanged; public health succeeds. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-06 09:43 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3244entries,origin flooddash. Loaded/upstream09:41:17 Bangkok (about1.5minutes old); all six scheduled refreshes since previous check succeeded. Memory17–19MB;relay idle,no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. App/tunnel warning tails unchanged; public health succeeds. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-06 23:40 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3244entries,origin flooddash. Loaded/upstream23:30:57 Bangkok (about9minutes old); all nine recent scheduled refreshes succeeded,no new app warning. Memory15–18MB;relay idle,4checked cameras(2last-successful/2last-failed),no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. Tunnel connection retried15:53 and registered18seconds later; isolated resolver timeout20:14 and upgrade advisory did not prevent current public health. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-07 00:36 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3244entries,origin flooddash. Loaded/upstream00:30:54 Bangkok (about5minutes old); all six scheduled refreshes since previous check succeeded. Memory20–21MB;relay idle,unchanged4checked cameras(2last-successful/2last-failed),no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. Warning tails unchanged; public health succeeds. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-07 01:38 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3244entries,origin flooddash. Loaded/upstream01:30:51 Bangkok (about8minutes old); all six scheduled refreshes since previous check succeeded. Memory17–18MB;relay idle,unchanged4checked cameras(2last-successful/2last-failed),no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. Warning tails unchanged; public health succeeds. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-07 02:43 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3244entries,origin flooddash. Loaded/upstream02:40:53 Bangkok (about2minutes old); all seven completed scheduled refreshes since previous check succeeded. Isolated3186 listing01:40 recovered3244 next cycle;3242 listing02:10 also recovered next cycle. Memory16–18MB;relay idle,unchanged4checked cameras(2last-successful/2last-failed),no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. Warning tails unchanged; public health succeeds. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-07 03:41 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3244entries,origin flooddash. Loaded03:40:50/upstream03:36:10 Bangkok (under1/5minutes old); all six scheduled refreshes since previous check succeeded. Memory34MB;relay idle,unchanged4checked cameras(2last-successful/2last-failed),no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. Warning tails unchanged; public health succeeds. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-07 04:42 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3244entries,origin flooddash. Loaded04:40:53/upstream04:36:51 Bangkok (under1/5minutes old); all six scheduled refreshes since previous check succeeded. Memory19–21MB;relay idle,unchanged4checked cameras(2last-successful/2last-failed),no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. Warning tails unchanged; public health succeeds. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-07 05:44 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3242entries,origin flooddash. Loaded05:40:50/upstream05:38:12 Bangkok (about3/5minutes old); all six scheduled refreshes since previous check succeeded. Two fewer still entries reflect fresh upstream listings,no refresh failure. Memory20–22MB;relay idle,unchanged4checked cameras(2last-successful/2last-failed),no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. Warning tails unchanged; public health succeeds. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-07 06:43 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3242entries,origin flooddash. Loaded06:40:57/upstream06:37:31 Bangkok (about2/5minutes old); all six scheduled refreshes since previous check succeeded. Brief3240 listing06:10 recovered next cycle. Memory17–19MB;relay idle,unchanged4checked cameras(2last-successful/2last-failed),no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. Warning tails unchanged; public health succeeds. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-07 07:47 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3242entries,origin flooddash. Loaded07:40:51/upstream07:38:16 Bangkok (about6/9minutes old); all six scheduled refreshes since previous check succeeded. Memory16–18MB;relay idle,unchanged4checked cameras(2last-successful/2last-failed),no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. Warning tails unchanged; public health succeeds. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-07 08:43 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3242entries,origin flooddash. Loaded/upstream08:40:57 Bangkok (about2minutes old); all six scheduled refreshes since previous check succeeded. Brief3240 listing08:10 recovered next cycle. Memory20–21MB;relay idle,unchanged4checked cameras(2last-successful/2last-failed),no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. Warning tails unchanged; public health succeeds. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-07 09:46 Bangkok (no deployment)
+
+Local/public agree1.27.3 / ok:true,3242entries,origin flooddash. Loaded/upstream09:40:57 Bangkok (about4.5minutes old); all six scheduled refreshes since previous check succeeded. Memory21–22MB;relay idle,unchanged4checked cameras(2last-successful/2last-failed),no resting hosts. AppPID90924 running,last exit0;tunnelPID985 unchanged/running/never exited. Warning tails unchanged; public health succeeds. Preserved services and other agent’s gesture log. No recovery,restart,upgrade,deployment,UI change,camera probing/capture/permission,training or machine-wide monitoring;no actionable change.
+
+
+### Monitoring — 2026-11-08 01:49 Bangkok
+
+Local and public health report 1.27.3 and ok:true. FloodDash catalogue has 3,244 entries. loadedAt 01:40:50 and upstreamAt 01:36:37 Bangkok are about 8 and 13 minutes old. Recent refreshes ran every ten minutes. View listings varied from 314 to 475 and returned to 314 in the last two refreshes. App PID 90924 and tunnel PID 985 are still running. Tunnel logs show two resolver timeouts during the interval, with public health passing now. Relay idle with four checked cameras, two last successful and two last failed, and no resting hosts. Memory 15–18 MB. No recovery needed.
+
+
+### Monitoring — 2026-11-13 22:55 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt 22:49:51 and upstreamAt 22:45:56 Bangkok were about 5 and 9 minutes old. The last seven refreshes succeeded at ten-minute intervals. App PID 1083 has served since 11 Nov 09:09 Bangkok. Tunnel PID 1762 is running after a previous exit with code 1. The logs show all four connections registered by 21:41 today and public health passes. Relay idle with four checked cameras and no resting hosts. Memory 19–21 MB. No intervention needed.
+
+### Monitoring — 2026-11-13 23:56 Bangkok
+
+Local and public health agree on 1.27.3 and ok:true. FloodDash has 3,412 entries. loadedAt 23:49:51 and upstreamAt 23:46:14 Bangkok were about 7 and 10 minutes old. All six refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings in the log tails. Relay idle with four checked cameras and no resting hosts. Memory 19–21 MB. No intervention needed.
+
+### Monitoring — 2026-11-14 00:57 Bangkok
+
+Local and public health agree on 1.27.3 and ok:true. FloodDash has 3,411 entries. loadedAt and upstreamAt were both 00:49:52 Bangkok, about seven minutes old. All six refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running. Tunnel logs show connections registered at 00:04:42 and public health passes. No new app warnings. Relay idle with four checked cameras and no resting hosts. Memory 20–22 MB. No intervention needed.
+
+### Monitoring — 2026-11-14 01:57 Bangkok
+
+Local and public health agree on 1.27.3 and ok:true. FloodDash has 3,413 entries. loadedAt 01:49:51 and upstreamAt 01:44:52 Bangkok were about 7 and 12 minutes old. All six refreshes since the prior check succeeded. The last three snapshots list zero video entries and 483 view entries, compared with one video and 482 view entries at 01:19. The total stayed at 3,413. App PID 1083 and tunnel PID 1762 are running with no new warnings in the log tails. Relay idle with four checked cameras and no resting hosts. Memory 17–19 MB.
+
+### Monitoring — 2026-11-14 03:01 Bangkok
+
+Local and public health report ok:true on 1.27.3. FloodDash has 3,413 entries. loadedAt and upstreamAt were both 02:59:53 Bangkok, about one minute old. All seven refreshes since the previous check succeeded. The video count returned to one at 02:59 after nine snapshots with zero. App PID 1083 and tunnel PID 1762 are running with no new warnings in the log tails. Relay idle with four checked cameras and no resting hosts. Memory 28 MB.
+
+### Monitoring — 2026-11-14 04:04 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt 03:59:51 and upstreamAt 03:59:05 Bangkok were about five and six minutes old. The 03:50 refresh timed out and kept the last good catalogue. The next refresh succeeded and the other five scheduled refreshes in the interval succeeded. App PID 1083 and tunnel PID 1762 are running. Tunnel logs show no new errors. Relay idle with four checked cameras and no resting hosts. Memory 20–22 MB. No intervention needed.
+
+### Monitoring — 2026-11-14 05:02 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt 04:59:51 and upstreamAt 04:56:10 Bangkok were about two and six minutes old. All six refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running. Tunnel connections 0, 2, and 3 registered at 05:00–05:01, and public health passes. No new app warnings. Relay idle with four checked cameras and no resting hosts. Memory 17–19 MB.
+
+### Monitoring — 2026-11-14 06:08 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,412 FloodDash entries. loadedAt and upstreamAt were both about eight minutes old (05:59:53 and 05:59:52 Bangkok). All six scheduled refreshes since the previous check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings in the log tails. Relay idle, no resting hosts. Memory 20–21 MB.
+
+### Monitoring — 2026-11-14 07:11 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt 07:09:51 and upstreamAt 07:05:02 Bangkok were about one and six minutes old. All seven scheduled refreshes since the previous check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings in the log tails. Relay idle with no resting hosts. Memory 22–23 MB.
+
+### Monitoring — 2026-11-14 08:10 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,409 FloodDash entries. loadedAt 08:09:51 and upstreamAt 08:06:06 Bangkok were about 20 seconds and four minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings in the log tails. Relay idle with no resting hosts. Memory 62 MB in the sample immediately after refresh.
+
+### Monitoring — 2026-11-14 09:14 Bangkok
+
+Local and public health agree on 1.27.3 and ok:true with 3,409 FloodDash entries. loadedAt 09:09:51 and upstreamAt 09:07:01 Bangkok were about four and seven minutes old. All six scheduled refreshes since the prior check succeeded. Those snapshots listed zero video entries. App PID 1083 and tunnel PID 1762 are running. The tunnel logged a version advisory and public health passes. Relay idle with no resting hosts. Memory 20–22 MB, down from the prior 62 MB sample. No intervention needed.
+
+### Monitoring — 2026-11-14 10:13 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,409 FloodDash entries. loadedAt 10:09:51 and upstreamAt 10:06:48 Bangkok were about three and six minutes old. All six scheduled refreshes since the last check succeeded, each with one video entry. App PID 1083 and tunnel PID 1762 are running, with no new warnings in the log tails. Relay idle with no resting hosts. Memory 19–21 MB.
+
+### Monitoring — 2026-11-14 11:18 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt and upstreamAt were both 11:09:53 Bangkok, about eight minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings in the log tails. Relay idle with no resting hosts. Memory 21–22 MB.
+
+### Monitoring — 2026-11-14 12:17 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,412 FloodDash entries. loadedAt and upstreamAt were both 12:09:53 Bangkok, about eight minutes old. All six scheduled refreshes succeeded. The 11:39 snapshot briefly fell to 2,984 entries and recovered to 3,413 in the next refresh. The latest three snapshots list zero video entries. App PID 1083 and tunnel PID 1762 are running with no new warnings in the log tails. Relay idle with no resting hosts. Memory 14–21 MB.
+
+### Monitoring — 2026-11-14 13:17 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt 13:09:51 and upstreamAt 13:09:10 Bangkok were about seven and eight minutes old. All six scheduled refreshes succeeded and each listed one video entry. App PID 1083 and tunnel PID 1762 are running with no new warnings in the log tails. Relay idle with no resting hosts. Memory 19 MB.
+
+### Monitoring — 2026-11-14 14:17 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt 14:09:51 and upstreamAt 14:08:57 Bangkok were about seven and eight minutes old. All six scheduled refreshes succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings in the log tails. Relay idle with no resting hosts. Memory 20–22 MB.
+
+### Monitoring — 2026-11-14 15:21 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt and upstreamAt were both 15:19:53 Bangkok, about two minutes old. All seven scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running. The tunnel logged a resolver timeout at 14:46, and public health passes. Relay idle with no resting hosts. Memory 20–22 MB.
+
+### Monitoring — 2026-11-14 16:19 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,411 FloodDash entries. The first public request timed out resolving DNS and the retry succeeded. loadedAt 16:09:51 and upstreamAt 16:05:05 Bangkok were about 10 and 14 minutes old. All five scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings in the log tails. Relay idle with no resting hosts. Memory 17 MB. No intervention needed.
+
+### Monitoring — 2026-11-14 17:18 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,411 FloodDash entries. loadedAt 17:09:51 and upstreamAt 17:05:43 Bangkok were about 9 and 13 minutes old. All six scheduled refreshes since the previous catalogue sample succeeded. Public health responded on the first attempt. App PID 1083 and tunnel PID 1762 are running with no new warnings in the log tails. Relay idle with no resting hosts. Memory 20–22 MB.
+
+### Monitoring — 2026-11-15 18:28 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt 18:19:52 and upstreamAt 18:15:37 Bangkok were about 8 and 13 minutes old. The seven latest log entries show successful refreshes at ten-minute intervals. App PID 1083 and tunnel PID 1762 are running. The tunnel logged another resolver timeout yesterday and a version advisory today. Public health passed on the first attempt. Relay idle with no resting hosts. Memory 16–18 MB.
+
+### Monitoring — 2026-11-15 19:27 Bangkok
+
+Local (127.0.0.1:8430) and public health agree on ok:true, version 1.27.3 and 3,413 FloodDash entries. loadedAt and upstreamAt were both 19:19:53 Bangkok, about seven minutes old. Refreshes continue at ten-minute intervals. App PID 1083 and tunnel PID 1762 are running, with no new warnings or errors in the log tails since the prior check. Relay idle with no resting hosts. Memory 13–14 MB.
+
+### Monitoring — 2026-11-15 20:23 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,413 FloodDash entries. loadedAt and upstreamAt were both 20:19:56 Bangkok, about three minutes old. All six refreshes since the previous check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in the log tails. Relay idle with no resting hosts. Memory 18–20 MB.
+
+### Monitoring — 2026-11-15 21:28 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,413 FloodDash entries. loadedAt and upstreamAt were both 21:19:55 Bangkok, about nine minutes old. All six refreshes since the prior check succeeded. The upstream video count alternated between zero and one, with 2,682 stills in the latest catalogue. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in their log tails. Relay idle with no resting hosts. Memory 18–20 MB.
+
+### Monitoring — 2026-11-15 22:28 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,413 FloodDash entries. loadedAt and upstreamAt were both 22:19:57 Bangkok, about nine minutes old. All six refreshes since the prior check succeeded. The latest catalogue has one video and 2,682 stills. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in their log tails. Relay idle with no resting hosts. Memory 14–17 MB.
+
+### Monitoring — 2026-11-15 23:30 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,413 FloodDash entries. loadedAt 23:29:52 and upstreamAt 23:26:06 Bangkok were about 26 seconds and four minutes old. All seven refreshes since the prior check succeeded. The catalogue lists one video and 2,682 stills. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in their log tails. Relay idle with no resting hosts. Memory 27–28 MB.
+
+### Monitoring — 2026-11-16 00:25 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,413 FloodDash entries. loadedAt and upstreamAt were both 00:19:54 Bangkok, about six minutes old. All five scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in their log tails. Relay idle with no resting hosts. Memory 18–19 MB.
+
+### Monitoring — 2026-11-16 01:34 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. Both catalogue timestamps were 01:29:57 Bangkok, about five minutes old. All seven scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in the log tails. Relay idle with no resting hosts. Memory 16–18 MB.
+
+### Monitoring — 2026-11-16 02:30 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt 02:29:52 and upstreamAt 02:25:25 Bangkok were about 28 seconds and five minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in their log tails. Relay idle with no resting hosts. Memory 39 MB.
+
+### Monitoring — 2026-11-16 03:35 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt 03:29:52 and upstreamAt 03:26:20 Bangkok were about six and ten minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in their log tails. Relay idle with no resting hosts. Memory 16–18 MB.
+
+### Monitoring — 2026-11-16 04:38 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt and upstreamAt were both 04:29:53 Bangkok, about nine minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in their log tails. Relay idle with no resting hosts. Memory 16–18 MB.
+
+### Monitoring — 2026-11-16 05:40 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt 05:39:52 and upstreamAt 05:35:31 Bangkok were about one and five minutes old. All seven scheduled refreshes since the prior check succeeded. The upstream video count varied between zero and one, with 2,682 stills in the latest catalogue. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in their log tails. Relay idle with no resting hosts. Memory 19–21 MB.
+
+### Monitoring — 2026-11-16 06:40 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,412 FloodDash entries. loadedAt 06:39:55 and upstreamAt 06:36:20 Bangkok were about 27 seconds and four minutes old. All six scheduled refreshes since the prior check succeeded. The video count varied between zero and one, with zero videos and 2,682 stills in the latest catalogue. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in their log tails. Relay idle with no resting hosts. Memory 20–22 MB.
+
+### Monitoring — 2026-11-16 07:41 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt 07:39:54 and upstreamAt 07:39:53 Bangkok were about two minutes old. All six scheduled refreshes since the prior check succeeded. The video count varied between zero and one, with zero videos and 2,683 stills in the latest catalogue. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in their log tails. Relay idle with no resting hosts. Memory 20–22 MB.
+
+### Monitoring — 2026-11-16 08:42 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt and upstreamAt were both about three minutes old (08:39:54 and 08:39:53 Bangkok). All six scheduled refreshes since the prior check succeeded. The catalogue lists one video and 2,682 stills. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in their log tails. Relay idle with no resting hosts. Memory 19–21 MB.
+
+### Monitoring — 2026-11-16 09:43 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,413 FloodDash entries. loadedAt and upstreamAt were both about three and a half minutes old (09:39:53 Bangkok). All six refreshes since the prior check succeeded. The catalogue lists zero videos and 2,682 stills. App PID 1083 and tunnel PID 1762 are running. The tunnel repeated its existing version advisory. No new app warnings or tunnel errors appeared in the log tails. Relay idle with no resting hosts. Memory 20–25 MB.
+
+### Monitoring — 2026-11-16 10:47 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,412 FloodDash entries. loadedAt and upstreamAt were both about seven and a half minutes old (10:39:57 Bangkok). All six refreshes since the prior check succeeded. The catalogue lists one video and 2,681 stills. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in their log tails. Relay idle with no resting hosts. Memory 16–18 MB.
+
+### Monitoring — 2026-11-16 11:47 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,412 FloodDash entries. loadedAt 11:39:58 and upstreamAt 11:39:57 Bangkok were both about eight minutes old. All six refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in their log tails. Relay idle with no resting hosts. Memory 20–22 MB.
+
+### Monitoring — 2026-11-16 12:44 Bangkok
+
+Local and public health report ok:true on 1.27.3 with 3,412 FloodDash entries. loadedAt 12:39:54 and upstreamAt 12:39:53 Bangkok were roughly five minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in their log tails. Relay idle with no resting hosts. Memory 16–18 MB.
+
+### Monitoring — 2026-11-16 13:44 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,410 FloodDash entries. loadedAt 13:39:52 and upstreamAt 13:34:57 Bangkok were about five and ten minutes old. All six refreshes since the last check succeeded. App PID 1083 and tunnel PID 1762 are running. A tunnel QUIC connection timed out at 13:13:50 and registered again one second later. Two frame requests were canceled at 13:37:17. Public health passed and the relay had no work queued or hosts in cooldown at the check. Memory 19–21 MB.
+
+### Monitoring — 2026-11-16 14:51 Bangkok
+
+Local and public health returned ok:true on 1.27.3. All seven refreshes since the prior check succeeded. loadedAt and upstreamAt were both about 90 seconds old (14:49:54 Bangkok). The catalogue lists 3,407 entries and the still count is steady at 2,681. App PID 1083 and tunnel PID 1762 are running. Two more frame requests were canceled at 13:46 Bangkok, with no later tunnel errors in the log. Relay counters show one success and four failures across five checked cameras, with no pending work or hosts in cooldown. Memory 17–19 MB.
+
+### Monitoring — 2026-11-16 15:50 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. loadedAt and upstreamAt were both about 35 seconds old (15:49:54 Bangkok). All six refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running. The tunnel logged six canceled frame requests between 15:00 and 15:50 Bangkok. Relay counters show four successes and seven failures across 11 checked cameras, with no pending work or hosts in cooldown at the check. Memory 18–21 MB.
+
+### Monitoring — 2026-11-16 16:53 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. loadedAt 16:49:53 and upstreamAt 16:48:38 Bangkok were about four and five minutes old. All six refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running. Log tails show no new app warnings or tunnel errors since the prior check. Relay counters stayed at four successes and seven failures, with no pending work or hosts in cooldown. Memory 20–22 MB.
+
+### Monitoring — 2026-11-16 17:54 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. loadedAt 17:49:52 and upstreamAt 17:49:03 Bangkok were about five minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 were running, with no new warnings or errors in their log tails. The relay was idle with no hosts in cooldown. Memory 16–18 MB.
+
+### Monitoring — 2026-11-16 18:50 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. loadedAt 18:49:53 and upstreamAt 18:46:48 Bangkok were about seven seconds and three minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in the log tails. The relay was idle with no hosts in cooldown. Memory 21–24 MB.
+
+### Monitoring — 2026-11-16 19:57 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. loadedAt and upstreamAt were both 19:49:54 Bangkok, about seven minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in the log tails. The relay was idle with no hosts in cooldown. Memory 18–20 MB.
+
+### Monitoring — 2026-11-16 20:59 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. loadedAt 20:49:53 and upstreamAt 20:45:15 Bangkok were about ten and fourteen minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running, with no new warnings or errors in the log tails. The relay was idle with no hosts in cooldown. Memory 16–19 MB.
+
+### Monitoring — 2026-11-16 21:57 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. loadedAt and upstreamAt were both 21:49:56 Bangkok, about eight minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running, with no new warnings or errors in the log tails. Public health responded in 3.0 seconds. The relay was idle with no hosts in cooldown. Memory 17–18 MB.
+
+### Monitoring — 2026-11-16 22:55 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. loadedAt and upstreamAt were both 22:49:54 Bangkok, about five and a half minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running, with no new warnings or errors in the log tails. Public health responded in 81 ms. Relay idle with no hosts in cooldown. Memory 17–19 MB.
+
+### Monitoring — 2026-11-16 23:55 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. Both catalogue timestamps were 23:49:54 Bangkok, about six minutes old. All six refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running with no new warnings or errors in the log tails. Public health responded in 78 ms. The relay was idle with no hosts in cooldown. Memory 21–23 MB.
+
+### Monitoring — 2026-11-17 01:00 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. loadedAt 00:59:53 and upstreamAt 00:57:06 Bangkok were about one and four minutes old. All seven scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running, with no new warnings or errors in the log tails. Public health responded in 658 ms. The relay was idle with no hosts in cooldown. Memory 20–21 MB.
+
+### Monitoring — 2026-11-17 01:59 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. loadedAt 01:49:53 and upstreamAt 01:44:57 Bangkok were about ten and fifteen minutes old. All five scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running, with no new warnings or errors in the log tails. Public health responded in 222 ms. The relay was idle with no hosts in cooldown. Memory 15–18 MB.
+
+### Monitoring — 2026-11-17 03:03 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. loadedAt 02:59:53 and upstreamAt 02:55:13 Bangkok were about four and eight minutes old. The 02:00 refresh timed out and retained the last good catalogue. The following six refreshes succeeded. The tunnel logged one DNS resolver timeout at 02:02. App PID 1083 and tunnel PID 1762 are still running, and public health responded in 86 ms. Relay idle with no hosts in cooldown. Memory 20–22 MB.
+
+### Monitoring — 2026-11-17 04:03 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. loadedAt 03:59:53 and upstreamAt 03:56:37 Bangkok were about four and seven minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running, with no new warnings or errors in the log tails. Public health responded in about 0.9 seconds. The relay was idle with no hosts in cooldown. Memory 16–18 MB.
+
+### Monitoring — 2026-11-17 04:58 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. loadedAt 04:49:53 and upstreamAt 04:45:39 Bangkok were about nine and thirteen minutes old. All five scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running, with no new warnings or errors in the log tails. Public health responded in 81 ms. The relay was idle with no hosts in cooldown. Memory 18–20 MB.
+
+### Monitoring — 2026-11-17 06:07 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. loadedAt and upstreamAt were both 05:59:54 Bangkok, about eight minutes old. All seven scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running, with no new warnings or errors in the log tails. Public health responded in 136 ms. The relay was idle with no hosts in cooldown. Memory 20–22 MB.
+
+### Monitoring — 2026-11-17 07:12 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. Both catalogue timestamps were 07:09:54 Bangkok, about two minutes old. All seven scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running, with no new warnings or errors in the log tails. Public health responded in 63 ms. The relay was idle with no hosts in cooldown. Memory 20–22 MB.
+
+### Monitoring — 2026-11-17 08:10 Bangkok
+
+Local and public health returned ok:true on 1.27.3 with 3,408 FloodDash entries. loadedAt 08:09:53 and upstreamAt 08:08:36 Bangkok were 37 seconds and about two minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1083 and tunnel PID 1762 are running, with no new warnings or errors in the log tails. Public health responded in 76 ms. Relay idle with no hosts in cooldown. Memory 23–25 MB.
+
+### Monitoring — 2026-11-25 20:30 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. loadedAt 20:29:04 and upstreamAt 20:24:43 Bangkok were about one and five minutes old. The latest eight logged refreshes succeeded at ten-minute intervals. App PID 1400 and tunnel PID 1394 are running. The latest catalogue timeout was today at 01:50 Bangkok and subsequent refreshes recovered. The relay breaker logged on 22 November is currently closed, with no resting hosts or pending work. Tunnel logs include a canceled frame request and three resolver timeouts today. Public health passed in 139 ms. Memory 21–23 MB. No recovery action was needed.
+
+### Monitoring — 2026-11-25 22:32 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. loadedAt 22:29:04 and upstreamAt 22:25:20 Bangkok were about four and seven minutes old. All twelve scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running. The tunnel logged another DNS resolver timeout at 22:32:35, while public health passed in 104 ms. No new app warnings appeared. Relay idle with no resting hosts. Memory 21–23 MB.
+
+### Monitoring — 2026-11-25 23:36 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. Both catalogue timestamps were 23:29:06 Bangkok, about seven and a half minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running. The tunnel repeated its DNS resolver timeout at 23:32:41. Public health passed in 142 ms, and no new app warnings appeared. Relay idle with no resting hosts. Memory 21–23 MB.
+
+### Monitoring — 2026-11-26 00:34 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. Both catalogue timestamps were 00:29:06 Bangkok, about five minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running. The tunnel repeated its DNS resolver timeout at 00:32:46. Public health passed in 107 ms, and no new app warnings appeared. Relay idle with no resting hosts. Memory 19–21 MB.
+
+### Monitoring — 2026-11-26 01:40 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,397 FloodDash entries. loadedAt 01:39:05 and upstreamAt 01:35:49 Bangkok were about one and four minutes old. All seven scheduled refreshes since the prior check succeeded. The catalogue has 18 fewer still entries since 01:09, stable across the latest four refreshes. App PID 1400 and tunnel PID 1394 are running. The tunnel logged another DNS resolver timeout and a version advisory. Public health passed in 373 ms, with no new app warnings. Relay idle with no resting hosts. Memory 21–22 MB.
+
+### Monitoring — 2026-11-26 02:36 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. Both catalogue timestamps were 02:29:08 Bangkok, about seven and a half minutes old. The 01:50 refresh timed out and retained the previous catalogue, followed by four successful refreshes. The 18 missing still entries returned at 02:09. App PID 1400 and tunnel PID 1394 are running, with no new tunnel messages since the prior check. Public health passed in 107 ms. Relay idle with no resting hosts. Memory 17–19 MB.
+
+### Monitoring — 2026-11-26 03:37 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. Both catalogue timestamps were 03:29:07 Bangkok, about eight minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running, with no new app warnings or tunnel messages in the log tails. Public health passed in 78 ms. Relay idle with no resting hosts. Memory 21–22 MB.
+
+### Monitoring — 2026-11-26 04:43 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. Both catalogue timestamps were 04:39:07 Bangkok, about four minutes old. All seven scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running. Tunnel connection 3 terminated at 04:31:25 and registered again five seconds later. Public health passed in 112 ms, with no new app warnings. Relay idle with no resting hosts. Memory 20–22 MB.
+
+### Monitoring — 2026-11-26 05:38 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. loadedAt 05:29:05 and upstreamAt 05:24:21 Bangkok were about nine and fourteen minutes old. All five scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 232 ms. Relay idle with no resting hosts. Memory 15–17 MB.
+
+### Monitoring — 2026-11-26 06:40 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,414 FloodDash entries. loadedAt 06:39:05 and upstreamAt 06:34:09 Bangkok were about two and seven minutes old. All seven scheduled refreshes since the prior check succeeded. A transient catalogue dip to 3,394 at 06:09 recovered to 3,414 at 06:19. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 1.35 seconds. Relay idle with no resting hosts. Memory 20 MB.
+
+### Monitoring — 2026-11-26 07:39 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. loadedAt 07:39:05 and upstreamAt 07:34:48 Bangkok were about six seconds and four minutes old. All six refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running. Tunnel logs show network-unreachable and resolver errors around 06:52 Bangkok, followed by all four connections registering by 06:53:40. Public health passed in 67 ms. No new app warnings appeared. Relay idle with no resting hosts. Memory 36–37 MB.
+
+### Monitoring — 2026-11-26 08:43 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. loadedAt 08:39:05 and upstreamAt 08:35:30 Bangkok were about five and eight minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 68 ms. Relay idle with no resting hosts. Memory 17–19 MB.
+
+### Monitoring — 2026-11-26 09:46 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. Both catalogue timestamps were 09:39:06 Bangkok, about eight minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 120 ms. Relay idle with no resting hosts. Memory 18–20 MB.
+
+### Monitoring — 2026-11-26 10:45 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. loadedAt 10:39:05 and upstreamAt 10:34:13 Bangkok were about six and eleven minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 73 ms. Relay idle with no resting hosts. Memory 21–23 MB.
+
+### Monitoring — 2026-11-26 11:45 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. loadedAt 11:39:05 and upstreamAt 11:38:08 Bangkok were about six and seven minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 82 ms. Relay idle with no resting hosts. Memory 21–23 MB.
+
+### Monitoring — 2026-11-26 12:43 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. loadedAt 12:39:05 and upstreamAt 12:34:30 Bangkok were about five and nine minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 86 ms. Relay idle with no resting hosts. Memory 21–23 MB.
+
+### Monitoring — 2026-11-26 13:44 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. loadedAt 13:39:05 and upstreamAt 13:34:26 Bangkok were about six and ten minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 203 ms. Relay idle with no resting hosts. Memory 21–22 MB.
+
+### Monitoring — 2026-11-26 14:47 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. loadedAt 14:39:05 and upstreamAt 14:34:24 Bangkok were about nine and thirteen minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running. Tunnel logs show canceled frame requests at 14:16 Bangkok. Public health passed in 74 ms, with no new app warnings. Relay counters are unchanged, with no pending work or resting hosts. Memory 22–24 MB.
+
+### Monitoring — 2026-11-26 15:46 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. loadedAt 15:39:05 and upstreamAt 15:34:22 Bangkok were about eight and twelve minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 122 ms. Relay idle with no resting hosts. Memory 20–22 MB.
+
+### Monitoring — 2026-11-26 16:48 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. Both catalogue timestamps were 16:39:06 Bangkok, about nine minutes old. All six scheduled refreshes since the prior check succeeded. A transient drop of 20 still entries at 16:09 recovered at 16:19. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 76 ms. Relay idle with no resting hosts. Memory 22–24 MB.
+
+### Monitoring — 2026-11-26 17:47 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. Both catalogue timestamps were 17:39:06 Bangkok, about eight minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 77 ms. Relay idle with no resting hosts. Memory 21–22 MB.
+
+### Monitoring — 2026-11-26 18:50 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. loadedAt 18:49:05 and upstreamAt 18:46:06 Bangkok were about one and four minutes old. All seven scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 75 ms. Relay idle with no resting hosts. Memory 22–23 MB.
+
+### Monitoring — 2026-11-26 19:48 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. loadedAt 19:39:05 and upstreamAt 19:34:25 Bangkok were about ten and fourteen minutes old. All five scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 96 ms. Relay idle with no resting hosts. Memory 19–21 MB.
+
+### Monitoring — 2026-11-26 20:50 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. Both catalogue timestamps were 20:49:06 Bangkok, about two minutes old. All seven scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 79 ms. Relay idle with no resting hosts. Memory 34 MB.
+
+### Monitoring — 2026-11-26 21:54 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 FloodDash entries. loadedAt 21:49:05 and upstreamAt 21:44:30 Bangkok were about six and ten minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 89 ms. Relay idle with no resting hosts. Memory 21–23 MB.
+
+### Monitoring — 2026-11-26 22:54 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,415 entries. loadedAt 22:49:05 and upstreamAt 22:45:46 Bangkok were about five and eight minutes old. All six refreshes since the prior check succeeded. Catalogue classifications changed to 172 video, 2,682 still, 242 view and 319 off. A read-only fetch of FloodDash /api/cctv/all passed through buildCatalog reproduces these counts exactly, confirming an upstream metadata change. Camera media was not fetched. App PID 1400 and tunnel PID 1394 are running with no new log warnings. Public health passed in 71 ms. Relay idle with no resting hosts. Memory 21–23 MB.
+
+### Monitoring — 2026-11-26 23:54 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,414 entries. Both catalogue timestamps were 23:49:06 Bangkok, about six minutes old. All six scheduled refreshes since the prior check succeeded. Counts are 172 video, 2,682 still, 241 view and 319 off. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 75 ms. Relay idle with no resting hosts. Memory 21–23 MB.
+
+### Monitoring — 2026-11-27 00:52 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,414 entries. Both catalogue timestamps were 00:49:06 Bangkok, about four minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running. The tunnel repeated its existing version advisory, with no new errors or app warnings in the log tails. Public health passed in 78 ms. Relay idle with no resting hosts. Memory 20–22 MB.
+
+### Monitoring — 2026-11-27 01:54 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,414 entries. loadedAt 01:39:05 and upstreamAt 01:35:50 Bangkok were about fifteen and nineteen minutes old. Five refreshes since the prior check succeeded, then the 01:50 attempt timed out and retained the last good catalogue. Ages remain below the thirty-minute investigation threshold. App PID 1400 and tunnel PID 1394 are running with no new tunnel messages. Public health passed in 85 ms. Relay idle with no resting hosts. Memory 18–20 MB.
+
+### Monitoring — 2026-11-27 02:57 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,414 entries. loadedAt 02:49:05 and upstreamAt 02:45:41 Bangkok were about eight and twelve minutes old. All six refreshes since the previous timeout succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 199 ms. Relay idle with no resting hosts. Memory 19–21 MB.
+
+### Monitoring — 2026-11-27 03:57 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,414 entries. loadedAt 03:49:05 and upstreamAt 03:44:42 Bangkok were about eight and thirteen minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 65 ms. Relay idle with no resting hosts. Memory 20–22 MB.
+
+### Monitoring — 2026-11-27 04:53 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,414 entries. loadedAt 04:49:05 and upstreamAt 04:45:48 Bangkok were about five and eight minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 64 ms. Relay idle with no resting hosts. Memory 19–21 MB.
+
+### Monitoring — 2026-11-27 05:57 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,414 entries. loadedAt 05:49:05 and upstreamAt 05:46:23 Bangkok were about nine and twelve minutes old. The 05:00 refresh timed out and retained the last good catalogue, followed by five successful refreshes. App PID 1400 and tunnel PID 1394 are running with no new tunnel messages. Public health passed in 64 ms. Relay idle with no resting hosts. Memory 19–21 MB.
+
+### Monitoring — 2026-11-27 06:59 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,414 entries. loadedAt 06:59:07 and upstreamAt 06:55:09 Bangkok were about twenty seconds and four minutes old. All seven scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 631 ms. Relay idle with no resting hosts. Memory 19–20 MB.
+
+### Monitoring — 2026-11-27 08:01 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,414 entries. loadedAt 07:59:05 and upstreamAt 07:57:25 Bangkok were about two and four minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 69 ms. Relay idle with no resting hosts. Memory 21–23 MB.
+
+### Monitoring — 2026-11-27 09:05 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,416 entries. Both catalogue timestamps were about seven minutes old (08:59:07 Bangkok). All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 64 ms. Relay idle with no resting hosts. Memory 20–22 MB.
+
+### Monitoring — 2026-11-27 10:05 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,416 entries. Both catalogue timestamps were 09:59:06 Bangkok, about six minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 77 ms. Relay idle with no resting hosts. Memory 20–22 MB.
+
+### Monitoring — 2026-11-27 11:07 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were about eight minutes old (10:59:07 Bangkok). All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 72 ms. Relay idle with no resting hosts. Memory 20–26 MB.
+
+### Monitoring — 2026-11-27 12:09 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were 12:09:07 Bangkok, freshly updated during this check. All seven scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 239 ms. Relay idle with no resting hosts. Memory 36–38 MB.
+
+### Monitoring — 2026-11-27 13:04 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. loadedAt 12:59:06 and upstreamAt 12:56:34 Bangkok were about five and eight minutes old. All five scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 70 ms. Relay idle with no resting hosts. Memory 19–21 MB.
+
+### Monitoring — 2026-11-27 14:06 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were 13:59:07 Bangkok, about seven minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 68 ms. Relay idle with no resting hosts. Memory 20–22 MB.
+
+### Monitoring — 2026-11-27 15:06 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were 14:59:08 Bangkok, about seven minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 262 ms. Relay idle with no resting hosts. Memory 20–22 MB.
+
+### Monitoring — 2026-11-27 16:06 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were 15:59:08 Bangkok, about seven minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 73 ms. Relay idle with no resting hosts. Memory 21–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-27 17:09 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,420 entries. loadedAt 17:09:06 and upstreamAt 17:05:49 Bangkok were about thirty seconds and four minutes old. All seven scheduled refreshes since the prior check succeeded; the latest catalogue has two fewer still entries. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 79 ms. Relay idle with no resting hosts. Memory 36–37 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-27 18:13 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. Both catalogue timestamps were 18:09:07 Bangkok, about four minutes old. All six scheduled refreshes since the prior check succeeded; the two still entries returned at 17:19 and one view entry was added at 18:09. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 239 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-27 19:12 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. Both catalogue timestamps were 19:09:07 Bangkok, about three minutes old. All six scheduled refreshes since the prior check succeeded. Catalogue classification now reports 173 video, 2,682 still, 249 view and 319 off. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 377 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-27 20:18 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. Both catalogue timestamps were 20:09:07 Bangkok, about nine minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 3.79 seconds. Relay idle with no resting hosts. Memory 20–25 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-27 21:18 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. Both catalogue timestamps were 21:09:07 Bangkok, about ten minutes old. All six scheduled refreshes since the prior check succeeded; a one-view count dip at 20:29 recovered at 20:39. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 92 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-27 22:14 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. Both catalogue timestamps were 22:09:07 Bangkok, about five minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 84 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-27 23:19 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. Both catalogue timestamps were 23:19:08 Bangkok, about thirty seconds old. All seven scheduled refreshes since the prior check succeeded; a two-still count dip at 23:09 recovered at 23:19. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 78 ms. Relay idle with no resting hosts. Memory 31–32 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 00:23 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. loadedAt 00:19:06 and upstreamAt 00:14:20 Bangkok were about four and nine minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 70 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 01:26 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. loadedAt 01:19:06 and upstreamAt 01:14:44 Bangkok were about eight and twelve minutes old. All six scheduled refreshes since the prior check succeeded; catalogue classification is 172 video, 2,682 still, 249 view and 320 off. App PID 1400 and tunnel PID 1394 are running. No new app warnings; tunnel repeated its daily version advisory at 00:38:55, with no new error in the tail. Public health passed in 64 ms. Relay idle with no resting hosts. Memory 21–23 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 02:23 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. loadedAt 02:19:06 and upstreamAt 02:15:16 Bangkok were about four and eight minutes old. The 01:49 refresh failed with fetch failed and retained the last good copy; the next three refreshes succeeded. App PID 1400 and tunnel PID 1394 are running with no new tunnel messages in the log tail. Public health passed in 66 ms. Relay idle with no resting hosts. Memory 22–23 MB. Failure already recovered; no recovery or deployment needed.
+
+### Monitoring — 2026-11-28 03:28 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. loadedAt 03:19:06 and upstreamAt 03:16:12 Bangkok were about ten and thirteen minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 58 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 04:26 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. Both catalogue timestamps were 04:19:07 Bangkok, about seven minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 62 ms. Relay idle with no resting hosts. Memory 29–30 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 05:26 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. Both catalogue timestamps were 05:19:07 Bangkok, about eight minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 87 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 06:28 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. loadedAt 06:19:06 and upstreamAt 06:18:56 Bangkok were about ten minutes old. All six scheduled refreshes since the prior check succeeded; a two-still count dip at 06:09 recovered at 06:19. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 87 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 07:30 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were 07:29:08 Bangkok, about two minutes old. All seven scheduled refreshes since the prior check succeeded; the catalogue has one fewer view entry since 06:49. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 65 ms. Relay idle with no resting hosts. Memory 24–25 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 08:27 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. loadedAt 08:19:06 and upstreamAt 08:15:28 Bangkok were about nine and thirteen minutes old. All five scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 63 ms. Relay idle with no resting hosts. Memory 21–23 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 09:34 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. loadedAt 09:29:06 and upstreamAt 09:24:55 Bangkok were about six and ten minutes old. All seven scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 72 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 10:34 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. Both catalogue timestamps were 10:29:11 Bangkok, about five minutes old. All six scheduled refreshes since the prior check succeeded; the missing view entry returned at 10:29. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 332 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 11:32 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were 11:29:07 Bangkok, about four minutes old. All six scheduled refreshes since the prior check succeeded; the latest catalogue has one fewer view entry. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 67 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 12:33 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were 12:29:07 Bangkok, about five minutes old. All six scheduled refreshes since the prior check succeeded; a two-still count dip at 12:09 recovered at 12:19. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 98 ms. Relay idle with no resting hosts. Memory 21–23 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 13:36 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,416 entries. loadedAt 13:29:06 and upstreamAt 13:24:25 Bangkok were about eight and thirteen minutes old. All six scheduled refreshes since the prior check succeeded. View entries briefly fell from 248 to 25 at 12:49, recovered to 242 at 12:59 and remained there through 13:29; video/still/off counts stayed unchanged. Fresh metadata and matching local/public results show no sustained refresh failure. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 83 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed; retain the count change for comparison next pass.
+
+### Monitoring — 2026-11-28 14:37 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,416 entries. Both catalogue timestamps were 14:29:07 Bangkok, about nine minutes old. All six scheduled refreshes since the prior check succeeded; counts remain stable at 173 video, 2,682 still, 242 view and 319 off. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 73 ms. Relay idle with no resting hosts. Memory 21–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 15:38 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were 15:29:08 Bangkok, about nine minutes old. All six scheduled refreshes since the prior check succeeded; the six view entries returned at 14:59, restoring the earlier 3,422 total. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 72 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 16:35 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. Both catalogue timestamps were 16:29:07 Bangkok, about seven minutes old. All six scheduled refreshes since the prior check succeeded; view count fluctuated between 248 and 249 and is now 249. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 216 ms. Relay idle with no resting hosts. Memory 20–21 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 17:40 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. loadedAt 17:39:06 and upstreamAt 17:35:16 Bangkok were about one and five minutes old. All seven scheduled refreshes since the prior check succeeded; a one-view count dip at 16:59 recovered at 17:09. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 75 ms. Relay idle with no resting hosts. Memory 25–26 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 18:38 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,423 entries. Both catalogue timestamps were 18:29:07 Bangkok, about nine minutes old. All five scheduled refreshes since the prior check succeeded; a two-still count dip at 18:09 recovered at 18:19. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 75 ms. Relay idle with no resting hosts. Memory 19–21 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 19:41 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. loadedAt 19:39:06 and upstreamAt 19:34:50 Bangkok were about three and seven minutes old. All seven scheduled refreshes since the prior check succeeded; catalogue view count is 248, within its recent 248–249 fluctuation. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 69 ms. Relay idle with no resting hosts. Memory 18–20 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 20:42 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. loadedAt 20:39:06 and upstreamAt 20:35:31 Bangkok were about three and seven minutes old. All six scheduled refreshes since the prior check succeeded; a one-view count dip from 20:09 through 20:29 recovered at 20:39. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 693 ms. Relay idle with no resting hosts. Memory 21–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 21:37 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were 21:29:07 Bangkok, about nine minutes old. All five scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 78 ms. Relay idle with no resting hosts. Memory 20–21 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 22:44 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. loadedAt 22:39:06 and upstreamAt 22:34:34 Bangkok were about six and eleven minutes old. All seven scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 736 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-28 23:42 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. loadedAt 23:39:06 and upstreamAt 23:34:52 Bangkok were about four and eight minutes old. All six scheduled refreshes since the prior check succeeded; classification is now 172 video, 2,682 still, 248 view and 320 off. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 95 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 00:43 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. loadedAt 00:39:06 and upstreamAt 00:35:45 Bangkok were about four and eight minutes old. All six scheduled refreshes since the prior check succeeded; a one-view count dip at 00:29 recovered at 00:39. App PID 1400 and tunnel PID 1394 are running. No new app warnings; tunnel repeated its daily version advisory at 00:38:56, with no new error in the tail. Public health passed in 69 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 01:40 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were 01:39:08 Bangkok, about two minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running; no new app warnings. Tunnel logged one DNS resolver refresh timeout at 00:48:24; current public health passed in 66 ms, with no sustained public failure observed. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 02:43 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. loadedAt 02:39:06 and upstreamAt 02:35:50 Bangkok were about five and eight minutes old. The 01:49 refresh failed with fetch failed and retained the last good copy; the next five refreshes succeeded. A two-still count dip at 02:09 recovered at 02:19. App PID 1400 and tunnel PID 1394 are running with no new tunnel messages in the log tail. Public health passed in 65 ms. Relay idle with no resting hosts. Memory 16–18 MB. Failure already recovered; no recovery or deployment needed.
+
+### Monitoring — 2026-11-29 03:47 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were 03:39:07 Bangkok, about nine minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 69 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 04:46 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were 04:39:08 Bangkok, about eight minutes old. All six scheduled refreshes since the prior check succeeded; small count dips at 03:59 and 04:09 recovered by 04:19. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 65 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 05:44 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. loadedAt 05:39:06 and upstreamAt 05:34:32 Bangkok were about six and ten minutes old. All six scheduled refreshes since the prior check succeeded; a one-view count dip at 05:19 recovered at 05:29. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 60 ms. Relay idle with no resting hosts. Memory 17–20 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 06:45 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. loadedAt 06:39:06 and upstreamAt 06:34:38 Bangkok were about seven and eleven minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 76 ms. Relay idle with no resting hosts. Memory 19–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 07:51 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,421 entries. loadedAt 07:49:06 and upstreamAt 07:46:13 Bangkok were about three and six minutes old. All seven scheduled refreshes since the prior check succeeded; a two-still count dip at 07:09 recovered at 07:19, and the catalogue has one fewer video entry since 07:29. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 208 ms. Relay idle with no resting hosts. Memory 21–23 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 08:52 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,421 entries. Both catalogue timestamps were 08:49:08 Bangkok, about three minutes old. All six scheduled refreshes since the prior check succeeded; counts remain stable at 172 video, 2,682 still, 248 view and 319 off. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 75 ms. Relay idle with no resting hosts. Memory 21–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 09:52 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,421 entries. loadedAt 09:49:06 and upstreamAt 09:44:58 Bangkok were about three and seven minutes old. All six scheduled refreshes since the prior check succeeded; a temporary video/view classification change reverted at 09:49. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 204 ms. Relay idle with no resting hosts. Memory 17–19 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 10:55 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,421 entries. loadedAt 10:49:06 and upstreamAt 10:46:04 Bangkok were about seven and ten minutes old. All six scheduled refreshes since the prior check succeeded; a two-still count dip at 10:09 recovered at 10:19. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 73 ms. Relay idle with no resting hosts. Memory 22–23 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 11:52 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,421 entries. loadedAt 11:49:07 and upstreamAt 11:45:40 Bangkok were about three and seven minutes old. All six scheduled refreshes since the prior check succeeded; temporary view/still count dips recovered fully by 11:29. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 70 ms. Relay idle with no resting hosts. Memory 18–21 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 12:59 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,421 entries. loadedAt 12:59:07 and upstreamAt 12:54:55 Bangkok were about thirty seconds and five minutes old. All seven scheduled refreshes since the prior check succeeded; a two-still count dip at 12:09 recovered at 12:19. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 81 ms. Relay idle with no resting hosts. Memory 25–27 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 14:04 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,421 entries. loadedAt 13:59:07 and upstreamAt 13:55:11 Bangkok were about five and nine minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 73 ms. Relay idle with no resting hosts. Memory 19–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 15:08 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,421 entries. loadedAt 14:59:07 and upstreamAt 14:57:41 Bangkok were about ten and eleven minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 75 ms. Relay idle with no resting hosts. Memory 16–18 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 16:07 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. loadedAt 15:59:07 and upstreamAt 15:54:48 Bangkok were about eight and thirteen minutes old. All six scheduled refreshes since the prior check succeeded; a two-still count dip at 15:09 recovered at 15:19, and view count increased to 249 at 15:49. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 68 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 17:09 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. loadedAt 17:09:07 and upstreamAt 17:04:12 Bangkok were freshly updated and about five minutes old respectively. All seven scheduled refreshes since the prior check succeeded; a temporary video/view classification change reverted at 16:59. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 365 ms. Relay idle with no resting hosts. Memory 37 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 18:11 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,402 entries. loadedAt 18:09:07 and upstreamAt 18:05:03 Bangkok were about two and six minutes old. All six scheduled refreshes since the prior check succeeded. Latest still count fell by 20 to 2,662; record for comparison next pass, as this is a single fresh catalogue sample with no refresh error. Classification is 171 video, 2,662 still, 250 view and 319 off. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 64 ms. Relay idle with no resting hosts. Memory 20–21 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 19:12 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were 19:09:08 Bangkok, about three minutes old. All six scheduled refreshes since the prior check succeeded; the prior 20-still count dip recovered at 18:19. Current classification is 172 video, 2,682 still, 249 view and 319 off. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 78 ms. Relay idle with no resting hosts. Memory 20–22 MB. No recovery or deployment needed.
+
+### Monitoring — 2026-11-29 20:13 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were 20:09:08 Bangkok, about four minutes old. All six scheduled refreshes since the prior check succeeded; a two-view count dip recovered at 19:49. App PID 1400 and tunnel PID 1394 remain running with no new app warnings. Tunnel connections timed out around 19:26:45–46, then automatically re-registered: connection 0 at 19:26:48 and all four by 19:26:56. Public health now passed in 131 ms. Relay idle with no resting hosts. Memory 19–22 MB. No sustained failure or recovery action needed; no deployment.
+
+### Monitoring — 2026-11-29 21:14 Bangkok
+
+Local and public health agree on ok:true, version 1.27.3 and 3,422 entries. Both catalogue timestamps were 21:09:08 Bangkok, about five minutes old. All six scheduled refreshes since the prior check succeeded. App PID 1400 and tunnel PID 1394 are running with no new app warnings or tunnel messages in the log tails. Public health passed in 103 ms. Relay idle with no resting hosts. Memory 20–23 MB. No recovery or deployment needed.
