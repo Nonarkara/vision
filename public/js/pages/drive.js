@@ -1,17 +1,17 @@
-import { queues } from '../drive/control.js?v=1.28.0'
+import { queues } from '../drive/control.js?v=1.29.0'
 // Drive: six cars on a test track, each telling you what it sees and why it
 // does what it does. The simulation is in /js/drive; this file only wires it
 // to the canvas, the buttons and the car cards.
 
-import '../core/site.js?v=1.28.0'
-import { lang, count, onLang } from '../core/i18n.js?v=1.28.0'
-import { mountGate } from './captcha.js?v=1.28.0'
-import { writeGate } from '../drive/captcha.js?v=1.28.0'
-import { createWorld, step, DT } from '../drive/sim.js?v=1.28.0'
-import { createDriveView } from '../drive/render.js?v=1.28.0'
-import { sightRange } from '../drive/perceive.js?v=1.28.0'
-import { palette, fit, drawTrack, drawWorld } from '../drive/draw.js?v=1.28.0'
-import { sayDecision, saySeen, sayUnnamed, speedKmh, STYLE_NAME } from '../drive/say.js?v=1.28.0'
+import '../core/site.js?v=1.29.0'
+import { lang, count, onLang } from '../core/i18n.js?v=1.29.0'
+import { mountGate } from './captcha.js?v=1.29.0'
+import { writeGate } from '../drive/captcha.js?v=1.29.0'
+import { createWorld, step, DT } from '../drive/sim.js?v=1.29.0'
+import { createDriveView } from '../drive/render.js?v=1.29.0'
+import { sightRange } from '../drive/perceive.js?v=1.29.0'
+import { palette, fit, drawTrack, drawWorld } from '../drive/draw.js?v=1.29.0'
+import { sayDecision, saySeen, sayUnnamed, speedKmh, STYLE_NAME } from '../drive/say.js?v=1.29.0'
 
 const root = document.querySelector('[data-drive]')
 const canvas = root.querySelector('[data-track]')
@@ -79,7 +79,7 @@ const totalsEl = root.querySelector('[data-totals]')
 const focusEl = root.querySelector('[data-focus]')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const settings = { weather: 'day', people: 'few', dogs: 'few', speed: 1, layout: 'two', traffic: 6, control: 'fixed', keepClear: true }
+const settings = { cycling: true, weather: 'day', people: 'few', dogs: 'few', speed: 1, layout: 'two', traffic: 6, control: 'fixed', keepClear: true }
 const scenarioSeed = Date.now() % 100000
 let world = createWorld({ seed: scenarioSeed, ...settings })
 let selected = 1

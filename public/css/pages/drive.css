@@ -153,6 +153,7 @@ html[data-lang="th"] .focus-name { font-family: var(--thai); }
 .gate[data-through="true"] .gate-out { display: none; }
 .captcha [data-captcha-state]:empty { display: none; }
 .gate-taught { margin: 6px 0 0; max-width: 65ch; color: var(--ivory); }
+.gate-reveal[hidden] { display: none; }
 .gate-reveal { display: grid; gap: 12px; max-width: 62ch; }
 .gate-reveal p { margin: 0; }
 .gate[data-open="true"] {

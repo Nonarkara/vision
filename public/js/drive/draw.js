@@ -2,11 +2,11 @@
 // only ever what a machine sees — the cones and the boxes. The traffic light
 // is the one exception, because a red light has to look red.
 
-import { WORLD, LANE, RING, ZEBRAS, LIGHT, at } from './track.js?v=1.28.0'
-import { FOV, sightRange } from './perceive.js?v=1.28.0'
-import { VEHICLES } from './sim.js?v=1.28.0'
-import { vehicleState } from './vehicle.js?v=1.28.0'
-import { ITEMS, STREET, offset } from './street.js?v=1.28.0'
+import { WORLD, LANE, RING, ZEBRAS, LIGHT, at } from './track.js?v=1.29.0'
+import { FOV, sightRange } from './perceive.js?v=1.29.0'
+import { VEHICLES } from './sim.js?v=1.29.0'
+import { vehicleState } from './vehicle.js?v=1.29.0'
+import { ITEMS, STREET, offset } from './street.js?v=1.29.0'
 
 const LIGHT_RGB = { red: '#e8412b', amber: '#f4c430', green: '#5fc46b' }
 
@@ -210,7 +210,14 @@ export function drawWorld(ctx, k, world, c, { selected, showAll, lang }) {
   }
 
   for (const w of world.walkers) {
-    if (w.kind === 'person') {
+    if (w.rider) {
+      ctx.save()
+      ctx.translate(w.x * k, w.y * k)
+      ctx.rotate(w.h)
+      ctx.fillStyle = c.white
+      ctx.fillRect(-1.05*k,-.24*k,2.1*k,.48*k)
+      ctx.restore()
+    } else if (w.kind === 'person') {
       ctx.fillStyle = c.white
       ctx.beginPath()
       ctx.arc(w.x * k, w.y * k, Math.max(3, 0.55 * k), 0, 2 * Math.PI)
@@ -239,8 +246,10 @@ export function drawWorld(ctx, k, world, c, { selected, showAll, lang }) {
       const half = (dims ? Math.max(dims.L, dims.W) / 2 + 0.5 : o.kind === 'dog' ? 1.1 : 0.9) * k
       ctx.strokeStyle = c.jasper
       ctx.lineWidth = car.id === selected ? 2 : 1
+      ctx.setLineDash(world.t - tr.last > .2 ? [4,3] : [])
       ctx.strokeRect(o.x * k - half, o.y * k - half, half * 2, half * 2)
-      if (car.id !== selected) continue
+      ctx.setLineDash([])
+      if (car.id !== selected || car.decision.targetId !== o.id) continue
       const text = `${labelName(tr.label, lang)} ${Math.round(tr.conf * 100)}%`
       ctx.font = `600 ${Math.max(10, 1.9 * k)}px "IBM Plex Mono", monospace`
       const tw = ctx.measureText(text).width

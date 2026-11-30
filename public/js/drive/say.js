@@ -1,9 +1,9 @@
 // What each car tells you, in both languages: what it is doing, why, and
 // what it can see. Pure strings — the page decides where they go.
 
-import { sightRange, FOV } from './perceive.js?v=1.28.0'
-import { ITEMS } from './street.js?v=1.28.0'
-import { wrap } from './track.js?v=1.28.0'
+import { sightRange, FOV } from './perceive.js?v=1.29.0'
+import { ITEMS } from './street.js?v=1.29.0'
+import { wrap } from './track.js?v=1.29.0'
 
 export const STYLE_NAME = {
   careful: ['ระวัง', 'Careful', '谨慎'],
@@ -32,6 +32,9 @@ const REASON = {
   light_red: ['ไฟแดงข้างหน้า', 'red light ahead', '前方红灯'],
   light_amber: ['ไฟเหลือง และยังหยุดทัน', 'amber light, and it can still stop in time', '黄灯，而且还能及时停下'],
   person_waiting: ['มีคนรอข้ามทางม้าลาย ให้คนไปก่อน', 'someone is waiting at the zebra — people go first', '有人在斑马线旁等待，行人优先'],
+  bicycle_in_lane: ['มีจักรยานอยู่ในเลน', 'a bicycle is in its lane', '车道内有自行车'],
+  bicycle_will_cross: ['จักรยานกำลังเข้าสู่เลน', 'a bicycle is moving into its lane', '自行车正驶入车道'],
+  hit_bicycle: ['รถชนจักรยาน', 'it collided with a bicycle', '车辆撞到了自行车'],
   person_in_lane: ['มีคนอยู่บนเลนข้างหน้า', 'a person is in its lane', '车道前方有人'],
   person_will_cross: ['คนกำลังจะเดินเข้ามาในเลน', 'a person is about to walk into its lane', '有人正要走进车道'],
   dog_in_lane: ['มีสุนัขอยู่บนเลน', 'a dog is in its lane', '车道上有狗'],

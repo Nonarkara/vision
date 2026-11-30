@@ -1,8 +1,8 @@
 // Street geometry is built once per world, from the same routes as collisions.
-import { Mesh } from './mesh.js?v=1.28.0'
-import { LANE, at } from './track.js?v=1.28.0'
-import { STREET } from './street.js?v=1.28.0'
-import { vehicleMesh, walkerMesh } from './models.js?v=1.28.0'
+import { Mesh } from './mesh.js?v=1.29.0'
+import { LANE, at } from './track.js?v=1.29.0'
+import { STREET } from './street.js?v=1.29.0'
+import { vehicleMesh, walkerMesh, riderMesh } from './models.js?v=1.29.0'
 
 const p=(o,z)=>[o.x,o.y,z]
 function ribbon(m,a,b,width,z,colour,material=0) {
@@ -93,6 +93,7 @@ export function movingMesh(world,selected,frame) {
   const m=frame??new Mesh()
   frame?.reset()
   for(const car of world.cars)if(car!==selected)vehicleMesh(m,car,world.weather==='night')
+  for (const rider of world.walkers) if (rider.rider && !rider.gone) riderMesh(m,rider)
   for(const o of [...world.walkers,...world.street.items])if((o.kind==='person'||o.kind==='dog')&&!o.gone)walkerMesh(m,o,world.t*(o.walker?(o.speed??1):1))
   for(const route of Object.values(world.track))if(route.stopS!=null){
     const p=at(route,route.stopS),side=LANE+1.0,nx=-Math.sin(p.h),ny=Math.cos(p.h),x=p.x+nx*side,y=p.y+ny*side

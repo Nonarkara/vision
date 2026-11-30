@@ -1,13 +1,13 @@
 // The live 3D view and its instrument overlay. The original painter remains the
 // working fallback for unavailable/lost WebGL; it never blocks the lesson.
-import { at } from './track.js?v=1.28.0'
-import { FrameMesh } from './mesh.js?v=1.28.0'
-import { createGpu } from './gpu.js?v=1.28.0'
-import { streetMesh, movingMesh } from './scene.js?v=1.28.0'
-import { cameraState, screenPoint } from './vehicle.js?v=1.28.0'
-import { drawWindshield } from './perspective.js?v=1.28.0'
-import { labelName } from './draw.js?v=1.28.0'
-import { ITEMS } from './street.js?v=1.28.0'
+import { at } from './track.js?v=1.29.0'
+import { FrameMesh } from './mesh.js?v=1.29.0'
+import { createGpu } from './gpu.js?v=1.29.0'
+import { streetMesh, movingMesh } from './scene.js?v=1.29.0'
+import { cameraState, screenPoint } from './vehicle.js?v=1.29.0'
+import { drawWindshield } from './perspective.js?v=1.29.0'
+import { labelName } from './draw.js?v=1.29.0'
+import { ITEMS } from './street.js?v=1.29.0'
 
 // Exact segment/box intersection in each building's own horizontal frame.
 // A long bus on a bend must not put its follow camera inside a shophouse.
@@ -61,6 +61,7 @@ function objectBounds(view,o,w,h) {
 }
 function detections(g,view,car,world,w,h,language) {
   if(car.blind)return
+  const labels = []
   for(const tr of car.tracks.values()){
     const o=tr.obj,b=objectBounds(view,o,w,h)
     if(!b||b.right<0||b.left>w||b.bottom<0||b.top>h)continue
@@ -73,10 +74,26 @@ function detections(g,view,car,world,w,h,language) {
       g.beginPath();g.moveTo(x,y+arm*sy);g.lineTo(x,y);g.lineTo(x+arm*sx,y);g.stroke()
     }
     g.setLineDash([])
-    const label=`${labelName(tr.label,language)} ${Math.round(tr.conf*100)}% · ${Math.round(Math.hypot(o.x-car.x,o.y-car.y))} m`
-    g.font='11px "IBM Plex Mono", "IBM Plex Sans Thai", monospace'
-    const tw=g.measureText(label).width+8,x=Math.max(4,Math.min(w-tw-4,b.left)),y=Math.max(17,Math.min(h-4,b.top-5))
-    g.fillStyle='#051230';g.fillRect(x,y-14,tw,17);g.fillStyle=binding?'#eb5324':'#ebd3a2';g.fillText(label,x+4,y-2)
+    const distance = Math.hypot(o.x-car.x,o.y-car.y)
+    const label = `${labelName(tr.label,language)} ${Math.round(tr.conf*100)}% · ${Math.round(distance)} m`
+    labels.push({ label, b, distance, binding })
+  }
+  // Keep the cause of braking legible first. Less important objects keep
+  // their brackets when there is no room for another readable label.
+  labels.sort((a,b) => Number(b.binding)-Number(a.binding) || a.distance-b.distance)
+  const occupied = [{ x:w-56, y:0, right:w, bottom:54 }]
+  g.font = '11px "IBM Plex Mono", "IBM Plex Sans Thai", monospace'
+  for (const { label, b, binding } of labels) {
+    const tw = g.measureText(label).width+8
+    const x = Math.max(4,Math.min(w-tw-4,b.left))
+    for (const offset of [0,-18,18]) {
+      const y = Math.max(3,Math.min(h-20,b.top-19+offset))
+      const box = { x, y, right:x+tw, bottom:y+17 }
+      if (occupied.some(o => o.x<box.right && o.right>x && o.y<box.bottom && o.bottom>y)) continue
+      occupied.push(box)
+      g.fillStyle='#051230';g.fillRect(x,y,tw,17);g.fillStyle=binding?'#eb5324':'#ebd3a2';g.fillText(label,x+4,y+12)
+      break
+    }
   }
 }
 function cockpit(g,car,view,w,h) {

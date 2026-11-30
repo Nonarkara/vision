@@ -12,7 +12,7 @@
 // past an 8.5 m lamp post and never names it, which is the correct behaviour
 // for a detector with a closed vocabulary.
 
-import { wrap } from './track.js?v=1.28.0'
+import { wrap } from './track.js?v=1.29.0'
 
 export const FOV = (150 * Math.PI) / 180   // front + side cameras together
 export const MEMORY = 0.7                   // seconds a lost object is still believed in
@@ -80,6 +80,36 @@ export function classConfidence(kind, far, weather, body = 'car') {
   return Math.max(0.3, Math.min(0.99, (cls.conf + (BODY_SIZE[body] - 1) * 0.35) * (1 - 0.3 * far) * WEATHER[weather].p))
 }
 
+// The teaching camera cannot see a pedestrian through a bus. Intersect the
+// ray to the subject's upper body against vehicle footprints at that height.
+export function blockedByTraffic(car, obj, cars) {
+  const eye = (car.dims?.H ?? 1.5) * .85
+  const height = (obj.dims?.H ?? (obj.kind === 'dog' ? .65 : 1.65)) * .8
+  for (const other of cars) {
+    if (other === car || other === obj || !other.dims) continue
+    const c = Math.cos(other.h), s = Math.sin(other.h)
+    const x = car.x - other.x, y = car.y - other.y
+    const dx = obj.x - car.x, dy = obj.y - car.y
+    let enter = 0, exit = 1
+    for (const [start, delta, min, max] of [
+      [x*c+y*s,dx*c+dy*s,-other.dims.L*.46,other.dims.L*.46],
+      [-x*s+y*c,-dx*s+dy*c,-other.dims.W*.46,other.dims.W*.46],
+      [eye,height-eye,0,other.dims.H*.9],
+    ]) {
+      if (Math.abs(delta) < 1e-8) {
+        if (start < min || start > max) { enter = 1; exit = 0; break }
+        continue
+      }
+      const a = (min-start)/delta, b = (max-start)/delta
+      enter = Math.max(enter, Math.min(a,b))
+      exit = Math.min(exit, Math.max(a,b))
+      if (exit <= enter) break
+    }
+    if (exit > enter && enter > .001 && enter < .999) return true
+  }
+  return false
+}
+
 /** One look: update the car's tracks from everything in its field of view. */
 export function perceive(car, world, rng) {
   const R = sightRange(car, world.weather)
@@ -88,6 +118,8 @@ export function perceive(car, world, rng) {
     const dx = obj.x - car.x, dy = obj.y - car.y
     const d = Math.hypot(dx, dy)
     if (d > R || Math.abs(wrap(Math.atan2(dy, dx) - car.h)) > FOV / 2) continue
+    const movingSubject = obj.kind === 'person' || obj.kind === 'dog' || obj.rider
+    if (world.cycling && movingSubject && blockedByTraffic(car,obj,world.cars)) continue
     const body = obj.kind === 'car' ? (obj.body ?? 'car') : 'car'
     if (rng() >= detectChance(car, obj.kind, d, world.weather, body)) continue
     const far = d / R
@@ -102,10 +134,10 @@ export function perceive(car, world, rng) {
       }
     }
     conf = Math.max(0.3, Math.min(0.99, conf + (rng() - 0.5) * 0.08))
-    car.tracks.set(obj.id, { obj, last: world.t, label, conf })
+    car.tracks.set(obj.id, { obj: world.cycling && movingSubject ? { ...obj } : obj, source: obj, last: world.t, label, conf })
   }
   for (const [id, tr] of car.tracks) {
-    if (tr.obj.gone || world.t - tr.last > MEMORY) car.tracks.delete(id)
+    if ((tr.source ?? tr.obj).gone || world.t - tr.last > MEMORY) car.tracks.delete(id)
   }
 }
 

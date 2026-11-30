@@ -344,8 +344,8 @@ em { font-style: italic; }
    spend the accent. The rail is black, so the current room is the paper: an
    Ivory Buff field with ink on it — the strongest pair the plate has, and a
    different meaning from the Jasper that only ever marks what the machine sees. */
-.rooms a[aria-current="page"] { background: var(--ivory); color: var(--indigo); }
-.rooms a[aria-current="page"] .num { color: var(--indigo); opacity: 1; }
+.rooms a[aria-current] { background: var(--ivory); color: var(--indigo); }
+.rooms a[aria-current] .num { color: var(--indigo); opacity: 1; }
 .more-room { position: relative; display: flex; flex-direction: column; align-items: stretch; }
 .more-room:not([open]) > .more-list { display: none; }
 .more-room > summary {
@@ -356,7 +356,7 @@ em { font-style: italic; }
 .more-room > summary::-webkit-details-marker { display: none; }
 .more-room > summary::after { content: "+"; font-family: var(--mono); }
 .more-room[open] > summary::after { content: "–"; }
-.more-room:has(a[aria-current="page"]) > summary { background: var(--ivory); color: var(--indigo); }
+.more-room:has(a[aria-current]) > summary { background: var(--ivory); color: var(--indigo); }
 .more-list {
   position: absolute; z-index: 30; top: 100%; right: 0;
   display: grid; min-width: min(280px, 100vw);

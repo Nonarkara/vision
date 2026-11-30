@@ -88,12 +88,14 @@ export const CSP = [
   "frame-ancestors 'none'",
 ].join('; ')
 
-export function securityHeaders() {
+const CAMERA_PAGES = new Set(['index', 'learn', 'cameras', 'train', 'everyday', 'story', 'gesture', 'focus', 'reconstruct'])
+
+export function securityHeaders(page) {
   return {
     'Content-Security-Policy': CSP,
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'Permissions-Policy': 'camera=(self), microphone=(), geolocation=(), payment=(), usb=()',
+    'Permissions-Policy': `camera=(${CAMERA_PAGES.has(page) ? 'self' : ''}), microphone=(), geolocation=(), payment=(), usb=()`,
     'Cross-Origin-Opener-Policy': 'same-origin',
     // https-only site; one year, no subdomains and no preload — easy to walk back.
     'Strict-Transport-Security': 'max-age=31536000',
@@ -112,8 +114,11 @@ export function safeResolve(root, urlPath) {
   const full = path.resolve(root, '.' + path.posix.normalize('/' + decoded))
   if (full !== root && !full.startsWith(root + path.sep)) return null
   try {
-    const st = fs.statSync(full)
-    return st.isFile() ? { full, st } : null
+    const target = fs.realpathSync(full)
+    const rel = path.relative(fs.realpathSync(root), target)
+    if (!rel || rel.split(path.sep).some(segment => segment.startsWith('.'))) return null
+    const st = fs.statSync(target)
+    return st.isFile() ? { full: target, st } : null
   } catch { return null }
 }
 
@@ -129,7 +134,9 @@ export function assemblePage(html, { partials, page, version, route }) {
   const hasPath = html.includes('<!--#path-->')
   const nav = (partials.nav ?? '').replace('<!--#learningpath-->', hasPath ? partials.path ?? '' : '')
   let out = html.replace('<!--#path-->', '').replace(/<!--#(\w+)-->/g, (m, name) => name === 'nav' ? nav : partials[name] ?? m)
-  out = out.replace(`data-page="${page}"`, `data-page="${page}" aria-current="page"`)
+  const room = page.startsWith('handbook/') ? 'handbook' : page
+  const current = room === page ? 'page' : 'location'
+  out = out.replace(`data-page="${room}"`, `data-page="${room}" aria-current="${current}"`)
   // `data-step` values are words, never page names, so this can only ever
   // touch the learning-path rail and not some other element's attribute.
   const step = PATH_STEP[route]
@@ -237,8 +244,8 @@ export function createStatic({ root, version, log = () => {} }) {
     return entry
   }
 
-  function send(req, res, entry, cc, status = 200, wasmWorker = false) {
-    const headers = { 'Content-Type': entry.type, 'Cache-Control': cc, ETag: entry.etag, Vary: 'Accept-Encoding', ...securityHeaders() }
+  function send(req, res, entry, cc, status = 200, wasmWorker = false, pageName) {
+    const headers = { 'Content-Type': entry.type, 'Cache-Control': cc, ETag: entry.etag, Vary: 'Accept-Encoding', ...securityHeaders(pageName) }
     // Only this worker may compile WASM; document scripts still cannot eval.
     if (wasmWorker) headers['Content-Security-Policy'] = CSP.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'")
     if (status === 200 && req.headers['if-none-match'] === entry.etag) { res.writeHead(304, headers); return res.end() }
@@ -258,7 +265,7 @@ export function createStatic({ root, version, log = () => {} }) {
     const body = Buffer.from(html)
     // Compress only when this client said it can read gzip — never for the rest.
     const gz = wantsGzip(req) ? zlib.gzipSync(body) : null
-    send(req, res, { body, gz, type: TYPES['.html'], etag: `W/"${zlib.crc32 ? zlib.crc32(body).toString(36) : body.length.toString(36)}-${version}"` }, 'no-cache', status)
+    send(req, res, { body, gz, type: TYPES['.html'], etag: `W/"${zlib.crc32 ? zlib.crc32(body).toString(36) : body.length.toString(36)}-${version}"` }, 'no-cache', status, false, pageName)
     return true
   }
 
@@ -275,9 +282,9 @@ export function createStatic({ root, version, log = () => {} }) {
     // statSync — on APFS that resolves "cctv photos/…" and "CCTV PHOTOS/…" to the same
     // directory, so a case-sensitive startsWith let the full-size originals out.
     const here = found.full.normalize('NFC').toLowerCase()
-    if (PRIVATE_DIRS.some((d) => here.startsWith(path.join(root, d).normalize('NFC').toLowerCase() + path.sep))) return false
+    if (PRIVATE_DIRS.some((d) => here.startsWith(path.join(fs.realpathSync(root), d).normalize('NFC').toLowerCase() + path.sep))) return false
     // Page templates are only ever served assembled, under their clean URL.
-    if (found.full.endsWith('.html')) return false
+    if (found.full.toLowerCase().endsWith('.html')) return false
     // Lesson films must seek without reading the entire film into the JS heap.
     if (path.extname(found.full) === '.mp4') {
       const size = found.st.size
@@ -315,7 +322,7 @@ export function createStatic({ root, version, log = () => {} }) {
       return true
     }
     // Memo by the resolved file, not the request path: `/a//b` and `/a/b` are one file, one entry.
-    send(req, res, load(found.full, found.full, found.st), cacheControl('/' + path.relative(root, found.full).split(path.sep).join('/')), 200, ['js/focus/worker.js', 'js/gesture/worker.js'].includes(path.relative(root, found.full)))
+    send(req, res, load(found.full, found.full, found.st), cacheControl('/' + path.relative(fs.realpathSync(root), found.full).split(path.sep).join('/')), 200, ['js/focus/worker.js', 'js/gesture/worker.js'].includes(path.relative(fs.realpathSync(root), found.full)))
     return true
   }
 

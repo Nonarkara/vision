@@ -222,3 +222,13 @@ test('the research preprint is a real downloadable PDF and HTML framing remains 
   assert.equal(body, undefined)
   assert.ok(headers['Content-Length'] > 1000)
 })
+
+test('camera capability is limited to rooms with a webcam activity', async () => {
+  const { securityHeaders } = await import('../server/http.js')
+  for (const page of ['drive', 'legal', 'handbook/01', undefined]) {
+    assert.match(securityHeaders(page)['Permissions-Policy'], /^camera=\(\)/)
+  }
+  for (const page of ['index', 'learn', 'cameras', 'train', 'focus', 'gesture', 'reconstruct', 'everyday', 'story']) {
+    assert.match(securityHeaders(page)['Permissions-Policy'], /^camera=\(self\)/)
+  }
+})

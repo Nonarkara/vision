@@ -80,3 +80,39 @@ test('Asok clear-exit looks beyond the conflict zone, not just beyond the stop l
  c.tracks.set(obj.id,{obj,last:w.t,confidence:1})
  assert.equal(decide(c,w).reason,'blocked_exit')
 })
+
+test('busy default road has footway pedestrians and riding cyclists', () => {
+  const quiet = createWorld({ layout: 'two', people: 'none', cycling: true })
+  const busy = createWorld({ layout: 'two', people: 'many', cycling: true })
+  assert.equal(quiet.street.items.filter(o => o.walker).length, 0)
+  assert.ok(busy.street.items.filter(o => o.walker).length >= 8)
+  busy.cars.length = 0
+  busy.t = 1
+  step(busy)
+  const rider = busy.walkers.find(o => o.rider)
+  assert.ok(rider.travel > 0)
+  const first = rider.s
+  for (let i = 0; i < 30; i++) step(busy)
+  assert.ok(rider.s > first + 2)
+})
+
+test('a bus blocks a pedestrian detection, which stays at the last observed position until expiry', async () => {
+  const { perceive, MEMORY } = await import('../public/js/drive/perceive.js')
+  const world = createWorld({ cycling: true })
+  const car = world.cars[0]
+  Object.assign(car, { x: 0, y: 0, h: 0 })
+  const person = { id: 999, kind: 'person', x: 15, y: 0 }
+  const bus = { x: 7, y: 8, h: 0, dims: { L: 6, W: 2.5, H: 3.3 } }
+  world.cars = [car, bus]
+  world.objects = () => [person]
+  perceive(car, world, () => 0)
+  assert.equal(car.tracks.get(person.id).obj.x, 15)
+  bus.y = 0
+  person.x = 16
+  world.t = .3
+  perceive(car, world, () => 0)
+  assert.equal(car.tracks.get(person.id).obj.x, 15)
+  world.t = MEMORY + .1
+  perceive(car, world, () => 0)
+  assert.equal(car.tracks.has(person.id), false)
+})

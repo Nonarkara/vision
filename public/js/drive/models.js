@@ -1,7 +1,7 @@
 // Procedural vehicles and articulated street life, all in the simulation's metres.
-import { Mesh } from './mesh.js?v=1.28.0'
-import { vehicleState } from './vehicle.js?v=1.28.0'
-import { VEHICLES } from './sim.js?v=1.28.0'
+import { Mesh } from './mesh.js?v=1.29.0'
+import { vehicleState } from './vehicle.js?v=1.29.0'
+import { VEHICLES } from './sim.js?v=1.29.0'
 
 const GLASS='#203641', RUBBER='#171c20', TRIM='#424c50', CHROME='#aeb9ba'
 const PAINT={careful:'#ece9df',normal:'#a6b2b6',hasty:'#d4bb83'}
@@ -122,8 +122,35 @@ function buildVehicle(car,night) {
   return {body:bodyMesh,wheels}
 }
 
+export function riderMesh(target, rider) {
+  const m = new Mesh()
+  const rubber = '#263034', frame = '#738f8a', cloth = '#bca887'
+  for (const x of [-.6, .6]) {
+    m.cylinder([x,-.04,.31], [x,.04,.31], .31, rubber, 4, 14)
+    for (let i = 0; i < 6; i++) {
+      const angle = i * Math.PI / 3 - rider.travel / .31
+      m.cylinder([x,-.047,.31], [x + .265*Math.cos(angle),-.047,.31 + .265*Math.sin(angle)], .014, '#a7b1ad', 0, 4)
+    }
+  }
+  for (const [a,b] of [
+    [[-.6,0,.31],[-.18,0,.83]], [[-.18,0,.83],[.04,0,.35]],
+    [[.04,0,.35],[.60,0,.31]], [[.60,0,.31],[.42,0,.95]], [[-.18,0,.83],[.42,0,.72]],
+  ]) m.cylinder(a,b,.035,frame,2,6)
+  m.cylinder([-.16,0,.88],[.05,0,1.27],.14,cloth,0,8)
+  m.cylinder([.15,0,1.34],[.15,0,1.54],.12,'#cdc5a8',0,10)
+  for (const side of [-1,1]) {
+    const pedal = rider.travel / .55 + (side < 0 ? Math.PI : 0)
+    const foot = [.04 + Math.cos(pedal)*.17,side*.13,.38 + Math.sin(pedal)*.17]
+    const knee = [.23,side*.14,(.87 + foot[2])/2 + .06]
+    m.cylinder([-.16,side*.10,.88],knee,.063,'#34434a')
+    m.cylinder(knee,foot,.052,'#34434a')
+    m.cylinder([.03,side*.12,1.23],[.43,side*.22,.96],.045,cloth)
+  }
+  append(target,m,rider)
+}
+
 export function walkerMesh(target,o,time) {
-  const m=new Mesh(),person=o.kind==='person',moving=o.state!=='wait'&&o.state!=='sit'
+  const m=new Mesh(),person=o.kind==='person',moving=!['wait','sit','pause'].includes(o.state)
   const stride=Math.sin(time*(person?7:10)+(o.phase??0))*(moving?.23:0)
   if(person){
     const cloth=o.id%3===0?'#c2b08d':o.id%3===1?'#87999c':'#d8d8ce'
@@ -139,6 +166,6 @@ export function walkerMesh(target,o,time) {
     m.cylinder([-.31,0,.44],[-.59,0,.60],.035,'#af9b78')
     for(const x of [-.24,.24])for(const side of [-1,1])m.cylinder([x,side*.10,.30],[x+stride*side,side*.12,.035],.035,'#907f64')
   }
-  const heading=o.h??Math.atan2(o.vy??o.ny??0,o.vx??o.nx??1)
+  const heading=o.h??Math.atan2(o.vy||o.ny||0,o.vx||o.nx||0)
   append(target,m,{...o,h:heading})
 }

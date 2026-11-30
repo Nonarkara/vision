@@ -4,11 +4,11 @@
 // is 4.4 × 1.8 m with a 1.5 m roof, a 6-wheel lorry 9.6 × 2.5 m and 3.2 m
 // tall — so what towers over you in this view is what would tower over you
 // on the road.
-import { at, LANE, STEP } from './track.js?v=1.28.0'
-import { sightRange } from './perceive.js?v=1.28.0'
-import { VEHICLES } from './sim.js?v=1.28.0'
-import { ITEMS, STREET } from './street.js?v=1.28.0'
-import { labelName } from './draw.js?v=1.28.0'
+import { at, LANE, STEP } from './track.js?v=1.29.0'
+import { sightRange } from './perceive.js?v=1.29.0'
+import { VEHICLES } from './sim.js?v=1.29.0'
+import { ITEMS, STREET } from './street.js?v=1.29.0'
+import { labelName } from './draw.js?v=1.29.0'
 
 export function relative(car, point) {
   const dx = point.x - car.x,
@@ -535,7 +535,8 @@ export function drawWindshield(g, car, world, w, h, language = 'en') {
     } else {
       // Street furniture: already painted by drawStreetFurniture. It still needs
       // a box size, because a box is a claim about where the thing is on screen.
-      const dims = ITEMS[o.kind]?.dims
+      const dims = o.dims ?? ITEMS[o.kind]?.dims
+      if (o.rider) person(g, p.x, p.y - s*.34, s*.72, 0)
       bw = dims ? s * dims.W : s
       bh = dims ? s * dims.H : s
     }
@@ -546,11 +547,15 @@ export function drawWindshield(g, car, world, w, h, language = 'en') {
       g.strokeStyle = binding ? '#ff714f' : '#e1c97c'
       g.lineWidth = binding ? 3 : 1.5
       g.setLineDash(world.t - tr.last > 0.2 ? [5, 4] : [])
-      const left = bounds?.left ?? p.x-bw/2, top = bounds?.top ?? p.y-bh
-      const right = bounds?.right ?? p.x+bw/2, bottom = bounds?.bottom ?? p.y
+      const remembered = tr.obj === o ? null : project(car,tr.obj,w,h)
+      if (tr.obj !== o && !remembered) { g.setLineDash([]); continue }
+      const anchor = remembered ?? p
+      const scale = anchor.scale / p.scale
+      const left = bounds?.left ?? anchor.x-bw*scale/2, top = bounds?.top ?? anchor.y-bh*scale
+      const right = bounds?.right ?? anchor.x+bw*scale/2, bottom = bounds?.bottom ?? anchor.y
       g.strokeRect(left-3,top-3,right-left+6,bottom-top+6)
       g.setLineDash([])
-      const label = `${labelName(tr.label, language)} ${Math.round(tr.conf * 100)}% · ${Math.round(Math.hypot(o.x - car.x, o.y - car.y))} m`
+      const label = `${labelName(tr.label, language)} ${Math.round(tr.conf * 100)}% · ${Math.round(Math.hypot(tr.obj.x - car.x, tr.obj.y - car.y))} m`
       // A detection, a confidence and a distance in metres — the machine's own
       // numbers, so they are set in its voice, not in a generic sans.
       g.font = `${Math.max(11, Math.min(15, w / 55))}px "IBM Plex Mono", "IBM Plex Sans Thai", monospace`

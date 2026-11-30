@@ -21,8 +21,8 @@
 // kerb is always 3.2 m from the middle of the road and a sedan really is 4.4 m
 // long beside it.
 
-import { LANE, STEP, at } from './track.js?v=1.28.0'
-import { rng } from './rand.js?v=1.28.0'
+import { LANE, STEP, at } from './track.js?v=1.29.0'
+import { rng } from './rand.js?v=1.29.0'
 
 /** Everything a Thai urban street puts next to the carriageway, in metres. */
 export const STREET = {
@@ -61,7 +61,6 @@ const AT = {
   planter: LANE + 1.2,
   stopSign: LANE + 2.0,
   pedSignal: LANE + 1.9,
-  standing: LANE + 1.7,
   building: LANE + STREET.pavement + STREET.buildingSetback,
 }
 
@@ -109,7 +108,7 @@ export function offset(p, lat) {
  * Deterministic for a given seed, so a layout looks the same every time a
  * visitor picks it and the tests can assert on it.
  */
-export function buildStreet(track, { seed = 1, layout = 'practice' } = {}) {
+export function buildStreet(track, { seed = 1, layout = 'practice', people = 'few' } = {}) {
   const r = rng(seed + 977)
   const items = []
   const footways = []
@@ -131,18 +130,21 @@ export function buildStreet(track, { seed = 1, layout = 'practice' } = {}) {
     // Pavement as a ribbon: the kerb line and the back-of-footway line, so the
     // top view can fill between them and the windshield can draw a raised kerb.
     {
-      const side = outer
-      let kerb = [], back = [], startS = 0
-      const finish=()=>{if(kerb.length>2)footways.push({id,side,kerb,back,startS});kerb=[];back=[]}
-      for (let s = 0; s < route.len; s += STEP) {
-        const p = at(route, s)
-        if (p.ring) continue
-        if (p.junction) { finish(); continue }
-        if(!kerb.length)startS=s
-        kerb.push(offset(p, AT.kerb * side))
-        back.push(offset(p, (AT.kerb + STREET.pavement) * side))
+      const side = layout === 'two' || layout === 'four' ? -1 : outer
+      const middleLane = layout === 'four' && id !== routes[0][0] && id !== routes.at(-1)[0]
+      if (!middleLane) {
+        let kerb = [], back = [], startS = 0
+        const finish=()=>{if(kerb.length>2)footways.push({id,side,kerb,back,startS});kerb=[];back=[]}
+        for (let s = 0; s < route.len; s += STEP) {
+          const p = at(route, s)
+          if (p.ring) continue
+          if (p.junction) { finish(); continue }
+          if(!kerb.length)startS=s
+          kerb.push(offset(p, AT.kerb * side))
+          back.push(offset(p, (AT.kerb + STREET.pavement) * side))
+        }
+        finish()
       }
-      finish()
     }
 
     // Street furniture at fixed spacing, alternating sides. Never on the ring:
@@ -177,19 +179,6 @@ export function buildStreet(track, { seed = 1, layout = 'practice' } = {}) {
       // Bicycles and motorcycles stand in the road against the kerb, not on the
       // footway — which is why they are the first thing a car at a junction sees.
       else if (roll < 0.62) place(r() < 0.45 ? 'bicycle' : 'motorcycle', AT.parked)
-    }
-
-    // People and dogs on the footway, walking the length of it.
-    for (let s = 20; s < route.len; s += 34) {
-      const p = at(route, s)
-      if (p.ring) continue
-      const side = r() < 0.5 ? -1 : 1
-      const o = offset(p, AT.standing * side)
-      items.push({
-        kind: r() < 0.22 ? 'dog' : 'person', x: o.x, y: o.y, h: p.h + (side > 0 ? 0 : Math.PI),
-        side, route: id, s, walker: true, phase: r() * Math.PI * 2, speed: 0.8 + r() * 0.5,
-        dir: r() < 0.5 ? 1 : -1,
-      })
     }
 
     // Signs and pedestrian signals stand at the crossings, where the geometry
@@ -255,6 +244,29 @@ export function buildStreet(track, { seed = 1, layout = 'practice' } = {}) {
     return best
   }
 
+  // Follow actual pavement segments. Keep the walking lanes between the
+  // kerb furniture and the storefronts, and turn before the pavement ends.
+  const spacing = people === 'many' ? 11 : 22
+  for (const fw of people === 'none' ? [] : footways) {
+    const route = track[fw.id]
+    const end = fw.startS + (fw.kerb.length - 1) * STEP
+    for (let s = fw.startS + 6; s < end - 5; s += spacing) {
+      const dir = r() < .5 ? -1 : 1
+      const lat = (AT.kerb + STREET.pavement * (dir > 0 ? .36 : .58)) * fw.side
+      const span = Math.min(9, s - fw.startS - 1, end - s - 1)
+      const clear = [-span, 0, span].every(d => {
+        const pose = at(route, s + d)
+        if (pose.ring || pose.junction) return false
+        const { x, y } = offset(pose, lat)
+        return nearestRoad(track, x, y, fw.id) > LANE + .65
+      })
+      if (!clear) continue
+      const pose = at(route, s)
+      items.push({ kind: 'person', ...offset(pose, lat), h: pose.h + (dir < 0 ? Math.PI : 0),
+        route: fw.id, s, lat, span, dir, walker: true, phase: r() * Math.PI * 2, speed: .85 + r() * .55 })
+    }
+  }
+
   items.forEach((it, i) => {
     it.id = STREET_ID_BASE + i
     // The exclusion radius every tracked object needs, so the driver model's
@@ -274,7 +286,7 @@ export function buildStreet(track, { seed = 1, layout = 'practice' } = {}) {
         return Math.abs(dx*c+dy*s)>it.depth/2+LANE || Math.abs(-dx*s+dy*c)>it.width/2+LANE
       }))
     }
-    return nearestRoad(track, it.x, it.y, it.route) > CROSSING_CLEAR
+    return nearestRoad(track, it.x, it.y, it.route) > (it.walker ? LANE + .65 : CROSSING_CLEAR)
   })
 
   return { items: kept, footways }
@@ -290,8 +302,6 @@ export function unnameable(street) {
   return street.items.filter((it) => !ITEMS[it.kind]?.detectable)
 }
 
-const LIGHT_STATES = ['red', 'amber', 'green']
-
 /**
  * Move the living things. Lamp posts and shophouses never move, so the only
  * per-frame work is people and dogs walking their footway.
@@ -299,15 +309,12 @@ const LIGHT_STATES = ['red', 'amber', 'green']
 export function stepStreet(street, world) {
   for (const it of street.items) {
     if (!it.walker) continue
-    // Oscillate at a bounded walking speed; never integrate absolute time.
-    const travel = world.t * it.speed / 2.5
-    const s = it.s + (Math.sin(travel + it.phase) - Math.sin(it.phase)) * 2.5 * it.dir
-    const route = world.track[it.route]
-    if (!route) continue
-    const p = at(route, s)
-    const lat = (AT.standing + (Math.sin(travel + it.phase) - Math.sin(it.phase)) * 0.15) * it.side
-    it.x = p.x - Math.sin(p.h) * lat
-    it.y = p.y + Math.cos(p.h) * lat
-    it.h = p.h + (it.side > 0 ? 0 : Math.PI)
+    const duration = 2 * it.span / it.speed
+    const elapsed = (world.t + duration / 2) % (2 * duration)
+    const forward = elapsed < duration
+    const s = it.s + it.dir * it.span * (2 * (forward ? elapsed : 2 * duration - elapsed) / duration - 1)
+    const p = at(world.track[it.route], s)
+    Object.assign(it, offset(p, it.lat))
+    it.h = p.h + ((forward ? it.dir : -it.dir) < 0 ? Math.PI : 0)
   }
 }

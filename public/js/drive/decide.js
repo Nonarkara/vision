@@ -10,8 +10,9 @@
 // straight line, cars along their loop) and checked against my lane — the
 // predict-then-check idea behind sampling planners such as TUM's Frenetix.
 
-import { at, alongMyLane, LANE } from './track.js?v=1.28.0'
-import { sightRange } from './perceive.js?v=1.28.0'
+import { at, alongMyLane, LANE } from './track.js?v=1.29.0'
+import { offset } from './street.js?v=1.29.0'
+import { sightRange } from './perceive.js?v=1.29.0'
 
 export const CAR_LEN = 4.6
 export const MAX_BRAKE = 9            // m/s², an emergency stop on dry tarmac
@@ -52,6 +53,7 @@ function future(obj, t) {
     const p = at(obj.route, obj.s + obj.v * t)
     return { x: p.x, y: p.y }
   }
+  if (obj.rider) return offset(at(obj.route, obj.s + obj.v * t), obj.laneOffset)
   // Street furniture is nailed to the pavement: it has no velocity, and treating
   // that as zero rather than as NaN is what keeps it out of the lane test.
   if (obj.vx == null) return { x: obj.x, y: obj.y }
@@ -122,11 +124,12 @@ function constraints(car, world) {
         const lead = o.frozen > 0 ? 0 : Math.max(0, o.v * Math.cos(o.h - lane))
         out.push({ gap: along - both(car, o), dv: v - lead, reason: lead < 1 && Math.cos(o.h - lane) < 0.5 ? 'car_crossing' : 'car_ahead', track: tr })
       } else {
-        out.push({ gap: along - Math.max(CAR_LEN / 2, len(car) / 2) - o.r - 0.5, dv: v, reason: `${o.kind}_in_lane`, track: tr })
+        out.push({ gap: along - Math.max(CAR_LEN / 2, len(car) / 2) - o.r - 0.5, dv: v - (o.rider ? Math.max(0, o.v * Math.cos(o.h - at(route, car.s + along).h)) : 0), reason: `${o.kind}_in_lane`, track: tr })
       }
       continue
     }
 
+    if (!(o.kind === 'car' ? o.v : o.vx || o.vy)) continue
     for (const t of HORIZON) {
       const f = future(o, t)
       const hit = alongMyLane(route, car.s + 1, R, f.x, f.y, slack)
