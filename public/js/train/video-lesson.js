@@ -1,11 +1,11 @@
-import { lessonGuide } from './lesson-guide.js?v=1.27.4'
-import { t, onLang, count } from '../core/i18n.js?v=1.27.4'
-import { runLens, createLensState } from '../cv/lenses.js?v=1.27.4'
-import { snapshot, shrink, embed, isBusy, isLoaded } from './eye.js?v=1.27.4'
-import { classify, cluster, groupOf, policy } from './video-learning.js?v=1.27.4'
-import { threeWayState, actionLabel } from './three-ways.js?v=1.27.4'
-import { frameKey, testEligibility, testSummary } from './holdout.js?v=1.27.4'
-import { practiceVideo } from './practice-video.js?v=1.27.4'
+import { lessonGuide } from './lesson-guide.js?v=1.28.0'
+import { t, onLang, count } from '../core/i18n.js?v=1.28.0'
+import { runLens, createLensState } from '../cv/lenses.js?v=1.28.0'
+import { snapshot, shrink, embed, isBusy, isLoaded } from './eye.js?v=1.28.0'
+import { classify, cluster, groupOf, policy } from './video-learning.js?v=1.28.0'
+import { threeWayState, actionLabel } from './three-ways.js?v=1.28.0'
+import { frameKey, testEligibility, testSummary } from './holdout.js?v=1.28.0'
+import { practiceVideo } from './practice-video.js?v=1.28.0'
 
 export function mountVideoLesson(specimen) {
   const root = document.querySelector('[data-video-lesson]'),

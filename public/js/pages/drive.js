@@ -1,23 +1,25 @@
-import { queues } from '../drive/control.js?v=1.27.4'
+import { queues } from '../drive/control.js?v=1.28.0'
 // Drive: six cars on a test track, each telling you what it sees and why it
 // does what it does. The simulation is in /js/drive; this file only wires it
 // to the canvas, the buttons and the car cards.
 
-import '../core/site.js?v=1.27.4'
-import { lang, count, onLang } from '../core/i18n.js?v=1.27.4'
-import { mountGate } from './captcha.js?v=1.27.4'
-import { writeGate } from '../drive/captcha.js?v=1.27.4'
-import { createWorld, step, DT } from '../drive/sim.js?v=1.27.4'
-import { drawWindshield } from '../drive/perspective.js?v=1.27.4'
-import { sightRange } from '../drive/perceive.js?v=1.27.4'
-import { palette, fit, drawTrack, drawWorld } from '../drive/draw.js?v=1.27.4'
-import { sayDecision, saySeen, sayUnnamed, speedKmh, STYLE_NAME } from '../drive/say.js?v=1.27.4'
+import '../core/site.js?v=1.28.0'
+import { lang, count, onLang } from '../core/i18n.js?v=1.28.0'
+import { mountGate } from './captcha.js?v=1.28.0'
+import { writeGate } from '../drive/captcha.js?v=1.28.0'
+import { createWorld, step, DT } from '../drive/sim.js?v=1.28.0'
+import { createDriveView } from '../drive/render.js?v=1.28.0'
+import { sightRange } from '../drive/perceive.js?v=1.28.0'
+import { palette, fit, drawTrack, drawWorld } from '../drive/draw.js?v=1.28.0'
+import { sayDecision, saySeen, sayUnnamed, speedKmh, STYLE_NAME } from '../drive/say.js?v=1.28.0'
 
 const root = document.querySelector('[data-drive]')
 const canvas = root.querySelector('[data-track]')
 const ctx = canvas.getContext('2d')
 const hero = root.querySelector('[data-hero]')
-const hg = hero.getContext('2d')
+const heroView = createDriveView(hero)
+hero.parentElement.append(root.querySelector('[data-hero-full]'))
+let viewMode = 'follow'
 const heroName = root.querySelector('[data-hero-name]')
 
 // ── The gate ──────────────────────────────────────────────────────────
@@ -171,10 +173,11 @@ function L(th, en, zh) {
   return l === 'zh' ? zh : l === 'en' ? en : th
 }
 
+const BODY_NAME = { car: ['เก๋ง', 'Sedan', '轿车'], pickup: ['กระบะ', 'Pickup', '皮卡'], truck: ['รถบรรทุก', 'Lorry', '货车'], bus: ['รถบัส', 'Bus', '公交车'] }
 function buildCards() {
   roadPicker.innerHTML=Array.from(root.querySelectorAll('[data-set="layout"]')).map(b=>`<option value="${b.dataset.value}">${(b.querySelector('.'+lang())??b.querySelector('.en')).textContent.trim()}</option>`).join('')
   roadPicker.value=settings.layout
-  picker.innerHTML = world.cars.map(c=>`<option value="${c.id}">${c.id} · ${STYLE_NAME[c.styleName][lang()==='th'?0:lang()==='zh'?2:1]}</option>`).join('')
+  picker.innerHTML = world.cars.map(c=>`<option value="${c.id}">${c.id} · ${L(...BODY_NAME[c.body])} · ${STYLE_NAME[c.styleName][lang()==='th'?0:lang()==='zh'?2:1]}</option>`).join('')
   root.querySelector('[data-asok-credit]').hidden = settings.layout !== 'asok'
   root.querySelector('[data-layout-hint]').hidden = settings.layout !== 'asok'
   root.querySelector('[data-layout-hint]').textContent = settings.layout === 'asok'
@@ -256,19 +259,44 @@ function syncHeroName() {
 
 const dialog = document.querySelector('[data-driver-dialog]')
 const windshield = dialog.querySelector('[data-windshield]')
-const wg = windshield.getContext('2d')
+const driverView = createDriveView(windshield)
 const SKIES = ['day', 'rain', 'night', 'sun']
 function cycleCar(delta) { selected = (selected - 1 + delta + world.cars.length) % world.cars.length + 1; syncFocus(); syncHeroName() }
 function cycleWeather() { settings.weather = world.weather = SKIES[(SKIES.indexOf(world.weather) + 1) % SKIES.length]; press('weather', world.weather); syncHeroName() }
 // One painter for both the hero band and the full-screen dialog: size the
 // backing store to the element, then let perspective.js draw the same frame.
-function blitView(cv, c2d) {
+function blitView(cv, view) {
   if (!cv.clientWidth) return
-  const c = world.cars[selected - 1], w = Math.max(1, cv.clientWidth), h = Math.max(1, cv.clientHeight), ratio = Math.min(3, devicePixelRatio || 1)
-  if (cv.width !== Math.round(w * ratio) || cv.height !== Math.round(h * ratio)) { cv.width = Math.round(w * ratio); cv.height = Math.round(h * ratio) }
-  c2d.setTransform(ratio, 0, 0, ratio, 0, 0)
-  drawWindshield(c2d, c, world, w, h, lang())
+  const c = world.cars[selected - 1], w = Math.max(1, cv.clientWidth), h = Math.max(1, cv.clientHeight)
+  view.paint(c, world, w, h, lang(), viewMode)
 }
+const viewLabels = {
+  follow: ['ตามรถ', 'Follow car', '跟车'],
+  driver: ['คนขับ', 'Driver', '驾驶员'],
+  camera: ['กล้อง', 'Camera', '摄像头'],
+}
+function syncView() {
+  for (const select of document.querySelectorAll('[data-drive-view]')) {
+    for (const option of select.options) option.textContent = L(...viewLabels[option.value])
+    const surface = select.closest('.drive-hero') ? hero : windshield
+    select.disabled = surface.dataset.renderer !== 'webgl2'
+    select.value = select.disabled ? 'camera' : viewMode
+    select.setAttribute('aria-label', L('เลือกมุมมอง ตามรถ คนขับ หรือกล้อง', 'Choose view: follow car, driver or camera', '选择视角：跟车、驾驶员或摄像头'))
+  }
+}
+for (const controls of [root.querySelector('.hero-controls'), dialog.querySelector('.controls')]) {
+  const select = document.createElement('select')
+  select.className = 'drive-view-select'; select.dataset.driveView = ''
+  for (const value of Object.keys(viewLabels)) select.add(new Option('', value))
+  select.addEventListener('change', () => {
+    viewMode = select.value
+    syncView(); paintHero(performance.now() + 50); paintDriver()
+  })
+  controls.prepend(select)
+}
+syncView(); onLang(syncView)
+document.addEventListener('driveviewchange', syncView)
+
 function openDriver() { if (!dialog.open) dialog.showModal(); paintDriver() }
 root.querySelector('[data-hero-full]').addEventListener('click', openDriver)
 root.querySelector('[data-hero-prev]').addEventListener('click', () => cycleCar(-1))
@@ -285,14 +313,14 @@ let driverFrameAt = 0, heroFrameAt = 0
 function paintHero(now) {
   if (now - heroFrameAt < 42) return
   heroFrameAt = now
-  blitView(hero, hg)
+  blitView(hero, heroView)
 }
 function paintDriver() {
   if (!dialog.open) return
   const now = performance.now()
   if (now - driverFrameAt < 42) return
   driverFrameAt = now
-  blitView(windshield, wg)
+  blitView(windshield, driverView)
   const c = world.cars[selected - 1], d = c.decision
   const range = Math.round(sightRange(c, world.weather))
   const sky = { day: ['กลางวัน', 'Day', '白天'], rain: ['ฝน', 'Rain', '雨'], night: ['กลางคืน', 'Night', '夜晚'], sun: ['แดดจ้า', 'Sun glare', '强光'] }[world.weather]
@@ -336,7 +364,7 @@ function frame(now) {
     if (inView && canvas.clientWidth) render()
     paintDriver()
   }
-  if (!document.hidden && heroInView && hero.clientWidth) paintHero(now)
+  if (!document.hidden && !dialog.open && heroInView && hero.clientWidth) paintHero(now)
   textT += dt
   if (textT > 0.25 && !document.hidden && (inView || heroInView || dialog.open)) { textT = 0; syncCards(); syncFocus(); syncHeroName() }
   requestAnimationFrame(frame)

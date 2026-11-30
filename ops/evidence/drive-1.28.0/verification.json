@@ -1,0 +1,459 @@
+[
+  {
+    "width": 390,
+    "lang": "en",
+    "geometry": {
+      "overflow": false,
+      "chrome": 44,
+      "scene": {
+        "x": 16,
+        "y": 387.84375,
+        "width": 358,
+        "height": 201.375,
+        "top": 387.84375,
+        "right": 374,
+        "bottom": 589.21875,
+        "left": 16
+      },
+      "controls": {
+        "x": 16,
+        "y": 591.21875,
+        "width": 358,
+        "height": 108,
+        "top": 591.21875,
+        "right": 374,
+        "bottom": 699.21875,
+        "left": 16
+      },
+      "decision": {
+        "x": 16,
+        "y": 747.21875,
+        "width": 358,
+        "height": 67.1875,
+        "top": 747.21875,
+        "right": 374,
+        "bottom": 814.40625,
+        "left": 16
+      },
+      "renderer": "webgl2",
+      "glError": 0
+    },
+    "focus": true,
+    "states": [
+      {
+        "mode": "driver",
+        "value": "driver"
+      },
+      {
+        "mode": "camera",
+        "value": "camera"
+      },
+      {
+        "mode": "follow",
+        "value": "follow"
+      },
+      {
+        "dialogClosed": true
+      },
+      {
+        "menu": "true"
+      }
+    ],
+    "errors": [],
+    "finalOverflow": false
+  },
+  {
+    "width": 390,
+    "lang": "th",
+    "geometry": {
+      "overflow": false,
+      "chrome": 44,
+      "scene": {
+        "x": 16,
+        "y": 392.890625,
+        "width": 358,
+        "height": 201.375,
+        "top": 392.890625,
+        "right": 374,
+        "bottom": 594.265625,
+        "left": 16
+      },
+      "controls": {
+        "x": 16,
+        "y": 596.265625,
+        "width": 358,
+        "height": 108,
+        "top": 596.265625,
+        "right": 374,
+        "bottom": 704.265625,
+        "left": 16
+      },
+      "decision": {
+        "x": 16,
+        "y": 752.765625,
+        "width": 358,
+        "height": 77,
+        "top": 752.765625,
+        "right": 374,
+        "bottom": 829.765625,
+        "left": 16
+      },
+      "renderer": "webgl2",
+      "glError": 0
+    },
+    "focus": true,
+    "states": [],
+    "errors": [],
+    "finalOverflow": false
+  },
+  {
+    "width": 390,
+    "lang": "zh",
+    "geometry": {
+      "overflow": false,
+      "chrome": 44,
+      "scene": {
+        "x": 16,
+        "y": 413.109375,
+        "width": 358,
+        "height": 201.375,
+        "top": 413.109375,
+        "right": 374,
+        "bottom": 614.484375,
+        "left": 16
+      },
+      "controls": {
+        "x": 16,
+        "y": 616.484375,
+        "width": 358,
+        "height": 108,
+        "top": 616.484375,
+        "right": 374,
+        "bottom": 724.484375,
+        "left": 16
+      },
+      "decision": {
+        "x": 16,
+        "y": 772.484375,
+        "width": 358,
+        "height": 75.59375,
+        "top": 772.484375,
+        "right": 374,
+        "bottom": 848.078125,
+        "left": 16
+      },
+      "renderer": "webgl2",
+      "glError": 0
+    },
+    "focus": true,
+    "states": [],
+    "errors": [],
+    "finalOverflow": false
+  },
+  {
+    "width": 1024,
+    "lang": "en",
+    "geometry": {
+      "overflow": false,
+      "chrome": 44,
+      "scene": {
+        "x": 32.765625,
+        "y": 241.0625,
+        "width": 514.0625,
+        "height": 289.15625,
+        "top": 241.0625,
+        "right": 546.828125,
+        "bottom": 530.21875,
+        "left": 32.765625
+      },
+      "controls": {
+        "x": 32.765625,
+        "y": 532.21875,
+        "width": 514.0625,
+        "height": 108,
+        "top": 532.21875,
+        "right": 546.828125,
+        "bottom": 640.21875,
+        "left": 32.765625
+      },
+      "decision": {
+        "x": 32.765625,
+        "y": 688.21875,
+        "width": 514.0625,
+        "height": 67.1875,
+        "top": 688.21875,
+        "right": 546.828125,
+        "bottom": 755.40625,
+        "left": 32.765625
+      },
+      "renderer": "webgl2",
+      "glError": 0
+    },
+    "focus": true,
+    "states": [
+      {
+        "mode": "driver",
+        "value": "driver"
+      },
+      {
+        "mode": "camera",
+        "value": "camera"
+      },
+      {
+        "mode": "follow",
+        "value": "follow"
+      },
+      {
+        "dialogClosed": true
+      }
+    ],
+    "errors": [],
+    "finalOverflow": false
+  },
+  {
+    "width": 1024,
+    "lang": "th",
+    "geometry": {
+      "overflow": false,
+      "chrome": 44,
+      "scene": {
+        "x": 32.765625,
+        "y": 246.109375,
+        "width": 514.0625,
+        "height": 289.15625,
+        "top": 246.109375,
+        "right": 546.828125,
+        "bottom": 535.265625,
+        "left": 32.765625
+      },
+      "controls": {
+        "x": 32.765625,
+        "y": 537.265625,
+        "width": 514.0625,
+        "height": 60,
+        "top": 537.265625,
+        "right": 546.828125,
+        "bottom": 597.265625,
+        "left": 32.765625
+      },
+      "decision": {
+        "x": 32.765625,
+        "y": 645.765625,
+        "width": 514.0625,
+        "height": 77,
+        "top": 645.765625,
+        "right": 546.828125,
+        "bottom": 722.765625,
+        "left": 32.765625
+      },
+      "renderer": "webgl2",
+      "glError": 0
+    },
+    "focus": true,
+    "states": [],
+    "errors": [],
+    "finalOverflow": false
+  },
+  {
+    "width": 1024,
+    "lang": "zh",
+    "geometry": {
+      "overflow": false,
+      "chrome": 44,
+      "scene": {
+        "x": 32.765625,
+        "y": 290.734375,
+        "width": 514.0625,
+        "height": 289.15625,
+        "top": 290.734375,
+        "right": 546.828125,
+        "bottom": 579.890625,
+        "left": 32.765625
+      },
+      "controls": {
+        "x": 32.765625,
+        "y": 581.890625,
+        "width": 514.0625,
+        "height": 108,
+        "top": 581.890625,
+        "right": 546.828125,
+        "bottom": 689.890625,
+        "left": 32.765625
+      },
+      "decision": {
+        "x": 32.765625,
+        "y": 737.890625,
+        "width": 514.0625,
+        "height": 75.59375,
+        "top": 737.890625,
+        "right": 546.828125,
+        "bottom": 813.484375,
+        "left": 32.765625
+      },
+      "renderer": "webgl2",
+      "glError": 0
+    },
+    "focus": true,
+    "states": [],
+    "errors": [],
+    "finalOverflow": false
+  },
+  {
+    "width": 1440,
+    "lang": "en",
+    "geometry": {
+      "overflow": false,
+      "chrome": 44,
+      "scene": {
+        "x": 46.078125,
+        "y": 250.203125,
+        "width": 726.453125,
+        "height": 408.625,
+        "top": 250.203125,
+        "right": 772.53125,
+        "bottom": 658.828125,
+        "left": 46.078125
+      },
+      "controls": {
+        "x": 46.078125,
+        "y": 660.828125,
+        "width": 726.453125,
+        "height": 60,
+        "top": 660.828125,
+        "right": 772.53125,
+        "bottom": 720.828125,
+        "left": 46.078125
+      },
+      "decision": {
+        "x": 46.078125,
+        "y": 768.828125,
+        "width": 726.453125,
+        "height": 67.1875,
+        "top": 768.828125,
+        "right": 772.53125,
+        "bottom": 836.015625,
+        "left": 46.078125
+      },
+      "renderer": "webgl2",
+      "glError": 0
+    },
+    "focus": true,
+    "states": [
+      {
+        "mode": "driver",
+        "value": "driver"
+      },
+      {
+        "mode": "camera",
+        "value": "camera"
+      },
+      {
+        "mode": "follow",
+        "value": "follow"
+      },
+      {
+        "dialogClosed": true
+      },
+      {
+        "maxTrafficFPS": 19.949129718978792
+      },
+      {
+        "fallbackDisabled": true,
+        "fallbackMode": "camera"
+      },
+      {
+        "restored": true
+      }
+    ],
+    "errors": [],
+    "finalOverflow": false
+  },
+  {
+    "width": 1440,
+    "lang": "th",
+    "geometry": {
+      "overflow": false,
+      "chrome": 44,
+      "scene": {
+        "x": 46.078125,
+        "y": 254.609375,
+        "width": 726.453125,
+        "height": 408.625,
+        "top": 254.609375,
+        "right": 772.53125,
+        "bottom": 663.234375,
+        "left": 46.078125
+      },
+      "controls": {
+        "x": 46.078125,
+        "y": 665.234375,
+        "width": 726.453125,
+        "height": 60,
+        "top": 665.234375,
+        "right": 772.53125,
+        "bottom": 725.234375,
+        "left": 46.078125
+      },
+      "decision": {
+        "x": 46.078125,
+        "y": 773.734375,
+        "width": 726.453125,
+        "height": 77,
+        "top": 773.734375,
+        "right": 772.53125,
+        "bottom": 850.734375,
+        "left": 46.078125
+      },
+      "renderer": "webgl2",
+      "glError": 0
+    },
+    "focus": true,
+    "states": [],
+    "errors": [],
+    "finalOverflow": false
+  },
+  {
+    "width": 1440,
+    "lang": "zh",
+    "geometry": {
+      "overflow": false,
+      "chrome": 44,
+      "scene": {
+        "x": 46.078125,
+        "y": 300.515625,
+        "width": 726.453125,
+        "height": 408.625,
+        "top": 300.515625,
+        "right": 772.53125,
+        "bottom": 709.140625,
+        "left": 46.078125
+      },
+      "controls": {
+        "x": 46.078125,
+        "y": 711.140625,
+        "width": 726.453125,
+        "height": 60,
+        "top": 711.140625,
+        "right": 772.53125,
+        "bottom": 771.140625,
+        "left": 46.078125
+      },
+      "decision": {
+        "x": 46.078125,
+        "y": 819.140625,
+        "width": 726.453125,
+        "height": 75.59375,
+        "top": 819.140625,
+        "right": 772.53125,
+        "bottom": 894.734375,
+        "left": 46.078125
+      },
+      "renderer": "webgl2",
+      "glError": 0
+    },
+    "focus": true,
+    "states": [],
+    "errors": [],
+    "finalOverflow": false
+  }
+]

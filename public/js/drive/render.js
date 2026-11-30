@@ -1,0 +1,160 @@
+// The live 3D view and its instrument overlay. The original painter remains the
+// working fallback for unavailable/lost WebGL; it never blocks the lesson.
+import { at } from './track.js?v=1.28.0'
+import { FrameMesh } from './mesh.js?v=1.28.0'
+import { createGpu } from './gpu.js?v=1.28.0'
+import { streetMesh, movingMesh } from './scene.js?v=1.28.0'
+import { cameraState, screenPoint } from './vehicle.js?v=1.28.0'
+import { drawWindshield } from './perspective.js?v=1.28.0'
+import { labelName } from './draw.js?v=1.28.0'
+import { ITEMS } from './street.js?v=1.28.0'
+
+// Exact segment/box intersection in each building's own horizontal frame.
+// A long bus on a bend must not put its follow camera inside a shophouse.
+function blocked(eye,target,world) {
+  if(!world)return false
+  return world.street.items.some(o=>{
+    if(o.kind!=='building')return false
+    const c=Math.cos(o.h),s=Math.sin(o.h),local=p=>[(p.x-o.x)*c+(p.y-o.y)*s,-(p.x-o.x)*s+(p.y-o.y)*c,p.z]
+    const a=local(eye),b=local(target),mins=[-o.depth/2-.15,-o.width/2-.15,0],maxs=[o.depth/2+.15,o.width/2+.15,o.height+.3]
+    let lo=0,hi=1
+    for(let i=0;i<3;i++){
+      const d=b[i]-a[i]
+      if(Math.abs(d)<1e-9){if(a[i]<mins[i]||a[i]>maxs[i])return false;continue}
+      const t0=(mins[i]-a[i])/d,t1=(maxs[i]-a[i])/d
+      lo=Math.max(lo,Math.min(t0,t1));hi=Math.min(hi,Math.max(t0,t1))
+      if(lo>hi)return false
+    }
+    return hi>0&&lo<1
+  })
+}
+export function viewState(car,mode='follow',world) {
+  const view=cameraState(car)
+  if(mode==='follow'){
+    const distance=Math.max(9,(car.dims?.L??4.4)*2),behind=at(car.route,car.s-distance)
+    view.x=behind.x;view.y=behind.y
+    view.h=Math.atan2(car.y-view.y,car.x-view.x)
+    const target={x:car.x,y:car.y,z:(car.dims?.H??1.5)*.55},base=Math.max(4.1,(car.dims?.H??1.5)*1.6)
+    view.z=base
+    for(const height of [base,base+3,base+7,19]){
+      view.z=height
+      if(!blocked(view,target,world))break
+    }
+    if(blocked(view,target,world)){
+      view.x=car.x-Math.cos(car.h)*2;view.y=car.y-Math.sin(car.h)*2;view.z=19
+      view.h=car.h
+    }
+    view.pitch=Math.atan2(target.z-view.z,Math.hypot(car.x-view.x,car.y-view.y))+.18
+  }
+  return view
+}
+
+function objectBounds(view,o,w,h) {
+  const dims=o.dims??ITEMS[o.kind]?.dims??{L:.8,W:.6,H:1.7},pts=[]
+  for(const x of [-.5,.5])for(const y of [-.5,.5])for(const z of [0,dims.H]){
+    const a=x*dims.L,b=y*dims.W,heading=o.h??0
+    const p=screenPoint(view,{x:o.x+Math.cos(heading)*a-Math.sin(heading)*b,y:o.y+Math.sin(heading)*a+Math.cos(heading)*b,z},w,h)
+    if(p)pts.push(p)
+  }
+  if(!pts.length)return null
+  return {left:Math.max(-w,Math.min(...pts.map(p=>p.x))),right:Math.min(w*2,Math.max(...pts.map(p=>p.x))),top:Math.max(-h,Math.min(...pts.map(p=>p.y))),bottom:Math.min(h*2,Math.max(...pts.map(p=>p.y)))}
+}
+function detections(g,view,car,world,w,h,language) {
+  if(car.blind)return
+  for(const tr of car.tracks.values()){
+    const o=tr.obj,b=objectBounds(view,o,w,h)
+    if(!b||b.right<0||b.left>w||b.bottom<0||b.top>h)continue
+    const binding=car.decision.targetId===o.id
+    g.strokeStyle=binding?'#eb5324':'#ebd3a2';g.lineWidth=binding?2:1
+    g.setLineDash(world.t-tr.last>.2?[5,4]:[])
+    // Corner brackets leave the physical shape legible inside its detection.
+    const arm=Math.min(13,(b.right-b.left)/3,(b.bottom-b.top)/3)
+    for(const [x,y,sx,sy]of[[b.left,b.top,1,1],[b.right,b.top,-1,1],[b.left,b.bottom,1,-1],[b.right,b.bottom,-1,-1]]){
+      g.beginPath();g.moveTo(x,y+arm*sy);g.lineTo(x,y);g.lineTo(x+arm*sx,y);g.stroke()
+    }
+    g.setLineDash([])
+    const label=`${labelName(tr.label,language)} ${Math.round(tr.conf*100)}% · ${Math.round(Math.hypot(o.x-car.x,o.y-car.y))} m`
+    g.font='11px "IBM Plex Mono", "IBM Plex Sans Thai", monospace'
+    const tw=g.measureText(label).width+8,x=Math.max(4,Math.min(w-tw-4,b.left)),y=Math.max(17,Math.min(h-4,b.top-5))
+    g.fillStyle='#051230';g.fillRect(x,y-14,tw,17);g.fillStyle=binding?'#eb5324':'#ebd3a2';g.fillText(label,x+4,y-2)
+  }
+}
+function cockpit(g,car,view,w,h) {
+  // A right-hand-drive wheel and a real speed dial, not an invented dashboard.
+  const top=h*.88
+  g.fillStyle='#273438';g.beginPath();g.moveTo(0,h);g.lineTo(w*.06,top);g.quadraticCurveTo(w*.5,h*.82,w*.94,top);g.lineTo(w,h);g.closePath();g.fill()
+  g.strokeStyle='#6c7c7e';g.lineWidth=1;g.beginPath();g.moveTo(w*.07,top+2);g.quadraticCurveTo(w*.5,h*.83,w*.93,top+2);g.stroke()
+  // Slender A-pillars establish a vehicle interior without covering the road.
+  for(const side of [0,1]){g.fillStyle='#344348';g.beginPath();g.moveTo(side*w,0);g.lineTo((side?.985:.015)*w,0);g.lineTo((side?.945:.055)*w,top);g.lineTo(side*w,h);g.closePath();g.fill()}
+  const radius=h*.16,cx=w*.76,cy=h*1.035
+  g.save();g.translate(cx,cy);g.rotate(view.rig.steering*3.1)
+  g.strokeStyle='#152125';g.lineWidth=Math.max(7,h*.032);g.beginPath();g.arc(0,0,radius,0,Math.PI*2);g.stroke()
+  g.strokeStyle='#7b8888';g.lineWidth=Math.max(2,h*.009)
+  for(const angle of [0,Math.PI,Math.PI/2]){g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(angle)*radius*.88,Math.sin(angle)*radius*.88);g.stroke()}
+  g.restore()
+  const speed=Math.round(car.v*3.6)
+  g.fillStyle='#b6bfc1';g.font=`600 ${Math.max(12,h*.05)}px "IBM Plex Mono", monospace`;g.textAlign='center'
+  g.fillText(`${speed}`,w*.47,h*.968);g.textAlign='left'
+}
+function weatherGlass(g,world,w,h,mode) {
+  if(world.weather==='sun'){
+    // Optical veiling glare is a weather cue, never an interface ornament.
+    const x=w*.78,y=h*.11,r=h*.045
+    const glare=g.createRadialGradient(x,y,r*.3,x,y,r*5)
+    glare.addColorStop(0,'rgba(255,249,212,.65)');glare.addColorStop(1,'rgba(255,249,212,0)')
+    g.fillStyle=glare;g.fillRect(x-r*5,y-r*5,r*10,r*10)
+    g.fillStyle='#fff6cf';g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()
+  }
+  if(world.weather!=='rain')return
+  const time=world.t
+  g.strokeStyle='rgba(219,232,229,.42)';g.lineWidth=1
+  for(let i=0;i<42;i++){
+    const x=((i*137)%997)/997*w,y=((i*73+time*190)%(h*.88))
+    g.beginPath();g.moveTo(x,y);g.lineTo(x-3,y+9);g.stroke()
+  }
+  if(mode==='follow')return
+  g.lineWidth=Math.max(3,h*.014);g.strokeStyle='#26373c'
+  for(const x of [.24,.68]){
+    const angle=-2.35+(Math.sin(time*3.4)*.5+.5)*1.45
+    g.beginPath();g.moveTo(w*x,h*.91);g.lineTo(w*x+Math.cos(angle)*h*.65,h*.91+Math.sin(angle)*h*.65);g.stroke()
+  }
+}
+export function createDriveView(canvas) {
+  const wrap=document.createElement('div');wrap.className='drive-viewport'
+  canvas.before(wrap);wrap.append(canvas)
+  const overlay=document.createElement('canvas');overlay.className='drive-overlay';overlay.setAttribute('aria-hidden','true');wrap.append(overlay)
+  const g=overlay.getContext('2d')
+  let gpu=null,worldDrawn=null,lastWorld=null,lastKey=null
+  const frame=new FrameMesh()
+  function initialise(){
+    try{gpu=createGpu(canvas)}catch{gpu=null}
+    worldDrawn=null;lastKey=null;canvas.dataset.renderer=gpu?'webgl2':'canvas2d'
+    canvas.dispatchEvent(new Event('driveviewchange',{bubbles:true}))
+  }
+  initialise()
+  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();gpu=null;worldDrawn=null;lastKey=null;canvas.dataset.renderer='canvas2d';canvas.dispatchEvent(new Event('driveviewchange',{bubbles:true}))})
+  canvas.addEventListener('webglcontextrestored',initialise)
+  return {
+    paint(car,world,w,h,language,mode){
+      const dpr=Math.min(2,window.devicePixelRatio||1)
+      const key=[world.tick,car.id,car.blind,world.weather,w,h,dpr,language,mode].join(':')
+      if(lastWorld===world&&lastKey===key)return
+      lastWorld=world;lastKey=key
+      for(const cv of [canvas,overlay])if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+      g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h)
+      if(!gpu){drawWindshield(g,car,world,w,h,language);return}
+      if(worldDrawn!==world){gpu.static(streetMesh(world));worldDrawn=world}
+      const view=viewState(car,mode,world)
+      gpu.render(movingMesh(world,mode==='follow'?null:car,frame),view,w,h,world.weather)
+      detections(g,view,car,world,w,h,language)
+      weatherGlass(g,world,w,h,mode)
+      if(mode==='driver')cockpit(g,car,view,w,h)
+      if(car.blind){
+        if(mode!=='follow'){g.fillStyle='rgba(5,18,48,.97)';g.fillRect(0,0,w,h)}
+        const text=language==='th'?'ปิดกล้อง — ไม่มีการตรวจพบใหม่':language==='zh'?'摄像头被遮挡 — 没有新检测':'Camera covered — no new detections'
+        g.font='14px "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif';g.fillStyle='#ebd3a2'
+        const tw=g.measureText(text).width;g.fillStyle='#051230';g.fillRect(8,8,Math.min(w-16,tw+16),30);g.fillStyle='#ebd3a2';g.fillText(text,16,28)
+      }
+    },
+  }
+}
