@@ -1,0 +1,29 @@
+[
+  {
+    "width": 390,
+    "lang": "en",
+    "covered": "true",
+    "errors": [],
+    "overflow": 0,
+    "renderer": "webgl2",
+    "rail": 44
+  },
+  {
+    "width": 1024,
+    "lang": "th",
+    "covered": "true",
+    "errors": [],
+    "overflow": 0,
+    "renderer": "webgl2",
+    "rail": 44
+  },
+  {
+    "width": 1440,
+    "lang": "zh",
+    "covered": "true",
+    "errors": [],
+    "overflow": 0,
+    "renderer": "webgl2",
+    "rail": 44
+  }
+]
