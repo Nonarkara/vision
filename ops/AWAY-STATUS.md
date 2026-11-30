@@ -1974,3 +1974,49 @@ MSH: map selection/action moved before the legend; removed empty reserved readou
 Measurements taken on detached release tree e0eb8f6: complete npm run check451/451 tests,27pages/105references,99modules/93resolvedimports,17required palette pairings. Workspace deployment gate also451/451; changed-module URL gate passed. Release-tree linter REVIEW17/4points (functional-symbol/dark-map hits),0 stretched phone boxes,0 phone overflow; one desktop lens-selector stretch reviewed as instrument navigation. Colour census carries ivory/indigo/gray at both widths. Scoped CCTV pass, not whole-site clearance.
 
 Retained-log snapshot:7583 successful and242 failed catalogue refresh events among7825 logged attempts,96.907%; daily counts and input fingerprints retained. This is neither wall-clock uptime nor camera/detection/learning accuracy. No historical image dataset exists here; prospective consented evaluation and incomplete Chinese translation remain recorded gaps. Report: ops/CCTV-AUDIT-2026-11-29.md; evidence: ops/evidence/cctv-1.27.4/. Other agent's gesture log preserved.
+
+### Monitoring — 2026-11-29 22:21 Bangkok
+
+Post-release local/public health agree ok:true1.27.4,3422entries and freshness:fresh (older timestamp431s). loadedAt15:13:43.056UTC/upstreamAt15:13:42.961UTC; next ten-minute refresh is not due yet. AppPID205 runs with last exit0 after the authorized deployment; tunnelPID1394 remains running/never exited. No new app warning or tunnel log event; relay idle, no resting hosts,27–28MB memory. Recently completed CCTV viewport/error/menu/fullscreen evidence remains applicable; no new UI fault or reason to repeat deployment. Other agent's gesture log preserved. No recovery needed.
+
+### Monitoring — 2026-11-29 23:23 Bangkok
+
+Local/public health agree ok:true1.27.4,3422entries, freshness:fresh (older timestamp550s). loadedAt16:13:43.068UTC/upstreamAt16:13:42.978UTC; all six scheduled refreshes since the prior check succeeded. Video/view classification returned to172/249 at15:43UTC; still2682/off319 unchanged. AppPID205 and tunnelPID1394 remain running, no new app warnings or tunnel events. Relay idle/no resting hosts;18–19MB memory. Existing scoped viewport evidence remains current; no concrete fault, recovery or deployment needed. Other agent's gesture log preserved.
+
+### Monitoring — 2026-11-30 00:26 Bangkok
+
+Local/public health agree ok:true1.27.4,3422entries and freshness:fresh (older timestamp334s). loadedAt17:23:41.885UTC/upstreamAt17:20:19.755UTC29Nov; all seven scheduled refreshes since the prior check succeeded. Current classification171video/2683still/249view/319off; total stable. AppPID205 and tunnelPID1394 remain running with no new app warnings or tunnel events. Relay idle/no resting hosts;19–21MB memory. No new concrete UI/backend fault, recovery or deployment needed; recent scoped visual evidence remains applicable. Other agent's gesture log preserved.
+
+### Monitoring — 2026-11-30 01:23 Bangkok
+
+Local/public health agree ok:true1.27.4,3422entries and freshness:fresh (older timestamp777s). loadedAt18:13:41.910UTC/upstreamAt18:09:27.150UTC29Nov; all five scheduled refreshes since the prior check succeeded. Classification172video/2682still/249view/319off. AppPID205 and tunnelPID1394 remain running; no new app warnings or connection failures. Tunnel emitted an informational outdated-version recommendation at17:38:56UTC (2026.3.0→2026.11.2); no healthy-service upgrade/restart justified by that notice alone. Relay idle/no resting hosts;15–17MB memory. No recovery, deployment or new visual fault; existing scoped evidence remains applicable. Other agent's gesture log preserved.
+
+### Monitoring — 2026-11-30 02:29 Bangkok
+
+Local/public health agree ok:true1.27.4,3422entries, freshness:fresh (older timestamp515s). loadedAt19:23:41.953UTC/upstreamAt19:20:19.939UTC29Nov; all seven scheduled refreshes since the prior check completed. A single18:53UTC snapshot fell to2625entries (0video/2624still/1view/0off); the next19:03 refresh restored3422 and both subsequent refreshes retained that total. Record the recovered partial-source anomaly for recurrence; no sustained failure or recovery action. Current classification171video/2682still/250view/319off. AppPID205/tunnelPID1394 remain running; no new app warnings or tunnel events beyond the previously recorded version notice. Relay idle/no resting hosts;18–20MB memory. No deployment or new visual fault; other agent's gesture log preserved.
+
+### Monitoring — 2026-11-30 03:28 Bangkok
+
+Local/public health agree ok:true1.27.4,3422entries, freshness:fresh (older timestamp384s). loadedAt20:23:41.941UTC/upstreamAt20:21:01.625UTC29Nov; all six scheduled refreshes since the prior check succeeded. Total remained3422 throughout. Three snapshots19:33–19:53UTC temporarily classified0video/~739view/1off;20:03 and both subsequent snapshots restored171video/2682still/250view/319off. This recovered metadata classification change is recorded for recurrence; no current sustained failure, camera probing or service restart warranted. AppPID205/tunnelPID1394 remain running; no new app warnings/tunnel events. Relay idle/no resting hosts;18–19MB memory. No deployment or new visual fault; other agent's gesture log preserved.
+
+### Monitoring — 2026-11-30 04:30 Bangkok
+
+Local/public health agree ok:true1.27.4,3422entries, freshness:fresh (older timestamp393s). loadedAt21:23:41.983UTC/upstreamAt21:23:22.804UTC29Nov; all six scheduled refreshes since the prior check succeeded with unchanged171video/2682still/250view/319off. No recurrence of the partial-source/classification anomalies. AppPID205/tunnelPID1394 remain running; no new app warnings or tunnel events. Relay idle/no resting hosts;20–22MB memory. No concrete fault, recovery, deployment or new UI work needed; existing scoped visual evidence remains applicable. Other agent's gesture log preserved.
+
+### Monitoring — 2026-11-30 05:28 Bangkok
+
+Local/public health agree ok:true1.27.4,3422entries, freshness:fresh (older timestamp273s). loadedAt22:23:42.007UTC/upstreamAt22:23:22.850UTC29Nov; all six scheduled refreshes since the prior check succeeded with unchanged171video/2682still/250view/319off. AppPID205/tunnelPID1394 remain running; no new app warnings or tunnel events. Relay idle/no resting hosts;18–19MB memory. No recurring metadata anomaly, concrete fault, recovery or deployment needed; existing scoped visual evidence remains applicable. Other agent's gesture log preserved.
+
+### Monitoring — 2026-11-30 06:33 Bangkok
+
+Local/public health agree ok:true1.27.4,3422entries, freshness:fresh (older timestamp578s). loadedAt23:23:42.000UTC/upstreamAt23:23:23.258UTC29Nov; all six scheduled refreshes since the prior check succeeded. Current classification171video/2683still/249view/319off; total stable throughout. AppPID205/tunnelPID1394 remain running; no new app warnings or tunnel events. Relay idle/no resting hosts;16–17MB memory. No concrete fault, recovery, deployment or new UI work needed; existing scoped visual evidence remains applicable. Other agent's gesture log preserved.
+
+### Release 1.28.0 — Drive 3D graphics — 2026-11-30
+
+Shipped/pushed code58b60c7. Replaced the flat windshield scene with native depth-tested WebGL2: metre-scale sedans, open-bed pickups, cargo lorries and buses; shaped bodies/glazing, rolling and steering wheels, illustrative pitch/roll, brake/night tail lamps, actual bumper/headlamp pose, lit road/kerbs/shop fronts, filtered shadows and visible day/rain/night/glare. Added native Follow car / Driver / Camera choices and upgraded the top-view vehicles. Physics, perception rules, policies, lessons, fleet diagnostics and privacy remain unchanged. No downloaded vehicle assets, new dependency, camera permission, live CCTV capture or training.
+
+MSH: kept paired scene/map on desktop and intentional phone task views. Removed the added fullscreen orphan row by placing its existing accessible control at the scene corner; content-sized view selector preserves targets. Nine TH/EN/ZH screenshots at390×844,1024×900,1440×900: no page errors/GLerrors/document overflow, visible focus, scene/actions/decision text together. Chrome44px EN/TH,88px with Chinese translation notice; Chinese390's lower panel padding ends848px but task text remains visible. All view modes,4bodytypes/4weathers,32carcity, menu, map, modal/Escape, camera cover and absent/lost/restoredGL exercised. Independent review closed after fixing wheel spin, geometry CPU cost, sun omission, shadow quantisation, bus camera collision and chase-eye headlights; additional4800pose sample had0eyes inside buildings/0targets offscreen. Paused GPU draw count4→4; unavailableGL keeps working Camera fallback.32car browser probe~19.95fps; pooled CPU geometry median3.06ms/p953.61ms versus initial53–61ms.
+
+Detached release tree58b60c7: complete npm run check458/458tests,27pages/105references,105modules/99resolvedimports,17required palette pairings. Deployment gate also passed and verified fresh module URLs. Release-tree scoped linter REVIEW13/3points: functional-symbol hit and an aggregate multi-column decision-diagram width (not one prose line);0stretched boxes/controls and0phone overflow. Hues4desktop/3phone. Public Drive reopened atall3widths with actual3D/GLerror0, working modes/fullscreen, no console errors/overflow and1.28.0 stamps. Public/local health ok:true1.28.0, fresh3422-entry catalogue; exact timestamps saved. AppPID40995 restarted only by gated deploy; healthy tunnelPID1394 preserved.
+
+Evidence/limits: ops/DRIVE-GRAPHICS-2026-11-30.md and ops/evidence/drive-1.28.0/. Models/architecture/suspension and optical cues remain stylised teaching representations, not calibrated vehicle dynamics or photometry; other-device performance and incomplete Chinese translation remain documented. Other agent's gesture log preserved. Temporary audit previews/worktree/scratch are removed after verification.
