@@ -1,7 +1,7 @@
 // Procedural vehicles and articulated street life, all in the simulation's metres.
-import { Mesh } from './mesh.js?v=1.29.0'
-import { vehicleState } from './vehicle.js?v=1.29.0'
-import { VEHICLES } from './sim.js?v=1.29.0'
+import { Mesh } from './mesh.js?v=1.29.1'
+import { vehicleState } from './vehicle.js?v=1.29.1'
+import { VEHICLES } from './sim.js?v=1.29.1'
 
 const GLASS='#203641', RUBBER='#171c20', TRIM='#424c50', CHROME='#aeb9ba'
 const PAINT={careful:'#ece9df',normal:'#a6b2b6',hasty:'#d4bb83'}
