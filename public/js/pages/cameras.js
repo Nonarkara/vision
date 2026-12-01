@@ -13,7 +13,7 @@ import { loadCatalog, camName, sourceName, isReadable, byId } from '../core/cata
 import { wantsWebcam } from '../core/specimen.js?v=1.29.2'
 import { paintFigures } from '../cameras/figures.js?v=1.29.2'
 import { createFilters, matches, kindName, safeKind } from '../cameras/filters.js?v=1.29.2'
-import { createMap } from '../cameras/map.js?v=1.29.2'
+import { createMap } from '../cameras/map.js?v=1.29.3'
 import { createList } from '../cameras/list.js?v=1.29.2'
 import { createBench } from '../cameras/bench.js?v=1.29.2'
 import { createCensus } from '../cameras/census.js?v=1.29.2'
@@ -22,11 +22,14 @@ const benchRoot = document.querySelector('[data-bench]')
 const bench = createBench(benchRoot)
 const pickedEl = document.querySelector('[data-picked]')
 const mapState = document.querySelector('[data-map-state]')
+const mapLabel = document.querySelector('[data-map-label]')
 const mapCount = document.querySelector('[data-map-count]')
 
 let cameras = []
 let inView = []
 let picked = null
+let coverage = null
+let wantedMissing = false
 
 // ── Studying a camera ──────────────────────────────────────────────────
 
@@ -44,6 +47,14 @@ async function study(cam) {
 // ── The picked camera, under the map ──────────────────────────────────
 
 function renderPicked() {
+  if (!picked && wantedMissing) {
+    pickedEl.textContent = t(
+      'กล้องในลิงก์นี้ไม่อยู่ในรายชื่อปัจจุบัน เลือกกล้องอื่นจากแผนที่หรือรายชื่อ',
+      'The camera in this link is missing from the current list. Choose another from the map or list.',
+      '当前列表中没有此链接中的相机。请从地图或列表中选择其他相机。',
+    )
+    return
+  }
   if (!picked) {
     pickedEl.textContent = t('แตะจุดบนแผนที่ หรือเลือกจากรายชื่อ เพื่อดูว่าเป็นกล้องอะไร', 'Tap a square on the map, or choose from the list, to see which camera it is.')
     return
@@ -88,7 +99,16 @@ function show(cam) {
 
 function paintCount() {
   if (!cameras.length) return
-  mapCount.textContent = t(`แสดง ${n(inView.length)} จาก ${n(cameras.length)} กล้อง`, `${n(inView.length)} of ${n(cameras.length)} cameras shown`)
+  mapCount.textContent = t(
+    `แสดง ${n(inView.length)} จาก ${n(cameras.length)} กล้อง`,
+    `${n(inView.length)} of ${n(cameras.length)} cameras shown`,
+    `显示 ${n(cameras.length)} 台相机中的 ${n(inView.length)} 台`,
+  )
+  mapLabel.textContent = coverage?.unavailable
+    ? t('ขาดรายชื่อจากบางแหล่ง', 'Some lists missing', '部分来源缺失')
+    : coverage?.saved
+      ? t('บางแหล่งใช้สำเนาเดิม', 'Some lists are saved copies', '部分来源使用保存的列表')
+      : t('ตำแหน่งกล้อง', 'Camera locations', '相机位置')
 }
 
 function applyFilter(state) {
@@ -127,6 +147,7 @@ if (wantsWebcam()) {
 
 loadCatalog().then((data) => {
   cameras = data.cameras
+  coverage = data.coverage
   mapState.hidden = true
   paintFigures(data)
   map.setCameras(cameras)
@@ -136,8 +157,11 @@ loadCatalog().then((data) => {
   onLang(paintCount)
   const wanted = wantedId ? byId(cameras, wantedId) : null
   if (wanted && isReadable(wanted)) study(wanted)
-  else if (wantedId) whenVisible(benchRoot, () => bench.start())
+  else if (wanted) show(wanted)
+  else if (wantedId) {
+    wantedMissing = true
+    renderPicked()
+  }
 }).catch(() => {
   mapState.textContent = t('โหลดรายชื่อกล้องไม่ได้ ลองโหลดหน้านี้ใหม่ — กล้องของคุณยังใช้ได้ที่ม้านั่งด้านล่าง', 'Could not load the camera list. Try reloading — your own camera still works on the bench below.')
-  if (wantedId) whenVisible(benchRoot, () => bench.start())
 })

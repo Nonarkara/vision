@@ -8,7 +8,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import http from 'node:http'
-import { createCatalogStore } from '../server/catalog.js'
+import { createCatalogStore, catalogCoverage, catalogFreshness } from '../server/catalog.js'
 
 const FD = 'http://127.0.0.1:8340'
 
@@ -119,4 +119,39 @@ test('the published catalogue never contains a relay URL', async (t) => {
   const state = await store.refresh()
   assert.equal('relay' in state.cameras[0], false)
   assert.equal(state.relayMap.get('s:1'), 'https://cctv.maholan.net/1.jpg')
+})
+
+test('fresh partial provider lists report missing coverage and recovery honors removals', async (t) => {
+  const cacheFile = tmpCache(t)
+  const cameras = payload(Array.from({ length: 2625 }, (_, index) => `Still ${index}`)).cameras
+  const video = {
+    id: 'video', source: 'itic', lat: 13.7, lng: 100.5, stream_status: 'live',
+    hls_url: 'https://camera1.iticfoundation.org/example.m3u8',
+  }
+  const videos = Array.from({ length: 173 }, (_, index) => ({ ...video, id: index ? `video-${index}` : video.id }))
+  const viewers = Array.from({ length: 625 }, (_, index) => ({
+    id: `view-${index}`, source: 'dwr', lat: 13.7, lng: 100.5, viewer_url: 'https://example.invalid/view',
+  }))
+  const sources = [{ id: 's', status: 'live' }, { id: 'itic', status: 'live' }, { id: 'dwr', status: 'live' }]
+  let next = { fetched_at: new Date().toISOString(), sources, cameras: [...cameras, ...videos, ...viewers] }
+  const floodDashBase = await fakeFloodDash(t, (_req, res) => res.end(JSON.stringify(next)))
+  const store = createCatalogStore({ floodDashBase, cacheFile })
+
+  const healthy = await store.refresh()
+  assert.equal(healthy.cameras.length, 3423)
+  assert.equal(healthy.cameras.filter((camera) => camera.k === 'video').length, 173)
+  assert.deepEqual(catalogCoverage(healthy.sources), { reported: 3, unavailable: 0, saved: 0 })
+
+  next = { ...next, sources: [sources[0], { id: 'itic', status: 'failed' }, { id: 'dwr', status: 'stale' }], cameras }
+  const partial = await store.refresh()
+  assert.equal(catalogFreshness(partial).state, 'fresh')
+  assert.equal(partial.cameras.length, 2625)
+  assert.deepEqual(catalogCoverage(partial.sources), { reported: 3, unavailable: 1, saved: 1 })
+  assert.equal(partial.cameras.some((camera) => camera.id === 'itic:video'), false)
+
+  next = { ...next, sources, cameras: [...cameras.slice(1), ...videos, ...viewers] }
+  const recovered = await store.refresh()
+  assert.equal(recovered.cameras.filter((camera) => camera.k === 'video').length, 173)
+  assert.deepEqual(catalogCoverage(recovered.sources), { reported: 3, unavailable: 0, saved: 0 })
+  assert.equal(recovered.cameras.some((camera) => camera.id === 's:0'), false)
 })

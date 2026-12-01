@@ -154,6 +154,15 @@ export function buildCatalog(payload, { floodDashBase = 'http://127.0.0.1:8340' 
   return { cameras, relayMap, sources, upstreamAt: payload?.fetched_at ?? null }
 }
 
+/** Provider status describes coverage independently of timestamp freshness. */
+export function catalogCoverage(sources) {
+  return {
+    reported: sources.length,
+    unavailable: sources.filter((source) => source.status === 'failed').length,
+    saved: sources.filter((source) => source.status === 'stale').length,
+  }
+}
+
 /** Freshness is separate from readiness: a saved list remains usable during outages. */
 export function catalogFreshness(state, now = Date.now()) {
   const ages = [state.loadedAt, state.upstreamAt].map((value) => {

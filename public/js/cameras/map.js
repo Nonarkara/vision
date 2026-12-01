@@ -57,7 +57,10 @@ export function createMap(canvas, { onPick = () => {}, onView = () => {} } = {})
     const w = canvas.clientWidth, h = canvas.clientHeight
     const gw = (bounds.lngMax - bounds.lngMin) * bounds.k
     const gh = bounds.latMax - bounds.latMin
-    const scale = Math.max(0.0001, Math.min((w - 2 * PAD) / gw, (h - 2 * PAD) / gh))
+    // A single location has no span to fit. Draw it at the canvas centre.
+    const scale = gw || gh
+      ? Math.max(0.0001, Math.min(gw ? (w - 2 * PAD) / gw : Infinity, gh ? (h - 2 * PAD) / gh : Infinity))
+      : 1
     const ox = (w - gw * scale) / 2, oy = (h - gh * scale) / 2
     for (let i = 0; i < cams.length; i++) {
       bx[i] = ox + (cams[i].lng - bounds.lngMin) * bounds.k * scale

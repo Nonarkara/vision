@@ -45,6 +45,7 @@ curl -sS --compressed https://vision.nonarkara.org/api/cameras | python3 -m json
 | `upstreamAt` | when FloodDash built it |
 | `origin` | `flooddash` (fresh) or `disk` (FloodDash unreachable; last good copy) |
 | `counts` | cameras per kind, and total |
+| `coverage` | counts of providers reported, unavailable, and using saved lists. The same counts appear under `catalogue.coverage` in health. If `reported` is zero, coverage is unknown. |
 | `sources` | the 7 owners/carriers, their counts and status |
 
 | Camera field | Always? | Meaning |

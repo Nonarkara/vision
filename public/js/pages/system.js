@@ -58,6 +58,15 @@ function paintHealth() {
   const r = health.relay ?? {}
   const age = c.freshness?.age_s
   const ageText = !Number.isFinite(age) ? t('ไม่ทราบ', 'Unknown', '未知') : `${duration(age)}${c.freshness.state === 'stale' ? t(' · เก่ากว่า 30 นาที', ' · older than 30 minutes', ' · 超过 30 分钟') : ''}`
+  const coverage = c.coverage
+  const coverageText = !coverage?.reported ? t('ไม่ทราบ', 'Unknown', '未知')
+    : coverage.unavailable || coverage.saved
+      ? t(
+        `${n(coverage.unavailable)} แหล่งส่งรายชื่อไม่ได้ · ${n(coverage.saved)} แหล่งใช้สำเนาเดิม`,
+        `Unavailable: ${n(coverage.unavailable)} · Saved lists: ${n(coverage.saved)}`,
+        `${n(coverage.unavailable)} 个来源不可用 · ${n(coverage.saved)} 个来源使用保存的列表`,
+      )
+      : t('ไม่มีรายงานว่าขาดรายชื่อหรือใช้สำเนาเดิม', 'No providers report missing or saved lists', '没有来源报告列表缺失或使用保存的列表')
   const resting = Array.isArray(r.resting_hosts) && r.resting_hosts.length ? r.resting_hosts.join(', ') : t('ไม่มี', 'none')
   const rows = [
     [t('สถานะ', 'Status'), health.ok ? t('เว็บไซต์ตอบสนอง', 'site responding') : t('ยังไม่มีรายชื่อกล้อง', 'no camera list yet')],
@@ -67,6 +76,7 @@ function paintHealth() {
     [t('โหลดรายชื่อเมื่อ', 'Vision loaded the list'), when(c.loadedAt)],
     [t('FloodDash รวบรวมเมื่อ', 'FloodDash collected the list'), when(c.upstreamAt)],
     [t('อายุรายชื่อ ณ เวลาที่อ่าน', 'Age of the camera list'), ageText],
+    [t('สถานะรายชื่อจากผู้ให้บริการ', 'Provider list status', '来源列表状态'), coverageText],
     [t('ภาพในหน่วยความจำรีเลย์ตอนนี้', 'Still pictures held for reuse'), n(r.cached_frames ?? 0)],
     [t('กำลังดึง · รอคิว', 'Picture requests running / waiting'), `${n(Math.max(0, (r.inflight ?? 0) - (r.waiting ?? 0)))} · ${n(r.waiting ?? 0)}`],
     [t('กล้องที่รีเลย์ลองแล้ว (ล่าสุดสำเร็จ / ล้มเหลว)', 'Cameras tried recently (answered / failed)'), `${n(r.checked_cameras ?? 0)} (${n(r.last_ok ?? 0)} / ${n(r.last_failed ?? 0)})`],
