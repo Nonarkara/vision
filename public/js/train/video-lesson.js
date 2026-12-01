@@ -1,11 +1,11 @@
-import { lessonGuide } from './lesson-guide.js?v=1.29.3'
-import { t, onLang, count } from '../core/i18n.js?v=1.29.3'
-import { runLens, createLensState } from '../cv/lenses.js?v=1.29.3'
-import { snapshot, shrink, embed, isBusy, isLoaded } from './eye.js?v=1.29.3'
-import { classify, cluster, groupOf, policy } from './video-learning.js?v=1.29.3'
-import { threeWayState, actionLabel } from './three-ways.js?v=1.29.3'
-import { frameKey, testEligibility, testSummary } from './holdout.js?v=1.29.3'
-import { practiceVideo } from './practice-video.js?v=1.29.3'
+import { lessonGuide } from './lesson-guide.js?v=1.29.4'
+import { t, onLang, count } from '../core/i18n.js?v=1.29.4'
+import { runLens, createLensState } from '../cv/lenses.js?v=1.29.4'
+import { snapshot, shrink, embed, isBusy, isLoaded } from './eye.js?v=1.29.4'
+import { classify, cluster, groupOf, policy } from './video-learning.js?v=1.29.4'
+import { threeWayState, actionLabel } from './three-ways.js?v=1.29.4'
+import { frameKey, testEligibility, testSummary } from './holdout.js?v=1.29.4'
+import { practiceVideo } from './practice-video.js?v=1.29.4'
 
 export function mountVideoLesson(specimen) {
   const root = document.querySelector('[data-video-lesson]'),
@@ -38,6 +38,8 @@ export function mountVideoLesson(specimen) {
     prediction = null,
     rounds = 0,
     stopped = false,
+    lifecycle = 0,
+    practiceScene = 'busy',
     timer = null,
     statusText = null,
     comparisonText = null,
@@ -76,12 +78,13 @@ export function mountVideoLesson(specimen) {
       g.drawImage(c, (w - dw) / 2, (h - dh) / 2, dw, dh)
     },
   }
-  const lens = runLens(
+  const startLens = () => runLens(
     $('[data-lesson-view]'),
     () => (review ? reviewingSource : specimen.source),
     () => ({ name: 'picture' }),
     { fps: 15, state: createLensState() },
   )
+  let lens = startLens()
   const observer = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting
   })
@@ -645,6 +648,7 @@ export function mountVideoLesson(specimen) {
   })
   async function tick() {
     if (stopped) return
+    const cycle = lifecycle
     try {
       const src = specimen.source
       if (!!src?.ready !== sourceReady) paint()
@@ -703,7 +707,7 @@ export function mountVideoLesson(specimen) {
     } catch {
       /* keep last answer if a frame drops */
     }
-    if (!stopped) timer = setTimeout(tick, 750)
+    if (!stopped && cycle === lifecycle) timer = setTimeout(tick, 750)
   }
   onLang(() => {
     if (statusText) status(...statusText)
@@ -718,21 +722,37 @@ export function mountVideoLesson(specimen) {
     paint()
     paintGroups()
   })
-  window.addEventListener(
-    'pagehide',
-    () => {
-      stopped = true
-      clearTimeout(timer)
-      lens.stop()
-      observer.disconnect()
-      cancel()
-      specimen.close()
-    },
-    { once: true },
-  )
-  const clip = practiceVideo()
-  clip.setScene('busy')
-  specimen.useLocal(clip)
+  function startPractice() {
+    const clip = practiceVideo()
+    clip.setScene(practiceScene)
+    specimen.useLocal(clip)
+  }
+
+  window.addEventListener('pagehide', (event) => {
+    stopped = true
+    lifecycle++
+    askJob++
+    clearTimeout(timer)
+    lens.stop()
+    observer.disconnect()
+    cancel()
+    const source = specimen.source
+    if (source?.kind === 'practice') practiceScene = source.sceneMode
+    // Cached pages keep their controls and examples, but never their media.
+    if (event.persisted) specimen.useLocal(null)
+    else specimen.close()
+  })
+
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted || !stopped) return
+    stopped = false
+    startPractice()
+    lens = startLens()
+    observer.observe(root)
+    tick()
+  })
+
+  startPractice()
   statusText = null
   $('[data-lesson-status]').textContent = ''
   paint()

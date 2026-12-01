@@ -8,10 +8,15 @@ export class Mesh {
   data = []
   vertex(x,y,z,nx,ny,nz,r,g,b,material) { this.data.push(x,y,z,nx,ny,nz,r,g,b,material) }
   triangle(a, b, c, colour, material = 0) {
-    const u = b.map((v, i) => v - a[i]), v = c.map((x, i) => x - a[i])
-    const n = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]]
-    const len = Math.hypot(...n) || 1, normal = n.map(x => x / len), ink = rgb(colour)
-    for (const p of [a, b, c]) this.vertex(...p, ...normal, ...ink, material)
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2]
+    const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2]
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx
+    const len = Math.hypot(nx, ny, nz) || 1
+    const x = nx / len, y = ny / len, z = nz / len
+    const [r, g, blue] = rgb(colour)
+    this.vertex(a[0], a[1], a[2], x, y, z, r, g, blue, material)
+    this.vertex(b[0], b[1], b[2], x, y, z, r, g, blue, material)
+    this.vertex(c[0], c[1], c[2], x, y, z, r, g, blue, material)
   }
   quad(a, b, c, d, colour, material = 0) {
     this.triangle(a, b, c, colour, material); this.triangle(a, c, d, colour, material)
@@ -31,7 +36,14 @@ export class Mesh {
     let u=Math.abs(n[2])<0.9?[-n[1],n[0],0]:[1,0,0]
     const ul=Math.hypot(...u);u=u.map(v=>v/ul)
     const v=[n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]]
-    const point=(p,angle)=>p.map((x,i)=>x+radius*(u[i]*Math.cos(angle)+v[i]*Math.sin(angle)))
+    const point = (p, angle) => {
+      const cos = Math.cos(angle), sin = Math.sin(angle)
+      return [
+        p[0] + radius * (u[0] * cos + v[0] * sin),
+        p[1] + radius * (u[1] * cos + v[1] * sin),
+        p[2] + radius * (u[2] * cos + v[2] * sin),
+      ]
+    }
     for(let i=0;i<segments;i++) {
       const t=spin+i*Math.PI*2/segments,q=t+Math.PI*2/segments
       const p0=point(a,t),p1=point(a,q),p2=point(b,q),p3=point(b,t)

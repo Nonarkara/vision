@@ -5,22 +5,22 @@
 //
 // Everything — examples, weights, predictions — lives in this tab's memory.
 
-import '../core/site.js?v=1.29.3'
-import { mountVideoLesson } from '../train/video-lesson.js?v=1.29.3'
-import { t, n, count, pct, lang, onLang } from '../core/i18n.js?v=1.29.3'
-import { toast, confirmBox } from '../core/site.js?v=1.29.3'
-import { createSpecimen, specimenBarHtml } from '../core/specimen.js?v=1.29.3'
-import { canUseWebcam } from '../core/source.js?v=1.29.3'
-import { runLens, createLensState } from '../cv/lenses.js?v=1.29.3'
-import { knnPredict, leaveOneOutAsync } from '../ml/learner.js?v=1.29.3'
-import * as store from '../train/store.js?v=1.29.3'
-import { snapshot, shrink, embed, isBusy, isLoaded } from '../train/eye.js?v=1.29.3'
-import { createClassList } from '../train/classes-ui.js?v=1.29.3'
-import { createBars } from '../train/bars.js?v=1.29.3'
-import { trainLayer, drawCurve, EPOCHS, layerFile, download, parseLayerFile, fileReason } from '../train/layer.js?v=1.29.3'
-import { createMap } from '../train/map.js?v=1.29.3'
-import { createJudge } from '../train/judge.js?v=1.29.3'
-import { demoFrames, roadScene } from '../train/demo.js?v=1.29.3'
+import '../core/site.js?v=1.29.4'
+import { mountVideoLesson } from '../train/video-lesson.js?v=1.29.4'
+import { t, n, count, pct, lang, onLang } from '../core/i18n.js?v=1.29.4'
+import { toast, confirmBox } from '../core/site.js?v=1.29.4'
+import { createSpecimen, specimenBarHtml } from '../core/specimen.js?v=1.29.4'
+import { canUseWebcam } from '../core/source.js?v=1.29.4'
+import { runLens, createLensState } from '../cv/lenses.js?v=1.29.4'
+import { knnPredict, leaveOneOutAsync } from '../ml/learner.js?v=1.29.4'
+import * as store from '../train/store.js?v=1.29.4'
+import { snapshot, shrink, embed, isBusy, isLoaded } from '../train/eye.js?v=1.29.4'
+import { createClassList } from '../train/classes-ui.js?v=1.29.4'
+import { createBars } from '../train/bars.js?v=1.29.4'
+import { trainLayer, drawCurve, EPOCHS, layerFile, download, parseLayerFile, fileReason } from '../train/layer.js?v=1.29.4'
+import { createMap } from '../train/map.js?v=1.29.4'
+import { createJudge } from '../train/judge.js?v=1.29.4'
+import { demoFrames, roadScene } from '../train/demo.js?v=1.29.4'
 
 const K = 5
 const LIVE_MS = 250
@@ -40,7 +40,14 @@ const viewState = $('[data-view-state]')
 const statusEl = $('[data-status]')
 
 runLens($('[data-view]'), () => specimen.source, () => ({ name: 'picture' }), { fps: 15, state: createLensState(), onFrame: () => { viewState.hidden = true } })
-specimen.on((src) => { viewState.hidden = !!src; lastLiveKey = ''; paintManual() })
+specimen.on((src) => {
+  viewState.hidden = !!src
+  lastLiveKey = ''
+  lastLive = null
+  paintLive()
+  map.setLive(null)
+  paintManual()
+})
 specimen.onError((text, kept) => { if (!kept) { viewState.hidden = false; viewState.textContent = text } })
 viewState.textContent = t('เลือกวิดีโอหรือกล้องในบทเรียนด้านบน', 'Choose a video or camera in the lesson above')
 
@@ -467,6 +474,7 @@ async function liveTick() {
       if (src.moving || key !== lastLiveKey) {
         lastLiveKey = key
         const x = await embed(snapshot(src))
+        if (specimen.source !== src) return
         const classes = store.getClasses().length
         const k = store.filledClasses() >= 2 ? knnPredict(set, x, classes, K) : null
         const lay = trained?.classes === classes ? trained.layer.predict(x) : null
@@ -482,7 +490,7 @@ async function liveTick() {
       map.setLive(null)
     }
   } catch { /* a dropped frame is not worth a message */ }
-  setTimeout(liveTick, LIVE_MS)
+  finally { setTimeout(liveTick, LIVE_MS) }
 }
 
 // ── The shortcut game: teach it the wrong thing on purpose, and catch it ──

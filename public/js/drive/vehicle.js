@@ -1,7 +1,7 @@
 // The visual rig reads the simulation; it never steers or moves a simulated car.
 // Metres, +x forward, +y to the side, +z up. Both views use the same rig.
-import { at } from './track.js?v=1.29.3'
-import { VEHICLES } from './sim.js?v=1.29.3'
+import { at } from './track.js?v=1.29.4'
+import { VEHICLES } from './sim.js?v=1.29.4'
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x))
 export function vehicleState(car) {
