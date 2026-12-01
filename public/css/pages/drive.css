@@ -242,7 +242,7 @@ body main#main .page-head h1 { font-size:clamp(1.65rem,2.4vw,2.2rem); line-heigh
 .drive-map .bench { position:relative; }
 .drive-map .instrument-tools { position:absolute; right:0; top:0; z-index:1; }
 .drive-map .bench-caption { justify-content:flex-start; gap:4px; padding:8px 130px 8px 12px; min-height:60px; }
-.drive-map .bench-caption .num { background:transparent; padding:0; }
+.drive-map .bench-caption .num { background:transparent; color:inherit; padding:0; }
 .hero-screen { aspect-ratio:16/9; }
 @media(max-width:900px) {
  .page-head { gap:8px; }

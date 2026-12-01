@@ -306,6 +306,8 @@ export function mountVideoLesson(specimen) {
     const source = specimen.source
     if (source?.kind !== 'practice' || busy || pending) return
     source.setScene(button.dataset.practiceScene)
+    job++
+    prediction = null
     lastResult = ''
     paint()
   }))
