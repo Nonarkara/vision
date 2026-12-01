@@ -1,6 +1,6 @@
 # 05 · Neural networks · โครงข่ายประสาทเทียม
 
-> **In one sentence:** a neural network is many layers of convolutions whose numbers were found by showing it millions of labelled pictures and nudging every number, a little at a time, towards fewer mistakes.
+> **Main idea:** A neural network works through a series of steps to make a guess about a picture. During training, examples help it adjust the numbers that guide those steps. · **ใจความสำคัญ:** โครงข่ายประสาทเทียมเดาว่าภาพแสดงอะไรผ่านหลายขั้นตอน ระหว่างฝึก ตัวอย่างช่วยให้เครื่องปรับตัวเลขที่ใช้ในแต่ละขั้น
 
 [← 04](04-motion.md) · [Handbook](README.md) · Site: [/learn, chapter 7](https://vision.nonarkara.org/learn) · Code: [`public/js/ml/`](../public/js/ml/)
 

@@ -1,6 +1,6 @@
 # 04 · Motion · การเคลื่อนไหว
 
-> **In one sentence:** subtract the previous frame from this one, keep the pixels that changed by more than a threshold, join them into regions — and you have the plainest useful machine there is: one that never blinks.
+> **Main idea:** Compare two pictures taken a moment apart. Big changes may show movement, or they may come from a shadow or a moving camera. · **ใจความสำคัญ:** เปรียบเทียบภาพสองภาพที่ถ่ายห่างกันเล็กน้อย จุดที่เปลี่ยนมากอาจเกิดจากสิ่งที่เคลื่อนที่ เงา หรือกล้องขยับ
 
 [← 03](03-convolution-and-edges.md) · [Handbook](README.md) · Site: [/learn, chapter 6](https://vision.nonarkara.org/learn) · [/story](https://vision.nonarkara.org/story) · Run: `node examples/04-motion.mjs`
 

@@ -1,8 +1,8 @@
 // Street geometry is built once per world, from the same routes as collisions.
-import { Mesh } from './mesh.js?v=1.29.1'
-import { LANE, at } from './track.js?v=1.29.1'
-import { STREET } from './street.js?v=1.29.1'
-import { vehicleMesh, walkerMesh, riderMesh } from './models.js?v=1.29.1'
+import { Mesh } from './mesh.js?v=1.29.2'
+import { LANE, at } from './track.js?v=1.29.2'
+import { STREET } from './street.js?v=1.29.2'
+import { vehicleMesh, walkerMesh, riderMesh } from './models.js?v=1.29.2'
 
 const p=(o,z)=>[o.x,o.y,z]
 function ribbon(m,a,b,width,z,colour,material=0) {

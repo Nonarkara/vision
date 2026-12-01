@@ -16,8 +16,8 @@
       <h1><span class="th" lang="th">เครื่องมองเห็นอย่างไร</span><span class="en" lang="en">How a computer sees</span></h1>
     </div>
     <div>
-      <p class="lede th" lang="th">เลือกภาพหนึ่งภาพ แล้วตามภาพนั้นไปทั้งแปดขั้น จากพิกเซลจนถึงคำเดาของเครื่อง</p>
-      <p class="lede en" lang="en">Choose a picture. Follow it through eight steps, from pixels to guesses.</p>
+      <p class="lede th" lang="th">เลือกภาพหนึ่งภาพ แล้วตามไปในบทเรียนสั้น ๆ แปดบท ตั้งแต่จุดเล็ก ๆ ที่ประกอบเป็นภาพ ไปจนถึงคำเดาของเครื่องว่าภาพนั้นมีอะไร</p>
+      <p class="lede en" lang="en">Choose a picture. Follow it through eight short lessons, from the tiny dots that make up an image to the computer’s guess about what it shows.</p>
       <p class="micro mine-note"><span class="th" lang="th">ภาพจากกล้องหรือรูปของคุณประมวลผลในเบราว์เซอร์นี้เท่านั้น ไม่มีการส่งหรือบันทึกไว้ที่ไหน</span><span class="en" lang="en">Your camera or photo is processed in this browser only. Nothing is sent or saved anywhere.</span></p>
     </div>
   </header>
@@ -204,8 +204,8 @@
         <p class="en" lang="en">Lay a 3×3 window on the picture. Multiply the nine numbers under it by the nine numbers of a “<a href="/handbook/glossary#kernel-filter">kernel</a>”, and add them all up: that is one new pixel. Slide one step and repeat, across the whole picture. This is called <a href="/handbook/glossary#convolution">convolution</a>.</p>
         <p class="th" lang="th">เปลี่ยนตัวเลขเก้าตัว ผลก็เปลี่ยน ภาพอาจเบลอ คมขึ้น หรือเหลือแต่ขอบ แตะที่ภาพเพื่อย้ายหน้าต่าง แล้วดูการคำนวณจริงด้านล่าง</p>
         <p class="en" lang="en">Change the nine numbers and the result changes: blur, sharpen, or nothing but edges. Tap the picture to move the window and watch the real arithmetic below it.</p>
-        <p class="th" lang="th">นี่คือเมล็ดพันธุ์ของโครงข่ายประสาทเทียมแบบคอนโวลูชัน (CNN) ต่างกันเพียงว่าไม่มีใครเลือกตัวเลขให้ CNN มันเรียนรู้ตัวเลขเองจากภาพตัวอย่าง และซ้อนหน้าต่างแบบนี้หลายพันอันเป็นชั้น ๆ (LeCun และคณะ, 1998; Krizhevsky และคณะ, 2012)</p>
-        <p class="en" lang="en">This is the seed of convolutional neural networks (CNNs). The only difference: nobody chooses a CNN's numbers. It learns them from example pictures, and stacks thousands of such windows in layers (LeCun et al., 1998; Krizhevsky et al., 2012).</p>
+        <p class="th" lang="th">โครงข่ายประสาทเทียมแบบคอนโวลูชัน หรือ CNN ใช้ตารางเล็ก ๆ แบบนี้หลายตารางในหลายขั้น ขั้นแรกอาจหาเส้น แล้วขั้นต่อไปรวมเบาะแสเป็นรูปแบบใหญ่ขึ้น ระหว่างฝึก เครื่องใช้ภาพตัวอย่างปรับตัวเลขในตาราง (LeCun และคณะ 1998; Krizhevsky และคณะ 2012)</p>
+        <p class="en" lang="en">A convolutional neural network, or CNN, uses many of these small grids in a series of steps. Early steps can pick up lines. Later steps combine those clues into larger patterns. Training adjusts the numbers in the grids using example pictures (LeCun et al., 1998; Krizhevsky et al., 2012).</p>
       </div>
       <div class="bench">
         <div class="bench-view tap"><canvas data-view role="img" aria-label="ภาพหลังผ่านเคอร์เนล แตะเพื่อย้ายหน้าต่าง · The picture after the kernel; tap to move the window"></canvas><div class="bench-state" data-state>…</div></div>

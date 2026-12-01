@@ -50,7 +50,7 @@ Each chapter matches a room on the site. Seven of the eight have a runnable exam
 | [Reading list](reference/reading-list.md) | the papers behind each chapter, every link checked |
 | [The ultimate sources](SOURCES.md) | free, forkable vision repositories: licence, stars, what each one is for, and whether a browser can run it |
 | [Superpowers](SUPERPOWERS.md) | ten ranked upgrades for this classroom, with the flood angle for FloodDash's camera wall |
-| [Browser actions · เบราว์เซอร์ยอมให้ทำอะไร](reference/browser-actions.md) | what a web page may do and refuse — and why it can never open an app or sleep your Mac |
+| [Browser actions · เบราว์เซอร์ยอมให้ทำอะไร](reference/browser-actions.md) | what Gesture’s controls do and when your browser asks for permission |
 
 ## How to use the examples
 

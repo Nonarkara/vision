@@ -1,6 +1,6 @@
 # 03 · Convolution and edges · หน้าต่างเลื่อนและขอบ
 
-> **In one sentence:** slide a 3×3 window of weights over the picture, multiply and add at every position, and you can blur, sharpen or find edges — and a neural network is thousands of such windows whose weights were learned.
+> **Main idea:** To find an edge, compare each part of a picture with its neighbours. This chapter shows how a small grid of numbers makes those comparisons. · **ใจความสำคัญ:** การหาขอบทำได้โดยเปรียบเทียบแต่ละส่วนของภาพกับจุดรอบ ๆ บทนี้แสดงวิธีใช้ตารางตัวเลขเล็ก ๆ เพื่อช่วยเปรียบเทียบ
 
 [← 02](02-colour-and-thresholds.md) · [Handbook](README.md) · Site: [/learn, chapters 4–5](https://vision.nonarkara.org/learn) · Run: `node examples/03-convolution.mjs`
 

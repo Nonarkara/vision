@@ -1,6 +1,6 @@
 # Glossary · อภิธานศัพท์
 
-The terms this handbook uses, in English and Thai, with the chapter where each one is explained. If you meet a word you do not know, it should be here. Thai renderings follow common Thai usage in computing; where Thai speakers usually keep the English word, we do too.
+The terms this handbook uses, in English and Thai, with the chapter where each one is explained. Use the chapter number to find an example. · ใช้เลขบทเพื่อไปดูตัวอย่าง
 
 [← Handbook](../README.md)
 
@@ -11,16 +11,16 @@ The terms this handbook uses, in English and Thai, with the chapter where each o
 | **RGB** | อาร์จีบี (แดง เขียว น้ำเงิน) | the three colour channels a screen and most cameras use | 01 |
 | **channel** | ช่องสี | one of the colour layers (R, G or B) of a picture | 01 |
 | **brightness / luma** | ความสว่าง | one number per pixel: 0.299R + 0.587G + 0.114B | 01 |
-| **model** | โมเดล | a trained file of numbers that turns a picture into an answer | 01, 05 |
+| **model** | โมเดล | a tool that uses what it learned from examples to make a guess about a picture | 01, 05 |
 | **grayscale** | ภาพขาวดำ (ระดับเทา) | a picture reduced to brightness only | 02 |
 | **histogram** | ฮิสโทแกรม | a count of how many pixels have each brightness | 02 |
-| **threshold** | เกณฑ์ / ค่าแบ่ง | one number dividing "on" from "off" | 02 |
+| **threshold** | เกณฑ์ / ค่าแบ่ง | a cutoff used to sort values. For example, guesses below the score cutoff stay hidden | 02 |
 | **Otsu's method** | วิธีของโอตสึ | choosing the threshold that best separates two groups | 02 |
 | **colour space** | ปริภูมิสี | a way of describing colour with numbers (RGB, HSV, Lab…) | 02 |
 | **OCR** | การอ่านตัวอักษรจากภาพ | turning a photograph of text into text a computer can read | 02 |
 | **convolution** | คอนโวลูชัน | sliding a small window of weights over a picture, multiply-and-add at each spot | 03 |
 | **kernel / filter** | เคอร์เนล / ตัวกรอง | the small grid of weights used in a convolution | 03 |
-| **edge** | ขอบ | where brightness changes sharply | 03 |
+| **edge** | ขอบ | a line or boundary where the picture quickly becomes lighter or darker | 03 |
 | **Sobel operator** | ตัวดำเนินการโซเบล | a pair of 3×3 kernels measuring horizontal and vertical change | 03 |
 | **blur** | การเบลอ | averaging neighbours; removes noise and detail | 03 |
 | **noise** | สัญญาณรบกวน | random variation in pixel values from the sensor | 03, 04 |
@@ -33,21 +33,21 @@ The terms this handbook uses, in English and Thai, with the chapter where each o
 | **bounding box** | กรอบล้อมวัตถุ | the rectangle drawn around something found | 04, 06 |
 | **optical flow** | การไหลของภาพ | estimating where each pixel moved between frames | 04 |
 | **tracking** | การติดตาม | linking the same object across frames; sensitive when the object is a person | 04, 08 |
-| **neural network** | โครงข่ายประสาทเทียม | layers of weighted sums whose weights are learned from examples | 05 |
+| **neural network** | โครงข่ายประสาทเทียม | a series of steps that use numbers learned from examples to make a guess | 05 |
 | **CNN (convolutional neural network)** | โครงข่ายประสาทเทียมแบบคอนโวลูชัน | a neural network built from learned convolutions | 05 |
 | **layer** | ชั้น | one stage of a network, transforming the previous stage's output | 05 |
 | **weight / parameter** | น้ำหนัก / พารามิเตอร์ | one learned number inside a network | 05 |
 | **bias (network)** | ไบแอส | an extra number added on its own, so answers can shift up or down | 05, 07 |
 | **class** | กลุ่ม / คลาส | one of the categories a model may choose between (car, bus, person) | 05, 06 |
 | **training** | การฝึก | adjusting weights to make fewer mistakes on labelled examples | 05, 07 |
-| **label** | ป้ายกำกับ | the right answer attached to a training example | 05 |
+| **label** | ป้ายกำกับ | the answer a person gives for an example | 05 |
 | **loss** | ค่าความสูญเสีย | a number measuring how wrong the network was | 05, 07 |
 | **gradient descent** | การลดตามความชัน | nudging every weight a little in the direction that lowers the loss | 05, 07 |
 | **backpropagation** | การแพร่ย้อนกลับ | the method that computes which way to nudge each weight | 05 |
 | **Adam** | อดัม | a gradient-descent method that adapts the step size per weight | 07 |
 | **epoch / pass** | รอบการฝึก | one pass over every training example | 07 |
 | **feature** | ลักษณะเด่น | a number (or set of numbers) describing something useful about a picture | 05 |
-| **embedding / fingerprint** | เอมเบดดิง / ลายนิ้วมือของภาพ | the 1,280 numbers MobileNetV2 produces to summarise a picture | 05, 07 |
+| **embedding / fingerprint** | เอมเบดดิง / ลายนิ้วมือของภาพ | a list of numbers that sums up patterns in a picture, so the computer can compare it with other pictures | 05, 07 |
 | **backbone** | โครงข่ายฐาน | a network reused to produce features for another task | 05, 06 |
 | **depthwise separable convolution** | คอนโวลูชันแบบแยกความลึก | a cheaper convolution: space and channels handled in separate steps | 05 |
 | **ImageNet** | อิมเมจเน็ต | 14 million labelled photos; its 1,000-class subset trained MobileNetV2 | 05 |

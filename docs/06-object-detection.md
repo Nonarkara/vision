@@ -1,6 +1,6 @@
 # 06 · Object detection · การหาวัตถุ
 
-> **In one sentence:** a detector guesses thousands of boxes at once, keeps each box's best class and score, removes overlapping duplicates — and the confidence threshold you choose decides which mistakes you would rather make.
+> **Main idea:** A detector draws boxes around things it thinks it found. Each box has a name and a score. Raising the minimum score can hide wrong guesses and real objects. · **ใจความสำคัญ:** ตัวตรวจจับวาดกรอบรอบสิ่งที่คาดว่าพบ แต่ละกรอบมีชื่อและคะแนน การเพิ่มคะแนนขั้นต่ำอาจซ่อนทั้งคำเดาผิดและวัตถุที่มีอยู่จริง
 
 [← 05](05-neural-networks.md) · [Handbook](README.md) · Site: [/learn, chapters 7–8](https://vision.nonarkara.org/learn) · [/games](https://vision.nonarkara.org/games) · [/cameras census](https://vision.nonarkara.org/cameras) · Run: `node examples/05-detection-nms.mjs` · `node examples/06-precision-recall.mjs`
 

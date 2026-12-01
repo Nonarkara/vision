@@ -4,7 +4,7 @@
 <!--#head-->
 <link rel="stylesheet" href="/css/pages/handbook.css?v={{v}}">
 <title>03 · Convolution and edges · หน้าต่างเลื่อนและขอบ — Handbook · คู่มือ Vision</title>
-<meta name="description" content="In one sentence: slide a 3×3 window of weights over the picture, multiply and add at every position, and you can blur, sharpen or find edges — and a neural network is thousands of such windows…">
+<meta name="description" content="Main idea: To find an edge, compare each part of a picture with its neighbours. This chapter shows how a small grid of numbers makes those comparisons. · ใจความสำคัญ:…">
 </head>
 <body class="handbook">
 <!--#nav-->
@@ -21,7 +21,7 @@
     </div>
   </header>
   <article class="doc">
-<blockquote lang="en"><strong>In one sentence:</strong> slide a 3×3 window of weights over the picture, multiply and add at every position, and you can blur, sharpen or find edges — and a neural network is thousands of such windows whose weights were learned.</blockquote>
+<blockquote><span lang="en"><strong>Main idea:</strong> To find an edge, compare each part of a picture with its neighbours. This chapter shows how a small grid of numbers makes those comparisons.</span> · <span lang="th"><strong>ใจความสำคัญ:</strong> การหาขอบทำได้โดยเปรียบเทียบแต่ละส่วนของภาพกับจุดรอบ ๆ บทนี้แสดงวิธีใช้ตารางตัวเลขเล็ก ๆ เพื่อช่วยเปรียบเทียบ</span></blockquote>
 <p lang="en"><a href="/handbook/02">← 02</a> · <a href="/handbook">Handbook</a> · Site: <a href="/learn">/learn, chapters 4–5</a> · Run: <code>node examples/03-convolution.mjs</code></p>
 <hr>
 <h2 id="1-one-step-worked-by-hand" lang="en">1. One step, worked by hand</h2>

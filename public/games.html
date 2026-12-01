@@ -17,8 +17,8 @@
       <h1><span class="th" lang="th">เล่นกับเครื่อง</span><span class="en" lang="en">Play against the machine</span></h1>
     </div>
     <div>
-      <p class="lede th" lang="th">ลองนับวัตถุ ลดพิกเซล หรือหลอกตาเครื่อง แล้วเทียบคำตอบของคุณกับเครื่อง ทั้งสองฝ่ายอาจผิดได้</p>
-      <p class="lede en" lang="en">Count objects, use fewer pixels, or fool the detector. Compare your answer with the machine — either of you can be wrong.</p>
+      <p class="lede th" lang="th">ลองนับสิ่งที่เห็น ลดรายละเอียดในภาพ หรือเลือกภาพที่อาจหลอกเครื่องได้ แล้วเทียบคำตอบของคุณกับคำเดาของเครื่อง ทั้งสองฝ่ายอาจตอบผิด</p>
+      <p class="lede en" lang="en">Count what you see, take away picture detail, or choose a picture that might trick the computer. Compare your answer with its guess. Both answers can be wrong.</p>
       <p class="micro games-privacy"><span class="th" lang="th">ภาพของคุณและคะแนนสูงสุดอยู่ในเบราว์เซอร์นี้เท่านั้น</span><span class="en" lang="en">Your pictures and best scores stay in this browser.</span></p>
     </div>
   </header>
@@ -73,7 +73,7 @@
           <button class="btn" type="button" data-count-lock><span class="th" lang="th">นับเสร็จ</span><span class="en" lang="en">Done</span></button>
         </div>
         <div class="slider" data-count-slider hidden>
-          <label for="count-thr"><span class="th" lang="th">เกณฑ์ความมั่นใจของเครื่อง</span><span class="en" lang="en">Machine's confidence threshold</span></label>
+          <label for="count-thr"><span class="th" lang="th">คะแนนขั้นต่ำที่จะให้เครื่องแสดงคำเดา</span><span class="en" lang="en">Minimum score to show a guess</span></label>
           <output class="num" for="count-thr" data-count-thr-out>40%</output>
           <input id="count-thr" type="range" min="10" max="90" step="5" value="40" data-count-thr>
         </div>
@@ -94,7 +94,7 @@
           </span>
         </div>
       </div>
-<details class="game-guide"><summary><span class="th" lang="th">วิธีเล่นทีละขั้น</span><span class="en" lang="en">Step-by-step guide</span></summary><p class="teaches"><span class="label"><span class="th" lang="th">เกมนี้สอนว่า</span><span class="en" lang="en">What this teaches</span></span><span class="th" lang="th">ตัวเลขของเครื่องขึ้นกับเกณฑ์ความมั่นใจที่เราเลือก และเครื่องก็ไม่ใช่เฉลย</span><span class="en" lang="en">A machine's count depends on the confidence threshold we choose — and the machine is not the answer key either.</span></p><ol class="manual" data-aria-th="วิธีเล่นแข่งนับ" data-aria-en="How to play the count race">
+<details class="game-guide"><summary><span class="th" lang="th">วิธีเล่นทีละขั้น</span><span class="en" lang="en">Step-by-step guide</span></summary><p class="teaches"><span class="label"><span class="th" lang="th">เกมนี้สอนว่า</span><span class="en" lang="en">What this teaches</span></span><span class="th" lang="th">เครื่องนับเฉพาะคำเดาที่ได้คะแนนถึงค่าขั้นต่ำที่คุณตั้ง การเปลี่ยนค่านี้อาจซ่อนทั้งคำเดาผิดและวัตถุจริง ดูภาพแล้วตัดสินว่าใครนับใกล้เคียงกว่า</span><span class="en" lang="en">The computer only counts guesses that meet the minimum score you set. Changing the score can hide mistakes and real objects. Look at the picture to decide who came closer.</span></p><ol class="manual" data-aria-th="วิธีเล่นแข่งนับ" data-aria-en="How to play the count race">
         <li><span class="manual-n" aria-hidden="true">1</span><span class="manual-body"><span class="th" lang="th">เลือกว่าจะนับอะไร — กด <code class="part">นับยานพาหนะ</code> หรือ <code class="part">นับคน</code></span><span class="en" lang="en">Choose what to count — press <code class="part">Count vehicles</code> or <code class="part">Count people</code></span></span></li>
         <li><span class="manual-n" aria-hidden="true">2</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">เริ่มเกม</code> — ภาพหนึ่งภาพจะหยุดนิ่ง</span><span class="en" lang="en">Press <code class="part">Start</code> — one frame freezes</span><span class="manual-warn th" lang="th">มีเวลา 15 วินาที</span><span class="manual-warn en" lang="en">You have 15 seconds</span></span></li>
         <li><span class="manual-n" aria-hidden="true">3</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">+</code> หรือ <code class="part">−</code> จนได้จำนวนที่คิดว่าถูก</span><span class="en" lang="en">Press <code class="part">+</code> or <code class="part">−</code> until the number you believe is right</span></span></li>

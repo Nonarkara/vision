@@ -1,6 +1,6 @@
 # 02 · Light, colour and thresholds · สี ความสว่าง และเกณฑ์
 
-> **In one sentence:** the first decision a machine can make about a pixel is "bright or not?", and choosing the dividing number — and what to throw away to get there — is already a bet about the world.
+> **Main idea:** Choose a brightness level. The computer puts dots above it in one group and the rest in another. Objects of the same brightness can blend together, even when their colours differ. · **ใจความสำคัญ:** เลือกค่าความสว่าง เครื่องแยกจุดที่สว่างกว่าค่านั้นออกจากจุดที่เหลือ สิ่งที่สว่างเท่ากันอาจกลืนกันแม้สีต่างกัน
 
 [← 01](01-pictures-are-numbers.md) · [Handbook](README.md) · Site: [/learn, chapters 2–3](https://vision.nonarkara.org/learn) · Run: `node examples/02-threshold.mjs`
 

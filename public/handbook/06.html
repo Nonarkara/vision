@@ -4,7 +4,7 @@
 <!--#head-->
 <link rel="stylesheet" href="/css/pages/handbook.css?v={{v}}">
 <title>06 · Object detection · การหาวัตถุ — Handbook · คู่มือ Vision</title>
-<meta name="description" content="In one sentence: a detector guesses thousands of boxes at once, keeps each box's best class and score, removes overlapping duplicates — and the confidence threshold you choose decides which…">
+<meta name="description" content="Main idea: A detector draws boxes around things it thinks it found. Each box has a name and a score. Raising the minimum score can hide wrong guesses and real objects. · ใจความสำคัญ:…">
 </head>
 <body class="handbook">
 <!--#nav-->
@@ -21,7 +21,7 @@
     </div>
   </header>
   <article class="doc">
-<blockquote lang="en"><strong>In one sentence:</strong> a detector guesses thousands of boxes at once, keeps each box's best class and score, removes overlapping duplicates — and the confidence threshold you choose decides which mistakes you would rather make.</blockquote>
+<blockquote><span lang="en"><strong>Main idea:</strong> A detector draws boxes around things it thinks it found. Each box has a name and a score. Raising the minimum score can hide wrong guesses and real objects.</span> · <span lang="th"><strong>ใจความสำคัญ:</strong> ตัวตรวจจับวาดกรอบรอบสิ่งที่คาดว่าพบ แต่ละกรอบมีชื่อและคะแนน การเพิ่มคะแนนขั้นต่ำอาจซ่อนทั้งคำเดาผิดและวัตถุที่มีอยู่จริง</span></blockquote>
 <p lang="en"><a href="/handbook/05">← 05</a> · <a href="/handbook">Handbook</a> · Site: <a href="/learn">/learn, chapters 7–8</a> · <a href="/games">/games</a> · <a href="/cameras">/cameras census</a> · Run: <code>node examples/05-detection-nms.mjs</code> · <code>node examples/06-precision-recall.mjs</code></p>
 <hr>
 <h2 id="1-classification-vs-detection" lang="en">1. Classification vs detection</h2>
