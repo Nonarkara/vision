@@ -1,0 +1,38 @@
+[
+  {
+    "route": "/system",
+    "width": 390,
+    "status": 200,
+    "title": "How the system works · ระบบทำงานอย่างไร — Vision",
+    "main": true,
+    "h1": "How the\nsystem works",
+    "overflow": 0,
+    "rail": 44,
+    "lede": 282.4375,
+    "errors": []
+  },
+  {
+    "route": "/system",
+    "width": 1024,
+    "status": 200,
+    "title": "How the system works · ระบบทำงานอย่างไร — Vision",
+    "main": true,
+    "h1": "How the\nsystem works",
+    "overflow": 0,
+    "rail": 44,
+    "lede": 144.78125,
+    "errors": []
+  },
+  {
+    "route": "/system",
+    "width": 1440,
+    "status": 200,
+    "title": "How the system works · ระบบทำงานอย่างไร — Vision",
+    "main": true,
+    "h1": "How the\nsystem works",
+    "overflow": 0,
+    "rail": 44,
+    "lede": 144.78125,
+    "errors": []
+  }
+]

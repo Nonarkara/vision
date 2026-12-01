@@ -2038,3 +2038,121 @@ Detached d340e75 measurement: 461 tests passed, 27 pages, 105 references, 105 mo
 ### Release 1.29.1 — Enable people and bike density on all roads — 2026-11-30
 
 Shipped code 447e0a1. Removed the zebra-only restriction on the People & bikes control. Detached release and deployment checks each passed all 461 tests, with 27 pages, 105 references, 105 modules, 99 resolved imports and 17 required palette pairings. Release-tree DRIVE lint OK, score 4 / 1 point. Public DRIVE loaded the 1.29.1 module stamp. The busy setting, camera cover and room menu worked in WebGL2 at 390 EN, 1024 TH and 1440 ZH, with no observed page errors or horizontal overflow. Public and localhost health returned 1.29.1 with 3,422 catalogue entries. App restarted by deployment, and tunnel PID 1394 stayed up. No camera capture, permission grant or training during these checks. Evidence in ops/evidence/vision-1.29/.
+
+### Monitoring — 2026-11-30 09:48 Bangkok
+
+Local and public health agree on 1.29.1, 3,422 entries and a fresh catalogue. loadedAt 02:46:36.859 UTC and upstreamAt 02:42:13.327 UTC were about two and six minutes old. The startup refresh succeeded and the next ten-minute refresh is not due. App PID 86425 is running with last exit 0. Tunnel PID 1394 remains running with no new events. Public health returned HTTP 200 in 70 ms. Relay idle with no resting hosts. Recent release viewport evidence remains applicable. No recovery needed.
+
+### Monitoring — 2026-11-30 10:53 Bangkok
+
+Local and public health agree on 1.29.1 and 3,423 catalogue entries. Both catalogue timestamps were about seven minutes old (loadedAt 03:46:38.079 UTC, upstreamAt 03:46:37.965 UTC). All six scheduled refreshes since the last check succeeded. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health returned HTTP 200 in 69 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-11-30 11:54 Bangkok
+
+Local and public health agree on 1.29.1 and 3,423 catalogue entries. Both timestamps were about seven minutes old (loadedAt 04:46:37.934 UTC, upstreamAt 04:46:37.843 UTC). All six scheduled refreshes succeeded. The two-entry dip at 04:06 UTC recovered on the next refresh. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health returned HTTP 200 in 82 ms. Relay idle with no resting hosts. Recent release viewport evidence remains applicable. No recovery needed.
+
+### Monitoring — 2026-11-30 12:51 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,423 catalogue entries. loadedAt 05:46:38.030 UTC and upstreamAt 05:46:37.889 UTC were both about five minutes old. All six scheduled refreshes succeeded. The two-entry dip at 05:06 UTC recovered on the next refresh. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 82 ms. Relay idle with no resting hosts. Recent viewport evidence remains applicable. No recovery needed.
+
+### Monitoring — 2026-11-30 13:55 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,423 catalogue entries. loadedAt 06:46:36.901 UTC and upstreamAt 06:42:53.225 UTC were about eight and twelve minutes old. All six scheduled refreshes succeeded. The two-entry dip at 06:06 UTC recovered at 06:16. App PID 86425 and tunnel PID 1394 remain running. There were no new app warnings. The tunnel logged one canceled frame request at 06:22 UTC without a connection loss. Public health took 74 ms. Relay idle with no resting hosts. No sustained failure or recovery needed.
+
+### Monitoring — 2026-11-30 14:58 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,423 catalogue entries. loadedAt 07:56:38.018 UTC and upstreamAt 07:56:37.919 UTC were both 88 seconds old. All seven scheduled refreshes since the previous check succeeded. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 80 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-11-30 16:01 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,423 catalogue entries. loadedAt 08:56:36.852 UTC and upstreamAt 08:53:23.841 UTC were about four and eight minutes old. All six scheduled refreshes succeeded. One entry changed from video to still at 08:46 UTC, with the total unchanged. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 74 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-11-30 16:57 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,423 catalogue entries. loadedAt 09:56:38.043 UTC and upstreamAt 09:56:37.941 UTC were both 56 seconds old. All six scheduled refreshes succeeded. The two-entry dip at 09:06 UTC recovered on the next refresh. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 94 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-11-30 18:04 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,423 catalogue entries. loadedAt 10:56:36.940 UTC and upstreamAt 10:56:17.714 UTC were both under eight minutes old. All six scheduled refreshes succeeded. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 67 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-11-30 18:59 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,423 catalogue entries. loadedAt 11:56:36.923 UTC and upstreamAt 11:53:23.261 UTC were about three and six minutes old. All six scheduled refreshes succeeded. One video entry went offline at 11:16 UTC and returned at 11:56. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 73 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-11-30 20:00 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,422 entries. loadedAt 12:56:38.091 UTC and upstreamAt 12:56:38.024 UTC were both 205 seconds old. All six scheduled refreshes succeeded. The two-entry dip at 12:06 UTC recovered on the next refresh. The latest upstream total is down one video entry. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 79 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-11-30 20:58 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,423 entries. loadedAt 13:56:36.952 UTC and upstreamAt 13:52:56.193 UTC were about two and six minutes old. All six scheduled refreshes succeeded, and the video entry missing at the prior check returned at 13:06 UTC. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 144 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-11-30 22:04 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,423 entries. loadedAt 14:56:38.173 UTC and upstreamAt 14:56:38.091 UTC were both eight minutes old. All six scheduled refreshes succeeded. A two-entry dip at 14:06 UTC recovered on the next refresh. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 103 ms. The relay was idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-11-30 23:03 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,423 entries. loadedAt was 15:56:36.998 UTC, about seven minutes old. upstreamAt was 15:53:23.514 UTC, about ten minutes old. All six scheduled refreshes succeeded. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 83 ms. The relay was idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-12-01 00:01 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,423 entries. loadedAt 16:56:38.279 UTC and upstreamAt 16:56:38.209 UTC were about four and a half minutes old. All six scheduled refreshes succeeded. One video entry moved to view at 16:36 UTC. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public responses took 1.73 s and 0.61 s on retry, with local health under 5 ms. The relay was idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-12-01 01:03 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,423 entries. loadedAt 17:56:38.892 UTC and upstreamAt 17:56:38.798 UTC were both about six and a half minutes old. All six scheduled refreshes succeeded, with three entries shifting from video to view and the total steady. App PID 86425 and tunnel PID 1394 remain running. No new app warnings. The tunnel repeated its version advisory at 17:38 UTC without a connection loss. Public health took 76 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-12-01 01:59 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1. loadedAt 18:56:37.089 UTC and upstreamAt 18:53:38.889 UTC were about two and five minutes old. Five of six refreshes succeeded. The 18:46 UTC refresh timed out, then the 18:56 refresh accepted a partial FloodDash catalogue: 2,625 entries (2,624 still, one view, zero video), down from 3,423. Local catalogue metadata reports five failed sources and one stale source. This matches the signature of the transient 29 November partial catalogue. The next scheduled refresh is about 02:06 Bangkok. App PID 86425 and tunnel PID 1394 remain running with no new tunnel events. Public HTTP 200 repeated in 65 ms. Relay idle with no resting hosts. No restart or camera probe performed. Recheck source completeness independently of timestamp freshness.
+
+### Monitoring — 2026-12-01 03:01 Bangkok
+
+FloodDash restored the catalogue from 2,625 to 3,423 entries and from zero to 172 video entries at the 19:06 UTC refresh. A subsequent dip to 3,365 entries recovered at 19:26 UTC. All six scheduled refreshes completed. Local and public health returned HTTP 200 on 1.29.1. loadedAt 19:56:37.101 UTC and upstreamAt 19:54:00.329 UTC were about five and seven minutes old. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 73 ms. Relay idle with no resting hosts. Recovery occurred on schedule without intervention.
+
+### Monitoring — 2026-12-01 04:04 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,422 entries, including 172 video entries. loadedAt 20:56:37.117 UTC and upstreamAt 20:53:04.548 UTC were about eight and twelve minutes old. All six scheduled refreshes succeeded, with no recurrence of the partial catalogue. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 72 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-12-01 05:00 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,418 entries, including 173 video entries. loadedAt 21:56:37.131 UTC and upstreamAt 21:53:18.887 UTC were about four and seven minutes old. All six scheduled refreshes succeeded. A small drop in view entries partially recovered on the latest refresh. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 1.01 s and local health 8 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-12-01 05:59 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,419 entries, including 173 video entries. loadedAt 22:56:37.525 UTC and upstreamAt 22:55:14.326 UTC were about two and four minutes old. All six scheduled refreshes succeeded. The two-still-entry dip at 22:06 UTC recovered on the next refresh. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 69 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-12-01 06:59 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,418 entries, including 173 video entries. loadedAt 23:56:37.187 UTC and upstreamAt 23:51:49.327 UTC were about two and seven minutes old. All six scheduled refreshes succeeded. View entries fluctuated by up to two. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 143 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-12-01 08:07 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1. The 00:56 UTC refresh again accepted 2,625 entries with zero video entries. Five upstream sources reported failure. The next scheduled refresh at 01:06 UTC restored 3,417 entries and all 172 video entries present before the dip. Post-recovery loadedAt 01:06:39.665 UTC and upstreamAt 01:06:39.583 UTC were both 12 seconds old. App PID 86425 and tunnel PID 1394 remained running. The tunnel logged one DNS resolver timeout at 00:53 UTC, while public health passed both checks and took 56 ms after recovery. Relay idle with no resting hosts. Recovery occurred on schedule without intervention.
+
+### Monitoring — 2026-12-01 09:09 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,419 entries and 173 video entries. loadedAt 02:06:37.209 UTC and upstreamAt 02:02:14.092 UTC were about three and eight minutes old. All six scheduled refreshes succeeded. A dip to 3,361 entries at 01:46 UTC recovered on the next refresh. App PID 86425 and tunnel PID 1394 remain running. The tunnel logged repeated DNS refresh timeouts between 01:44 and 02:09 UTC. The host resolver returned IPv4 and IPv6 records on recheck, and public health passed in 2.58 s and 94 ms on retry. No connection loss or sustained public failure observed. Relay idle with no resting hosts. Preserve both services and watch for further DNS errors or failed public checks.
+
+### Monitoring — 2026-12-01 10:10 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,421 entries and 173 video entries. loadedAt 03:06:38.363 UTC and upstreamAt 03:06:38.271 UTC were both about four minutes old. All six scheduled refreshes succeeded. App PID 86425 and tunnel PID 1394 remain running. One more tunnel DNS refresh timeout appeared at 02:14 UTC, with no subsequent errors through 03:10 UTC. Public health took 76 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-12-01 11:09 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,420 entries, including 173 video entries. loadedAt 04:06:38.424 UTC and upstreamAt 04:06:38.316 UTC were both about three minutes old. All six scheduled refreshes succeeded. App PID 86425 and tunnel PID 1394 remain running, with no new app warnings or tunnel events. Public health took 513 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-12-01 12:11 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,421 entries, including 173 video entries. loadedAt 05:06:40.997 UTC and upstreamAt 05:06:40.904 UTC were both about five minutes old. All six scheduled refreshes succeeded. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 188 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Monitoring — 2026-12-01 13:13 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.1 with 3,421 entries, including 173 video entries. loadedAt 06:06:37.335 UTC and upstreamAt 06:05:17.898 UTC were about seven and eight and a half minutes old. All six scheduled refreshes succeeded. App PID 86425 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 115 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
+### Release 1.29.2 — Plain-language explanations — 2026-12-01
+
+Shipped code b2e28fa. Revised the public rooms' entry points, selected lesson instructions and limitations, the eight handbook summaries, key glossary entries, and the obsolete Gesture browser-actions guide. System explains the picture path in plain words, exposes a camera-list shortcut, distinguishes stale or unavailable sources from the freshness of the list, and corrects old request allowances and storage descriptions. Independent review checked the three layouts and corrected wording about request bursts, caching, Thai saved copies and when source status was read.
+
+Detached b2e28fa and deployment gates each passed 461 tests. The release contains 27 pages, 105 local references, 105 modules with 99 resolved imports, and 17 required palette pairings. Module URL gate passed. Scoped System lint REVIEW, 13 score / 3 points, for existing flat ground, line measure and house-font heuristics. The 81-case English route sweep and 24 targeted Thai and Chinese cases showed no page error or horizontal document overflow. The public 21-case verification at 390, 1024 and 1440 px showed the same. Public System served the 1.29.2 stamp and its status jump and refresh worked. Fixture verification covered a stale list, missing source, failed status request and recovery. Public and local health returned 1.29.2 with 3,423 catalogue entries. App PID 16497 restarted via deployment. Tunnel PID 1394 remained running. No camera access or training during this audit. Full translation and comprehension testing remain open. See ops/VISION-LANGUAGE-2026-12-01.md and ops/evidence/vision-1.29.2/.
