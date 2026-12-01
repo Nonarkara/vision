@@ -24,7 +24,7 @@ The beginner walkthrough went from Home to Learn and chose a synthetic 24 × 16 
 
 ## Remaining
 
-First-time-reader comprehension, the Train held-out browser journey, the browser model reference check, slower physical-device DRIVE timings, multilingual interaction coverage and multi-tab resource cleanup still need verification. This pass used synthetic imagery and local catalogue fixtures.
+First-time-reader comprehension, slower physical-device DRIVE timings, the remaining room journeys and browser history recovery still need work. The detailed results below cover the synthetic Train journey, the model reference check and a two-tab source swap.
 
 ## Model reference result
 
@@ -62,3 +62,5 @@ On the release candidate the browser waited for a fresh rendered prediction afte
 A second Train path reproduced a browser history fault. The practice lesson switched to the quiet scene, then navigation went to System and Back restored the Train page from Chrome's back-forward cache. The scene controls could no longer switch to Busy. The lesson's pagehide handler stops its loop and closes its source, and it has no corresponding restore after a cached return. The fixture served generated replacement tiles. Teach, Gesture and Reconstruct need a lifecycle review of their own pagehide handlers. Acceptance for the Train repair is a working practice source after Back, no resumed webcam without a fresh visitor action, and no duplicate work after repeated trips.
 
 Train on the release tree scored REVIEW (22 score, 5 points for emoji-icons, void, type-chaos and default-font). These heuristics also flag the instrument's symbols, the bilingual type and the paper ground. The audit found the first concrete task cost in the training control's readiness state, confirmed its fix visually and left the browser history fault documented above.
+
+The nine public checks on 1.29.3 also passed with console monitoring. They excluded the known blocked analytics injection and network errors caused by deliberately blocked requests. Local and public health agreed on 3,423 entries and 171 videos at deployment verification, with Hat Yai reporting its list unavailable.
