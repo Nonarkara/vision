@@ -2,9 +2,9 @@
 // about itself right now. Everything from the network goes in by textContent:
 // source labels come from upstream and are not ours to trust.
 
-import '../core/site.js?v=1.20.1'
-import { t, n, lang, onLang } from '../core/i18n.js?v=1.20.1'
-import { loadCatalog, SOURCES } from '../core/catalog.js?v=1.20.1'
+import '../core/site.js?v=1.29.4'
+import { t, n, lang, onLang } from '../core/i18n.js?v=1.29.4'
+import { loadCatalog, SOURCES } from '../core/catalog.js?v=1.29.4'
 
 const KINDS = ['video', 'still', 'view', 'off']
 const healthBody = document.querySelector('[data-health]')
@@ -34,8 +34,8 @@ function duration(seconds) {
 }
 
 function origin(o) {
-  if (o === 'flooddash') return t('FloodDash (สด)', 'FloodDash (live)')
-  if (o === 'disk') return t('สำเนาล่าสุดบนดิสก์ (FloodDash ไม่ตอบ)', 'last saved copy on disk (FloodDash not answering)')
+  if (o === 'flooddash') return t('ดึงครั้งล่าสุดจาก FloodDash', 'last fetched from FloodDash')
+  if (o === 'disk') return t('สำเนาที่เก็บไว้ Vision ยังไม่ได้รับรายชื่อใหม่', 'Saved copy. Vision has not received a newer list.')
   return t('ยังไม่มี', 'nothing yet')
 }
 
@@ -56,18 +56,31 @@ function paintHealth() {
   if (!health) return
   const c = health.catalogue ?? {}
   const r = health.relay ?? {}
+  const age = c.freshness?.age_s
+  const ageText = !Number.isFinite(age) ? t('ไม่ทราบ', 'Unknown', '未知') : `${duration(age)}${c.freshness.state === 'stale' ? t(' · เก่ากว่า 30 นาที', ' · older than 30 minutes', ' · 超过 30 分钟') : ''}`
+  const coverage = c.coverage
+  const coverageText = !coverage?.reported ? t('ไม่ทราบ', 'Unknown', '未知')
+    : coverage.unavailable || coverage.saved
+      ? t(
+        `${n(coverage.unavailable)} แหล่งส่งรายชื่อไม่ได้ · ${n(coverage.saved)} แหล่งใช้สำเนาเดิม`,
+        `Unavailable: ${n(coverage.unavailable)} · Saved lists: ${n(coverage.saved)}`,
+        `${n(coverage.unavailable)} 个来源不可用 · ${n(coverage.saved)} 个来源使用保存的列表`,
+      )
+      : t('ไม่มีรายงานว่าขาดรายชื่อหรือใช้สำเนาเดิม', 'No providers report missing or saved lists', '没有来源报告列表缺失或使用保存的列表')
   const resting = Array.isArray(r.resting_hosts) && r.resting_hosts.length ? r.resting_hosts.join(', ') : t('ไม่มี', 'none')
   const rows = [
-    [t('สถานะ', 'Status'), health.ok ? t('ทำงาน', 'working') : t('ยังไม่มีรายชื่อกล้อง', 'no camera list yet')],
+    [t('สถานะ', 'Status'), health.ok ? t('เว็บไซต์ตอบสนอง', 'site responding') : t('ยังไม่มีรายชื่อกล้อง', 'no camera list yet')],
     [t('รุ่น', 'Version'), health.version ?? '—'],
     [t('ทำงานต่อเนื่องมาแล้ว', 'Up for'), duration(health.uptime_s)],
     [t('รายชื่อกล้องมาจาก', 'Camera list from'), origin(c.origin)],
-    [t('โหลดรายชื่อเมื่อ', 'List loaded'), when(c.loadedAt)],
-    [t('FloodDash รวบรวมเมื่อ', 'FloodDash gathered it'), when(c.upstreamAt)],
-    [t('ภาพในหน่วยความจำรีเลย์ตอนนี้', 'Frames in relay memory now'), n(r.cached_frames ?? 0)],
-    [t('กำลังดึง · รอคิว', 'Fetching · waiting'), `${n(r.inflight ?? 0)} · ${n(r.waiting ?? 0)}`],
-    [t('กล้องที่รีเลย์ลองแล้ว (ล่าสุดสำเร็จ / ล้มเหลว)', 'Cameras the relay has tried (last ok / failed)'), `${n(r.checked_cameras ?? 0)} (${n(r.last_ok ?? 0)} / ${n(r.last_failed ?? 0)})`],
-    [t('โฮสต์ที่กำลังพัก', 'Hosts resting'), resting],
+    [t('โหลดรายชื่อเมื่อ', 'Vision loaded the list'), when(c.loadedAt)],
+    [t('FloodDash รวบรวมเมื่อ', 'FloodDash collected the list'), when(c.upstreamAt)],
+    [t('อายุรายชื่อ ณ เวลาที่อ่าน', 'Age of the camera list'), ageText],
+    [t('สถานะรายชื่อจากผู้ให้บริการ', 'Provider list status', '来源列表状态'), coverageText],
+    [t('ภาพในหน่วยความจำรีเลย์ตอนนี้', 'Still pictures held for reuse'), n(r.cached_frames ?? 0)],
+    [t('กำลังดึง · รอคิว', 'Picture requests running / waiting'), `${n(Math.max(0, (r.inflight ?? 0) - (r.waiting ?? 0)))} · ${n(r.waiting ?? 0)}`],
+    [t('กล้องที่รีเลย์ลองแล้ว (ล่าสุดสำเร็จ / ล้มเหลว)', 'Cameras tried recently (answered / failed)'), `${n(r.checked_cameras ?? 0)} (${n(r.last_ok ?? 0)} / ${n(r.last_failed ?? 0)})`],
+    [t('โฮสต์ที่กำลังพัก', 'Camera sites we are giving a break'), resting],
     [t('หน่วยความจำเซิร์ฟเวอร์', 'Server memory'), `${n(health.memory_mb ?? 0)} MB`],
   ]
   healthBody.replaceChildren(...rows.map((cells) => row(cells)))
@@ -79,8 +92,10 @@ function paintHealth() {
 
 function sourceLabel(s) {
   const known = SOURCES[s.id]
-  if (known) return t(known.th, known.en)
-  return t(s.th || s.en || s.id, s.en || s.th || s.id)
+  const name = known ? t(known.th, known.en) : t(s.th || s.en || s.id, s.en || s.th || s.id)
+  if (s.status === 'failed') return `${name} · ${t('ขอรายชื่อไม่สำเร็จ', 'List unavailable', '列表不可用')}`
+  if (s.status === 'stale') return `${name} · ${t('รายชื่อจากสำเนาเดิม', 'Using saved list', '使用已保存的列表')}`
+  return name
 }
 
 function paintSources() {
@@ -102,7 +117,7 @@ function paintSources() {
 }
 
 function paintAt() {
-  atEl.textContent = checkedAt ? `${t('อ่านเมื่อ', 'Read at')} ${checkedAt.toLocaleTimeString(lang() === 'th' ? 'th-TH' : 'en-GB', { hour12: false })}` : ''
+  atEl.textContent = checkedAt ? `${t('อ่านเมื่อ', 'Checked at')} ${checkedAt.toLocaleTimeString(lang() === 'th' ? 'th-TH' : 'en-GB', { hour12: false, timeZone: 'Asia/Bangkok' })}` : ''
 }
 
 async function readHealth() {
@@ -131,5 +146,5 @@ readHealth()
 refreshBtn.addEventListener('click', readHealth)
 onLang(() => { paintHealth(); paintSources(); paintAt() })
 
-import { mountReferenceCheck } from '../evaluation/bench.js?v=1.20.1'
+import { mountReferenceCheck } from '../evaluation/bench.js?v=1.29.4'
 mountReferenceCheck()

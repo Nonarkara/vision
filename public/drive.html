@@ -4,7 +4,7 @@
 <!--#head-->
 <link rel="stylesheet" href="/css/pages/drive.css?v={{v}}">
 <title>Drive: from two lanes to a busy city · ขับเอง: จากถนนเงียบสู่เมือง — Vision</title>
-<meta name="description" content="Explore two lanes, four lanes, a roundabout and a Bangkok-inspired city with 6, 12 or 24 vehicles — sedans, pickups, lorries and buses drawn at their real Thai sizes on 3.2 m lanes. Each one explains what it sees and why it brakes.">
+<meta name="description" content="Explore roads with up to 32 vehicles and an OpenStreetMap-based Asok study. Watch through a car’s windshield, compare signal policies and read why it brakes. Traffic rules and timings are teaching assumptions.">
 </head>
 <body>
 <!--#nav-->
@@ -12,18 +12,107 @@
 
   <section class="page-head" aria-labelledby="title">
     <div>
-      <span class="eyebrow label"><span class="th" lang="th">ห้อง 05 · ขับเอง</span><span class="en" lang="en">Room 05 · Drive</span></span>
-      <h1 id="title"><span class="th" lang="th">เริ่มถนนเงียบ แล้วลองเมืองที่วุ่นวาย</span><span class="en" lang="en">Start quiet. Build a busy city.</span></h1>
+      <span class="eyebrow label"><span class="th" lang="th">ห้อง 05 · ขับเอง</span><span class="en" lang="en">Room 05 · Drive</span><span class="zh" lang="zh-Hans">房间 05 · 驾驶</span></span>
+      <h1 id="title"><span class="th" lang="th">เริ่มถนนเงียบ แล้วลองเมืองที่วุ่นวาย</span><span class="en" lang="en">Start quiet. Build a busy city.</span><span class="zh" lang="zh-Hans">从安静道路到繁忙城市</span></h1>
     </div>
     <div>
-      <p class="lede th" lang="th">เลือกถนน เพิ่มรถ แล้วแตะรถหนึ่งคัน ดูว่ากล้องจำลองเห็นอะไรและทำไมรถจึงชะลอ เริ่มจากสองช่องทาง แล้วลองแยกที่วุ่นวายแบบกรุงเทพฯ</p>
-      <p class="lede en" lang="en">Choose a road, add traffic, then tap a car. Watch what its simulated camera sees and why it slows down. Start with two lanes; work up to a crowded, Bangkok-inspired junction.</p>
+      <p class="lede th" lang="th">เลือกถนนและรถ ดูว่ากล้องจำลองเห็นอะไร แล้วเพิ่มการจราจรหรือบังกล้องเพื่อดูว่ารถเบรกเมื่อใด</p>
+      <p class="lede en" lang="en">Pick a road and a car. Watch what the simulated camera sees. Add traffic or cover the camera and see when the car brakes.</p><p class="lede zh" lang="zh-Hans">选择道路和车辆，观察模拟摄像头看到了什么。增加车流或遮住摄像头，看看车辆何时刹车。</p>
     </div>
   </section>
 
-  <section class="gate" data-gate aria-labelledby="gate-h">
+
+
+  <section class="drive" data-drive aria-labelledby="track-title" hidden>
+    <h2 id="track-title" class="visually-hidden"><span class="th" lang="th">สนามทดสอบ</span><span class="en" lang="en">The test track</span></h2>
+    <label class="road-picker"><span class="th" lang="th">ถนน</span><span class="en" lang="en">Road</span><span class="zh" lang="zh-Hans">道路</span><select data-road-picker data-aria-th="เลือกถนน" data-aria-en="Choose a road" data-aria-zh="选择道路"></select></label>
+    <div class="scenario-picks" role="group" data-aria-th="เลือกถนน" data-aria-en="Choose a road">
+      <button class="btn" data-set="layout" data-value="two" aria-pressed="true"><span class="th" lang="th">1 · สองช่องทาง</span><span class="en" lang="en">1 · Two lanes</span><span class="zh" lang="zh-Hans">1 · 双车道</span></button>
+      <button class="btn" data-set="layout" data-value="four" aria-pressed="false"><span class="th" lang="th">2 · สี่ช่องทาง</span><span class="en" lang="en">2 · Four lanes</span><span class="zh" lang="zh-Hans">2 · 四车道</span></button>
+      <button class="btn" data-set="layout" data-value="practice" aria-pressed="false"><span class="th" lang="th">3 · วงเวียนและแยก</span><span class="en" lang="en">3 · Roundabout &amp; junction</span><span class="zh" lang="zh-Hans">3 · 环岛与路口</span></button>
+      <button class="btn" data-set="layout" data-value="city" aria-pressed="false"><span class="th" lang="th">4 · เมือง</span><span class="en" lang="en">4 · City</span><span class="zh" lang="zh-Hans">4 · 城市</span></button>
+    <button class="btn" data-set="layout" data-value="asok" aria-pressed="false"><span class="th" lang="th">5 · แยกอโศก</span><span class="en" lang="en">5 · Asok study</span><span class="zh" lang="zh-Hans">5 · 阿索克研究</span></button></div>
+    <p class="layout-hint micro" data-layout-hint></p><p class="micro asok-credit" data-asok-credit hidden><a href="https://www.openstreetmap.org/#map=19/13.73642/100.56128" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="/data/asok-study.json"><span class="th" lang="th">ข้อมูลและข้อสมมติ</span><span class="en" lang="en">Data &amp; assumptions</span><span class="zh" lang="zh-Hans">数据与假设</span></a> · <a href="https://www.openstreetmap.org/copyright">ODbL</a></p>
+
+
+
+
+    <div class="drive-view-picks controls" role="group" data-aria-th="มุมมอง" data-aria-en="View" data-aria-zh="视图"><button class="btn" data-mobile-view="driver" aria-pressed="true"><span class="th" lang="th">ในรถ</span><span class="en" lang="en">In the car</span><span class="zh" lang="zh-Hans">车内</span></button><button class="btn" data-mobile-view="map" aria-pressed="false"><span class="th" lang="th">แผนที่และจราจร</span><span class="en" lang="en">Map &amp; traffic</span><span class="zh" lang="zh-Hans">地图与交通</span></button></div>
+<div class="drive-workspace" data-mobile-view="driver"><div class="drive-hero">
+      <div class="hero-bar">
+        <span class="label"><span class="th" lang="th">มองผ่านกระจกหน้าของรถคันนี้</span><span class="en" lang="en">Through this car’s windshield</span></span>
+        <p class="hero-name" data-hero-name></p><label class="car-picker"><span class="th" lang="th">รถ</span><span class="en" lang="en">Car</span><span class="zh" lang="zh-Hans">车辆</span> <select data-car-picker data-aria-th="เลือกรถที่มองผ่าน" data-aria-en="Choose the car to look through" data-aria-zh="选择观察车辆"></select></label>
+      </div>
+      <canvas class="hero-screen" data-hero role="img" data-aria-th="ภาพถนนจำลองสามมิติ เลือกตามรถ มุมคนขับ หรือกล้องพร้อมกรอบสิ่งที่ตรวจพบ" data-aria-en="A 3D teaching road scene: follow the selected vehicle, look from its driver seat or see its camera detections"></canvas>
+      <div class="controls hero-controls"><button class="btn" type="button" data-play aria-pressed="true"><span data-play-label></span></button>
+        <button class="btn" type="button" data-hero-prev data-aria-th="รถคันก่อน" data-aria-en="Previous car" data-aria-zh="上一辆车">←</button>
+        <button class="btn" type="button" data-hero-next data-aria-th="รถคันถัดไป" data-aria-en="Next car" data-aria-zh="下一辆车">→</button>
+        <button class="btn" type="button" data-hero-weather><span class="th" lang="th">เปลี่ยนฟ้า</span><span class="en" lang="en">Change sky</span><span class="zh" lang="zh-Hans">换天气</span></button>
+        <button class="btn" type="button" data-hero-blind><span class="th" lang="th">ปิด / เปิดกล้อง</span><span class="en" lang="en">Cover / uncover camera</span></button>
+        <button class="btn" type="button" data-hero-full data-aria-th="เปิดมุมมองเต็มจอ" data-aria-en="Open full screen view" data-aria-zh="打开全屏视图">⛶</button>
+      </div>
+      <details class="hero-note micro"><summary><span class="th" lang="th">อ่านกรอบบนจอ</span><span class="en" lang="en">Read the boxes</span><span class="zh" lang="zh-Hans">读懂画面中的框</span></summary><p><span class="th" lang="th">นี่คือถนนจำลองกับกล้องจำลอง กรอบเหลืองคือสิ่งที่กล้องเห็นหรือจำไว้ กรอบส้มคือสิ่งที่มีผลต่อความเร็วของรถ</span><span class="en" lang="en">This is a model street with a pretend camera. A yellow box marks something it sees or remembers. An orange box shows what is affecting the car’s speed.</span><span class="zh" lang="zh-Hans">这是模拟街道和模拟摄像头。黄色框标出它看到或记住的东西，橙色框标出影响车速的东西。</span></p><p class="micro"><span class="th" lang="th">ตามรถแสดงตัวรถทั้งหมด คนขับใช้ที่นั่งด้านขวา ส่วนกล้องซ่อนห้องโดยสาร ล้อเลี้ยวตามโค้งและหมุนตามระยะทาง ไฟเบรกทำงานเมื่อรถชะลอ ขนาดรถกับแผนที่ใช้เมตรเดียวกัน การเคลื่อนที่และการมองเห็นยังเป็นแบบจำลองเพื่อการสอน ไม่ใช่พลศาสตร์รถที่ผ่านการตรวจสอบ ลองเลือก “เยอะ” ในคนเดินและจักรยาน ดูจักรยานชะลอตามรถ หรือคนเดินถูกบังหลังรถบัส กรอบเส้นประแสดงตำแหน่งที่เห็นล่าสุด</span><span class="en" lang="en">Follow car shows the whole vehicle; Driver uses a right-hand seat; Camera removes the cockpit. Wheels follow the road curve and distance travelled, and brake lights follow deceleration. Vehicle sizes and the map share the same metres. Motion and perception remain teaching models, not validated vehicle dynamics. Try Many under People &amp; bikes. Watch a cyclist slow for traffic or a pedestrian disappear behind a bus. Dashed boxes show the last sighting.</span></p><p class="micro zh" lang="zh-Hans">跟车视角显示整辆车；驾驶员视角使用右侧座位；摄像头视角隐藏驾驶舱。车轮按道路曲率转向、按行驶距离滚动，刹车灯响应减速。车辆和地图使用同一米制比例。运动与感知仍是教学模型，并非经过验证的车辆动力学。将行人与骑行者设为“多”，观察骑行者随车流减速，或行人被公交车挡住。虚线框标出上次看到的位置。</p></details>
+    <div class="focus field-black" data-focus aria-live="off">
+
+
+          <p class="focus-row"><span class="label"><span class="th" lang="th">ตัดสินใจ</span><span class="en" lang="en">Decides</span><span class="zh" lang="zh-Hans">决定</span></span><span data-focus-does></span></p>
+          <p class="focus-row"><span class="label"><span class="th" lang="th">เห็น</span><span class="en" lang="en">Sees</span><span class="zh" lang="zh-Hans">看见</span></span><span class="num" data-focus-sees></span></p>
+          <p class="focus-row unnamed" data-focus-unnamed-row hidden><span class="label"><span class="th" lang="th">เรียกไม่ถูก</span><span class="en" lang="en">Cannot name</span><span class="zh" lang="zh-Hans">无法命名</span></span><span class="unnamed" data-focus-unnamed></span></p>
+
+
+
+        </div></div><div class="drive-map"><div class="bench">
+        <div class="bench-caption">
+          <span class="label"><span class="th" lang="th">มองจากด้านบน</span><span class="en" lang="en">Seen from above</span></span>
+          <span class="num" data-totals aria-live="off"></span>
+        </div>
+        <canvas class="track" data-track role="img" data-aria-th="ภาพจำลองถนนมองจากด้านบน เลือกถนนและรถ เพื่ออ่านสิ่งที่รถเห็นและการตัดสินใจในรายการข้าง ๆ" data-aria-en="A road simulation from above. Choose a layout and select a car to read what it sees and decides in the list beside it."></canvas>
+        <div class="controls">
+          <button class="btn primary" type="button" data-play aria-pressed="true"><span data-play-label></span></button>
+          <button class="btn" type="button" data-set="speed" data-value="1" aria-pressed="true">1×</button>
+          <button class="btn" type="button" data-set="speed" data-value="3" aria-pressed="false">3×</button>
+          <button class="btn" type="button" data-reset>↻ <span class="th" lang="th">เริ่มใหม่</span><span class="en" lang="en">Start over</span></button>
+          <button class="btn" type="button" data-all aria-pressed="false"><span class="th" lang="th">ดูขอบเขตกล้องทุกคัน</span><span class="en" lang="en">Show all detection cones</span></button>
+        </div>
+      </div></div></div><div class="drive-tuning">        <div class="knobs">
+          <div class="knob" role="group" data-aria-th="จำนวนรถ" data-aria-en="Traffic">
+            <span class="label"><span class="th" lang="th">รถ</span><span class="en" lang="en">Cars</span></span>
+            <button class="btn" data-set="traffic" data-value="6" aria-pressed="true">6</button>
+            <button class="btn" data-set="traffic" data-value="12" aria-pressed="false">12</button>
+            <button class="btn" data-set="traffic" data-value="24" aria-pressed="false">24</button><button class="btn" data-set="traffic" data-value="32" aria-pressed="false">32</button>
+          </div>
+          <div class="knob" role="group" data-aria-th="สภาพอากาศ" data-aria-en="Weather">
+            <span class="label"><span class="th" lang="th">ฟ้า</span><span class="en" lang="en">Sky</span></span>
+            <button class="btn" type="button" data-set="weather" data-value="day" aria-pressed="true"><span class="th" lang="th">กลางวัน</span><span class="en" lang="en">Day</span></button>
+            <button class="btn" type="button" data-set="weather" data-value="rain" aria-pressed="false"><span class="th" lang="th">ฝนตก</span><span class="en" lang="en">Rain</span></button>
+            <button class="btn" type="button" data-set="weather" data-value="night" aria-pressed="false"><span class="th" lang="th">กลางคืน</span><span class="en" lang="en">Night</span></button>
+          </div>
+          <div class="controls"><button class="btn" data-set="weather" data-value="sun" aria-pressed="false"><span class="th" lang="th">แดดจ้าและแสงแยงตา</span><span class="en" lang="en">Bright sun &amp; glare</span></button></div>
+          <div class="knob" role="group" data-aria-th="คนเดินถนน" data-aria-en="People and cyclists" data-aria-zh="行人与骑行者">
+            <span class="label"><span class="th" lang="th">คนเดินและจักรยาน</span><span class="en" lang="en">People &amp; bikes</span><span class="zh" lang="zh-Hans">行人与骑行者</span></span>
+            <button class="btn" type="button" data-set="people" data-value="none" aria-pressed="false"><span class="th" lang="th">ไม่มี</span><span class="en" lang="en">None</span></button>
+            <button class="btn" type="button" data-set="people" data-value="few" aria-pressed="true"><span class="th" lang="th">น้อย</span><span class="en" lang="en">Few</span></button>
+            <button class="btn" type="button" data-set="people" data-value="many" aria-pressed="false"><span class="th" lang="th">เยอะ</span><span class="en" lang="en">Many</span></button>
+          </div>
+          <div class="knob" role="group" data-aria-th="สุนัขจรจัด" data-aria-en="Stray dogs">
+            <span class="label"><span class="th" lang="th">สุนัข</span><span class="en" lang="en">Dogs</span></span>
+            <button class="btn" type="button" data-set="dogs" data-value="none" aria-pressed="false"><span class="th" lang="th">ไม่มี</span><span class="en" lang="en">None</span></button>
+            <button class="btn" type="button" data-set="dogs" data-value="few" aria-pressed="true"><span class="th" lang="th">น้อย</span><span class="en" lang="en">Few</span></button>
+            <button class="btn" type="button" data-set="dogs" data-value="many" aria-pressed="false"><span class="th" lang="th">เยอะ</span><span class="en" lang="en">Many</span></button>
+          </div>
+        </div>
+<section class="traffic-control" aria-labelledby="traffic-control-title">
+<h3 id="traffic-control-title"><span class="th" lang="th">จัดจังหวะจราจร</span><span class="en" lang="en">Manage the flow</span><span class="zh" lang="zh-Hans">管理车流</span></h3>
+<div class="controls" role="group" data-aria-th="วิธีควบคุมไฟ" data-aria-en="Signal policy" data-aria-zh="信号控制方式"><button class="btn" data-set="control" data-value="fixed" aria-pressed="true"><span class="th" lang="th">เวลาคงที่</span><span class="en" lang="en">Fixed cycle</span><span class="zh" lang="zh-Hans">固定周期</span></button><button class="btn" data-set="control" data-value="responsive" aria-pressed="false"><span class="th" lang="th">ดูแถวรถรอ</span><span class="en" lang="en">Respond to queues</span><span class="zh" lang="zh-Hans">响应排队</span></button></div>
+<label class="keep-clear"><input type="checkbox" data-keep-clear checked><span class="th" lang="th">รอก่อนเข้าแยก ถ้าทางออกยังติด</span><span class="en" lang="en">Wait before the junction if its exit is blocked</span><span class="zh" lang="zh-Hans">出口堵塞时在路口前等待</span></label>
+<p class="traffic-readout micro" data-traffic-readout aria-live="off"></p>
+<details><summary><span class="th" lang="th">ไฟและตัวเลขบอกอะไร?</span><span class="en" lang="en">What do the lights and numbers mean?</span><span class="zh" lang="zh-Hans">信号和数字说明什么？</span></summary><p class="micro"><span class="th" lang="th">แบบคงที่ให้ไฟเขียวฝั่งละ 9 วินาที แบบดูแถวรอขยายได้ถึง 18 วินาที แต่ยังสลับให้ทั้งสองฝั่ง ไฟเหลือง 2.5 วินาที แล้วแดงทุกฝั่ง 1.5 วินาทีก่อนเปลี่ยนฝั่ง ตัวควบคุมรู้จำนวนรถจำลองที่รอ ไม่ได้อ่านกล้องจริง กดเปลี่ยนนโยบายจะเริ่มรถชุดเดิมใหม่เพื่อเปรียบเทียบ</span><span class="en" lang="en">Fixed gives each side 9 seconds of green. Queue-responsive can extend to 18 seconds, but still alternates sides. Both keep 2.5 seconds amber and 1.5 seconds all-red between greens. The controller knows the simulated queue; it does not read real CCTV. Changing policy resets the same starting traffic for comparison.</span><span class="zh" lang="zh-Hans">固定模式每侧绿灯 9 秒；响应排队模式可延长至 18 秒，但仍轮流放行。两种模式均保留 2.5 秒黄灯及 1.5 秒全红清空时间。控制器知道模拟队列，并非读取真实摄像头。切换方式会重置同一初始车流，便于比较。</span></p><p class="micro"><span class="th" lang="th">นับรถผ่านเส้นหยุด และเวลาหยุดเฉลี่ยต่อรถในรอบนี้ ไม่ใช่ผลประเมินถนนจริงหรือเวลารอของคนทั้งเมือง</span><span class="en" lang="en">Numbers count stop-line crossings and average stopped seconds per car in this run. They are not measured road performance or citywide travel delays.</span><span class="zh" lang="zh-Hans">数字表示本轮通过停止线的次数及每辆车平均停车秒数，并非真实道路表现或全市出行延误。</span></p></details>
+</section></div><details class="fleet-details"><summary><span class="th" lang="th">รถทุกคันและผลลัพธ์</span><span class="en" lang="en">All cars and their results</span><span class="zh" lang="zh-Hans">所有车辆及结果</span></summary><div class="cards" data-cards></div><p class="micro legend"><span class="th" lang="th">สีขาว = ระวัง · สีเทา = ปกติ · สีงาช้างอ่อน = ใจร้อน · กรอบและพัดสีแจสเปอร์ = สิ่งที่กล้องของรถเห็น · จุดขาว = คน · ตัวงาช้างอ่อนเล็ก = สุนัข · แถบเทาคือทางเท้า แถบครามคืออาคาร · เสาไฟและเสาไฟฟ้าไม่มีกรอบ เพราะ COCO ไม่มีชื่อสิ่งเหล่านั้น</span><span class="en" lang="en">White = careful · grey = normal · ivory = hasty · jasper boxes and fan = what a car’s camera sees · white dots = people · small ivory shapes = dogs · grey strip = footway · indigo blocks = buildings · lamp posts and utility poles have no box, because COCO has no name for them</span></p></details>
+  </section>
+
+  <details class="drive-label-lesson" data-label-lesson><summary><span class="th" lang="th">ลองติดป้ายภาพ · บทเรียนเสริม</span><span class="en" lang="en">Try image labelling · optional lesson</span><span class="zh" lang="zh-Hans">尝试图片标注 · 可选练习</span></summary><section class="gate" data-gate aria-labelledby="gate-h">
     <div class="gate-head">
-      <span class="eyebrow stem-label"><span class="th" lang="th">ก่อนเข้าห้อง 05</span><span class="en" lang="en">Before room 05</span><span class="zh" lang="zh-Hans">进入 05 室之前</span></span>
+      <span class="eyebrow stem-label"><span class="th" lang="th">บทเรียนการติดป้าย</span><span class="en" lang="en">Image labelling lesson</span><span class="zh" lang="zh-Hans">图片标注练习</span></span>
       <h2 id="gate-h"><span class="th" lang="th">คุณเคยฝึกเครื่องให้เรามากกว่าที่คิด</span><span class="en" lang="en">You have been training a machine for years</span><span class="zh" lang="zh-Hans">你已经帮机器训练了很多年</span></h2>
       <p class="lede"><span class="th" lang="th">เลือกช่องที่มีรถยนต์ แล้วกดตรวจสอบ หรือข้ามไปลองขับได้เลย</span><span class="en" lang="en">Pick the squares with cars, then press Check. Or skip straight to driving.</span><span class="zh" lang="zh-Hans">选出有汽车的格子，然后按“检查”。也可以跳过，直接试驾。</span></p>
       <p class="micro gate-taught" data-gate-taught hidden role="status"></p>
@@ -65,94 +154,7 @@
       <p><span class="th" lang="th">สิ่งที่คุณเพิ่งทำคือการติดป้ายแบบมีผู้สอน คนดูภาพจากกล้องจริง แล้วบอกว่าช่องไหนมีรถยนต์ งานนี้คือวิธีที่คนสร้างข้อมูลสอนโมเดลมองเห็นของรถขับเอง และเป็นงานเดียวกับที่ reCAPTCHA ให้คนทำตอนพิสูจน์ว่าไม่ใช่หุ่นยนต์</span><span class="en" lang="en">What you just did is supervised labelling. You looked at real camera frames and said which tiles contain a car. That is how people build the training sets behind self-driving vision, and it is the same job reCAPTCHA gave people while they proved they were not a robot.</span><span class="zh" lang="zh-Hans">你刚才做的就是有监督标注。你看了真实摄像头画面，并指出哪些格子里有汽车。人们就是这样为自动驾驶的视觉模型制作训练集的，这也是 reCAPTCHA 让人在证明自己不是机器人时做的同一件事。</span></p>
       <button class="btn primary" type="button" data-gate-enter><span class="th" lang="th">เข้าห้องขับ</span><span class="en" lang="en">Enter Drive</span><span class="zh" lang="zh-Hans">进入驾驶</span></button>
     </div>
-  </section>
-
-  <section class="drive" data-drive aria-labelledby="track-title" hidden>
-    <h2 id="track-title" class="visually-hidden"><span class="th" lang="th">สนามทดสอบ</span><span class="en" lang="en">The test track</span></h2>
-    <div class="scenario-picks" role="group" data-aria-th="เลือกถนน" data-aria-en="Choose a road">
-      <button class="btn" data-set="layout" data-value="two" aria-pressed="true"><span class="th" lang="th">1 · สองช่องทาง</span><span class="en" lang="en">1 · Two lanes</span></button>
-      <button class="btn" data-set="layout" data-value="four" aria-pressed="false"><span class="th" lang="th">2 · สี่ช่องทาง</span><span class="en" lang="en">2 · Four lanes</span></button>
-      <button class="btn" data-set="layout" data-value="practice" aria-pressed="false"><span class="th" lang="th">3 · วงเวียนและแยก</span><span class="en" lang="en">3 · Roundabout &amp; junction</span></button>
-      <button class="btn" data-set="layout" data-value="city" aria-pressed="false"><span class="th" lang="th">4 · เมืองแบบกรุงเทพฯ</span><span class="en" lang="en">4 · Bangkok-inspired city</span></button>
-    </div>
-    <p class="micro"><span class="th" lang="th">เปลี่ยนถนนหรือจำนวนรถจะเริ่มรอบใหม่ สองและสี่ช่องทางมีรถสวนกันและไม่มีทางข้ามคนเดิน เมืองมีเส้นทางตัดกัน รถ 24 คัน คนและสุนัขมาก ลองเพิ่มฝนหรือกลางคืน รถใช้กฎที่เขียนไว้ ไม่ใช่รถจริงหรือ AI ที่ฝึกขับ: ยังไม่มีการเปลี่ยนเลน รถยนต์ไม่ขับ และไม่มีแผนที่กรุงเทพฯ จริง รอบรถนี้มีถนน ไม้เท้า เสาไฟ ทางเท้า อาคารติดถนน รถจักรยานยนต์และจักรยานจอดข้างทาง หัวดับเพลิง ม้านั่ง และต้นไม้ในกระถาง ทุกชิ้นวางที่ตำแหน่งจริงบนถนนไทย: รถเก๋ง 4.4×1.8 ม. กระบะ 5.3 ม. รถบรรทุก 9.6 ม. สูง 3.2 ม. รถโดยสาร 12 ม. บนเลนกว้าง 3.2 ม.</span><span class="en" lang="en">Changing road or traffic starts a new run. Two- and four-lane roads have opposing traffic, without pedestrian crossings. City adds crossing routes, 24 cars and more people and dogs. Try rain or night too. Cars follow written rules: this is a teaching simulation, with fixed lanes, no motorbikes driving and no real Bangkok map. The road now has kerbs, footways, buildings behind them, street lamps, utility poles, parked bicycles and motorbikes, fire hydrants, benches and planters — every one placed at its real size on a Thai road: 4.4 × 1.8 m sedans, 5.3 m pickups, 9.6 m lorries 3.2 m tall, 12 m buses, on lanes 3.2 m wide.</span></p>
-    <p class="micro"><span class="th" lang="th">กระจกหน้าด้านล่างคือมุมมองของรถที่เลือกไว้ เคลื่อนไหวตลอดเวลา แตะรถบนแผนที่หรือปุ่มรถเพื่อสลับคัน กรอบสีส้มชี้สิ่งที่ทำให้รถชะลอ ลองวงเวียนเพื่อดูคนข้ามถนน</span><span class="en" lang="en">The windshield below is the selected car’s own view, live and always on. Tap a car on the map or its numbered button to switch. The orange box marks what affects its speed. Try the roundabout for people crossing.</span></p>
-
-    <div class="drive-hero">
-      <div class="hero-bar">
-        <span class="label"><span class="th" lang="th">มองผ่านกระจกหน้าของรถคันนี้</span><span class="en" lang="en">Through this car’s windshield</span></span>
-        <p class="hero-name" data-hero-name></p>
-      </div>
-      <canvas class="hero-screen" data-hero role="img" data-aria-th="มุมมองคนขับจำลองที่เคลื่อนไหวตลอดเวลา พร้อมกรอบสิ่งที่ตรวจพบ" data-aria-en="A continuously moving simulated windshield view, with detected-object boxes"></canvas>
-      <div class="controls hero-controls">
-        <button class="btn" type="button" data-hero-prev><span class="th" lang="th">← คันก่อน</span><span class="en" lang="en">← Previous car</span></button>
-        <button class="btn" type="button" data-hero-next><span class="th" lang="th">คันถัดไป →</span><span class="en" lang="en">Next car →</span></button>
-        <button class="btn" type="button" data-hero-weather><span class="th" lang="th">เปลี่ยนฟ้า</span><span class="en" lang="en">Change sky</span></button>
-        <button class="btn" type="button" data-hero-blind><span class="th" lang="th">ปิด / เปิดกล้อง</span><span class="en" lang="en">Cover / uncover camera</span></button>
-        <button class="btn" type="button" data-hero-full><span class="th" lang="th">เต็มจอ ↗</span><span class="en" lang="en">Full screen ↗</span></button>
-      </div>
-      <p class="hero-note micro"><span class="th" lang="th">ภาพจำลองจากตำแหน่งจริงในแผนที่ ไม่ใช่วิดีโอกล้องหรือ AI ตรวจจับจริง กรอบเหลือง = ตรวจพบหรือจำไว้ กรอบส้ม = มีผลต่อความเร็ว</span><span class="en" lang="en">Drawn from the car’s real position on the map — a teaching simulation, not camera footage or a neural detector. Yellow box = detected or remembered. Orange = affects its speed.</span></p>
-    </div>
-
-    <div class="drive-grid">
-      <div class="bench">
-        <div class="bench-caption">
-          <span class="label"><span class="th" lang="th">มองจากด้านบน</span><span class="en" lang="en">Seen from above</span></span>
-          <span class="num" data-totals aria-live="off"></span>
-        </div>
-        <canvas class="track" data-track role="img" data-aria-th="ภาพจำลองถนนมองจากด้านบน เลือกถนนและรถ เพื่ออ่านสิ่งที่รถเห็นและการตัดสินใจในรายการข้าง ๆ" data-aria-en="A road simulation from above. Choose a layout and select a car to read what it sees and decides in the list beside it."></canvas>
-        <div class="controls">
-          <button class="btn primary" type="button" data-play aria-pressed="true"><span data-play-label></span></button>
-          <button class="btn" type="button" data-set="speed" data-value="1" aria-pressed="true">1×</button>
-          <button class="btn" type="button" data-set="speed" data-value="3" aria-pressed="false">3×</button>
-          <button class="btn" type="button" data-reset>↻ <span class="th" lang="th">เริ่มใหม่</span><span class="en" lang="en">Start over</span></button>
-          <button class="btn" type="button" data-all aria-pressed="false"><span class="th" lang="th">ดูขอบเขตกล้องทุกคัน</span><span class="en" lang="en">Show all detection cones</span></button>
-        </div>
-        <div class="knobs">
-          <div class="knob" role="group" data-aria-th="จำนวนรถ" data-aria-en="Traffic">
-            <span class="label"><span class="th" lang="th">รถ</span><span class="en" lang="en">Cars</span></span>
-            <button class="btn" data-set="traffic" data-value="6" aria-pressed="true">6</button>
-            <button class="btn" data-set="traffic" data-value="12" aria-pressed="false">12</button>
-            <button class="btn" data-set="traffic" data-value="24" aria-pressed="false">24</button>
-          </div>
-          <div class="knob" role="group" data-aria-th="สภาพอากาศ" data-aria-en="Weather">
-            <span class="label"><span class="th" lang="th">ฟ้า</span><span class="en" lang="en">Sky</span></span>
-            <button class="btn" type="button" data-set="weather" data-value="day" aria-pressed="true"><span class="th" lang="th">กลางวัน</span><span class="en" lang="en">Day</span></button>
-            <button class="btn" type="button" data-set="weather" data-value="rain" aria-pressed="false"><span class="th" lang="th">ฝนตก</span><span class="en" lang="en">Rain</span></button>
-            <button class="btn" type="button" data-set="weather" data-value="night" aria-pressed="false"><span class="th" lang="th">กลางคืน</span><span class="en" lang="en">Night</span></button>
-          </div>
-          <div class="controls"><button class="btn" data-set="weather" data-value="sun" aria-pressed="false"><span class="th" lang="th">แดดจ้าและแสงแยงตา</span><span class="en" lang="en">Bright sun &amp; glare</span></button></div>
-          <div class="knob" role="group" data-aria-th="คนเดินถนน" data-aria-en="People">
-            <span class="label"><span class="th" lang="th">คน</span><span class="en" lang="en">People</span></span>
-            <button class="btn" type="button" data-set="people" data-value="none" aria-pressed="false"><span class="th" lang="th">ไม่มี</span><span class="en" lang="en">None</span></button>
-            <button class="btn" type="button" data-set="people" data-value="few" aria-pressed="true"><span class="th" lang="th">น้อย</span><span class="en" lang="en">Few</span></button>
-            <button class="btn" type="button" data-set="people" data-value="many" aria-pressed="false"><span class="th" lang="th">เยอะ</span><span class="en" lang="en">Many</span></button>
-          </div>
-          <div class="knob" role="group" data-aria-th="สุนัขจรจัด" data-aria-en="Stray dogs">
-            <span class="label"><span class="th" lang="th">สุนัข</span><span class="en" lang="en">Dogs</span></span>
-            <button class="btn" type="button" data-set="dogs" data-value="none" aria-pressed="false"><span class="th" lang="th">ไม่มี</span><span class="en" lang="en">None</span></button>
-            <button class="btn" type="button" data-set="dogs" data-value="few" aria-pressed="true"><span class="th" lang="th">น้อย</span><span class="en" lang="en">Few</span></button>
-            <button class="btn" type="button" data-set="dogs" data-value="many" aria-pressed="false"><span class="th" lang="th">เยอะ</span><span class="en" lang="en">Many</span></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="drive-side">
-        <div class="focus field-black" data-focus aria-live="off">
-          <span class="label"><span class="th" lang="th">มองผ่านตารถคันนี้</span><span class="en" lang="en">Looking through this car’s eyes</span></span>
-          <p class="focus-name" data-focus-name></p>
-          <p class="focus-row"><span class="label"><span class="th" lang="th">เห็น</span><span class="en" lang="en">Sees</span></span><span class="num" data-focus-sees></span></p>
-          <p class="focus-row unnamed" data-focus-unnamed-row hidden><span class="label"><span class="th" lang="th">เรียกไม่ถูก</span><span class="en" lang="en">Cannot name</span></span><span class="unnamed" data-focus-unnamed></span></p>
-          <p class="focus-row"><span class="label"><span class="th" lang="th">ตัดสินใจ</span><span class="en" lang="en">Decides</span></span><span data-focus-does></span></p>
-          <button class="btn primary" type="button" data-driver-open><span class="th" lang="th">เปิดเต็มจอ ↗</span><span class="en" lang="en">Full screen ↗</span></button>
-          <button class="btn" type="button" data-blind aria-pressed="false"></button>
-        </div>
-        <div class="cards" data-cards></div>
-        <p class="micro legend"><span class="th" lang="th">สีขาว = ระวัง · สีเทา = ปกติ · สีงาช้างอ่อน = ใจร้อน · กรอบและพัดสีแจสเปอร์ = สิ่งที่กล้องของรถเห็น · จุดขาว = คน · ตัวงาช้างอ่อนเล็ก = สุนัข · แถบเทาคือทางเท้า แถบครามคืออาคาร · เสาไฟและเสาไฟฟ้าไม่มีกรอบ เพราะ COCO ไม่มีชื่อสิ่งเหล่านั้น</span><span class="en" lang="en">White = careful · grey = normal · ivory = hasty · jasper boxes and fan = what a car’s camera sees · white dots = people · small ivory shapes = dogs · grey strip = footway · indigo blocks = buildings · lamp posts and utility poles have no box, because COCO has no name for them</span></p>
-      </div>
-    </div>
-  </section>
-
+  </section></details>
   <section class="chapter gate-note" id="lesson" aria-labelledby="note-h">
     <header>
       <span class="chapter-no">★</span>
@@ -233,7 +235,8 @@
     </div>
   </section>
 
-  <section class="chapter field-quiet" id="drivers" aria-labelledby="drivers-h">
+  <section class="chapter" id="traffic-lesson" aria-labelledby="traffic-lesson-h"><header><h2 id="traffic-lesson-h"><span class="th" lang="th">รถขับดี กับเมืองไหลลื่น เป็นคนละโจทย์</span><span class="en" lang="en">A good driver is only part of a good street</span><span class="zh" lang="zh-Hans">好司机只是好街道的一部分</span></h2></header><div class="chapter-body prose"><p><span class="th" lang="th">ไฟเขียวไม่ทำให้รถคันที่ขวางทางหายไป ลองรถ 32 คัน แล้วสลับให้รถรอที่เส้นก่อนเข้าแยกถ้าทางออกยังติด ดูคำอธิบายของรถที่หยุด การเข้าไปค้างกลางแยกทำให้รถจากอีกทิศไปต่อไม่ได้</span><span class="en" lang="en">A green light cannot make a blocked exit disappear. Try 32 cars, then switch the clear-exit rule. Read why a waiting car stops: entering a junction without room to leave can block traffic coming the other way.</span><span class="zh" lang="zh-Hans">绿灯不会让堵住的出口自动畅通。试试 32 辆车，再切换出口畅通规则，读一读停车原因：驶入却无法驶离路口，会阻挡另一方向的车辆。</span></p><p><span class="th" lang="th">ไฟที่ดูแถวรอช่วยจัดเวลา แต่ไม่ได้เพิ่มพื้นที่ถนน ต้องเผื่อเวลาให้รถพ้นแยกและไม่ปล่อยอีกฝั่งรอไม่สิ้นสุด กทม. มีโครงการสัญญาณไฟปรับตามสภาพจราจรจริง ส่วนกฎที่ลองในห้องนี้เป็นแบบอธิบาย ไม่ใช่การจำลองระบบของ กทม.</span><span class="en" lang="en">Queue-responsive lights share time; they do not create road space. Clearance intervals and a bounded wait for the other side still matter. Bangkok has an adaptive-signal programme. This room explains the principle with its own small rule, not a reproduction of BMA’s controller.</span><span class="zh" lang="zh-Hans">响应排队的信号分配时间，并不会增加道路空间。仍需清空路口，并限制另一侧的等待。曼谷有自适应信号项目；本课堂用简单规则解释原理，并非复制市政府的控制器。</span></p><p class="micro"><a href="https://openpolicy.bangkok.go.th/policy/019" target="_blank" rel="noopener">Bangkok: ITMS &amp; adaptive signals ↗</a> · <a href="https://www.fhwa.dot.gov/publications/research/safety/04091/08.cfm" target="_blank" rel="noopener">FHWA: signal coordination &amp; queues ↗</a></p></div></section>
+<section class="chapter field-quiet" id="drivers" aria-labelledby="drivers-h">
     <header>
       <span class="chapter-no">02</span>
       <h2 id="drivers-h"><span class="th" lang="th">นิสัยสามแบบ</span><span class="en" lang="en">Three habits</span></h2>
@@ -281,7 +284,7 @@
     <div class="driver-screen"><canvas data-windshield role="img" data-aria-th="มุมมองคนขับจำลอง พร้อมกรอบสิ่งที่ตรวจพบ" data-aria-en="Simulated moving windshield view with detected-object boxes"></canvas></div>
     <div class="driver-dashboard"><p data-driver-speed class="num"></p><p data-driver-action></p><p data-driver-math class="micro"></p></div>
     <div class="controls"><button class="btn" data-driver-prev><span class="th" lang="th">← คันก่อน</span><span class="en" lang="en">← Previous car</span></button><button class="btn" data-driver-next><span class="th" lang="th">คันถัดไป →</span><span class="en" lang="en">Next car →</span></button><button class="btn" data-driver-pause><span class="th" lang="th">หยุด / เล่นต่อ</span><span class="en" lang="en">Pause / resume</span></button><button class="btn" data-driver-weather><span class="th" lang="th">เปลี่ยนอากาศ</span><span class="en" lang="en">Change weather</span></button><button class="btn" data-driver-blind><span class="th" lang="th">ปิด / เปิดกล้อง</span><span class="en" lang="en">Cover / uncover camera</span></button></div>
-    <p class="driver-note micro"><span class="th" lang="th">ภาพจำลองจากตำแหน่งจริงในแผนที่ ไม่ใช่วิดีโอกล้องหรือ AI ตรวจจับจริง กรอบเหลือง = ตรวจพบหรือจำไว้ กรอบส้ม = มีผลต่อความเร็ว เส้นประ = จำจากเฟรมก่อน สิ่งที่พลาดจะไม่มีกรอบ อุปสรรคด้านข้างอาจอยู่นอกจอนี้</span><span class="en" lang="en">Drawn from the actual map positions; this is a teaching simulation, not real camera footage or a neural detector. Yellow = detected or remembered. Orange = affects speed. Dashed = remembered from an earlier frame. Missed objects have no box. Side-camera detections may be outside this front view.</span></p>
+    <p class="driver-note micro"><span class="th" lang="th">นี่คือมุมหน้าของกล้องจำลอง สีเหลืองคือสิ่งที่เห็นหรือจำไว้ สีส้มคือสิ่งที่มีผลต่อความเร็ว เส้นประคือสิ่งที่เห็นก่อนหน้านี้ กล้องอาจพลาดบางอย่าง และมุมด้านข้างอาจเห็นสิ่งที่อยู่นอกภาพนี้</span><span class="en" lang="en">This is the simulated camera’s front view. Yellow marks something it sees or remembers. Orange marks what affects the car’s speed. Dashes mark an earlier sighting. The camera can miss things, and its side views can see things outside this picture.</span><span class="zh" lang="zh-Hans">这是模拟摄像头的前方视图。黄色标出看到或记住的东西，橙色标出影响车速的东西。虚线表示之前看到的位置。摄像头可能漏看，有些东西也可能只出现在侧面视图中。</span></p>
   </div>
 </dialog>
 </main>

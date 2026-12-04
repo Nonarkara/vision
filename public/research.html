@@ -3,6 +3,7 @@
 <head>
 <!--#head-->
 <link rel="stylesheet" href="/css/pages/research.css?v={{v}}">
+<link rel="stylesheet" href="/css/pages/research-paper.css?v={{v}}">
 <link rel="stylesheet" href="/css/pages/research-opening.css?v={{v}}-opening">
 <title>Research · About — งานวิจัยและเรื่องของเว็บ — Vision</title>
 <meta name="description" content="Explore four visual landmarks in computer vision, try three ways machines learn, and follow the original research. Camera catalogue details are available on demand.">
@@ -10,18 +11,23 @@
 <body>
 <!--#nav-->
 <main id="main">
+<nav class="research-tabs" role="tablist" data-aria-th="เลือกเนื้อหางานวิจัย" data-aria-en="Research views" data-aria-zh="研究内容">
+<a id="explore-tab" href="#explore" role="tab" aria-controls="explore" aria-selected="true" data-research-tab="explore"><span class="th" lang="th">สำรวจและทดลอง</span><span class="en" lang="en">Explore &amp; try</span><span class="zh" lang="zh-Hans">探索与体验</span></a>
+<a id="paper-tab" href="#paper" role="tab" aria-controls="paper" aria-selected="false" data-research-tab="paper"><span class="th" lang="th">บทความวิจัย</span><span class="en" lang="en">Preprint paper</span><span class="zh" lang="zh-Hans">研究预印本</span></a>
+</nav>
+<div id="explore" role="tabpanel" aria-labelledby="explore-tab" data-research-panel="explore">
 
   <header class="research-opening">
     <div>
       <span class="eyebrow label"><span class="th" lang="th">ห้อง 08 · งานวิจัย</span><span class="en" lang="en">Room 08 · Research</span></span>
       <h1><span class="th" lang="th">เครื่องเรียนรู้ที่จะมองเห็นได้อย่างไร</span><span class="en" lang="en">How computers learned to see</span></h1>
-      <p class="prose"><span class="th" lang="th">เริ่มจากภาพด้านล่าง เลือกปี แล้วดูว่าวิธีหาวัตถุเปลี่ยนจากกฎที่คนเขียนไปเป็นการเรียนรู้จากภาพอย่างไร</span><span class="en" lang="en">Start with the picture below. Choose a year to see how finding objects changed from hand-written rules to learning from pictures.</span></p>
+      <p class="prose"><span class="th" lang="th">เลือกปีแล้วลองตัวอย่าง ดูว่าคนเปลี่ยนจากการเขียนกฎให้เครื่องหารูปร่าง มาเป็นการสอนเครื่องด้วยภาพอย่างไร</span><span class="en" lang="en">Choose a year and try its example. See how people moved from writing rules for finding shapes to teaching computers with pictures.</span></p>
     </div>
     <details class="research-contents">
       <summary><span class="th" lang="th">ในหน้านี้</span><span class="en" lang="en">On this page</span></summary>
       <nav data-aria-th="เนื้อหาในหน้านี้" data-aria-en="On this page">
         <a href="#history-lab"><span class="th" lang="th">ภาพสี่ช่วงสำคัญ</span><span class="en" lang="en">Four visual landmarks</span></a>
-        <a href="#learning-kinds"><span class="th" lang="th">ลองเรียนรู้สามวิธี</span><span class="en" lang="en">Try three ways to learn</span></a>
+        <a href="#learning-kinds"><span class="th" lang="th">เรียนด้วยสติกเกอร์ · สามวิธี</span><span class="en" lang="en">Learn with stickers · three methods</span></a>
         <a href="#nt-tag-id"><span class="th" lang="th">กรณีศึกษาไทย</span><span class="en" lang="en">A Thai case study</span></a>
         <a href="#by-hand"><span class="th" lang="th">เส้นเวลางานวิจัยต้นฉบับ</span><span class="en" lang="en">Original research timeline</span></a>
         <a href="/handbook/reading#build-with-open-tools"><span class="th" lang="th">เครื่องมือและแหล่งเรียนรู้</span><span class="en" lang="en">Tools and resources</span></a>
@@ -116,19 +122,36 @@
 <section class="learning-kinds field-quiet" id="learning-kinds" aria-labelledby="learning-kinds-title">
 <h2 id="learning-kinds-title"><span class="th" lang="th">เครื่องเรียนรู้ได้สามแบบ</span><span class="en" lang="en">Three ways a machine can learn</span>
 </h2>
-<p class="prose"><span class="th" lang="th">คำถามสำคัญคือ เครื่องได้รับคำตอบแบบไหน? บางครั้งเราให้ชื่อที่ถูกต้อง บางครั้งให้แค่ข้อมูล และบางครั้งให้คะแนนหลังจากมันลองทำ</span><span class="en" lang="en">The key question is: what feedback does the machine get? Sometimes we give it correct answers, sometimes just data, and sometimes a reward after it tries an action.</span>
-</p>
+<p class="prose"><span class="th" lang="th">ดู ดร. นนท์ ตั้งชื่อกองสติกเกอร์และตรวจคำตอบ แล้วอ่านข้อความเปรียบเทียบการเรียนรู้ทั้งสามวิธี</span><span class="en" lang="en">Watch Dr Non name sticker piles and check answers. The guide compares all three ways to learn.</span><span class="zh" lang="zh-Hans">看 Non 博士命名贴纸堆并核对答案，旁边的说明比较三种学习方法。</span> <a href="#learning-practice"><span class="th" lang="th">ข้ามไปลองเอง ↓</span><span class="en" lang="en">Skip to trying it ↓</span><span class="zh" lang="zh-Hans">直接动手试试 ↓</span></a></p>
+<div class="sticker-lesson" id="sticker-lesson">
+<figure class="sticker-film">
+<video controls playsinline preload="none" width="1280" height="720" poster="/media/lessons/stickers-1.25.0.jpg" data-aria-th="ดร. นนท์ อธิบายการเรียนรู้ด้วยสติกเกอร์" data-aria-en="Dr Non explains learning with stickers" data-aria-zh="Non 博士用贴纸讲解学习">
+<source src="/media/lessons/stickers-1.25.0.mp4" type="video/mp4">
+<track default kind="captions" srclang="en" label="English (automatic)" src="/media/lessons/stickers-en-1.25.0.vtt">
+<span class="th" lang="th">เบราว์เซอร์นี้เล่นวิดีโอไม่ได้ ใช้ลิงก์ดาวน์โหลดด้านล่าง</span><span class="en" lang="en">This browser cannot play the video. Use the download link below.</span><span class="zh" lang="zh-Hans">此浏览器无法播放视频，请使用下方的下载链接。</span>
+</video>
+<figcaption class="micro"><span class="th" lang="th">ดร. นนท์ · 3:15 · เสียงอังกฤษ · คำบรรยายอังกฤษอัตโนมัติอาจมีคำผิด</span><span class="en" lang="en">Dr Non · 3:15 · English audio · automatic English captions may contain errors</span><span class="zh" lang="zh-Hans">Non 博士 · 3:15 · 英语音频 · 英语自动字幕可能有误</span> · <a href="/media/lessons/stickers-1.25.0.mp4" download><span class="th" lang="th">ดาวน์โหลด</span><span class="en" lang="en">Download</span><span class="zh" lang="zh-Hans">下载</span> ↓</a></figcaption>
+</figure>
+<div class="sticker-guide">
+<h3><span class="th" lang="th">สติกเกอร์เดียวกัน สอนต่างกัน</span><span class="en" lang="en">Same stickers. Different teaching.</span><span class="zh" lang="zh-Hans">同样的贴纸，不同的教法。</span></h3>
+<dl>
+<div><dt><span class="th" lang="th">ให้คำตอบ · Supervised</span><span class="en" lang="en">Answers · Supervised</span><span class="zh" lang="zh-Hans">给答案 · 监督学习</span></dt><dd><span class="th" lang="th">บอกว่า “อันนี้เป็นหมี” แล้วให้ตัวอย่างเพิ่ม ลองสติกเกอร์ที่ยังไม่ได้สอน</span><span class="en" lang="en">Say “this is a bear” and give examples. Test with a sticker it has not seen.</span><span class="zh" lang="zh-Hans">告诉它“这是熊”，再给例子。用没教过的贴纸测试。</span></dd></div>
+<div><dt><span class="th" lang="th">ให้ภาพ ไม่ให้ชื่อ · Unsupervised</span><span class="en" lang="en">Pictures, no names · Unsupervised</span><span class="zh" lang="zh-Hans">给图片，不给名称 · 无监督学习</span></dt><dd><span class="th" lang="th">ให้มันจัดกองจากความคล้าย กองอาจแบ่งตามสีแทนตัวละคร คุณค่อยสำรวจว่าแต่ละกองเหมือนกันตรงไหน</span><span class="en" lang="en">Let it find similar piles. It might group by colour instead of character. You inspect what each pile shares.</span><span class="zh" lang="zh-Hans">让它按相似性分堆。它可能按颜色，而非角色分组。由你观察每堆的共同点。</span></dd></div>
+<div><dt><span class="th" lang="th">ให้รางวัลหลังทำ · Reinforcement</span><span class="en" lang="en">Reward an action · Reinforcement</span><span class="zh" lang="zh-Hans">行动后给奖励 · 强化学习</span></dt><dd><span class="th" lang="th">กำหนดเป้าหมาย ให้มันเลือกว่าจะวางที่ไหน แล้วให้คะแนน +1 หรือ −1 มันเรียนรู้ว่าการเลือกแบบไหนได้ผลดีกว่า</span><span class="en" lang="en">Set a goal. Let it choose where to place a sticker, then score +1 or −1. It learns which choices work better.</span><span class="zh" lang="zh-Hans">设定目标，让它选择放在哪里，再给 +1 或 −1。它学习哪些选择更有效。</span></dd></div>
+</dl><p class="sticker-context micro"><span class="th" lang="th">การแก้ชื่อให้ถูกยังเป็น supervised; reinforcement ให้คะแนนการกระทำตามเป้าหมาย การจัดสติกเกอร์นี้เป็นการอธิบายด้วยมือ ไม่ใช่ผลที่โมเดลกำลังรัน</span><span class="en" lang="en">Correcting a label is still supervised; reinforcement scores an action toward a goal. The sticker sorting is a hands-on explanation, not a running model.</span><span class="zh" lang="zh-Hans">纠正标签仍属监督学习；强化学习按目标给行动评分。贴纸整理是手工讲解，并非模型运行结果。</span></p>
+</div>
+</div>
+
+<h3 class="learning-try-title" id="learning-practice"><span class="th" lang="th">ลองด้วยตัวเอง</span><span class="en" lang="en">Now try it</span><span class="zh" lang="zh-Hans">现在动手试试</span></h3>
 <div class="learning-choices" hidden role="group" data-aria-th="เลือกวิธีเรียนรู้" data-aria-en="Choose a way to learn"><button class="btn" type="button" data-learning-choice="supervised" aria-controls="lesson-supervised" aria-pressed="false"><span class="num">01</span><span class="th" lang="th">ให้คำตอบ</span><span class="en" lang="en">Give answers</span></button><button class="btn" type="button" data-learning-choice="unsupervised" aria-controls="lesson-unsupervised" aria-pressed="false"><span class="num">02</span><span class="th" lang="th">หารูปแบบ</span><span class="en" lang="en">Find patterns</span></button><button class="btn" type="button" data-learning-choice="reinforcement" aria-controls="lesson-reinforcement" aria-pressed="false"><span class="num">03</span><span class="th" lang="th">ลองแล้วรับคะแนน</span><span class="en" lang="en">Try and get rewards</span></button></div>
 <div class="learning-cards">
 <article id="lesson-supervised" data-learning-panel="supervised" aria-labelledby="supervised-title"><div class="learning-copy"><span class="label">01</span>
 <h3 id="supervised-title"><span class="th" lang="th">มีคำตอบให้: Supervised learning</span><span class="en" lang="en">Learn with answers: supervised learning</span>
 </h3>
 <p><span class="th" lang="th">เหมือนฝึกจากบัตรคำที่มีเฉลย เราให้ภาพพร้อมชื่อ เช่น “วงกลม” หรือ “สี่เหลี่ยม” เครื่องใช้ตัวอย่างเพื่อเรียนรู้การทายชื่อของภาพใหม่</span><span class="en" lang="en">Like practising with flashcards that have answers. We give each picture a label, such as “circle” or “square”. The machine uses these examples to learn how to label a new picture.</span>
+</p><p class="learning-limit"><span class="th" lang="th">ต้องลองภาพที่ไม่ได้ใช้ฝึกด้วย จำเฉลยชุดเดิมได้ ไม่ได้แปลว่าทายภาพใหม่ได้เสมอ</span><span class="en" lang="en">Test with pictures it did not learn from. Remembering the practice answers does not guarantee success on new pictures.</span>
 </p></div><div class="learning-demo">
-<ol class="manual" data-aria-th="วิธีลองเรียนรู้แบบมีคำตอบ" data-aria-en="How to try supervised learning">
-        <li><span class="manual-n" aria-hidden="true">1</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">เปิดเฉลยบนบัตร</code></span><span class="en" lang="en">Press <code class="part">Show the answers on the cards</code></span></span></li>
-        <li><span class="manual-n" aria-hidden="true">2</span><span class="manual-body"><span class="th" lang="th">สังเกตว่าวงกลมต่างสีก็ยังมีชื่อเดียวกัน</span><span class="en" lang="en">Notice that circles of different colours still share one label</span><span class="manual-warn th" lang="th">เครื่องเรียนจากชื่อที่เราให้ ไม่ใช่จากความหมายของภาพ</span><span class="manual-warn en" lang="en">It learns from the labels we give, not from what a picture means</span></span></li>
-      </ol>
+
 <ul class="learning-objects">
 <li data-shape="circle" data-colour="red"><span class="learning-object circle red" aria-hidden="true"></span><span class="vh"><span class="th" lang="th">วงกลมสีส้ม</span><span class="en" lang="en">Orange circle</span></span><span class="learning-answer" hidden><span class="th" lang="th">วงกลม</span><span class="en" lang="en">Circle</span></span>
 </li>
@@ -142,19 +165,18 @@
 <div class="learning-interaction" hidden><button class="btn" type="button" data-reveal-labels aria-pressed="false"><span class="th" lang="th">เปิดเฉลยบนบัตร</span><span class="en" lang="en">Show the answers on the cards</span></button>
 </div>
 <p class="micro"><span class="th" lang="th">นี่คือภาพอธิบายว่าข้อมูลที่มีเฉลยหน้าตาเป็นอย่างไร ปุ่มนี้ยังไม่ได้ฝึกโมเดล ลองฝึกจริงด้วยวิดีโอในห้องฝึก</span><span class="en" lang="en">This illustrates labelled examples. Revealing the cards does not train a model. Try learning from video in the Training room.</span></p>
-<p class="learning-limit"><span class="th" lang="th">ต้องลองภาพที่ไม่ได้ใช้ฝึกด้วย จำเฉลยชุดเดิมได้ ไม่ได้แปลว่าทายภาพใหม่ได้เสมอ</span><span class="en" lang="en">Test with pictures it did not learn from. Remembering the practice answers does not guarantee success on new pictures.</span>
-</p><a href="/train"><span class="th" lang="th">ลองสอนด้วยตัวอย่างในห้องฝึก →</span><span class="en" lang="en">Teach with examples in Training →</span></a>
+<details class="learning-help"><summary><span class="th" lang="th">วิธีลองทีละขั้น</span><span class="en" lang="en">Step-by-step guide</span><span class="zh" lang="zh-Hans">分步指南</span></summary><ol class="manual" data-aria-th="วิธีลองเรียนรู้แบบมีคำตอบ" data-aria-en="How to try supervised learning">
+        <li><span class="manual-n" aria-hidden="true">1</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">เปิดเฉลยบนบัตร</code></span><span class="en" lang="en">Press <code class="part">Show the answers on the cards</code></span></span></li>
+        <li><span class="manual-n" aria-hidden="true">2</span><span class="manual-body"><span class="th" lang="th">สังเกตว่าวงกลมต่างสีก็ยังมีชื่อเดียวกัน</span><span class="en" lang="en">Notice that circles of different colours still share one label</span><span class="manual-warn th" lang="th">เครื่องเรียนจากชื่อที่เราให้ ไม่ใช่จากความหมายของภาพ</span><span class="manual-warn en" lang="en">It learns from the labels we give, not from what a picture means</span></span></li>
+      </ol></details><a href="/train?method=supervised"><span class="th" lang="th">ลองสอนด้วยตัวอย่างในห้องฝึก →</span><span class="en" lang="en">Teach with examples in Training →</span></a>
 <p class="learning-continue"><a class="btn" href="#lesson-unsupervised"><span class="th" lang="th">ต่อไป: หารูปแบบ →</span><span class="en" lang="en">Next: find patterns →</span></a></p></div></article>
 <article id="lesson-unsupervised" data-learning-panel="unsupervised" aria-labelledby="unsupervised-title"><div class="learning-copy"><span class="label">02</span>
 <h3 id="unsupervised-title"><span class="th" lang="th">ไม่มีเฉลย: Unsupervised learning</span><span class="en" lang="en">Find patterns: unsupervised learning</span>
 </h3>
 <p><span class="th" lang="th">เราให้ข้อมูลโดยไม่บอกชื่อที่ถูกต้อง เครื่องมองหาความคล้ายกัน เช่น จัดภาพเป็นกลุ่ม สีหรือรูปร่างอาจทำให้ได้กลุ่มคนละแบบ กลุ่มเหล่านี้ไม่ได้มีชื่อว่า “แมว” หรือ “สุนัข” ขึ้นมาเอง</span><span class="en" lang="en">We give data without the correct labels. The machine looks for patterns, such as groups of similar pictures. Colour and shape can produce different groups. These groups do not automatically name themselves “cat” or “dog”.</span>
+</p><p class="learning-limit"><span class="th" lang="th">พบรูปแบบได้ แต่ต้องตรวจว่ารูปแบบนั้นมีประโยชน์หรือเป็นเพียงสิ่งบังเอิญ</span><span class="en" lang="en">Finding a pattern does not tell us whether it is useful or just a coincidence.</span>
 </p></div><div class="learning-demo">
-<ol class="manual" data-aria-th="วิธีลองเรียนรู้แบบไม่มีเฉลย" data-aria-en="How to try unsupervised learning">
-        <li><span class="manual-n" aria-hidden="true">1</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">กลุ่มตามรูปร่าง</code></span><span class="en" lang="en">Press <code class="part">Group by shape</code></span></span></li>
-        <li><span class="manual-n" aria-hidden="true">2</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">กลุ่มตามสี</code> แล้วดูว่าภาพเดิมย้ายกลุ่มไหม</span><span class="en" lang="en">Press <code class="part">Group by colour</code> and see which pictures move</span><span class="manual-warn th" lang="th">กลุ่มที่ได้ไม่ได้ตั้งชื่อว่าแมวหรือสุนัข</span><span class="manual-warn en" lang="en">The groups it finds are not named “cat” or “dog”</span></span></li>
-        <li><span class="manual-n" aria-hidden="true">3</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">ไม่จัดกลุ่ม</code> เพื่อดูภาพดิบ</span><span class="en" lang="en">Press <code class="part">Show ungrouped</code> to see the raw pictures</span></span></li>
-      </ol>
+
 <div data-grouped-objects>
 <ul class="learning-objects">
 <li data-shape="circle" data-colour="red"><span class="learning-object circle red" aria-hidden="true"></span><span class="vh"><span class="th" lang="th">วงกลมสีส้ม</span><span class="en" lang="en">Orange circle</span></span>
@@ -173,19 +195,19 @@
 </div>
 <p class="micro"><span class="th" lang="th">ภาพอธิบาย: เราเลือกกฎจัดกลุ่มง่าย ๆ เพื่อให้เห็นผลของการเลือกความคล้าย นี่ไม่ใช่การฝึกโมเดลจัดกลุ่ม</span><span class="en" lang="en">Guided illustration: these buttons use simple sorting rules to show how a choice of similarity changes the groups. They do not train a clustering model.</span>
 </p>
-<p class="learning-limit"><span class="th" lang="th">พบรูปแบบได้ แต่ต้องตรวจว่ารูปแบบนั้นมีประโยชน์หรือเป็นเพียงสิ่งบังเอิญ</span><span class="en" lang="en">Finding a pattern does not tell us whether it is useful or just a coincidence.</span>
-</p>
-<a href="/train"><span class="th" lang="th">ลองให้โมเดลจัดกลุ่มภาพวิดีโอ →</span><span class="en" lang="en">Try grouping video frames with a model →</span></a><p class="learning-continue"><a class="btn" href="#lesson-reinforcement"><span class="th" lang="th">ต่อไป: ลองแล้วรับคะแนน →</span><span class="en" lang="en">Next: try and get rewards →</span></a></p></div></article>
+<details class="learning-help"><summary><span class="th" lang="th">วิธีลองทีละขั้น</span><span class="en" lang="en">Step-by-step guide</span><span class="zh" lang="zh-Hans">分步指南</span></summary><ol class="manual" data-aria-th="วิธีลองเรียนรู้แบบไม่มีเฉลย" data-aria-en="How to try unsupervised learning">
+        <li><span class="manual-n" aria-hidden="true">1</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">กลุ่มตามรูปร่าง</code></span><span class="en" lang="en">Press <code class="part">Group by shape</code></span></span></li>
+        <li><span class="manual-n" aria-hidden="true">2</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">กลุ่มตามสี</code> แล้วดูว่าภาพเดิมย้ายกลุ่มไหม</span><span class="en" lang="en">Press <code class="part">Group by colour</code> and see which pictures move</span><span class="manual-warn th" lang="th">กลุ่มที่ได้ไม่ได้ตั้งชื่อว่าแมวหรือสุนัข</span><span class="manual-warn en" lang="en">The groups it finds are not named “cat” or “dog”</span></span></li>
+        <li><span class="manual-n" aria-hidden="true">3</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">ไม่จัดกลุ่ม</code> เพื่อดูภาพดิบ</span><span class="en" lang="en">Press <code class="part">Show ungrouped</code> to see the raw pictures</span></span></li>
+      </ol></details>
+<a href="/train?method=unsupervised"><span class="th" lang="th">ลองให้โมเดลจัดกลุ่มภาพวิดีโอ →</span><span class="en" lang="en">Try grouping video frames with a model →</span></a><p class="learning-continue"><a class="btn" href="#lesson-reinforcement"><span class="th" lang="th">ต่อไป: ลองแล้วรับคะแนน →</span><span class="en" lang="en">Next: try and get rewards →</span></a></p></div></article>
 <article id="lesson-reinforcement" data-learning-panel="reinforcement" aria-labelledby="reinforcement-title"><div class="learning-copy"><span class="label">03</span>
 <h3 id="reinforcement-title"><span class="th" lang="th">ลองทำแล้วรับคะแนน: Reinforcement learning</span><span class="en" lang="en">Try, get a reward: reinforcement learning</span>
 </h3>
 <p><span class="th" lang="th">เหมือนหุ่นยนต์ลองเลือกทาง มันทำบางอย่าง รับคะแนน แล้วปรับว่าครั้งต่อไปควรเลือกอะไร เป้าหมายคือได้คะแนนรวมดีขึ้น ไม่ใช่รับเฉลยให้ทุกการกระทำ</span><span class="en" lang="en">Like a robot trying a route. It takes an action, gets a reward, then adjusts what to choose next. Its goal is to earn better rewards, rather than receive the correct answer for every action.</span>
+</p><p class="learning-limit"><span class="th" lang="th">คะแนนต้องตรงกับสิ่งที่เราต้องการ ถ้าให้คะแนนความเร็วอย่างเดียว หุ่นยนต์อาจเรียนรู้ให้รีบโดยไม่ปลอดภัย สนามขับรถในเว็บนี้ใช้กฎที่เขียนไว้ ไม่ได้ฝึกด้วย reinforcement learning</span><span class="en" lang="en">Rewards must match what we want. Rewarding only speed can encourage unsafe behaviour. This site’s driving track uses written rules; it is not trained with reinforcement learning.</span>
 </p></div><div class="learning-demo">
-<ol class="manual" data-aria-th="วิธีลองเรียนรู้แบบให้รางวัล" data-aria-en="How to try reinforcement learning">
-        <li><span class="manual-n" aria-hidden="true">1</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">ให้หุ่นยนต์เลือก</code> สามครั้ง</span><span class="en" lang="en">Press <code class="part">Let the robot choose</code> three times</span><span class="manual-warn th" lang="th">สองครั้งแรกมันสำรวจ ครั้งที่สามเลือกจากคะแนนที่จำไว้</span><span class="manual-warn en" lang="en">The first two explore; the third uses the rewards it remembers</span></span></li>
-        <li><span class="manual-n" aria-hidden="true">2</span><span class="manual-body"><span class="th" lang="th">ดูว่าทางไหนได้คะแนนดีกว่า</span><span class="en" lang="en">See which path paid better</span></span></li>
-        <li><span class="manual-n" aria-hidden="true">3</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">เริ่มใหม่</code> เพื่อลองอีกครั้ง</span><span class="en" lang="en">Press <code class="part">Reset</code> to try again</span></span></li>
-      </ol>
+
 <div class="reward-paths">
 <div data-reward-path="0"><span class="reward-marker" aria-hidden="true">←</span> <span class="th" lang="th">ทางซ้าย</span><span class="en" lang="en">Left path</span><strong data-reward-result="0"><span class="th" lang="th">ยังไม่เคยลอง</span><span class="en" lang="en">Not tried yet</span></strong>
 </div>
@@ -201,9 +223,12 @@
 </div>
 <p class="micro"><span class="th" lang="th">ตัวอย่างเรียนรู้จริงแบบหนึ่งก้าว: จำคะแนนเฉลี่ยของสองทาง เริ่มจากลองทางที่ยังไม่รู้ แล้วเลือกทางที่เคยได้คะแนนดีกว่า ระบบที่ต้องเดินหลายก้าวซับซ้อนกว่านี้มาก</span><span class="en" lang="en">A real, tiny one-step reward learner: it remembers each path’s average reward, tries unknown paths first, then chooses the better one. Learning sequences of many actions is much more complex.</span>
 </p>
-<p class="learning-limit"><span class="th" lang="th">คะแนนต้องตรงกับสิ่งที่เราต้องการ ถ้าให้คะแนนความเร็วอย่างเดียว หุ่นยนต์อาจเรียนรู้ให้รีบโดยไม่ปลอดภัย สนามขับรถในเว็บนี้ใช้กฎที่เขียนไว้ ไม่ได้ฝึกด้วย reinforcement learning</span><span class="en" lang="en">Rewards must match what we want. Rewarding only speed can encourage unsafe behaviour. This site’s driving track uses written rules; it is not trained with reinforcement learning.</span>
-</p>
-<a href="/train"><span class="th" lang="th">ลองให้คะแนนการกระทำจากวิดีโอ →</span><span class="en" lang="en">Try rewarding actions from video →</span></a><p class="learning-continue"><a class="btn" href="#lesson-supervised"><span class="th" lang="th">กลับไป: เรียนจากเฉลย →</span><span class="en" lang="en">Back to learning with answers →</span></a></p></div></article>
+<details class="learning-help"><summary><span class="th" lang="th">วิธีลองทีละขั้น</span><span class="en" lang="en">Step-by-step guide</span><span class="zh" lang="zh-Hans">分步指南</span></summary><ol class="manual" data-aria-th="วิธีลองเรียนรู้แบบให้รางวัล" data-aria-en="How to try reinforcement learning">
+        <li><span class="manual-n" aria-hidden="true">1</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">ให้หุ่นยนต์เลือก</code> สามครั้ง</span><span class="en" lang="en">Press <code class="part">Let the robot choose</code> three times</span><span class="manual-warn th" lang="th">สองครั้งแรกมันสำรวจ ครั้งที่สามเลือกจากคะแนนที่จำไว้</span><span class="manual-warn en" lang="en">The first two explore; the third uses the rewards it remembers</span></span></li>
+        <li><span class="manual-n" aria-hidden="true">2</span><span class="manual-body"><span class="th" lang="th">ดูว่าทางไหนได้คะแนนดีกว่า</span><span class="en" lang="en">See which path paid better</span></span></li>
+        <li><span class="manual-n" aria-hidden="true">3</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">เริ่มใหม่</code> เพื่อลองอีกครั้ง</span><span class="en" lang="en">Press <code class="part">Reset</code> to try again</span></span></li>
+      </ol></details>
+<a href="/train?method=reinforcement"><span class="th" lang="th">ลองให้คะแนนการกระทำจากวิดีโอ →</span><span class="en" lang="en">Try rewarding actions from video →</span></a><p class="learning-continue"><a class="btn" href="#lesson-supervised"><span class="th" lang="th">กลับไป: เรียนจากเฉลย →</span><span class="en" lang="en">Back to learning with answers →</span></a></p></div></article>
 </div>
 <p class="prose"><span class="th" lang="th">จำง่าย ๆ: มีเฉลย → เรียนจากตัวอย่าง; ไม่มีเฉลย → หารูปแบบ; มีคะแนนหลังทำ → เรียนจากผลของการกระทำ คำว่า “non-supervised” มักหมายถึง “unsupervised” วิธีเหล่านี้ใช้ร่วมกันได้ และโมเดลที่เรียนรู้เองจากคำตอบที่สร้างจากข้อมูลเรียกว่า self-supervised ซึ่งเป็นอีกแนวคิดหนึ่ง</span><span class="en" lang="en">Remember: answers → learn from examples; no answers → find patterns; rewards after actions → learn from outcomes. “Non-supervised” usually means “unsupervised”. These approaches can work together. Self-supervised learning, where training targets come from the data itself, is a related but distinct idea.</span>
 </p>
@@ -556,6 +581,38 @@
 
   </details>
 
+</div>
+<section class="paper-room" id="paper" role="tabpanel" aria-labelledby="paper-tab" data-research-panel="paper">
+<header class="paper-heading">
+<h2><span class="th" lang="th">สอนคอมพิวเตอร์วิทัศน์ให้คุณแม่วัย 77 ปีได้ไหม แล้วสอนอย่างไร?</span><span class="en" lang="en">Can we teach computer vision to my mother (77)? If so, how?</span><span class="zh" lang="zh-Hans">能教 77 岁的母亲理解计算机视觉吗？该怎么教？</span></h2>
+<p><span class="th" lang="th">กรณีศึกษาระบบอายุหนึ่งเดือนที่ปรับตามความคิดเห็นผู้ใช้ พร้อมแผนศึกษากับคุณแม่ ยังไม่มีผลการเรียนรู้ของผู้เข้าร่วม</span><span class="en" lang="en">A one-month case study shaped by user feedback, with a proposed study with the author's mother. Participant learning has not yet been measured.</span><span class="zh" lang="zh-Hans">一个月来由用户反馈推动的设计案例，以及拟与作者母亲开展的研究。目前尚未测量参与者的学习成效。</span></p>
+</header>
+<div class="paper-toolbar">
+<a class="btn primary" href="/papers/mother77.pdf?v={{v}}" download><span class="th" lang="th">↓ ดาวน์โหลด PDF</span><span class="en" lang="en">↓ Download PDF</span><span class="zh" lang="zh-Hans">↓ 下载 PDF</span></a>
+<a class="btn" href="/papers/mother77.pdf?v={{v}}" target="_blank" rel="noopener"><span class="th" lang="th">เปิด PDF ↗</span><span class="en" lang="en">Open PDF ↗</span><span class="zh" lang="zh-Hans">打开 PDF ↗</span></a>
+<a href="#paper-text"><span class="th" lang="th">อ่านข้อความแทน PDF</span><span class="en" lang="en">Read as text</span><span class="zh" lang="zh-Hans">阅读文字版</span></a>
+</div>
+<p class="paper-status"><span class="th" lang="th">ฉบับร่างก่อนตีพิมพ์ 1.0 · 6 พ.ย. 2026 · 5 หน้า สองคอลัมน์ ภาษาอังกฤษ · ยังไม่ผ่านผู้ทรงคุณวุฒิ</span><span class="en" lang="en">Preprint v1.0 · 6 Nov 2026 · 5 pages, two columns, English · Not peer reviewed</span><span class="zh" lang="zh-Hans">预印本 v1.0 · 2026 年 11 月 6 日 · 英文双栏，5 页 · 未经同行评审</span></p>
+<div class="bench paper-reader" data-pdf-reader data-fullscreen-mode="viewport" data-pdf-url="/papers/mother77.pdf?v={{v}}">
+<div class="paper-reader-tools controls">
+<div class="controls" role="group" data-aria-th="เลือกหน้า PDF" data-aria-en="PDF page" data-aria-zh="PDF 页码"><button class="btn" data-pdf-prev disabled data-aria-th="หน้าก่อน" data-aria-en="Previous page" data-aria-zh="上一页">←</button><span data-pdf-page>1/5</span><button class="btn" data-pdf-next disabled data-aria-th="หน้าถัดไป" data-aria-en="Next page" data-aria-zh="下一页">→</button></div>
+<div class="controls" role="group" data-aria-th="ขยายเอกสาร" data-aria-en="Document zoom" data-aria-zh="文档缩放"><button class="btn" data-pdf-out disabled data-aria-th="ย่อ" data-aria-en="Zoom out" data-aria-zh="缩小">−</button><button class="btn" data-pdf-fit disabled><span class="th" lang="th">พอดีจอ</span><span class="en" lang="en">Fit</span><span class="zh" lang="zh-Hans">适应宽度</span></button><button class="btn" data-pdf-in disabled data-aria-th="ขยาย" data-aria-en="Zoom in" data-aria-zh="放大">+</button></div>
+<button class="btn" type="button" data-fullscreen>⛶ <span class="th" lang="th">เต็มจอ</span><span class="en" lang="en">Full screen</span><span class="zh" lang="zh-Hans">全屏</span></button>
+</div>
+<p class="paper-reader-status" data-pdf-status role="status"></p>
+<div class="paper-page" tabindex="0" data-aria-th="เอกสาร PDF ใช้ปุ่มลูกศรเลื่อนเมื่อขยาย หรืออ่านข้อความด้านล่าง" data-aria-en="PDF document. Use arrow keys to scroll when zoomed, or read the text below." data-aria-zh="PDF 文档。放大后可用方向键滚动，或阅读下方文字版。">
+<img data-pdf-preview src="/papers/mother77-preview.webp?v={{v}}" width="850" height="1201" alt="First page of the preprint: title, abstract and introduction in two columns">
+<canvas data-pdf-canvas hidden role="img" data-aria-th="หน้าปัจจุบันของบทความ PDF มีข้อความฉบับเต็มด้านล่าง" data-aria-en="Current PDF page. Full accessible text is available below." data-aria-zh="当前 PDF 页面。完整无障碍文字版在下方。"></canvas>
+</div>
+</div>
+<details class="paper-reading" id="paper-text"><summary><span class="th" lang="th">บทความฉบับเต็ม · ข้อความภาษาอังกฤษ</span><span class="en" lang="en">Full manuscript · English text</span><span class="zh" lang="zh-Hans">完整论文 · 英文文字版</span></summary>
+<!--#mother77-->
+</details>
+<details class="paper-materials"><summary><span class="th" lang="th">ข้อมูล วิธีวิเคราะห์ และขอบเขตหลักฐาน</span><span class="en" lang="en">Data, analysis and evidence limits</span><span class="zh" lang="zh-Hans">数据、分析与证据范围</span></summary>
+<p><span class="th" lang="th">ใช้บันทึกการตรวจแบบที่เลือกไว้ 8 ฉบับ การเปรียบเทียบหน้าจอ 4 รายการ และผลทดสอบภาพสังเคราะห์หนึ่งชุด ไม่ใช่ข้อมูลการเรียนรู้หลายปี ไม่มีคะแนนของคุณแม่ที่สร้างขึ้นมาแทนข้อมูลจริง</span><span class="en" lang="en">Eight selected audit records, four historical layout comparisons and one retained synthetic-model export. These are not years of learner data. No results for the author's mother have been invented.</span><span class="zh" lang="zh-Hans">数据来自 8 份选定的设计审查记录、4 项历史布局比较及一份保留的合成图像模型结果，并非多年学习者数据。没有虚构母亲的学习成绩。</span></p>
+<div class="controls"><a class="btn" href="/papers/mother77-data.json" download>↓ <span class="th" lang="th">ข้อมูลและค่าที่คำนวณ</span><span class="en" lang="en">Data &amp; calculations</span><span class="zh" lang="zh-Hans">数据与计算</span></a><a class="btn" href="/papers/mother77.md" download>↓ <span class="th" lang="th">ต้นฉบับข้อความ</span><span class="en" lang="en">Manuscript text</span><span class="zh" lang="zh-Hans">论文文本</span></a></div>
+</details>
+</section>
 </main>
 <!--#foot-->
 <script type="module" src="/js/pages/research.js?v={{v}}"></script>

@@ -2,10 +2,11 @@
 // only ever what a machine sees — the cones and the boxes. The traffic light
 // is the one exception, because a red light has to look red.
 
-import { WORLD, LANE, RING, ZEBRAS, LIGHT, at } from './track.js?v=1.20.1'
-import { FOV, sightRange } from './perceive.js?v=1.20.1'
-import { VEHICLES } from './sim.js?v=1.20.1'
-import { ITEMS, STREET, offset } from './street.js?v=1.20.1'
+import { WORLD, LANE, RING, ZEBRAS, LIGHT, at } from './track.js?v=1.29.4'
+import { FOV, sightRange } from './perceive.js?v=1.29.4'
+import { VEHICLES } from './sim.js?v=1.29.4'
+import { vehicleState } from './vehicle.js?v=1.29.4'
+import { ITEMS, STREET, offset } from './street.js?v=1.29.4'
 
 const LIGHT_RGB = { red: '#e8412b', amber: '#f4c430', green: '#5fc46b' }
 
@@ -70,7 +71,7 @@ export function drawTrack(ctx, k, track, c, street) {
     ctx.fillStyle = c.mark
     for (let s = 20; s < route.len; s += 30) {
       const p = at(route, s)
-      if (p.ring) continue
+      if (p.ring || p.junction) continue
       chevron(ctx, p.x * k, p.y * k, p.h, 1.3 * k)
     }
     if (route.stopS != null) {
@@ -209,7 +210,14 @@ export function drawWorld(ctx, k, world, c, { selected, showAll, lang }) {
   }
 
   for (const w of world.walkers) {
-    if (w.kind === 'person') {
+    if (w.rider) {
+      ctx.save()
+      ctx.translate(w.x * k, w.y * k)
+      ctx.rotate(w.h)
+      ctx.fillStyle = c.white
+      ctx.fillRect(-1.05*k,-.24*k,2.1*k,.48*k)
+      ctx.restore()
+    } else if (w.kind === 'person') {
       ctx.fillStyle = c.white
       ctx.beginPath()
       ctx.arc(w.x * k, w.y * k, Math.max(3, 0.55 * k), 0, 2 * Math.PI)
@@ -238,8 +246,10 @@ export function drawWorld(ctx, k, world, c, { selected, showAll, lang }) {
       const half = (dims ? Math.max(dims.L, dims.W) / 2 + 0.5 : o.kind === 'dog' ? 1.1 : 0.9) * k
       ctx.strokeStyle = c.jasper
       ctx.lineWidth = car.id === selected ? 2 : 1
+      ctx.setLineDash(world.t - tr.last > .2 ? [4,3] : [])
       ctx.strokeRect(o.x * k - half, o.y * k - half, half * 2, half * 2)
-      if (car.id !== selected) continue
+      ctx.setLineDash([])
+      if (car.id !== selected || car.decision.targetId !== o.id) continue
       const text = `${labelName(tr.label, lang)} ${Math.round(tr.conf * 100)}%`
       ctx.font = `600 ${Math.max(10, 1.9 * k)}px "IBM Plex Mono", monospace`
       const tw = ctx.measureText(text).width
@@ -271,32 +281,45 @@ function drawCar(ctx, k, car, c, sel) {
   ctx.rotate(car.h)
   const L = dims.L * k, W = dims.W * k
   const body = car.styleName === 'careful' ? c.white : car.styleName === 'normal' ? c.gray : c.ivory
+  const rig = vehicleState(car)
+  // The wheels belong at the axles, with only the front pair turned.
+  for (const x of [-L * .31, L * .31]) for (const side of [-1, 1]) {
+    ctx.save(); ctx.translate(x, side * W * .48); ctx.rotate(x > 0 ? rig.steering : 0)
+    ctx.fillStyle = c.black; ctx.fillRect(-rig.radius * k, -W * .10, rig.radius * 2 * k, W * .20)
+    ctx.fillStyle = c.gray; ctx.fillRect(-rig.radius * k * .38, -W * .10, rig.radius * k * .76, W * .20)
+    ctx.restore()
+  }
+  ctx.fillStyle = body
+  // Chamfered body corners show a nose and a tail rather than a rectangle.
+  ctx.beginPath(); ctx.moveTo(-L*.5,-W*.36); ctx.lineTo(-L*.44,-W*.5)
+  ctx.lineTo(L*.40,-W*.5); ctx.quadraticCurveTo(L*.51,-W*.44,L*.5,-W*.29)
+  ctx.lineTo(L*.5,W*.29); ctx.quadraticCurveTo(L*.51,W*.44,L*.4,W*.5)
+  ctx.lineTo(-L*.44,W*.5); ctx.lineTo(-L*.5,W*.36);ctx.closePath();ctx.fill()
+  ctx.fillStyle = c.black
   if (car.body === 'truck') {
-    // Cargo box takes the rear 68%; the cab sits in front with a gap.
-    ctx.fillStyle = c.black
-    ctx.fillRect(-L / 2 + 0.7 * L, -W / 2 - 0.5, 0.04 * L, W + 1) // gap line between box and cab
-    ctx.fillStyle = body
-    ctx.fillRect(-L / 2, -W / 2, 0.68 * L, W)
-    ctx.fillRect(-L / 2 + 0.72 * L, -W / 2 + 0.12 * k, 0.24 * L, W - 0.24 * k)
-    ctx.fillStyle = c.black
-    ctx.fillRect(-L / 2 + 0.66 * L, -W / 2 + 0.22 * k, 0.05 * L, W - 0.44 * k) // cab windscreen
+    ctx.fillRect(L*.18,-W*.50,L*.065,W)
+    ctx.fillRect(L*.37,-W*.37,L*.07,W*.74)
+    ctx.strokeStyle=c.gray;ctx.lineWidth=Math.max(.6,k*.07)
+    for(let x=-.43;x<.15;x+=.10){ctx.beginPath();ctx.moveTo(x*L,-W*.38);ctx.lineTo(x*L,W*.38);ctx.stroke()}
   } else if (car.body === 'bus') {
-    ctx.fillStyle = body
-    ctx.fillRect(-L / 2, -W / 2, L, W)
-    ctx.fillStyle = c.black
-    for (let x = -L / 2 + 1.4 * k; x < L / 2 - 1.6 * k; x += 1.7 * k) ctx.fillRect(x, -W / 2 + 0.22 * k, 1.0 * k, 0.18 * k)
-    ctx.fillRect(-L / 2 + 0.22 * k, -W / 2 + 0.25 * k, 0.35 * k, W - 0.5 * k) // windscreen
+    ctx.fillRect(L*.41,-W*.36,L*.035,W*.72)
+    for(let x=-.40;x<.38;x+=.12){ctx.fillRect(x*L,-W*.43,L*.075,W*.10);ctx.fillRect(x*L,W*.33,L*.075,W*.10)}
+    ctx.fillStyle=c.gray;ctx.fillRect(-L*.28,-W*.23,L*.18,W*.46);ctx.fillRect(L*.06,-W*.23,L*.13,W*.46)
   } else {
-    ctx.fillStyle = body
-    ctx.fillRect(-L / 2, -W / 2, L, W)
-    ctx.fillStyle = c.black
-    ctx.fillRect(L / 2 - 1.2 * k, -W / 2 + 0.25 * k, 0.5 * k, W - 0.5 * k) // windscreen: which end is the front
-    if (car.body === 'pickup') {
-      // Open bed behind the cab.
-      ctx.strokeStyle = c.black
-      ctx.lineWidth = 0.18 * k
-      ctx.strokeRect(-L / 2 + 0.3 * k, -W / 2 + 0.2 * k, 0.42 * L, W - 0.4 * k)
+    if(car.body==='pickup'){
+      ctx.fillRect(-L*.43,-W*.36,L*.37,W*.72)
+      ctx.fillStyle=c.gray
+      for(let x=-.39;x<-.1;x+=.06)ctx.fillRect(x*L,-W*.28,Math.max(.5,L*.008),W*.56)
     }
+    const rear=car.body==='pickup'?-.01:-.30,front=car.body==='pickup'?.29:.24
+    ctx.fillStyle=c.black
+    ctx.beginPath();ctx.moveTo(L*rear,-W*.35);ctx.lineTo(L*(rear+.10),-W*.42);ctx.lineTo(L*front,-W*.34);ctx.lineTo(L*(front+.08),W*.34);ctx.lineTo(L*(rear+.10),W*.42);ctx.lineTo(L*rear,W*.35);ctx.closePath();ctx.fill()
+    ctx.fillStyle=body;ctx.fillRect(L*(rear+.11),-W*.31,L*(front-rear-.13),W*.62)
+  }
+  // Physical stop lamps are red; jasper still exclusively marks detection.
+  for(const side of [-1,1]){
+    ctx.fillStyle=rig.braking?'#ef4d3e':'#77332d';ctx.fillRect(-L*.50,side*W*.31-W*.08,Math.max(.7,k*.12),W*.16)
+    ctx.fillStyle=c.ivory;ctx.fillRect(L*.44,side*W*.30-W*.08,Math.max(.7,k*.12),W*.16)
   }
   if (sel || car.frozen > 0) {
     ctx.strokeStyle = car.frozen > 0 ? c.jasper : c.white

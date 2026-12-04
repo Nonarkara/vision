@@ -1,370 +1,340 @@
-// /gesture: teach your camera a few gestures, then let each one run a small
-// action in this browser. The judgement is k-NN over the same frozen
-// MobileNet fingerprints /train uses; the actions are the handful of things
-// a page is actually allowed to do — and every refusal is reported as
-// honestly as every success.
-//
-// Everything — examples, bindings, the log — lives in this tab's memory.
+import '../core/site.js?v=1.29.4'
+import { t, onLang } from '../core/i18n.js?v=1.29.4'
+import { openWebcam } from '../core/source.js?v=1.29.4'
+import { countHand, createCountTrigger, NOTES, SOLFEGE, saturation } from '../gesture/fingers.js?v=1.29.4'
+import { createInstrument } from '../gesture/sound.js?v=1.29.4'
+import { fadeCss, brush, noteStrip, fall, pulse } from '../gesture/screen.js?v=1.29.4'
 
-import '../core/site.js?v=1.20.1'
-import { t, n, pct, lang, onLang, esc } from '../core/i18n.js?v=1.20.1'
-import { toast, confirmBox } from '../core/site.js?v=1.20.1'
-import { createSpecimen, startSpecimen, specimenBarHtml } from '../core/specimen.js?v=1.20.1'
-import { canUseWebcam } from '../core/source.js?v=1.20.1'
-import { runLens, createLensState } from '../cv/lenses.js?v=1.20.1'
-import { outlineEdges, handRegion, mountSaw } from '../cv/feedback.js?v=1.20.1'
-import { knnPredict } from '../ml/learner.js?v=1.20.1'
-import * as store from '../train/store.js?v=1.20.1'
-import { snapshot, shrink, embed, isBusy, isLoaded } from '../train/eye.js?v=1.20.1'
-import { createClassList } from '../train/classes-ui.js?v=1.20.1'
-import { createBars } from '../train/bars.js?v=1.20.1'
-import { createTrigger } from '../gesture/fire.js?v=1.20.1'
-import { ACTIONS, DEFAULT_ACTIONS, PRESET_ACTIONS, createActions } from '../gesture/actions.js?v=1.20.1'
-
-const K = 5
-const LIVE_MS = 250
-const MIN_EXAMPLES = 3
-const DEMO_MB = '14 MB'
-
-const $ = (sel) => document.querySelector(sel)
-
-let lastLive = null      // { list, probs } — kept so a language switch can repaint
-let lastLiveKey = ''     // what the live loop last looked at, so a still is not re-read for nothing
-
-// ── The source: your camera, a public camera, or a photo ────────────────
-
-$('[data-specimen-slot]').outerHTML = specimenBarHtml()
-const specimen = createSpecimen({ bar: $('[data-specimen]'), prefer: 'video' })
-const viewState = $('[data-view-state]')
-const statusEl = $('[data-status]')
-
-const handSaw = mountSaw(document.querySelector('[data-view]')?.parentElement)
-let handGray = null
-runLens($('[data-view]'), () => specimen.source, () => ({ name: 'picture' }), {
-  fps: 15,
-  state: createLensState(),
-  onFrame: (rect, _state, src) => {
-    viewState.hidden = true
-    if (src?.kind !== 'webcam' || !rect) { handGray = null; handSaw.clear(); return }
-    const img = src.grab(80)
-    if (!img) return
-    const found = handRegion(img, handGray)
-    handGray = found.gray
-    if (!found.region) { handSaw.clear(); return }
-    outlineEdges($('[data-view]').getContext('2d'), img, found.region, rect)
-    handSaw.update(found.score, 'edges')
-  },
-})
-specimen.on((src) => { viewState.hidden = !!src; lastLiveKey = ''; paintManual() })
-specimen.onError((text, kept) => { if (!kept) { viewState.hidden = false; viewState.textContent = text } })
-// Gestures are made by you, so your camera comes first. A road camera loads
-// only on a device that has no camera to offer.
-if (canUseWebcam()) {
-  viewState.textContent = t('กด “ใช้กล้องของฉัน” เพื่อเริ่ม — ภาพไม่ออกจากเครื่องนี้', 'Press “Use my camera” to begin — the picture never leaves this device')
-} else {
-  viewState.textContent = t('กำลังหากล้องที่ตอบ…', 'Finding a camera that answers…')
-  startSpecimen(specimen).then((src) => {
-    if (!src) viewState.textContent = t('ยังไม่มีกล้องตอบ ลองกด ↻ หรือเปิดรูปของคุณเอง', 'No camera answered — press ↻ or open one of your photos')
-  })
+const $ = s => document.querySelector(s)
+const picture = $('[data-picture]'), ctx = picture.getContext('2d')
+const drawn = $('[data-draw]'), pencil = drawn.getContext('2d')
+const marks = $('[data-marks]'), ink = marks.getContext('2d')
+const confetti = $('[data-confetti]'), paper = confetti.getContext('2d')
+const trigger = createCountTrigger()
+const instrument = createInstrument()
+let mode = 'celebrate', source = null, worker = null, ready = false, busy = false
+let opening = false, inputTicket = 0, soundChosen = false
+let ticket = 0, lastFrame = 0, deadline = 0, loadTimer = 0, animation = 0, bannerTimer = 0
+let count = null, manual = false, history = [], sound = false
+let particles = [], effectAt = 0, visible = true
+let hands = [], tip = null, pulses = [], pointer = null
+const phrases = [
+  ['ไชโย!', 'Hooray!', '好耶！'], ['ฉลองกัน!', 'Confetti!', '撒彩纸！'],
+  ['เยี่ยมเลย!', 'Bravo!', '真棒！'], ['สุดยอด!', 'Fantastic!', '太棒了！'],
+  ['ไฮไฟว์!', 'High five!', '击个掌！'], ['ทำได้แล้ว!', 'You did it!', '成功了！'],
+  ['ไปต่อเลย!', 'Keep it going!', '继续！'], ['เก่งมาก!', 'Wonderful!', '精彩！'],
+  ['อีกนิด!', 'Almost ten!', '快到十了！'], ['ครบสิบ!', 'Ten out of ten!', '十分满分！'],
+]
+const instructions = {
+  celebrate: ['1 นิ้ว = ไชโย! 2 นิ้ว = กระดาษฉลอง ลอง 3–10 เพื่อฉลองแบบอื่น', '1 finger: Hooray! 2: confetti. Try 3–10 for more celebrations.', '1 根手指：好耶！2 根：撒彩纸。试试 3–10 的更多庆祝效果。'],
+  music: ['1–8 นิ้ว = โด เร มี ฟา ซอล ลา ที โดสูง เล่นทีละโน้ตตามจังหวะของคุณ', '1–8 fingers: Do, Re, Mi, Fa, Sol, La, Ti, high Do. Play one note at a time, at your own pace.', '1–8 根手指：Do、Re、Mi、Fa、Sol、La、Ti、高音 Do。按自己的节奏逐个弹奏。'],
+  colour: ['1 นิ้ว = สีปกติ · 10 นิ้ว = ขาวดำ นิ้วที่เพิ่มขึ้นค่อย ๆ ลดสีในภาพ', '1 finger: full colour. 10: black and white. Each extra finger fades more colour from the picture.', '1 根手指：全彩。10 根：黑白。手指越多，画面颜色越淡。'],
+  draw: ['ชี้นิ้วชี้วาดบนภาพ · นิ้วมากขึ้น = พู่กันกว้างขึ้น · กำมือเพื่อล้างภาพ', 'Draw with your fingertip, mouse or touch. More fingers make a wider brush.', '用一根手指在画面上作画。手指越多，笔越粗。握拳可清除。'],
 }
-
-const mineBtn = $('[data-mine]')
-if (!canUseWebcam()) mineBtn.hidden = true
-mineBtn.addEventListener('click', () => specimen.useWebcam())
-
-// ── The network: loads on the first example, says how far along it is ───
-
-const modelState = $('[data-model-state]')
-let modelP = -1
-let statusFn = () => ''
-function say(fn) { statusFn = fn; statusEl.textContent = fn() }
-function paintModel() {
-  modelState.textContent = isLoaded() || modelP >= 1 ? `MobileNetV2 · ${t('พร้อม', 'ready')}`
-    : modelP < 0 ? `MobileNetV2 · ${t('ยังไม่โหลด', 'not loaded')}`
-      : `MobileNetV2 · ${Math.round(modelP * 100)}%`
+let statusMessage = null
+function message(th, en, zh) { statusMessage = [th, en, zh]; $('[data-status]').textContent = t(th, en, zh) }
+function reduced() {
+  try { return matchMedia('(prefers-reduced-motion: reduce)').matches } catch { return false }
 }
-document.addEventListener('modelprogress', (e) => {
-  if (e.detail.name !== 'mobilenet') return
-  modelP = e.detail.p
-  paintModel()
-  if (e.detail.done) say(() => t('โครงข่ายพร้อมแล้ว ครั้งแรกอาจช้าสักครู่ระหว่างที่การ์ดจอเตรียมตัว', 'The network is ready. The very first look can take a moment while the graphics card warms up.'))
-  else say(() => `${t(`กำลังโหลดโครงข่าย (${DEMO_MB} ครั้งแรกเท่านั้น)`, `Loading the network (${DEMO_MB}, first time only)`)} ${Math.round(modelP * 100)}%`)
-})
-say(() => t(`กด “เพิ่มตัวอย่าง” ครั้งแรก แล้วโครงข่ายจะโหลด (${DEMO_MB} ครั้งเดียว)`, `The network loads (${DEMO_MB}, once) when you add your first example.`))
-
-// ── Examples ────────────────────────────────────────────────────────────
-
-let capturing = 0
-
-async function capture(key, { quiet }) {
-  const src = specimen.source
-  if (!src?.ready) { if (!quiet) toast(t('ยังไม่มีภาพ รอกล้องสักครู่', 'No picture yet — wait for the camera')); return }
-  if (store.isFull(key)) { if (!quiet) toast(t(`กลุ่มนี้เต็มแล้ว (${store.MAX_PER_CLASS} ภาพ)`, `This class is full (${store.MAX_PER_CLASS} examples)`)); return }
-  if (capturing) { if (!quiet) toast(t('กำลังประมวลผลภาพก่อนหน้า รอสักครู่', 'Still working on the last picture — one moment')); return }
-  const snap = snapshot(src)
-  if (!snap) return
-  const thumb = shrink(snap)
-  capturing++
-  try {
-    const x = await embed(snap)
-    paintModel()
-    if (!store.addSample(key, { x, thumb })) { if (!quiet) toast(t('เพิ่มไม่ได้ กลุ่มนี้เพิ่งถูกล้างหรือเต็ม', 'Could not add it — that class was just cleared or filled')); return }
-    const list = store.getClasses()
-    const i = list.findIndex((c) => c.key === key)
-    if (i >= 0) say(() => `+1 → ${store.GLYPHS[i]} ${store.nameOf(list[i], lang())} (${n(list[i].samples.length)})`)
-  } catch (err) {
-    say(() => isLoaded()
-      ? `${t('เพิ่มตัวอย่างไม่สำเร็จ', 'Could not add that example')}${err?.message ? ` — ${err.message}` : ''}`
-      : t('โหลดโครงข่ายไม่สำเร็จ ลองอีกครั้ง', 'The network did not load — try again'))
-  } finally {
-    capturing--
+async function enableSound() {
+  if (!sound) return
+  const id = inputTicket
+  const started = await instrument.ready()
+  if (id !== inputTicket) return
+  if (!sound || document.hidden) { instrument.stop(); return }
+  if (!started) {
+    sound = false
+    message('เปิดเสียงไม่ได้ ลองปุ่มเปิดเสียงอีกครั้ง', 'Sound could not start. Try Sound on again.', '声音未能开启，请再次点击开启声音。')
   }
+  paintSound()
+}
+function paintSound() {
+  $('[data-sound]').hidden = mode !== 'music'
+  $('[data-sound-label]').textContent = sound ? t('ปิดเสียง', 'Mute', '静音') : t('เปิดเสียง', 'Sound on', '开启声音')
+  $('[data-sound]').setAttribute('aria-pressed', String(sound))
 }
 
-createClassList($('[data-classes]'), { onCapture: capture })
-$('[data-add-class]').addEventListener('click', () => store.addClass())
-
-// The starter set follows what you are looking at — hand up/down for your own
-// camera, busy/empty for a road camera — until you pick a set yourself.
-const presetEl = $('[data-preset]')
-let preset = 'fingers'
-let presetChosen = false
-
-function setPreset(id) {
-  preset = id
-  presetEl.value = id
-  store.applyPreset(id)
+/** What the history strip calls the thing that just happened. */
+function labelFor(n) {
+  if (mode === 'music') return SOLFEGE[n - 1] ?? String(n)
+  if (mode === 'colour') return `${Math.round(saturation(n) * 100)}%`
+  if (mode === 'draw') return `${t('พู่กัน', 'Brush', '笔')} ${n}`
+  return t(...phrases[n - 1])
 }
 
-function renderPresets() {
-  const groups = [['mine', t('กับกล้องของคุณ', 'With your camera')], ['public', t('กับกล้องถนน', 'With road cameras')]]
-  presetEl.replaceChildren(...groups.map(([g, text]) => {
-    const og = document.createElement('optgroup')
-    og.label = text
-    og.append(...store.PRESETS.filter((p) => p.group === g).map((p) => new Option(p.names.map(([th, en]) => t(th, en)).join(' / '), p.id)))
-    return og
+function paint() {
+  $('[data-instruction]').textContent = t(...instructions[mode])
+  $('[data-source-label]').textContent = manual ? t('ตัวอย่าง · กล้องปิด', 'Example input · camera off', '示例输入 · 摄像头已关闭') : count === null ? t('ยังไม่ได้นับนิ้ว', 'Not counting yet', '尚未开始计数') : t('นิ้วที่นับได้ตอนนี้', 'Fingers counted now', '当前检测到的手指')
+  const empty = count === null
+  $('[data-count]').textContent = empty ? '—' : String(count)
+  $('[data-count]').dataset.empty = String(empty)
+  $('.finger-response').dataset.active = String(count > 0)
+  let answer, hint
+  if (!count) {
+    answer = count === 0 ? t('ชูนิ้วให้เห็น', 'Show your fingers', '请伸出手指') : t('เริ่มด้วย 1 นิ้ว', 'Start with 1 finger', '先试试 1 根手指')
+    hint = t('หันฝ่ามือเข้ากล้อง ใช้สองมือสำหรับ 6–10 นิ้ว', 'Palms toward the camera. Use both hands for 6–10 fingers.', '手掌朝向摄像头。6–10 根需要两只手。')
+  } else if (mode === 'celebrate') {
+    answer = t(...phrases[count - 1])
+    hint = t('กำนิ้วแล้วชูอีกครั้งเพื่อฉลองซ้ำ หรือกดตัวเลขซ้ำได้เลย', 'Close your fingers, then show them again to repeat. Number buttons can be pressed again straight away.', '先握拳再伸出，就能重复庆祝。数字按钮可以直接重复点击。')
+  } else if (mode === 'music') {
+    answer = count <= 8 ? SOLFEGE[count - 1] : t('ใช้ 1–8 นิ้วสำหรับเพลง', 'Use 1–8 for music', '音乐请用 1–8 根手指')
+    hint = sound && instrument.running() ? t('กำนิ้วก่อนโน้ตเดิมซ้ำ เปลี่ยนจำนวนนิ้วเพื่อเปลี่ยนโน้ต', 'Close your fingers to repeat a note. Change the count to change the note.', '先握拳即可重复同一个音，改变手指数就能换音。') : t('กดเปิดเสียง แล้วลองโน้ตอีกครั้ง', 'Press Sound on, then play a note again.', '点击开启声音，再弹一次。')
+  } else if (mode === 'colour') {
+    const left = Math.round(saturation(count) * 100)
+    answer = t(`สีเหลือ ${left}%`, `${left}% colour left`, `保留 ${left}% 颜色`)
+    hint = t('เปลี่ยนเฉพาะภาพ ปุ่มและคำอธิบายยังอ่านได้เหมือนเดิม', 'Only the picture changes. Controls and words stay readable.', '只改变画面，按钮和文字保持清晰。')
+  } else {
+    answer = t(`พู่กันกว้าง ${Math.round(brush(count))}`, `Brush ${Math.round(brush(count))} wide`, `笔宽 ${Math.round(brush(count))}`)
+    hint = t('วาดด้วยนิ้วหน้ากล้อง เมาส์ หรือสัมผัสจอ ปุ่มตัวเลขแสดงขนาดพู่กัน', 'Number buttons show a sample stroke. Clear starts a new drawing.', '可以用手势、鼠标或触屏作画。数字按钮展示笔刷宽度。')
+  }
+  $('[data-answer]').textContent = answer; $('[data-hint]').textContent = hint
+  // The history: what the fingers have just done, and the silence before it.
+  $('[data-notes]').replaceChildren(...noteStrip(history.map(event => ({ ...event, name: labelFor(event.n) }))).map((item) => {
+    const li = document.createElement('li')
+    li.textContent = item.name
+    li.style.setProperty('--gap', item.gap.toFixed(2))
+    return li
   }))
-  presetEl.value = preset
-}
-
-specimen.on((src) => {
-  if (presetChosen || store.hasSamples() || !src) return
-  const want = src.kind === 'webcam' || src.kind === 'photo' ? 'fingers' : 'road'
-  if (want !== preset) setPreset(want)
-})
-
-presetEl.addEventListener('change', async () => {
-  const want = presetEl.value
-  if (store.hasSamples() && !(await confirmBox(t('เริ่มใหม่ด้วยชุดนี้? ตัวอย่างทั้งหมดจะหายไป', 'Start again with this set? All your examples will be cleared.'), { ok: t('เริ่มใหม่', 'Start again'), cancel: t('ยกเลิก', 'Cancel') }))) {
-    presetEl.value = preset
-    return
+  $('[data-notes]').hidden = mode !== 'music' || history.length === 0
+  $('[data-stage]').dataset.painting = String(mode === 'draw')
+  $('[data-clear]').hidden = mode !== 'draw'
+  $('[data-meter]').hidden = mode !== 'colour'
+  $('[data-saturation]').value = Math.round(saturation(count || 1) * 100)
+  picture.style.filter = mode === 'colour' ? fadeCss(count) : ''
+  for (const button of document.querySelectorAll('[data-number]')) {
+    const n = Number(button.dataset.number)
+    button.setAttribute('aria-pressed', String(n === count))
+    button.querySelector('span').textContent = String(n)
+    const small = button.querySelector('small')
+    if (mode === 'music' && n <= 8) {
+      if (small) small.textContent = SOLFEGE[n - 1]
+      else { const made = document.createElement('small'); made.textContent = SOLFEGE[n - 1]; button.append(made) }
+    } else if (small) small.remove()
   }
-  presetChosen = true
-  setPreset(want)
-})
-
-// ── What each gesture is allowed to do ──────────────────────────────────
-
-const mapEl = $('[data-action-map]')
-const actionPick = new Map()   // class key → action id
-const actionFor = (c, i) => {
-  const starter = PRESET_ACTIONS[preset] ?? DEFAULT_ACTIONS
-  return actionPick.get(c.key) ?? starter[i % starter.length]
+  paintSound()
 }
-
-function paintActionMap() {
-  const list = store.getClasses()
-  mapEl.innerHTML = list.map((c, i) => `
-    <div class="action-row" data-key="${c.key}">
-      <span class="klass-glyph num" aria-hidden="true">${store.GLYPHS[i]}</span>
-      <span class="action-name">${esc(store.nameOf(c, lang()))}</span>
-      <select class="field-input action-pick" data-pick="${c.key}" aria-label="${esc(t(`การกระทำของท่า “${store.nameOf(c, lang())}”`, `Action for the gesture “${store.nameOf(c, lang())}”`))}">${ACTIONS.map((a) => `<option value="${a.id}"${a.id === actionFor(c, i) ? ' selected' : ''}>${esc(t(a.th, a.en))}</option>`).join('')}</select>
-    </div>`).join('')
-  for (const sel of mapEl.querySelectorAll('[data-pick]')) {
-    sel.addEventListener('change', () => actionPick.set(Number(sel.dataset.pick), sel.value))
-  }
+function clearEffect() {
+  clearTimeout(bannerTimer); $('[data-banner]').hidden = true
+  particles = []; paper.clearRect(0, 0, 800, 450)
 }
-
-const actions = createActions({
-  room: $('#gesture-room'),
-  flash: $('[data-flash]'),
-  lamps: [document.querySelector('[data-lamp="0"]'), document.querySelector('[data-lamp="1"]')],
-  spot: $('[data-link-spot]'),
-  frame: $('[data-view]'),
-})
-
-// ── Arm / rest: the click the browser insists on before anything runs ───
-
-let armed = false
-let lastArm = null
-const armBtn = $('[data-arm]')
-const armSay = $('[data-arm-say]')
-
-armBtn.addEventListener('click', async () => {
-  const res = await actions.arm()
-  armed = true
-  lastArm = res
-  armSay.textContent = `${res.ok ? '✓' : '!'} ${t(res.th, res.en)}`
-  paintArm()
-  paintManual()
-  toast(t('เปิดใช้การกระทำแล้ว — ทำท่าได้เลย', 'Actions armed — make a gesture'))
-})
-
-$('[data-disarm]').addEventListener('click', () => {
-  armed = false
-  actions.disarm()
-  armSay.textContent = t('✓ พักการกระทำไว้แล้ว — ท่าของคุณจะไม่ทำอะไรตอนนี้', '✓ Actions are resting — a gesture will do nothing now')
-  paintArm()
-  paintManual()
-})
-
-function paintArm() {
-  armBtn.setAttribute('aria-pressed', String(armed))
-}
-
-// ── The log: what actually happened, both languages kept ────────────────
-
-const logEl = $('[data-log]')
-const logLines = []
-
-function paintLog() {
-  logEl.textContent = logLines.map((l) => `${l.ok ? '✓' : '✗'} ${t(l.th, l.en)}`).join('\n')
-}
-
-function pushLog(line) {
-  logLines.unshift(line)
-  if (logLines.length > 4) logLines.pop()
-  paintLog()
-}
-
-// ── Judgement: k-NN over the fingerprints, then the trigger ─────────────
-
-const bars = createBars($('[data-bars]'))
-const liveSay = $('[data-live-say]')
-let trigger = createTrigger()
-const firedIdx = new Set()
-let fired = 0
-
-const barLabels = () => store.getClasses().map((c, i) => `${store.GLYPHS[i]} ${store.nameOf(c, lang())}`)
-const paintLabels = () => bars.setLabels(barLabels())
-
-function canGuess() {
-  const list = store.getClasses()
-  return list.length >= 2 && list.every((c) => c.samples.length >= MIN_EXAMPLES)
-}
-
-function paintLiveSay(list, probs) {
-  if (!probs) {
-    liveSay.textContent = t(`ยังไม่เริ่มเดา — ต้องมีตัวอย่างกลุ่มละ ${MIN_EXAMPLES} ภาพก่อน`, `Not guessing yet — each group needs ${MIN_EXAMPLES} examples first`)
-    return
-  }
-  const top = probs.indexOf(Math.max(...probs))
-  liveSay.textContent = t(
-    `ดูเหมือน “${store.nameOf(list[top], 'th')}” ${pct(probs[top])} — ${armed ? 'ถ้ามั่นคงอีกสักครู่ จะลงมือทำสิ่งที่ผูกไว้' : 'ยังไม่ได้เปิดใช้การกระทำ'}`,
-    `Looks like “${store.nameOf(list[top], 'en')}” ${pct(probs[top])} — ${armed ? 'hold it steady a moment and it runs the bound action' : 'actions are still resting'}`,
-  )
-}
-
-async function fireGesture({ index }) {
-  const list = store.getClasses()
-  const c = list[index]
-  if (!c) return
-  const def = ACTIONS.find((a) => a.id === actionFor(c, index)) ?? ACTIONS[0]
-  if (def.id === 'none') return // the resting pose exists so the machine can say "no gesture"
-  const res = await actions.fire(def.id)
-  const name = store.nameOf(c, lang())
-  pushLog({
-    ok: res.ok,
-    th: `${store.GLYPHS[index]} ${name} → ${def.th} — ${res.th}`,
-    en: `${store.GLYPHS[index]} ${name} → ${def.en} — ${res.en}`,
-  })
-  fired++
-  firedIdx.add(index)
-  paintManual()
-}
-
-async function liveTick() {
-  try {
-    const src = specimen.source
-    if (isLoaded() && !isBusy() && !document.hidden && src?.ready && canGuess()) {
-      // Stills and photos only change now and then: look again only when they, or the examples, do.
-      const key = src.moving ? '' : String(src.frameAt)
-      if (src.moving || key !== lastLiveKey) {
-        lastLiveKey = key
-        const x = await embed(snapshot(src))
-        const list = store.getClasses()
-        const probs = knnPredict(store.trainingSet(), x, list.length, K).probs
-        lastLive = { list, probs }
-        bars.setProbs(probs)
-        paintLiveSay(list, probs)
-        const shot = trigger.tick(probs, performance.now(), { enabled: armed && !capturing })
-        if (shot) await fireGesture(shot)
-        paintManual()
-      }
-    } else if (!canGuess() && lastLive) {
-      lastLive = null
-      bars.setProbs(null)
-      paintLiveSay(store.getClasses(), null)
-      paintManual()
+function act(n, byButton = false) {
+  count = n; manual = byButton
+  $('[data-idle]').hidden = !!source || byButton
+  if (mode === 'celebrate') {
+    clearEffect()
+    $('[data-banner]').textContent = t(...phrases[n - 1]); $('[data-banner]').hidden = false
+    bannerTimer = setTimeout(() => { $('[data-banner]').hidden = true }, 1500)
+    if ([2, 5, 10].includes(n) && !reduced()) {
+      effectAt = performance.now()
+      particles = Array.from({ length: 70 }, (_, i) => ({ x: Math.random() * 800, y: -Math.random() * 200, vx: (Math.random() - .5) * 90, vy: 130 + Math.random() * 150, w: 8, h: 14, spin: (Math.random() - .5) * 7, phase: Math.random() * 6.28, color: ['#ebd3a2', '#b6bfc1', '#eb5324'][i % 3] }))
     }
-  } catch { /* a dropped frame is not worth a message */ }
-  setTimeout(liveTick, LIVE_MS)
+  } else if (mode === 'music' && n <= 8) {
+    if (sound) instrument.note(NOTES[n - 1])
+    const point = hands[0]?.[8]
+    if (!reduced()) pulses.push({ x: point ? point.x * 800 : 400, y: point ? point.y * 450 : 225, at: performance.now() })
+    pulses = pulses.slice(-4)
+  }
+  if (mode === 'draw' && byButton) drawSample(n)
+  history.push({ n, at: performance.now() })
+  if (history.length > 24) history = history.slice(-24)
+  paint()
 }
-
-// ── The manual: five steps that tick themselves off ─────────────────────────────────────────────
-
-const manualEl = $('[data-manual]')
-const STEPS = {
-  examples: () => canGuess(),
-  arm: () => armed,
-  fire: () => fired >= 1,
-  again: () => firedIdx.size >= 2,
+function example(n) {
+  // Button input takes explicit ownership: a camera cannot immediately
+  // overwrite the example. Start camera again to return to live input.
+  if (opening || source || worker) stop(false)
+  message('กล้องปิด · ภาพอยู่ในเครื่องคุณ', 'Camera off · pictures stay on your device.', '摄像头已关闭 · 画面留在本机。')
+  const input = ++inputTicket
+  if (mode === 'music') { enableSound().then(() => { if (input === inputTicket && mode === 'music' && !document.hidden) act(n, true) }) }
+  else act(n, true)
 }
-
-function paintManual() {
-  if (!manualEl) return
-  for (const li of manualEl.querySelectorAll('[data-step]')) {
-    if (STEPS[li.dataset.step]?.()) li.setAttribute('data-done', '')
-    else li.removeAttribute('data-done')
+function stop(announce = true) {
+  ticket++; inputTicket++; opening = false; clearTimeout(loadTimer); clearTimeout(deadline)
+  source?.close(); source = null
+  worker?.terminate(); worker = null; ready = false; busy = false
+  trigger.reset(); instrument.stop(); clearEffect()
+  ink.clearRect(0, 0, 800, 450); pencil.clearRect(0, 0, 800, 450)
+  hands = []; tip = null; pulses = []; pointer = null
+  count = null; manual = false
+  $('[data-camera]').disabled = false; $('[data-camera]').hidden = false; $('[data-stop]').disabled = true; $('[data-stop]').hidden = true
+  $('[data-idle]').hidden = false
+  if (announce) message('กล้องปิดแล้ว ลองปุ่มตัวเลขหรือเปิดกล้องอีกครั้ง', 'Camera is off. Try the number buttons or start the camera again.', '摄像头已关闭。可试用数字按钮或重新开启。')
+  paint(); drawExample()
+}
+function fail(th, en, zh) { stop(false); message(th, en, zh) }
+async function start() {
+  stop(false)
+  const id = ticket
+  opening = true
+  $('[data-camera]').disabled = true; $('[data-camera]').hidden = true; $('[data-stop]').disabled = false; $('[data-stop]').hidden = false
+  message('อนุญาตกล้องในเบราว์เซอร์ กำลังโหลดโมเดลมือประมาณ 8 MB และตัวประมวลผลร่วม', 'Allow your camera in the browser. Loading the hand reader: an 8 MB model plus a shared runtime.', '请在浏览器中允许摄像头，首次使用需要下载约 8 MB 的手部模型。')
+  if (mode === 'music') enableSound()
+  try {
+    const next = await openWebcam()
+    if (id !== ticket) { next.close(); return }
+    source = next; opening = false
+    source.onended = () => fail('กล้องหยุดแล้ว เปิดอีกครั้งได้', 'The camera stopped. You can start it again.', '摄像头已停止，可以重新开启。')
+    $('[data-idle]').hidden = true
+    worker = new Worker('/js/gesture/worker.js?v=1.29.4')
+    loadTimer = setTimeout(() => fail('โหลดตัวอ่านมือไม่สำเร็จ ลองอีกครั้งหรือใช้ปุ่มตัวเลข', 'Hand reader took too long to load. Retry or use the number buttons.', '手部模型加载超时，请重试或使用数字按钮。'), 45000)
+    worker.onerror = () => { if (id === ticket) fail('ตัวอ่านมือเปิดไม่ได้ ลองอีกครั้งหรือใช้ปุ่มตัวเลข', 'The hand reader could not start. Retry or use the number buttons.', '手部模型无法启动，请重试或使用数字按钮。') }
+    worker.onmessage = ({ data }) => {
+      if (id !== ticket) return
+      if (data.type === 'ready') {
+        clearTimeout(loadTimer); ready = true
+        message('พร้อมแล้ว หันฝ่ามือเข้าหากล้อง แล้วชูนิ้ว', 'Ready. Face your palms toward the camera and show some fingers.', '准备好了。手掌朝向摄像头，伸出手指。')
+      } else if (data.type === 'result') {
+        clearTimeout(deadline); busy = false
+        if (document.hidden || !visible) return
+        const seen = data.result.worldLandmarks || []
+        const n = seen.slice(0, 2).reduce((sum, points) => sum + countHand(points), 0)
+        const changed = count !== n || manual
+        count = n; manual = false
+        hands = data.result.landmarks || []
+        paintDrawing(n)
+        drawMarks(hands)
+        const fired = trigger.update(n, performance.now())
+        if (fired) act(fired)
+        else if (changed) paint()
+      } else if (data.type === 'error') fail('อ่านมือไม่ได้ ลองเปิดกล้องอีกครั้งหรือใช้ปุ่มตัวเลข', 'Could not read hands. Restart the camera or use the number buttons.', '无法读取手部，请重新开启摄像头或使用数字按钮。')
+    }
+    worker.postMessage({ type: 'load' })
+  } catch (error) {
+    if (id !== ticket) return
+    stop(false)
+    message('เปิดกล้องไม่ได้ ตรวจสิทธิ์กล้องแล้วลองใหม่ หรือใช้ปุ่มตัวเลข', 'Camera could not open. Check camera permission or use the number buttons.', '无法开启摄像头。请检查权限或使用数字按钮。')
   }
 }
 
-// ── Repaint on any change of mind or language ───────────────────────────
-
-function repaintAll() {
-  paintLabels()
-  paintActionMap()
-  if (lastLive) paintLiveSay(lastLive.list, lastLive.probs)
-  else paintLiveSay(store.getClasses(), null)
+/** The finger paints on the picture. A fist clears it. */
+function paintDrawing(n) {
+  if (mode !== 'draw') { tip = null; return }
+  const point = hands[0]?.[8]
+  if (!point) { tip = null; return }
+  const x = point.x * 800, y = point.y * 450
+  if (!n) { pencil.clearRect(0, 0, 800, 450); tip = null; return }
+  pencil.strokeStyle = '#eb5324'
+  pencil.lineWidth = brush(n)
+  pencil.lineCap = 'round'
+  pencil.lineJoin = 'round'
+  if (tip && Math.hypot(x - tip.x, y - tip.y) < 160) {
+    pencil.beginPath(); pencil.moveTo(tip.x, tip.y); pencil.lineTo(x, y); pencil.stroke()
+  }
+  tip = { x, y }
 }
 
-store.onChange((kind) => {
-  lastLiveKey = ''
-  if (kind === 'samples') { paintManual(); return }
-  if (kind === 'structure') {
-    lastLive = null
-    bars.setProbs(null)
-    trigger = createTrigger()
+function drawSample(n) {
+  pencil.clearRect(0, 0, 800, 450)
+  pencil.strokeStyle = '#eb5324'; pencil.lineWidth = brush(n); pencil.lineCap = 'round'
+  pencil.beginPath()
+  for (let x = 100; x <= 700; x += 5) {
+    const y = 240 + Math.sin((x - 100) / 75) * 65
+    if (x === 100) pencil.moveTo(x, y); else pencil.lineTo(x, y)
   }
-  repaintAll()
-  paintManual()
+  pencil.stroke()
+}
+function drawExample() {
+  ctx.fillStyle = '#051230'; ctx.fillRect(0, 0, 800, 450)
+  // A labelled colour specimen makes the color activity usable before consent.
+  const colors = ['#ebd3a2', '#b6bfc1', '#eb5324']
+  colors.forEach((color, i) => { ctx.fillStyle = color; ctx.fillRect(100 + i * 200, 120, 175, 220) })
+  ctx.fillStyle = '#ebd3a2'; ctx.font = '600 20px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'center'
+  ctx.fillText(t('ภาพตัวอย่าง · ไม่ใช่ภาพกล้อง', 'Example picture · not a camera feed', '示例画面 · 非摄像头画面'), 400, 80)
+}
+function drawMarks(seen) {
+  ink.clearRect(0, 0, 800, 450)
+  ink.strokeStyle = '#eb5324'; ink.fillStyle = '#eb5324'; ink.lineWidth = 3
+  for (const points of seen) {
+    // Input bitmap is already mirrored by FrameSource, matching the preview.
+    for (const chain of [[0,1,2,3,4],[0,5,6,7,8],[5,9,10,11,12],[9,13,14,15,16],[13,17,18,19,20],[0,17]]) {
+      ink.beginPath(); chain.forEach((i, k) => { const p = points[i]; if (k) ink.lineTo(p.x * 800, p.y * 450); else ink.moveTo(p.x * 800, p.y * 450) }); ink.stroke()
+    }
+    for (const p of points) { ink.beginPath(); ink.arc(p.x * 800, p.y * 450, 4, 0, Math.PI * 2); ink.fill() }
+  }
+  // A struck note sends a ring out from the finger that played it.
+  const now = performance.now()
+  for (const p of pulses) {
+    const g = pulse((now - p.at) / 1000)
+    if (g.t >= 1) continue
+    ink.globalAlpha = g.alpha
+    ink.beginPath(); ink.arc(p.x, p.y, g.radius, 0, Math.PI * 2); ink.stroke()
+    ink.globalAlpha = 1
+  }
+}
+async function frame(now) {
+  animation = requestAnimationFrame(frame)
+  if (document.hidden || !visible) return
+  if (source?.ready) {
+    ctx.clearRect(0, 0, 800, 450); source.drawTo(ctx, 800, 450, 'cover')
+    if (ready && !busy && now - lastFrame > 80) {
+      busy = true; lastFrame = now
+      const id = ticket
+      try {
+        const bitmap = await createImageBitmap(picture)
+        if (id !== ticket || !worker) { bitmap.close(); return }
+        worker.postMessage({ type: 'frame', bitmap, time: now }, [bitmap])
+        deadline = setTimeout(() => fail('ตัวอ่านมือหยุดตอบ ลองเปิดกล้องอีกครั้ง', 'The hand reader stopped responding. Start the camera again.', '手部模型无响应，请重新开启摄像头。'), 8000)
+      } catch { if (id === ticket) fail('อ่านภาพไม่ได้ ลองเปิดกล้องอีกครั้ง', 'Could not read the picture. Start the camera again.', '无法读取画面，请重新开启摄像头。') }
+    }
+  }
+  if (pulses.length) {
+    pulses = pulses.filter((p) => now - p.at < 1000)
+    drawMarks(hands)
+  }
+  if (particles.length) {
+    paper.clearRect(0, 0, 800, 450)
+    const age = (now - effectAt) / 1000
+    for (const p of particles) {
+      const f = fall(p, age)
+      paper.save(); paper.translate(f.x, f.y); paper.rotate(f.angle)
+      paper.fillStyle = p.color; paper.fillRect(-f.w / 2, -f.h / 2, f.w, f.h); paper.restore()
+    }
+    if (age > 2.5) { particles = []; paper.clearRect(0, 0, 800, 450) }
+  }
+}
+for (let n = 1; n <= 10; n++) {
+  const button = document.createElement('button'); button.className = 'btn'; button.dataset.number = n; button.type = 'button'
+  const label = document.createElement('span'); label.textContent = String(n); button.append(label)
+  button.addEventListener('click', () => example(n)); $('[data-keys]').append(button)
+}
+for (const button of document.querySelectorAll('[data-mode]')) button.addEventListener('click', () => {
+  inputTicket++; pointer = null; mode = button.dataset.mode; count = null; history = []; trigger.reset(); instrument.stop(); clearEffect()
+  pencil.clearRect(0, 0, 800, 450); tip = null; pulses = []
+  if (mode === 'music') { if (!soundChosen) { sound = true; soundChosen = true }; enableSound() }
+  for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', String(b === button))
+  if (!source) $('[data-idle]').hidden = manual
+  ink.clearRect(0, 0, 800, 450)
+  paint()
 })
-
-onLang(() => {
-  repaintAll()
-  renderPresets()
-  paintModel()
-  paintLog()
-  statusEl.textContent = statusFn()
-  if (lastArm) armSay.textContent = `${lastArm.ok ? '✓' : '!'} ${t(lastArm.th, lastArm.en)}`
+// Pointer input shares the picture's coordinate system with hand landmarks.
+$('[data-clear]').addEventListener('click', () => { pencil.clearRect(0, 0, 800, 450); tip = null; pointer = null })
+drawn.addEventListener('pointerdown', event => {
+  if (mode !== 'draw') return
+  if (opening || source || worker) stop(false)
+  message('กล้องปิด · วาดด้วยเมาส์หรือสัมผัสจอ', 'Camera off · drawing with mouse or touch.', '摄像头已关闭 · 使用鼠标或触屏作画。')
+  manual = true; $('[data-idle]').hidden = true; count ||= 1; paint()
+  const r = drawn.getBoundingClientRect()
+  pointer = { x: (event.clientX-r.left)/r.width*800, y: (event.clientY-r.top)/r.height*450 }
+  drawn.setPointerCapture(event.pointerId)
 })
-
-// ── Start ───────────────────────────────────────────────────────────────
-
-renderPresets()
-store.applyPreset(preset)
-repaintAll()
-paintModel()
-paintManual()
-paintLog()
-liveTick()
+drawn.addEventListener('pointermove', event => {
+  if (mode !== 'draw' || !pointer) return
+  const r = drawn.getBoundingClientRect(), x=(event.clientX-r.left)/r.width*800, y=(event.clientY-r.top)/r.height*450
+  pencil.strokeStyle='#eb5324'; pencil.lineWidth=brush(count || 1); pencil.lineCap='round'
+  pencil.beginPath(); pencil.moveTo(pointer.x,pointer.y); pencil.lineTo(x,y); pencil.stroke(); pointer={x,y}
+})
+for (const name of ['pointerup','pointercancel','lostpointercapture']) drawn.addEventListener(name, () => { pointer=null })
+$('[data-camera]').addEventListener('click', start)
+$('[data-stop]').addEventListener('click', () => stop())
+$('[data-sound]').addEventListener('click', () => { inputTicket++; soundChosen = true; sound = !sound; if (sound) enableSound(); else instrument.stop(); paint() })
+document.addEventListener('keydown', event => {
+  if (event.repeat || event.altKey || event.metaKey || event.ctrlKey || /^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName) || event.target.isContentEditable) return
+  if (/^[0-9]$/.test(event.key)) { event.preventDefault(); example(Number(event.key) || 10) }
+})
+document.addEventListener('visibilitychange', () => { trigger.reset(); if (document.hidden) { inputTicket++; instrument.stop(); clearEffect(); ink.clearRect(0,0,800,450) } })
+const observer = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; if (!visible) { trigger.reset(); instrument.stop(); clearEffect() } })
+observer.observe($('[data-stage]'))
+window.addEventListener('pagehide', () => { stop(false); cancelAnimationFrame(animation); observer.disconnect(); instrument.close() })
+window.addEventListener('pageshow', event => { if (event.persisted) { message('กล้องปิดแล้ว เปิดกล้องเพื่อเล่นต่อ', 'Camera is off. Start it again to keep playing.', '摄像头已关闭，请重新开启后继续。'); observer.observe($('[data-stage]')); animation = requestAnimationFrame(frame) } })
+onLang(() => { paint(); if (statusMessage) message(...statusMessage); if (!source) drawExample() })
+paint(); drawExample(); animation = requestAnimationFrame(frame)

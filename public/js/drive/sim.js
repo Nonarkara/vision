@@ -1,15 +1,16 @@
+import { tickSignals } from './control.js?v=1.29.4'
 // The world: six cars, people at the zebras, stray dogs, one traffic light.
 // Pure state and arithmetic — no drawing, no DOM — so the same world runs in
 // the page and in the tests, and a seed makes every run repeatable.
 
-import { buildTrack, at, ZEBRAS, LANE } from './track.js?v=1.20.1'
-import { perceive } from './perceive.js?v=1.20.1'
-import { decide } from './decide.js?v=1.20.1'
-import { buildStreet, stepStreet, detectable } from './street.js?v=1.20.1'
-import { rng } from './rand.js?v=1.20.1'
+import { buildTrack, at, ZEBRAS, LANE } from './track.js?v=1.29.4'
+import { perceive } from './perceive.js?v=1.29.4'
+import { decide } from './decide.js?v=1.29.4'
+import { buildStreet, stepStreet, detectable, offset } from './street.js?v=1.29.4'
+import { rng } from './rand.js?v=1.29.4'
 
 // Re-exported so anything that used to reach for sim.js still finds it.
-export { rng } from './rand.js?v=1.20.1'
+export { rng } from './rand.js?v=1.29.4'
 
 export const DT = 1 / 30            // physics step, seconds
 const LOOK_EVERY = 3                // perceive and decide at 10 Hz, like a real stack
@@ -64,10 +65,6 @@ export const STYLES = {
   hasty: { v0: 16.7, T: 0.6, s0: 2.0, a: 2.6, b: 3.5, range: 28, quality: 0.84, yieldWaiting: false, wary: false, sightLimit: false },
 }
 
-const LIGHT_CYCLE = [
-  { A: 'green', B: 'red', d: 9 }, { A: 'amber', B: 'red', d: 2.5 }, { A: 'red', B: 'red', d: 1.5 },
-  { A: 'red', B: 'green', d: 9 }, { A: 'red', B: 'amber', d: 2.5 }, { A: 'red', B: 'red', d: 1.5 },
-]
 
 const RATES = {
   people: { none: Infinity, few: 14, many: 6 },   // mean seconds between people at each zebra
@@ -75,14 +72,16 @@ const RATES = {
 }
 
 
-export function createWorld({ seed = 1, weather = 'day', people = 'few', dogs = 'few', layout = 'practice', traffic = 6 } = {}) {
+export function createWorld({ seed = 1, weather = 'day', people = 'few', dogs = 'few', layout = 'practice', traffic = 6, control = 'fixed', keepClear = false, cycling = false } = {}) {
   const track = buildTrack(layout)
   // The street the road runs through. Built once per world from the same seed,
   // so a layout is the same street every time a visitor picks it.
-  const street = buildStreet(track, { seed, layout })
+  const street = buildStreet(track, { seed, layout, people })
   const world = {
     t: 0, tick: 0, rand: rng(seed), track, weather, people, dogs, layout, zebras: track.zebras,
-    light: { ...LIGHT_CYCLE[0] }, phase: 0, phaseT: 0,
+    cycling, nextRide: 1, rideRoute: 0,
+    light: { A: 'green', B: 'red' }, phase: 0, phaseT: 0, control, keepClear,
+    statistics: { passed: 0, stoppedSeconds: 0 },
     cars: [], walkers: [], nextId: 100, events: [],
     street,
     // Everything the simulated camera is allowed to put a box on. References, not
@@ -130,7 +129,7 @@ function placeCar(car) {
 export function step(world) {
   world.t += DT
   world.tick++
-  tickLight(world)
+  tickSignals(world, DT)
   spawn(world)
   const look = world.tick % LOOK_EVERY === 0
   for (const car of world.cars) {
@@ -140,6 +139,7 @@ export function step(world) {
       if (Math.hypot(o.x - car.x, o.y - car.y) > 8) car.ghost.delete(id)
     }
     if (car.frozen > 0) {
+      world.statistics.stoppedSeconds += DT
       car.frozen -= DT
       car.v = 0
       car.decision = { acc: 0, action: 'waiting', reason: car.crashReason ?? 'crashed' }
@@ -150,7 +150,10 @@ export function step(world) {
       car.decision = decide(car, world)
     }
     car.v = Math.max(0, car.v + car.decision.acc * DT)
+    const before = car.s
     car.s += car.v * DT
+    if (car.v < 0.5) world.statistics.stoppedSeconds += DT
+    if (car.route.stopS != null && before < car.route.stopS && car.s >= car.route.stopS) world.statistics.passed++
     if (car.s >= car.route.len) { car.s -= car.route.len; car.laps++ }
     placeCar(car)
   }
@@ -160,20 +163,12 @@ export function step(world) {
   world.events = world.events.filter((e) => world.t - e.t < 2.5)
 }
 
-function tickLight(world) {
-  world.phaseT += DT
-  if (world.phaseT >= LIGHT_CYCLE[world.phase].d) {
-    world.phaseT = 0
-    world.phase = (world.phase + 1) % LIGHT_CYCLE.length
-    world.light = { ...LIGHT_CYCLE[world.phase] }
-  }
-}
-
 // ── People and dogs ─────────────────────────────────────────────────────
 
 function spawn(world) {
   const r = world.rand
-  for (const z of world.zebras) {
+  if (world.cycling && world.people !== 'none') spawnRider(world)
+  for (const z of world.people === 'none' ? [] : world.zebras) {
     world.zebraT[z.id] -= DT
     if (world.zebraT[z.id] > 0) continue
     world.zebraT[z.id] = RATES.people[world.people] * (0.5 + r())
@@ -185,10 +180,10 @@ function spawn(world) {
       speed: 1.1 + r() * 0.5, state: 'wait', wait: 0, distracted: r() < 0.08,
     })
   }
+  if (world.dogs === 'none') return
   world.dogT -= DT
   if (world.dogT <= 0) {
     world.dogT = RATES.dogs[world.dogs] * (0.5 + r())
-    if (world.dogs === 'none') return
     const route = r() < 0.5 ? world.track.A : world.track.B
     const ds = r() * route.len
     const p = at(route, ds)
@@ -201,6 +196,44 @@ function spawn(world) {
       vx: 0, vy: 0, state: 'sit', timer: 2 + r() * 3, paused: false, turned: false,
     })
   }
+}
+
+// A slow road user starts behind traffic, rides a bounded trip and leaves
+// after one circuit. Stagger arrivals so the scene stays readable.
+function spawnRider(world) {
+  if (world.t < world.nextRide) return
+  world.nextRide = world.t + (world.people === 'many' ? 12 : 24)
+  const routes = Object.values(world.track)
+  const route = routes[world.rideRoute++ % routes.length]
+  if (world.walkers.some(w => w.rider && w.route === route)) return
+  const s = 27
+  const p = at(route, s)
+  const laneOffset = 1.05
+  const pose = offset(p, laneOffset)
+  if (world.cars.some(c => Math.hypot(c.x - pose.x, c.y - pose.y) < 9)) return
+  world.walkers.push({ ...pose, h: p.h, id: world.nextId++, kind: 'bicycle', rider: true,
+    dims: { L: 1.8, W: .65, H: 1.65 }, r: .72, route, s, laneOffset, v: 3.4,
+    vx: Math.cos(p.h) * 3.4, vy: Math.sin(p.h) * 3.4, travel: 0 })
+}
+
+function moveRider(world, rider) {
+  const { route, s } = rider
+  const ahead = target => (target - s + route.len) % route.len
+  const pose = at(route, s)
+  let room = route.stopS != null && world.light[route.lightGroup ?? route.id] !== 'green'
+    ? ahead(route.stopS) - 1 : Infinity
+  for (const car of world.cars) {
+    if (car.route === route) room = Math.min(room, ahead(car.s) - car.dims.L / 2 - 1.4)
+  }
+  const target = Math.min(4.1, pose.vmax, Math.sqrt(3 * Math.max(0, room)))
+  rider.v = Math.max(0, Math.min(rider.v + DT * .9, Math.max(target, rider.v - DT * 2.5)))
+  if (room <= .15) rider.v = 0
+  const distance = rider.v * DT
+  rider.travel += distance
+  rider.s = (s + distance) % route.len
+  const p = at(route, rider.s)
+  Object.assign(rider, offset(p, rider.laneOffset), { h: p.h, vx: Math.cos(p.h) * rider.v, vy: Math.sin(p.h) * rider.v })
+  if (rider.travel >= route.len) rider.gone = true
 }
 
 /** Is any car on this loop within `m` metres upstream of s? */
@@ -218,6 +251,7 @@ function moveWalkers(world) {
   for (const w of world.walkers) {
     if (w.gone) continue
     if (w.kind === 'person') movePerson(world, w)
+    else if (w.rider) moveRider(world, w)
     else moveDog(world, w, r)
   }
   world.walkers = world.walkers.filter((w) => !w.gone)
@@ -290,10 +324,11 @@ function collide(world) {
     for (const w of world.walkers) {
       if (w.gone || a.frozen > 0) continue
       if (ca.some((p) => Math.hypot(p[0] - w.x, p[1] - w.y) < p[2] + w.r)) {
-        if (a.v < 1.5) { bounce(w); continue } // walked into a car that had all but stopped
+        if (!w.rider && a.v < 1.5) { bounce(w); continue } // walked into a car that had all but stopped
         w.gone = true
-        if (w.kind === 'person') a.hitPeople++; else a.hitDogs++
-        a.frozen = 3; a.cooldown = 4; a.crashReason = w.kind === 'person' ? 'hit_person' : 'hit_dog'
+        if (w.rider) a.crashes++
+        else if (w.kind === 'person') a.hitPeople++; else a.hitDogs++
+        a.frozen = 3; a.cooldown = 4; a.crashReason = w.rider ? 'hit_bicycle' : w.kind === 'person' ? 'hit_person' : 'hit_dog'
         world.events.push({ t: world.t, x: w.x, y: w.y, kind: w.kind, ids: [a.id] })
       }
     }

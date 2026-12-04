@@ -1,31 +1,35 @@
-<a class="skip" href="#main"><span class="th" lang="th">ข้ามไปที่เนื้อหา</span><span class="en" lang="en">Skip to content</span></a>
+<a class="skip" href="#main"><span class="th" lang="th">ข้ามไปที่เนื้อหา</span><span class="en" lang="en">Skip to content</span><span class="zh" lang="zh-Hans">跳到正文</span></a>
 <header class="rail">
-  <a class="mark" href="/" data-page="index" data-aria-th="VISION — หน้าแรก" data-aria-en="VISION — home">
+  <a class="mark" href="/" data-page="index" data-aria-th="VISION — หน้าแรก" data-aria-en="VISION — home" data-aria-zh="VISION 首页">
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#051230"/><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="#eb5324" stroke-width="3"/><rect x="13" y="13" width="6" height="6" fill="#ebd3a2"/></svg>
     <span>VISION</span>
   </a>
-  <nav class="rooms" data-aria-th="ห้องเรียนทั้งหมด" data-aria-en="Rooms">
-    <a href="/cameras" data-page="cameras"><span class="th" lang="th">ดู</span><span class="en" lang="en">See</span></a>
-    <a href="/games" data-page="games"><span class="th" lang="th">เล่น</span><span class="en" lang="en">Play</span></a>
-    <a href="/train" data-page="train"><span class="th" lang="th">สอน</span><span class="en" lang="en">Teach</span></a>
-    <a href="/drive" data-page="drive"><span class="th" lang="th">ขับ</span><span class="en" lang="en">Drive</span></a>
-    <a href="/learn" data-page="learn"><span class="th" lang="th">เรียน</span><span class="en" lang="en">Learn</span></a>
+  <div class="room-navigation">
+    <button class="room-toggle" type="button" aria-expanded="false" aria-controls="rooms-nav"><span class="th" lang="th">ห้องเรียน</span><span class="en" lang="en">Rooms</span><span class="zh" lang="zh-Hans">课堂</span></button>
+  <nav id="rooms-nav" class="rooms" data-aria-th="ห้องเรียนทั้งหมด" data-aria-en="Classroom rooms" data-aria-zh="课堂目录">
+    <a href="/cameras" data-page="cameras"><span class="th" lang="th">ดู</span><span class="en" lang="en">Cameras</span><span class="zh" lang="zh-Hans">摄像头</span></a>
+    <a href="/games" data-page="games"><span class="th" lang="th">เล่น</span><span class="en" lang="en">Games</span><span class="zh" lang="zh-Hans">游戏</span></a>
+    <a href="/train" data-page="train"><span class="th" lang="th">สอน</span><span class="en" lang="en">Train</span><span class="zh" lang="zh-Hans">训练</span></a>
+    <a href="/drive" data-page="drive"><span class="th" lang="th">ขับ</span><span class="en" lang="en">Drive</span><span class="zh" lang="zh-Hans">驾驶</span></a>
+    <a href="/learn" data-page="learn"><span class="th" lang="th">เรียน</span><span class="en" lang="en">Start here</span><span class="zh" lang="zh-Hans">入门</span></a>
     <details class="more-room">
-      <summary><span class="th" lang="th">อื่น ๆ</span><span class="en" lang="en">More</span></summary>
+      <summary><span class="th" lang="th">อื่น ๆ</span><span class="en" lang="en">More</span><span class="zh" lang="zh-Hans">更多</span></summary>
       <div class="more-list">
-        <a href="/gesture" data-page="gesture"><span class="th" lang="th">สั่งด้วยท่า</span><span class="en" lang="en">Gestures</span></a>
-        <a href="/focus" data-page="focus"><span class="th" lang="th">ใบหน้าและสมาธิ</span><span class="en" lang="en">Face &amp; focus</span></a>
-        <a href="/reconstruct" data-page="reconstruct"><span class="th" lang="th">สร้างสามมิติ</span><span class="en" lang="en">Reconstruct</span></a>
-        <a href="/everyday" data-page="everyday"><span class="th" lang="th">ในชีวิตประจำวัน</span><span class="en" lang="en">Everyday</span></a>
-        <a href="/colour" data-page="colour" data-aria-th="ห้องสี · การทดลอง" data-aria-en="Colour room · a study"><span class="th" lang="th">ห้องสี</span><span class="en" lang="en">Colour</span></a>
-        <a href="/research" data-page="research" data-aria-th="วิจัย · เกี่ยวกับ" data-aria-en="Research · About"><span class="th" lang="th">วิจัย</span><span class="en" lang="en">Research</span></a>
-        <a href="/story" data-page="story"><span class="th" lang="th">เรื่องเล่า</span><span class="en" lang="en">Story</span></a>
-        <a href="/system" data-page="system"><span class="th" lang="th">ระบบ</span><span class="en" lang="en">System</span></a>
-        <a href="/handbook" data-page="handbook"><span class="th" lang="th">คู่มือ</span><span class="en" lang="en">Handbook</span></a>
-        <a href="/legal" data-page="legal" data-aria-th="ข้อกฎหมายและเงื่อนไข" data-aria-en="Fine print and terms"><span class="th" lang="th">กฎหมาย</span><span class="en" lang="en">Legal</span></a>
+        <!--#learningpath-->
+        <a href="/gesture" data-page="gesture"><span class="th" lang="th">สั่งด้วยท่า</span><span class="en" lang="en">Gestures</span><span class="zh" lang="zh-Hans">手势</span></a>
+        <a href="/focus" data-page="focus"><span class="th" lang="th">ใบหน้าและสมาธิ</span><span class="en" lang="en">Face &amp; focus</span><span class="zh" lang="zh-Hans">面部与专注</span></a>
+        <a href="/reconstruct" data-page="reconstruct"><span class="th" lang="th">สร้างสามมิติ</span><span class="en" lang="en">Reconstruct</span><span class="zh" lang="zh-Hans">三维重建</span></a>
+        <a href="/everyday" data-page="everyday"><span class="th" lang="th">ในชีวิตประจำวัน</span><span class="en" lang="en">Everyday</span><span class="zh" lang="zh-Hans">日常应用</span></a>
+        <a href="/colour" data-page="colour" data-aria-th="ห้องสี · การทดลอง" data-aria-en="Colour room · a study"><span class="th" lang="th">ห้องสี</span><span class="en" lang="en">Colour</span><span class="zh" lang="zh-Hans">色彩</span></a>
+        <a href="/research" data-page="research" data-aria-th="วิจัย · เกี่ยวกับ" data-aria-en="Research · About"><span class="th" lang="th">วิจัย</span><span class="en" lang="en">Research</span><span class="zh" lang="zh-Hans">研究</span></a>
+        <a href="/story" data-page="story"><span class="th" lang="th">เรื่องเล่า</span><span class="en" lang="en">Story</span><span class="zh" lang="zh-Hans">故事</span></a>
+        <a href="/system" data-page="system"><span class="th" lang="th">ระบบ</span><span class="en" lang="en">System</span><span class="zh" lang="zh-Hans">系统</span></a>
+        <a href="/handbook" data-page="handbook"><span class="th" lang="th">คู่มือ</span><span class="en" lang="en">Handbook</span><span class="zh" lang="zh-Hans">手册</span></a>
+        <a href="/legal" data-page="legal" data-aria-th="ข้อกฎหมายและเงื่อนไข" data-aria-en="Fine print and terms"><span class="th" lang="th">กฎหมาย</span><span class="en" lang="en">Legal</span><span class="zh" lang="zh-Hans">条款</span></a>
       </div>
     </details>
   </nav>
+  </div>
   <div class="rail-tools">
     <button class="lang-toggle" type="button" data-lang-toggle data-aria-th="ภาษา: ไทย อังกฤษ จีน" data-aria-en="Language: Thai, English, Chinese" data-aria-zh="语言：泰语、英语、简体中文">
       <span class="th" lang="th"><b>ไทย</b> <span aria-hidden="true">/</span> EN <span aria-hidden="true">/</span> 中文</span>

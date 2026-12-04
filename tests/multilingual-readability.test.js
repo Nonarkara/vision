@@ -39,5 +39,20 @@ test('Chinese handbook chrome cannot hide an untranslated-article notice', ctx =
   ctx.after(() => { globalThis.document = previous })
   globalThis.document = { documentElement: { dataset: { lang: 'zh' } }, createElement: () => ({ setAttribute() {} }) }
   noteMissingTranslation(root)
-  assert.match(notice?.innerHTML ?? '', /下面是英文内容/)
+  assert.match(notice?.innerHTML ?? '', /未译部分显示英文/)
+})
+
+test('untranslated footer cannot mark a translated activity as untranslated', ctx => {
+  let notice = null
+  const main = { querySelectorAll: () => [1, 2, 3] }
+  const root = {
+    querySelector: selector => selector === 'main' ? main : null,
+    querySelectorAll: selector => selector === '[lang="th"]' ? Array(30) : [1, 2, 3],
+    prepend: node => { notice = node },
+  }
+  const previous = globalThis.document
+  ctx.after(() => { globalThis.document = previous })
+  globalThis.document = { documentElement: { dataset: { lang: 'zh' } }, createElement: () => ({ setAttribute() {} }) }
+  noteMissingTranslation(root)
+  assert.equal(notice, null)
 })

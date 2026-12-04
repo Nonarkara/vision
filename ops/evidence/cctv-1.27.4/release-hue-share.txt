@@ -1,0 +1,15 @@
+/cameras      desktop  carried 3 [ivory indigo gray]  ivory 27.65%  indigo 2.77%  gray 1.63%  jasper 0.02%  black 65.78%  photo 0%  other 1.81%
+/cameras      phone    carried 3 [ivory indigo gray]  ivory 15.75%  indigo 0.68%  gray 5.9%  jasper 0.05%  black 73.94%  photo 0%  other 3.37%
+
+THE BIGGEST PAINTED SURFACES ON THE FIRST SCREEN (desktop)
+
+/cameras  (carries 3: ivory+indigo+gray)
+     872522px  rgb(16, 16, 16)        1080x764 @y44  div.bench.atlas-map
+     747900px  rgb(16, 16, 16)        1080x44 @y649  div.controls.map-tools
+     700380px  rgb(16, 16, 16)        1080x504 @y145  div.map-view
+     490402px  rgb(5, 18, 48)         545x50 @y858  li
+      95040px  rgb(16, 16, 16)        1080x44 @y44  div.instrument-tools
+      80088px  rgb(247, 245, 239)     89x27 @y869  code.part
+
+ROOM SUMMARY (desktop)
+  /cameras      3 hues  ivory+indigo+gray

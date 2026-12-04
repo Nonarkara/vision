@@ -1,11 +1,35 @@
 // Shared page behaviour: the language switch and one toast. Imported by every page.
 
-import { lang, setLang, nextLang, onLang, t, noteMissingTranslation } from './i18n.js?v=1.20.1'
-import { initFullscreen } from './fullscreen.js?v=1.20.1'
-import { konamiStep } from './konami.js?v=1.20.1'
+import { lang, setLang, nextLang, onLang, t, noteMissingTranslation } from './i18n.js?v=1.29.4'
+import { initFullscreen } from './fullscreen.js?v=1.29.4'
+import { konamiStep } from './konami.js?v=1.29.4'
 
 for (const btn of document.querySelectorAll('[data-lang-toggle]')) {
   btn.addEventListener('click', () => setLang(nextLang(lang())))
+}
+
+// Room navigation is a disclosure on small screens, not a permanent second bar.
+const roomToggle = document.querySelector('.room-toggle')
+const roomNavigation = document.querySelector('.room-navigation')
+if (roomToggle && roomNavigation) {
+  const closeRooms = () => {
+    roomToggle.setAttribute('aria-expanded', 'false')
+    roomNavigation.dataset.open = 'false'
+    roomNavigation.querySelectorAll('details[open]').forEach(el => { el.open = false })
+  }
+  roomNavigation.dataset.collapsible = 'true'
+  roomToggle.addEventListener('click', () => {
+    const open = roomToggle.getAttribute('aria-expanded') !== 'true'
+    roomToggle.setAttribute('aria-expanded', String(open))
+    roomNavigation.dataset.open = String(open)
+  })
+  document.addEventListener('click', e => { if (!roomNavigation.contains(e.target)) closeRooms() })
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return
+    const more = roomNavigation.querySelector('details[open]')
+    if (more) { more.open = false; more.querySelector('summary').focus(); e.preventDefault() }
+    else if (roomToggle.getAttribute('aria-expanded') === 'true') { closeRooms(); roomToggle.focus(); e.preventDefault() }
+  })
 }
 
 // Accessible names are read aloud, not shown, so they need both languages too.

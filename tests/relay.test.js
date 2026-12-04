@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { createRelay, RelayError, semaphore, FRAME_TTL_MS, BREAKER_FAILS, MAX_FRAME_BYTES, UPSTREAM_STATUS } from '../server/relay.js'
+import { createRelay, RelayError, semaphore, FRAME_TTL_MS, BREAKER_OPEN_MS, BREAKER_FAILS, MAX_FRAME_BYTES, UPSTREAM_STATUS } from '../server/relay.js'
 
 const JPEG = Buffer.alloc(2048, 1)
 
@@ -221,4 +221,154 @@ test('a host that really is broken still opens the breaker', async () => {
   for (let i = 0; i < BREAKER_FAILS; i++) await relay.frame(`b${i}`, url).catch(() => {})
   const last = await relay.frame('x', url).then(() => 'served', (e) => e.status)
   assert.equal(last, 503, 'repeated host-level failures must still rest the host')
+})
+
+
+test('one queue budget covers all hosts, with accurate waiting stats', async () => {
+  let release
+  const gate = new Promise(r => { release = r })
+  const f = fakeFetch(async () => { await gate; return ok() })
+  const relay = createRelay({ fetchImpl: f, maxQueue: 3 })
+  const results = []
+  try {
+    for (let i = 0; i < 4; i++) results.push(relay.frame(`active${i}`, () => `https://${i < 2 ? 'one' : 'two'}.test/${i}`).catch(e => e))
+    // Two different host queues must not each receive three waiting slots.
+    for (let i = 0; i < 6; i++) results.push(relay.frame(`queued${i}`, () => `https://${i % 2 ? 'one' : 'two'}.test/q${i}`).catch(e => e))
+    await new Promise(r => setImmediate(r))
+    assert.equal(f.calls.length, 4)
+    assert.equal(relay.stats().waiting, 3)
+  } finally { release() }
+  const settled = await Promise.all(results)
+  assert.equal(settled.filter(r => r instanceof RelayError && r.status === 503).length, 3)
+  assert.equal(f.calls.length, 7)
+  assert.equal(relay.stats().waiting, 0)
+  assert.equal(relay.stats().inflight, 0)
+})
+
+test('synchronous multi-host arrivals cannot overbook the pending budget', async () => {
+  let release
+  const gate = new Promise(r => { release = r })
+  const f = fakeFetch(async () => { await gate; return ok() })
+  const relay = createRelay({ fetchImpl: f, maxQueue: 1 })
+  const work = Array.from({ length: 12 }, (_, i) => relay.frame(String(i), () => `https://host${i}.test/x`).catch(e => e))
+  try {
+    await new Promise(r => setImmediate(r))
+    assert.equal(f.calls.length, 4)
+    assert.equal(relay.stats().waiting, 1)
+  } finally { release() }
+  const settled = await Promise.all(work)
+  assert.equal(settled.filter(r => r instanceof RelayError && r.status === 503).length, 7)
+  assert.equal(f.calls.length, 5)
+  assert.equal(relay.stats().waiting, 0)
+})
+
+test('failed frames rest that camera for one TTL without resting healthy siblings', async () => {
+  let time = 1000, alive = false
+  const f = fakeFetch((url) => url.endsWith('/good') || alive ? ok() : new Response('gone', { status: 404 }))
+  const relay = createRelay({ fetchImpl: f, now: () => time })
+  const url = (id) => `https://cctv.maholan.net/${id}`
+  await assert.rejects(relay.frame('bad', url), (e) => e.status === UPSTREAM_STATUS)
+  await assert.rejects(relay.frame('bad', url), (e) => e.status === UPSTREAM_STATUS)
+  assert.equal(f.calls.length, 1, 'retry must not fetch the dead camera again immediately')
+  await relay.frame('good', url)
+  assert.deepEqual(relay.stats().resting_hosts, [])
+  alive = true
+  time += FRAME_TTL_MS
+  relay.sweep()
+  await relay.frame('bad', url)
+  assert.equal(f.calls.length, 3, 'a recovered camera can be retried after the cooldown')
+})
+
+test('a changed catalogue URL invalidates both successful and failed cached frames', async () => {
+  const f = fakeFetch((url) => url.endsWith('/gone') ? new Response('gone', { status: 404 }) : ok())
+  const relay = createRelay({ fetchImpl: f })
+  await relay.frame('a', () => 'https://cctv.maholan.net/old')
+  await relay.frame('a', () => 'https://cctv.maholan.net/new')
+  await assert.rejects(relay.frame('b', () => 'https://cctv.maholan.net/gone'))
+  await relay.frame('b', () => 'https://cctv.maholan.net/repaired')
+  assert.equal(f.calls.length, 4)
+})
+
+test('a URL change during an active fetch does not join the obsolete request', async () => {
+  let finishOld, finishNew
+  const f = fakeFetch((url) => new Promise(resolve => {
+    if (url.endsWith('/old')) finishOld = () => resolve(ok())
+    else finishNew = () => resolve(ok())
+  }))
+  const relay = createRelay({ fetchImpl: f })
+  const old = relay.frame('a', () => 'https://cctv.maholan.net/old')
+  const next = relay.frame('a', () => 'https://cctv.maholan.net/new')
+  await new Promise(resolve => setImmediate(resolve))
+  assert.equal(f.calls.length, 2)
+  finishOld()
+  await old
+  const joined = relay.frame('a', () => 'https://cctv.maholan.net/new')
+  assert.equal(f.calls.length, 2, 'old cleanup must not delete the new in-flight entry')
+  finishNew()
+  assert.equal((await next).url, 'https://cctv.maholan.net/new')
+  assert.equal((await joined).url, 'https://cctv.maholan.net/new')
+})
+
+test('old failure observations expire so recovered cameras re-enter sampling', async () => {
+  let time = 1000
+  const relay = createRelay({ now: () => time, fetchImpl: fakeFetch(() => new Response('gone', { status: 404 })) })
+  await assert.rejects(relay.frame('a', () => 'https://cctv.maholan.net/a'))
+  const revision = relay.revision
+  assert.equal(relay.health.get('a').ok, false)
+  time += 10 * 60_000
+  relay.sweep()
+  assert.equal(relay.health.has('a'), false)
+  assert.ok(relay.revision > revision, 'catalogue serialization must drop expired h:0')
+})
+
+test('owner Retry-After on 429 rests the host immediately across different ids', async () => {
+  let time = 1000, limited = true
+  const f = fakeFetch(() => limited ? new Response('quota', { status: 429, headers: { 'Retry-After': '120' } }) : ok())
+  const relay = createRelay({ fetchImpl: f, now: () => time })
+  const url = id => `https://cctv.maholan.net/${id}`
+  await assert.rejects(relay.frame('a', url), e => e.status === UPSTREAM_STATUS)
+  await assert.rejects(relay.frame('b', url), e => e.status === 503)
+  assert.equal(f.calls.length, 1)
+  limited = false
+  time += 120_000
+  await relay.frame('b', url)
+  assert.equal(f.calls.length, 2)
+})
+
+test('concurrent quota responses cannot shorten an existing owner cooldown', async () => {
+  let time = Date.parse('2026-11-29T12:00:00Z')
+  const replies = []
+  const f = fakeFetch(() => new Promise(resolve => replies.push(resolve)))
+  const relay = createRelay({ fetchImpl: f, now: () => time })
+  const url = id => `https://cctv.maholan.net/${id}`
+  const a = relay.frame('a', url).catch(e => e)
+  const b = relay.frame('b', url).catch(e => e)
+  await new Promise(resolve => setImmediate(resolve))
+  replies[0](new Response('quota', { status: 429, headers: { 'Retry-After': new Date(time + 120_000).toUTCString() } }))
+  await a
+  replies[1](new Response('quota', { status: 429, headers: { 'Retry-After': '30' } }))
+  await b
+  time += 60_000
+  await assert.rejects(relay.frame('c', url), e => e.status === 503)
+  assert.equal(f.calls.length, 2, 'the longer owner cooldown must survive a later shorter response')
+})
+
+test('a late breaker failure cannot shorten an owner Retry-After', async () => {
+  let time = 1000, pending = false
+  const replies = []
+  const f = fakeFetch(() => pending ? new Promise(resolve => replies.push(resolve)) : new Response('failed', { status: 500 }))
+  const relay = createRelay({ fetchImpl: f, now: () => time })
+  const url = id => `https://cctv.maholan.net/${id}`
+  for (let i = 0; i < BREAKER_FAILS - 1; i++) await assert.rejects(relay.frame(`fail${i}`, url))
+  pending = true
+  const quota = relay.frame('quota', url).catch(e => e)
+  const failure = relay.frame('late-failure', url).catch(e => e)
+  await new Promise(resolve => setImmediate(resolve))
+  replies[0](new Response('quota', { status: 429, headers: { 'Retry-After': '600' } }))
+  await quota
+  replies[1](new Response('failed', { status: 500 }))
+  await failure
+  time += BREAKER_OPEN_MS + 1
+  await assert.rejects(relay.frame('another', url), e => e.status === 503)
+  assert.equal(f.calls.length, BREAKER_FAILS + 1)
 })

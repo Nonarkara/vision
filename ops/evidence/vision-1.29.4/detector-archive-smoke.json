@@ -1,0 +1,181 @@
+{
+  "model": "ssdlite_mobilenet_v2",
+  "suite": "vision-bundled-drive-gate-car-presence",
+  "options": {
+    "minScore": 0.3,
+    "maxBoxes": 50
+  },
+  "backend": "webgl",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "counts": {
+    "tp": 2,
+    "tn": 10,
+    "fp": 0,
+    "fn": 4
+  },
+  "records": [
+    {
+      "id": "rama4-3",
+      "camera": "itic:ITICM_BMAMI0071",
+      "carPresent": true,
+      "carDetected": false,
+      "ms": 432.2000000476837,
+      "detections": []
+    },
+    {
+      "id": "rama4-4",
+      "camera": "itic:ITICM_BMAMI0071",
+      "carPresent": true,
+      "carDetected": false,
+      "ms": 35.299999952316284,
+      "detections": []
+    },
+    {
+      "id": "rama4-6",
+      "camera": "itic:ITICM_BMAMI0071",
+      "carPresent": true,
+      "carDetected": true,
+      "ms": 38.90000009536743,
+      "detections": [
+        {
+          "cls": 3,
+          "score": 0.42306777834892273,
+          "x": 0.0010091662406921387,
+          "y": 0.0026492178440093994,
+          "w": 0.9970279932022095,
+          "h": 0.9873587787151337
+        }
+      ]
+    },
+    {
+      "id": "rama4-7",
+      "camera": "itic:ITICM_BMAMI0071",
+      "carPresent": true,
+      "carDetected": false,
+      "ms": 31.09999990463257,
+      "detections": [
+        {
+          "cls": 81,
+          "score": 0.35438087582588196,
+          "x": 0.31626784801483154,
+          "y": 0.48957377672195435,
+          "w": 0.6692080497741699,
+          "h": 0.5104262232780457
+        }
+      ]
+    },
+    {
+      "id": "rama4-8",
+      "camera": "itic:ITICM_BMAMI0071",
+      "carPresent": true,
+      "carDetected": false,
+      "ms": 34,
+      "detections": []
+    },
+    {
+      "id": "ratchada-0",
+      "camera": "gistda:ITICM_BMAMI0164",
+      "carPresent": false,
+      "carDetected": false,
+      "ms": 213.59999990463257,
+      "detections": []
+    },
+    {
+      "id": "ratchada-1",
+      "camera": "gistda:ITICM_BMAMI0164",
+      "carPresent": false,
+      "carDetected": false,
+      "ms": 29.100000143051147,
+      "detections": []
+    },
+    {
+      "id": "ratchada-2",
+      "camera": "gistda:ITICM_BMAMI0164",
+      "carPresent": false,
+      "carDetected": false,
+      "ms": 34.200000047683716,
+      "detections": []
+    },
+    {
+      "id": "ratchada-7",
+      "camera": "gistda:ITICM_BMAMI0164",
+      "carPresent": false,
+      "carDetected": false,
+      "ms": 37.799999952316284,
+      "detections": []
+    },
+    {
+      "id": "bigc-0",
+      "camera": "itic:ITICM_BMAMI0165",
+      "carPresent": false,
+      "carDetected": false,
+      "ms": 295.7000000476837,
+      "detections": []
+    },
+    {
+      "id": "bigc-1",
+      "camera": "itic:ITICM_BMAMI0165",
+      "carPresent": false,
+      "carDetected": false,
+      "ms": 32.90000009536743,
+      "detections": []
+    },
+    {
+      "id": "bigc-2",
+      "camera": "itic:ITICM_BMAMI0165",
+      "carPresent": false,
+      "carDetected": false,
+      "ms": 28.5,
+      "detections": []
+    },
+    {
+      "id": "bigc-3",
+      "camera": "itic:ITICM_BMAMI0165",
+      "carPresent": false,
+      "carDetected": false,
+      "ms": 28.200000047683716,
+      "detections": []
+    },
+    {
+      "id": "bigc-7",
+      "camera": "itic:ITICM_BMAMI0165",
+      "carPresent": true,
+      "carDetected": true,
+      "ms": 35.299999952316284,
+      "detections": [
+        {
+          "cls": 3,
+          "score": 0.41829630732536316,
+          "x": 0.7649675011634827,
+          "y": 0.13272064924240112,
+          "w": 0.06889128684997559,
+          "h": 0.09897726774215698
+        },
+        {
+          "cls": 3,
+          "score": 0.3518540561199188,
+          "x": 0.08389882743358612,
+          "y": 0.19826996326446533,
+          "w": 0.07380025088787079,
+          "h": 0.07248571515083313
+        }
+      ]
+    },
+    {
+      "id": "bigc-8",
+      "camera": "itic:ITICM_BMAMI0165",
+      "carPresent": false,
+      "carDetected": false,
+      "ms": 33.299999952316284,
+      "detections": []
+    },
+    {
+      "id": "bangna-3",
+      "camera": "itic:ITICM_BMAMI0208",
+      "carPresent": false,
+      "carDetected": false,
+      "ms": 32.69999980926514,
+      "detections": []
+    }
+  ]
+}

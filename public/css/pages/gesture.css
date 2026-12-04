@@ -1,98 +1,112 @@
-/* /gesture — only what vision.css does not already provide. */
+/* Gesture uses the approved house superfamily, including its Thai and Chinese faces. */
+:root { --play:var(--sans); }
+/* ── the room ───────────────────────────────────────────────────────────── */
+.finger-room { background: var(--ivory); color: var(--indigo); padding: 1rem; margin: 0 var(--gutter) }
 
-/* Say it before you touch it */
-.start-block { padding: 24px var(--gutter); display: grid; gap: 16px; }
-.start-block h2 { font-size: clamp(1.4rem, 2vw, 2rem); }
-.start-block .steps { margin: 0; }
-@media (max-width: 760px) {
-  /* The icon row is a 1000-unit diagram. On a phone it became a sideways
-     scroller and cut the step names in half. The numbered steps above already
-     say the same thing, and they wrap. */
-  .start-block .pipe-scroll svg { display: none; }
-  .start-block .pipe-scroll { overflow: visible; }
-  .start-block .steps { grid-template-columns: 1fr; }
+/* The modes and the sentence that explains them, on one line: a row of
+   buttons with a long empty band to the right of it is a void, not a header. */
+.finger-controls { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin: 0 0 .9rem }
+.finger-modes { gap: .4rem; flex: 0 0 auto }
+.finger-modes .btn { font-family: var(--sans); font-size: var(--read); min-height: 44px; padding: .4rem .65rem }
+.finger-modes [aria-pressed="true"] { background: var(--indigo); color: var(--ivory) }
+.finger-instruction { margin: 0; flex: 1 1 22rem; max-width: 65ch; line-height: 1.4; color: var(--indigo) }
+
+.finger-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); gap: 1.25rem; align-items: start }
+
+/* The instrument's housing — the one grey frame on the page. */
+.finger-instrument { background: var(--gray); padding: .5rem; min-width: 0; display: flex; flex-direction: column }
+.finger-toolbar { gap: .4rem; margin-bottom: .5rem; flex-wrap: wrap }
+.finger-toolbar .btn { padding: .4rem .65rem }
+.finger-toolbar [hidden] { display: none }
+
+.finger-stage { position: relative; aspect-ratio: 16/9; background: var(--indigo); overflow: hidden; flex: 0 0 auto; min-height: 0 }
+.finger-stage canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.finger-stage [data-draw], .finger-stage [data-marks], .finger-stage [data-confetti] { pointer-events: none }
+
+/* The caption under the picture. It was a full-bleed indigo slab that hid the
+   example specimen the room had already drawn; a caption is what it should
+   have been all along. */
+.finger-idle { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; padding: .45rem .7rem; background: var(--ivory); color: var(--indigo); font-weight: 600; line-height: 1.3 }
+.finger-idle small { font-weight: 400; color: var(--indigo); opacity: .8 }
+.finger-idle[hidden] { display: none }
+
+.finger-status { margin: .5rem 0 0; font-size: var(--micro); line-height: 1.4; color: var(--indigo); min-height: 1.4em }
+
+/* ── the readout ────────────────────────────────────────────────────────── */
+.finger-response { padding: .6rem 0; display: flex; flex-direction: column; min-width: 0 }
+.finger-response .label { margin: 0 }
+.finger-count { display: block; font-size: var(--display); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; min-height: .95em }
+/* Nothing counted yet: a quiet dash in the quiet hue, not a black slab. */
+.finger-count[data-empty="true"] { color: var(--gray); font-size: var(--display); font-weight: 400; line-height: .95 }
+.finger-response h2 { font-size: var(--subtitle); line-height: 1.2; margin: .25rem 0 .5rem }
+.finger-response p:not(.label) { max-width: 32ch; line-height: 1.4; margin: .5rem 0 }
+.finger-response[data-active="true"] .finger-count { color: var(--jasper-deep) }
+
+/* The history: what the fingers have just done, and when. The gap between
+   two chips is the silence before the second one, so the strip shows the
+   rhythm as well as the tune. */
+.note-strip { list-style: none; margin: .7rem 0 0; padding: .5rem 0 0; border-top: 1px solid var(--gray); display: flex; flex-wrap: wrap; align-items: flex-end; gap: .2rem;  align-content: flex-start }
+.note-strip li { font-family: var(--play); font-size: var(--read); font-weight: 600; color: var(--indigo); background: var(--gray); padding: .1rem .45rem; margin-left: calc(var(--gap, 0) * 1.1rem) }
+.note-strip li:first-child { margin-left: 0 }
+.note-strip li:last-child { background: var(--indigo); color: var(--ivory) }
+
+.colour-meter { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-top: .6rem }
+.colour-meter[hidden] { display: none }
+.colour-meter meter { width: 8rem; accent-color: var(--indigo) }
+
+/* The fallback: a keyboard of numbers, for a visitor with no camera. */
+.finger-try { margin: .8rem 0 0 }
+.finger-try p { margin: 0 0 .4rem; line-height: 1.4; font-size: var(--read) }
+.finger-keys { display: grid; grid-template-columns: repeat(5, minmax(44px, 1fr)); gap: .3rem }
+.finger-keys button { min-width: 44px; min-height: 2.75rem; padding: .3rem .55rem; justify-self: stretch }
+.finger-keys button[aria-pressed="true"] { background: var(--indigo); color: var(--ivory) }
+.finger-keys small { display: block; font-size: var(--fine) }
+
+/* ── the room, opened up ────────────────────────────────────────────────── */
+.finger-help { margin: 1.25rem var(--gutter) }
+.finger-help summary { cursor: pointer; font-weight: 600 }
+.finger-help .prose { margin-top: .75rem; max-width: 65ch }
+.finger-help li { margin: .6rem 0 }
+
+:is(.finger-room.is-expanded, .finger-room:fullscreen) { position: fixed; inset: 0; z-index: 1000; background: var(--ivory); overflow: auto; padding: 1rem; margin: 0 }
+:is(.finger-room.is-expanded, .finger-room:fullscreen) .finger-layout { grid-template-columns: minmax(0, 1fr) minmax(12rem, 22%) }
+:is(.finger-room.is-expanded, .finger-room:fullscreen) .finger-stage { max-height: none }
+
+@media (max-width: 700px) { .finger-layout { grid-template-columns: 1fr } }
+
+@media (max-width: 700px) {
+  .finger-room { padding: .6rem; margin: 0 var(--gutter) }
+  .finger-controls { gap: .5rem; margin-bottom: .7rem }
+  .finger-layout { gap: .7rem }
+  .finger-toolbar { gap: .3rem }
+  .finger-toolbar .btn { font-size: var(--micro); min-height: 2.75rem; padding: .3rem .45rem }
+  .finger-response { display: grid; grid-template-columns: 4rem 1fr; column-gap: .7rem; padding: 0; width: 100%; align-items: start }
+  .finger-response .label { grid-column: 1/-1; font-size: var(--fine) }
+  .finger-count { grid-column: 1; grid-row: 2/4; font-size: 3rem }
+  .finger-response h2 { font-size: var(--lede); margin: .15rem 0 }
+  .finger-response p:not(.label) { max-width: 36ch; margin: .15rem 0; grid-column: 2; font-size: var(--micro) }
+  .note-strip, .colour-meter { grid-column: 2 }
+  .finger-try { grid-column: 1/-1 }
+  .finger-try p { font-size: var(--read) }
+  .finger-keys { gap: .25rem }
+  .finger-keys button { min-width: 0; padding: .25rem .1rem }
+  .finger-keys small { font-size: var(--fine) }
+  :is(.finger-room.is-expanded, .finger-room:fullscreen) .finger-layout { display: grid; grid-template-columns:minmax(0,1fr) }
+  :is(.finger-room.is-expanded, .finger-room:fullscreen) { padding: .6rem }
 }
-/* Step names live in their own column so a long line cannot run into the next step. */
-.gstep { display: block; width: 220px; box-sizing: border-box; overflow-wrap: break-word; text-align: center; color: inherit; font-family: var(--sans); font-weight: 700; font-size: 16px; line-height: 1.15; }
-.gstep strong, .gstep span { display: block; }
-.gstep span { margin-top: 4px; font-family: var(--mono); font-weight: 400; font-size: 11px; line-height: 1.35; }
-html[data-lang="th"] .gstep { font-family: var(--thai); }
 
-/* The room: camera on the left, gestures and their actions on the right */
-.room { padding: clamp(40px, 6vw, 96px) var(--gutter); }
-.room-head { display: grid; gap: 12px; margin-bottom: var(--gap); max-width: 62ch; }
-.room-head .prose { margin: 0; }
-.room-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
-@media (max-width: 1000px) { .room-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .finger-stage [data-picture] { transition: none } }
 
-.room-bench { scroll-margin-top: 90px; }
-.room-bench .controls .btn { flex: 1 1 auto; }
-.live { display: grid; gap: 2px; padding: 0 0 2px; }
-.live-head { display: block; padding: 12px 16px 6px; color: var(--gray); }
-.live-head .micro { text-transform: none; letter-spacing: 0; }
-.live-say { color: var(--ivory); }
-.bench-note { margin: 0; padding: 4px 16px 16px; color: var(--gray); }
+.finger-modes,.finger-toolbar {background:transparent}
+.note-strip[hidden] {display:none}
+.finger-banner {position:absolute;left:8%;right:8%;top:35%;padding:.5rem;background:var(--ivory);color:var(--indigo);font-size:clamp(1.5rem,5vw,4rem);font-weight:700;line-height:1.1;text-align:center;pointer-events:none}
+.finger-banner[hidden] {display:none}
+.finger-stage[data-painting="true"] [data-draw] {pointer-events:auto;touch-action:none;cursor:crosshair}
+.finger-room.instrument:is(:fullscreen,.is-expanded) {background:var(--ivory);color:var(--indigo)}
+/* The title orients; it does not need the reading-room's tall introduction. */
+body main .page-head {padding:.8rem var(--gutter);gap:.5rem}
+body main .page-head h1 {font-size:clamp(1.65rem,3vw,2.5rem);line-height:1.1;margin:.25rem 0 0}
+body main .page-head .lede {font-size:1rem;max-width:42ch;line-height:1.4}
+.finger-try .micro {display:block;font-family:var(--sans)}
 
-/* Arm, then the trail of what actually happened */
-.arm-row { padding-top: 4px; }
-.log { min-height: calc(var(--target) * 2); color: var(--ivory); }
-
-.room-classes { display: grid; gap: 2px; min-width: 0; }
-.preset { display: grid; gap: 6px; padding: 0 0 16px; }
-.klasses { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.klass { display: grid; gap: 2px; padding: 12px 12px 2px; min-width: 0; }
-.klass-head { display: grid; grid-template-columns: var(--target) minmax(0, 1fr) auto; gap: 8px; align-items: center; }
-.klass-glyph { display: flex; align-items: center; justify-content: center; min-height: var(--target); font-size: 1.25rem; }
-.klass-name { min-width: 0; }
-.klass-count { font-size: var(--micro); padding: 0 4px; white-space: nowrap; }
-.klass-actions { background: transparent; }
-.klass-actions .btn { flex: 1 1 auto; padding: 0 12px; }
-.klass-hold { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-
-.shots { display: flex; gap: 2px; overflow-x: auto; min-height: 52px; padding: 2px 0 10px; scrollbar-width: thin; }
-.shot { position: relative; flex: none; width: 64px; height: 48px; padding: 0; border: 0; background: var(--black); cursor: pointer; }
-.shot canvas { width: 100%; height: 100%; object-fit: cover; }
-.shot:hover::after, .shot:focus-visible::after {
-  content: "×"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  background: color-mix(in srgb, var(--black) 70%, transparent); color: var(--white); font-family: var(--mono);
-}
-.shots-empty { align-self: center; color: var(--gray); }
-.room-more { background: transparent; padding-top: 2px; }
-.tips { margin: 12px 0 0; max-width: 60ch; }
-.room-classes .note { margin: 14px 0 0; }
-
-/* Each gesture, bound to what it may do */
-.action-block { display: grid; gap: 6px; padding-top: 14px; }
-.action-map { display: grid; gap: 2px; }
-.action-row {
-  display: grid; grid-template-columns: var(--target) minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 8px; align-items: center; padding: 6px 8px;
-  background: var(--black-2); color: var(--white);
-}
-.action-row .action-name { font-size: var(--micro); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.action-row .field-input { min-width: 0; }
-
-/* The pretend board: gray structure, and only the lit lamp gets the signal */
-.board { display: grid; gap: 8px; padding: 16px 12px 12px; margin-top: 2px; background: var(--quiet); color: var(--quiet-text); }
-.board-svg { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; }
-.lamp { fill: none; stroke: currentColor; stroke-width: 4; transition: fill 160ms linear; }
-.lamp.is-on { fill: var(--jasper); stroke: var(--jasper); }
-.board .micro { margin: 0; }
-
-/* The honest fallback when a popup was blocked */
-.link-spot { display: grid; gap: 10px; padding: 14px 12px; background: var(--black-2); color: var(--white); }
-.link-spot[hidden] { display: none; }
-.link-spot .micro { margin: 0; color: var(--gray); }
-.link-spot .controls { background: transparent; }
-
-/* One white wash, never strobed: the gesture's own cooldown paces it */
-.flash {
-  position: fixed; inset: 0; background: var(--white); opacity: 0;
-  pointer-events: none; z-index: 60; transition: opacity 80ms linear;
-}
-.flash.is-flash { opacity: 1; transition: none; }
-@media (prefers-reduced-motion: reduce) { .flash { transition: none; } }
-
-/* The limits, listed like the fine print they are */
-.limits { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 2px; max-width: 62ch; }
-.limits li { background: var(--quiet); color: var(--quiet-text); padding: 10px 14px; font-size: var(--micro); }
+.finger-toolbar .btn {font-family:var(--sans)}

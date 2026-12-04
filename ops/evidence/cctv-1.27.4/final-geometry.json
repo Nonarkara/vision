@@ -1,0 +1,95 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "scrollWidth": 390,
+    "chrome": {
+      "top": 0,
+      "height": 44,
+      "bottom": 44
+    },
+    "map": {
+      "top": 291.75,
+      "height": 308.09375,
+      "bottom": 599.84375
+    },
+    "picked": {
+      "top": 643.84375,
+      "height": 68.78125,
+      "bottom": 712.625
+    },
+    "filters": {
+      "top": 2572.53125,
+      "height": 234.375,
+      "bottom": 2806.90625
+    },
+    "bench": {
+      "top": 1535.5,
+      "height": 750.53125,
+      "bottom": 2286.03125
+    },
+    "pageHeight": 15433
+  },
+  {
+    "width": 1024,
+    "height": 900,
+    "scrollWidth": 1024,
+    "chrome": {
+      "top": 0,
+      "height": 44,
+      "bottom": 44
+    },
+    "map": {
+      "top": 142.390625,
+      "height": 516,
+      "bottom": 658.390625
+    },
+    "picked": {
+      "top": 702.390625,
+      "height": 46.390625,
+      "bottom": 748.78125
+    },
+    "filters": {
+      "top": 2014.265625,
+      "height": 240.875,
+      "bottom": 2255.140625
+    },
+    "bench": {
+      "top": 843.796875,
+      "height": 901.5625,
+      "bottom": 1745.359375
+    },
+    "pageHeight": 7980
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scrollWidth": 1440,
+    "chrome": {
+      "top": 0,
+      "height": 44,
+      "bottom": 44
+    },
+    "map": {
+      "top": 142.390625,
+      "height": 516,
+      "bottom": 658.390625
+    },
+    "picked": {
+      "top": 702.390625,
+      "height": 46.390625,
+      "bottom": 748.78125
+    },
+    "filters": {
+      "top": 2207.125,
+      "height": 96.796875,
+      "bottom": 2303.921875
+    },
+    "bench": {
+      "top": 858.359375,
+      "height": 1037.046875,
+      "bottom": 1895.40625
+    },
+    "pageHeight": 7532
+  }
+]

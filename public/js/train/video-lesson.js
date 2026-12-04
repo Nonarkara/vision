@@ -1,9 +1,11 @@
-import { t, onLang, count } from '../core/i18n.js?v=1.20.1'
-import { runLens, createLensState } from '../cv/lenses.js?v=1.20.1'
-import { snapshot, shrink, embed, isBusy, isLoaded } from './eye.js?v=1.20.1'
-import { classify, cluster, groupOf, policy } from './video-learning.js?v=1.20.1'
-import { frameKey, testEligibility, testSummary } from './holdout.js?v=1.20.1'
-import { practiceVideo } from './practice-video.js?v=1.20.1'
+import { lessonGuide } from './lesson-guide.js?v=1.29.4'
+import { t, onLang, count } from '../core/i18n.js?v=1.29.4'
+import { runLens, createLensState } from '../cv/lenses.js?v=1.29.4'
+import { snapshot, shrink, embed, isBusy, isLoaded } from './eye.js?v=1.29.4'
+import { classify, cluster, groupOf, policy } from './video-learning.js?v=1.29.4'
+import { threeWayState, actionLabel } from './three-ways.js?v=1.29.4'
+import { frameKey, testEligibility, testSummary } from './holdout.js?v=1.29.4'
+import { practiceVideo } from './practice-video.js?v=1.29.4'
 
 export function mountVideoLesson(specimen) {
   const root = document.querySelector('[data-video-lesson]'),
@@ -17,7 +19,8 @@ export function mountVideoLesson(specimen) {
     if (!sourceIds.has(src)) sourceIds.set(src, `local-${++nextSourceId}`)
     return { id: sourceIds.get(src), camera: false }
   }
-  let mode = 'supervised',
+  const requestedMethod = new URLSearchParams(location.search).get('method')
+  let mode = ['supervised', 'unsupervised', 'reinforcement'].includes(requestedMethod) ? requestedMethod : 'supervised',
     labels = [],
     frames = [],
     groups = null,
@@ -29,13 +32,22 @@ export function mountVideoLesson(specimen) {
     job = 0,
     review = null,
     visible = true,
+    sourceReady = false,
+    savingGroup = null,
     lastResult = '',
     prediction = null,
     rounds = 0,
     stopped = false,
+    lifecycle = 0,
+    practiceScene = 'busy',
     timer = null,
-    statusText = null
-  const names = [t('ถนนรถแน่น', 'Busy road'), t('ถนนโล่ง', 'Quiet road')],
+    statusText = null,
+    comparisonText = null,
+    // The one frame all three learners were asked about, and its own ticket:
+    // asking must never cancel a lesson that is already running.
+    lastAsk = null,
+    askJob = 0
+  const names = [t('ถนนรถแน่น', 'Busy road', '繁忙道路'), t('ถนนโล่ง', 'Quiet road', '清静道路')],
     named = [false, false]
   root.querySelectorAll('[data-lesson-name]').forEach((el, i) => {
     el.value = names[i]
@@ -45,9 +57,13 @@ export function mountVideoLesson(specimen) {
       paint()
     })
   })
-  function status(th, en) {
-    statusText = [th, en]
-    $('[data-lesson-status]').textContent = t(th, en)
+  function status(...copy) {
+    statusText = copy
+    $('[data-lesson-status]').textContent = t(...copy)
+  }
+  function comparisonStatus(th, en) {
+    comparisonText = [th, en]
+    $('[data-three-status]').textContent = t(th, en)
   }
   const reviewingSource = {
     ready: true,
@@ -62,17 +78,19 @@ export function mountVideoLesson(specimen) {
       g.drawImage(c, (w - dw) / 2, (h - dh) / 2, dw, dh)
     },
   }
-  const lens = runLens(
+  const startLens = () => runLens(
     $('[data-lesson-view]'),
     () => (review ? reviewingSource : specimen.source),
     () => ({ name: 'picture' }),
     { fps: 15, state: createLensState() },
   )
+  let lens = startLens()
   const observer = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting
   })
   observer.observe(root)
   function paint() {
+    sourceReady = !!specimen.source?.ready
     root
       .querySelectorAll('[data-method]')
       .forEach((b) =>
@@ -84,64 +102,49 @@ export function mountVideoLesson(specimen) {
     const counts = [0, 1].map((y) => labels.filter((s) => s.y === y).length)
     root.querySelectorAll('[data-label-frame]').forEach((b) => {
       const y = Number(b.dataset.labelFrame)
-      b.disabled = busy || !!review || counts[y] >= 30
+      b.disabled = !sourceReady || busy || !!review || counts[y] >= 30
       const title = document.createElement('strong')
-      title.textContent = names[y]
+      title.textContent = t('บันทึก ', 'Save ', '保存 ') + names[y]
       const progress = document.createElement('small')
-      progress.textContent = t(`+ เพิ่มภาพ · ${counts[y]} / 3 ภาพเริ่มต้น`, `+ Add example · ${counts[y]} / 3 to start`)
+      progress.textContent = t(`เก็บแล้ว ${counts[y]} / 3 ภาพ`, `${counts[y]} / 3 pictures saved`, `已保存 ${counts[y]} / 3 张`)
       if (counts[y] >= 3) progress.textContent = t(`+ เพิ่มอีก · เก็บแล้ว ${counts[y]} ภาพ`, `+ Add more · ${count(counts[y], 'example')} saved`)
+      if (busy && savingGroup === y) progress.textContent = t('กำลังบันทึกภาพนี้…', 'Saving this picture…', '正在保存这张图片…')
       b.replaceChildren(title, progress)
     })
     $('[data-lesson-counts]').textContent = names
       .map((name, i) => counts[i] < 3 ? `${name}: ${counts[i]} / 3 ${t("ภาพเริ่มต้น", "to get started")}` : `${name}: ${counts[i]} ${t("ภาพ · พร้อม", "examples · ready")}`)
       .join(' · ')
     paintSamples()
+    paintThreeWays()
     paintTest()
     $('[data-lesson-learn]').disabled = busy || !!review || counts.some((n) => n < 3)
-    $('[data-lesson-collect]').disabled = busy
-    $('[data-lesson-act]').disabled = busy || !!pending
+    $('[data-lesson-collect]').disabled = busy || !sourceReady
+    $('[data-three-ask]').disabled = busy || !sourceReady
+    $('[data-lesson-act]').disabled = busy || !!pending || !sourceReady
     root
       .querySelectorAll('[data-reward]')
       .forEach((b) => (b.disabled = !pending))
-    $('[data-lesson-step]').textContent =
-      mode === 'supervised'
-        ? t(
-            `${learned ? 'ลองกับภาพใหม่' : 'บอกคำตอบที่ถูกต้อง'}`,
-            `${learned ? 'Test on new frames' : 'Show it the right answer'}`,
-          )
-        : mode === 'unsupervised'
-          ? t(
-              `${groups ? 'สำรวจกลุ่มที่พบ' : 'เก็บภาพโดยไม่ตั้งชื่อ'}`,
-              `${groups ? 'Explore its groups' : 'Collect without labels'}`,
-            )
-          : t(`ให้รางวัลกับการเลือก`, `Reward its choices`)
-    $('[data-lesson-help]').textContent =
-      mode === 'supervised'
-        ? t(
-            learned
-              ? 'สอนแล้ว! เปลี่ยนฉากรถแน่นหรือถนนโล่ง แล้วดูคำทายบนวิดีโอ ถ้าผิด ให้เพิ่มตัวอย่างแล้วกดเรียนอีกครั้ง'
-              : counts[0] < 3
-                ? `กดปุ่ม “${names[0]}” เพื่อเก็บภาพที่ตรงกันอีก ${3 - counts[0]} ภาพ${specimen.source?.kind === 'practice' ? ' เลือกฉากที่ตรงกันใต้จอ' : ''}`
-                : counts[1] < 3
-                  ? `เปลี่ยนเป็นอีกฉากใต้จอ แล้วกดปุ่ม “${names[1]}” เพื่อเก็บอีก ${3 - counts[1]} ภาพ`
-                  : 'พร้อมแล้ว! กด “เรียนจากคำตอบของฉัน” แล้วสลับฉากเพื่อทดสอบ',
-            learned
-              ? 'You taught it! Switch between busy and quiet scenes and watch its guess. If it is wrong, add examples and press Learn again.'
-              : counts[0] < 3
-                ? `Save ${count(3 - counts[0], "more picture", "more pictures")} of “${names[0]}” with its button.${specimen.source?.kind === 'practice' ? ' Choose a matching scene below.' : ''}`
-                : counts[1] < 3
-                  ? `Switch to the other scene below the video. Save ${count(3 - counts[1], "more picture", "more pictures")} of “${names[1]}” with its button.`
-                  : 'Ready! Press “Learn from my answers”, then switch scenes to test it.',
-          )
-        : mode === 'unsupervised'
-          ? t(
-              'เครื่องจัดภาพที่คล้ายกันไว้ด้วยกัน คุณค่อยดูว่ากลุ่มนั้นหมายถึงอะไร อาจแยกตามแสงแทนจำนวนรถ',
-              'It puts similar pictures together. You decide what the groups mean afterwards. It might group by lighting instead of traffic.',
-            )
-          : t(
-              'นี่คือการลองแล้วเรียนจากรางวัล คุณให้คะแนนการกระทำ ไม่ได้ตั้งชื่อภาพ การลองครั้งต่อไปใช้คะแนนที่เคยได้',
-              'This is trial and reward. You rate an action, rather than name a picture. Future choices use the rewards it received.',
-            )
+    const guide = lessonGuide({ mode, counts, learned, groups, pending, rounds, collecting, practice: specimen.source?.kind === 'practice', names, testPending, lastTest, review, sourceReady, t })
+    $('[data-lesson-step]').textContent = guide.title
+    $('[data-lesson-help]').textContent = guide.help
+    const route = $('[data-lesson-route]')
+    route.setAttribute('aria-label', t('ขั้นตอนบทเรียน', 'Lesson steps', '课程步骤'))
+    route.replaceChildren(...guide.steps.map((text, i) => {
+      const li = document.createElement('li')
+      if (i === guide.step) li.setAttribute('aria-current', 'step')
+      const number = document.createElement('span')
+      number.textContent = String(i + 1)
+      number.setAttribute('aria-hidden', 'true')
+      li.append(number, text)
+      return li
+    }))
+    $('[data-lesson-capture]').hidden = mode !== 'supervised' || !labels.length
+    if (mode === 'supervised' && labels.length) {
+      const latest = labels.at(-1), canvas = $('[data-capture-view]')
+      canvas.width = latest.canvas.width; canvas.height = latest.canvas.height
+      canvas.getContext('2d').drawImage(latest.canvas, 0, 0)
+      $('[data-capture-caption]').textContent = t('บันทึกภาพนี้พร้อมคำตอบ: ', 'This picture was saved with your answer: ', '这张图片已连同你的答案保存：') + names[latest.y]
+    }
     $('[data-lesson-limit]').textContent =
       mode === 'supervised'
         ? t(
@@ -158,7 +161,7 @@ export function mountVideoLesson(specimen) {
               'This is a one-step contextual bandit: alert or stay quiet. It learns from your rewards. It does not change traffic or train a multi-step driving policy.',
             )
     const src = specimen.source
-    $('[data-practice-controls]').hidden = src?.kind !== 'practice'
+    $('[data-practice-controls]').hidden = src?.kind !== 'practice' || (mode === 'unsupervised' && !groups)
     $('[data-lesson-practice]').setAttribute('aria-pressed', String(src?.kind === 'practice'))
     root.querySelectorAll('[data-practice-scene]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.practiceScene === src?.sceneMode))
@@ -181,8 +184,8 @@ export function mountVideoLesson(specimen) {
     )
     $('[data-lesson-action]').textContent = pending
       ? t(
-          `ภาพค้างเพื่อให้คะแนน: ${pending.action ? 'เงียบ' : 'แจ้งเตือน'} · ${pending.exploring ? 'กำลังลอง' : 'ใช้รางวัลที่ผ่านมา'}`,
-          `Frame held for feedback: ${pending.action ? 'Stay quiet' : 'Raise alert'} · ${pending.exploring ? 'exploring' : 'using earlier rewards'}`,
+          `ภาพค้างเพื่อให้คะแนน: ${actionLabel(pending.action, t)} · ${pending.exploring ? 'กำลังลอง' : 'ใช้รางวัลที่ผ่านมา'}`,
+          `Frame held for feedback: ${actionLabel(pending.action, t)} · ${pending.exploring ? 'exploring' : 'using earlier rewards'}`,
         )
       : t(
           'กดลองเลือกการกระทำ แล้วให้คะแนนภาพนั้น',
@@ -233,7 +236,7 @@ export function mountVideoLesson(specimen) {
     }
   }
   function paintResult() {
-    let text = t('ยังไม่ได้สอน', 'Waiting for your lesson'),
+    let text = t('ยังไม่ได้สอน', 'No answer yet'),
       explain = t(
         mode === 'supervised' ? 'เพิ่มตัวอย่างด้วยปุ่มสอน กดเรียน แล้วคำทายจะปรากฏตรงนี้' : mode === 'unsupervised' ? 'กดเก็บภาพ แล้วกลุ่มที่พบจะปรากฏตรงนี้' : 'กดลองทำ แล้วให้คะแนนการกระทำที่แสดงตรงนี้',
         mode === 'supervised' ? 'Add examples with the buttons. After Learn, its guess appears here.' : mode === 'unsupervised' ? 'Collect frames, then its group will appear here.' : 'Press Try an action, then rate the action shown here.',
@@ -245,10 +248,7 @@ export function mountVideoLesson(specimen) {
       text = names[lastTest.guess]
       explain = t('คำตอบที่คุณตรวจ: ', 'Your checked answer: ', '你核对的答案：') + (lastTest.truth === null ? t('ดูไม่ออก', 'Cannot tell', '无法判断') : names[lastTest.truth])
     } else if (review && pending) {
-      text = t(
-        pending.action ? 'เงียบ' : 'แจ้งเตือน',
-        pending.action ? 'Stay quiet' : 'Raise alert',
-      )
+      text = actionLabel(pending.action, t)
       explain = t(
         'ภาพนี้ค้างไว้เพื่อให้คะแนนการกระทำ ไม่ใช่ผลตรวจนับรถ',
         'This frame is held so you can rate its action. This is not a vehicle count.',
@@ -259,10 +259,12 @@ export function mountVideoLesson(specimen) {
     }
     $('[data-lesson-result]').textContent = text
     $('[data-lesson-explain]').textContent = explain
+    $('[data-lesson-explain]').hidden = !review && !prediction
   }
   function cancel() {
     job++
     collecting = false
+    savingGroup = null
     busy = false
     pending = null
     testPending = null
@@ -304,6 +306,8 @@ export function mountVideoLesson(specimen) {
     const source = specimen.source
     if (source?.kind !== 'practice' || busy || pending) return
     source.setScene(button.dataset.practiceScene)
+    job++
+    prediction = null
     lastResult = ''
     paint()
   }))
@@ -329,10 +333,10 @@ export function mountVideoLesson(specimen) {
       )
     }
   })
-  async function read() {
+  async function read(report = status) {
     const c = snapshot(specimen.source)
     if (!c) throw Error('No frame')
-    status(
+    report(
       isLoaded() ? 'กำลังอ่านภาพ…' : 'กำลังโหลดโมเดล 14 MB ครั้งแรก… ภาพที่เลือกถูกเก็บไว้แล้ว',
       isLoaded() ? 'Reading the frame…' : 'Loading the 14 MB model for first use… Your chosen frame is already held.',
     )
@@ -345,6 +349,7 @@ export function mountVideoLesson(specimen) {
       if (busy) return
       const y = Number(b.dataset.labelFrame),
         ticket = ++job
+      savingGroup = y
       busy = true
       paint()
       try {
@@ -359,8 +364,9 @@ export function mountVideoLesson(specimen) {
         learned = false
         prediction = null
         status(
-          'เพิ่มภาพแล้ว เก็บอีกกลุ่มด้วย แล้วกดเรียน',
-          'Frame added. Collect the other group too, then press Learn.',
+          'บันทึกภาพแล้ว ทำตามขั้นตอนถัดไปด้านบน',
+          'Picture saved. Follow the next numbered step above.',
+          '图片已保存。请按上方的下一步操作。',
         )
       } catch {
         status(
@@ -369,6 +375,7 @@ export function mountVideoLesson(specimen) {
         )
       } finally {
         if (ticket === job) {
+          savingGroup = null
           busy = false
           paint()
         }
@@ -389,7 +396,7 @@ export function mountVideoLesson(specimen) {
   function paintTest() {
     const panel = $('[data-lesson-test-panel]')
     panel.hidden = mode !== 'supervised' || !learned
-    $('[data-lesson-test]').disabled = !learned || busy || !!testPending || tests.length >= 100
+    $('[data-lesson-test]').disabled = !sourceReady || !learned || busy || !!testPending || tests.length >= 100
     $('[data-test-review]').hidden = !testPending
     const picture = $('[data-test-view]')
     picture.hidden = !review || mode !== 'supervised'
@@ -441,6 +448,67 @@ export function mountVideoLesson(specimen) {
     status('เพิ่มคำตอบนี้เป็นตัวอย่างแล้ว กดเรียนใหม่ ผลทดสอบเดิมถูกล้างเพราะโมเดลเปลี่ยน', 'Answer added as a training example. Learn again. Earlier test results were cleared because the model changes.')
     paint()
   })
+  /**
+   * One picture, three answers.
+   *
+   * The room used to teach each method on its own, so the difference between
+   * them was left for the reader to work out. Here the same frame goes to all
+   * three learners at once: the supervised one answers in a word you named,
+   * the unsupervised one in a group name it chose, and the reinforcement one
+   * with an action rather than a label at all.
+   *
+   * The words themselves live in `three-ways.js`, which holds no DOM — that is
+   * what lets the comparison be checked without a browser.
+   */
+  function paintThreeWays() {
+    const state = threeWayState({
+      labels,
+      learned,
+      groups,
+      feedback,
+      rounds,
+      ask: lastAsk,
+      names,
+      t,
+    })
+    root.querySelectorAll('.three-way').forEach((card) => {
+      const row = state[card.dataset.way]
+      if (!row) return
+      const answer = card.querySelector('[data-way-answer]')
+      const need = card.querySelector('[data-way-need]')
+      if (answer.textContent !== row.answer) answer.textContent = row.answer
+      if (need.textContent !== row.need) need.textContent = row.need
+    })
+  }
+
+  $('[data-three-ask]').addEventListener('click', async () => {
+    if (busy) return
+    const ticket = ++askJob
+    busy = true
+    paint()
+    try {
+      const sample = await read(comparisonStatus)
+      if (ticket !== askJob) return
+      lastAsk = sample
+      const view = $('[data-three-view]')
+      view.hidden = false
+      // The full frame, not the 96px strip thumbnail: the picture in the card
+      // has to be the picture the machine saw, not a blurred copy of it.
+      view.getContext('2d').drawImage(sample.canvas, 0, 0, view.width, view.height)
+      comparisonStatus(
+        'ถามทั้งสามแล้ว — ดูว่าคำตอบต่างกันยังไง',
+        'Asked all three. Watch how the answers differ.',
+      )
+    } catch {
+      if (ticket === askJob) comparisonStatus('อ่านภาพไม่สำเร็จ ลองอีกครั้ง', 'Could not read the frame. Try again.')
+    } finally {
+      if (ticket === askJob) {
+        busy = false
+        paint()
+      }
+    }
+  })
+
   function paintGroups() {
     const el = $('[data-lesson-groups]')
     el.replaceChildren()
@@ -582,9 +650,11 @@ export function mountVideoLesson(specimen) {
   })
   async function tick() {
     if (stopped) return
+    const cycle = lifecycle
     try {
-      const src = specimen.source,
-        ready =
+      const src = specimen.source
+      if (!!src?.ready !== sourceReady) paint()
+      const ready =
           mode === 'supervised'
             ? learned
             : mode === 'unsupervised'
@@ -625,10 +695,7 @@ export function mountVideoLesson(specimen) {
               )
             } else {
               const result = policy(feedback, x, rounds)
-              text = t(
-                result.action ? 'เงียบ' : 'แจ้งเตือน',
-                result.action ? 'Stay quiet' : 'Raise alert',
-              )
+              text = actionLabel(result.action, t)
               explain = t(
                 'ข้อเสนอจากรางวัลที่ผ่านมา กดลองเพื่อให้คะแนนอีกครั้ง',
                 'Suggested from earlier rewards. Press Try an action to rate another choice.',
@@ -642,13 +709,14 @@ export function mountVideoLesson(specimen) {
     } catch {
       /* keep last answer if a frame drops */
     }
-    if (!stopped) timer = setTimeout(tick, 750)
+    if (!stopped && cycle === lifecycle) timer = setTimeout(tick, 750)
   }
   onLang(() => {
     if (statusText) status(...statusText)
+    if (comparisonText) comparisonStatus(...comparisonText)
     for (let i = 0; i < 2; i++)
       if (!named[i]) {
-        names[i] = i ? t('ถนนโล่ง', 'Quiet road') : t('ถนนรถแน่น', 'Busy road')
+        names[i] = i ? t('ถนนโล่ง', 'Quiet road', '清静道路') : t('ถนนรถแน่น', 'Busy road', '繁忙道路')
         root.querySelector(`[data-lesson-name="${i}"]`).value = names[i]
       }
     prediction = null
@@ -656,21 +724,37 @@ export function mountVideoLesson(specimen) {
     paint()
     paintGroups()
   })
-  window.addEventListener(
-    'pagehide',
-    () => {
-      stopped = true
-      clearTimeout(timer)
-      lens.stop()
-      observer.disconnect()
-      cancel()
-      specimen.close()
-    },
-    { once: true },
-  )
-  const clip = practiceVideo()
-  clip.setScene('busy')
-  specimen.useLocal(clip)
+  function startPractice() {
+    const clip = practiceVideo()
+    clip.setScene(practiceScene)
+    specimen.useLocal(clip)
+  }
+
+  window.addEventListener('pagehide', (event) => {
+    stopped = true
+    lifecycle++
+    askJob++
+    clearTimeout(timer)
+    lens.stop()
+    observer.disconnect()
+    cancel()
+    const source = specimen.source
+    if (source?.kind === 'practice') practiceScene = source.sceneMode
+    // Cached pages keep their controls and examples, but never their media.
+    if (event.persisted) specimen.useLocal(null)
+    else specimen.close()
+  })
+
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted || !stopped) return
+    stopped = false
+    startPractice()
+    lens = startLens()
+    observer.observe(root)
+    tick()
+  })
+
+  startPractice()
   statusText = null
   $('[data-lesson-status]').textContent = ''
   paint()

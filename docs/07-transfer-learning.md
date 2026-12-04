@@ -1,6 +1,6 @@
 # 07 · Teaching a machine · สอนเครื่องด้วยตัวเอง
 
-> **In one sentence:** borrow a network that already turns pictures into meaningful numbers, then teach only the last decision from a handful of your own examples — and watch out for the machine learning the wrong lesson.
+> **Main idea:** Start with a model that has already learned from many pictures. Use a few examples of your own to teach it a new task, then try pictures it has never seen. · **ใจความสำคัญ:** เริ่มจากโมเดลที่เรียนจากภาพจำนวนมากมาแล้ว ใช้ตัวอย่างของคุณสอนงานใหม่ แล้วลองกับภาพที่เครื่องไม่เคยเห็น
 
 [← 06](06-object-detection.md) · [Handbook](README.md) · Site: [/train](https://vision.nonarkara.org/train) · Run: `node examples/07-transfer-learning.mjs` · Code: [`public/js/ml/learner.js`](../public/js/ml/learner.js), [`public/js/train/`](../public/js/train/)
 

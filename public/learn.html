@@ -13,21 +13,19 @@
 
   <header class="page-head">
     <div>
-      <span class="eyebrow label"><span class="th" lang="th">ห้อง 01 · แปดบท</span><span class="en" lang="en">Room 01 · eight chapters</span></span>
-      <h1><span class="th" lang="th">เครื่องมองอย่างไร<br>ทีละขั้น</span><span class="en" lang="en">How it looks,<br>step by step</span></h1>
+      <h1><span class="th" lang="th">เครื่องมองเห็นอย่างไร</span><span class="en" lang="en">How a computer sees</span></h1>
     </div>
     <div>
-      <p class="lede th" lang="th">ทุกบทศึกษาภาพเดียวกัน เลือกได้จากแถบสีดำด้านล่าง จะเป็นกล้องสาธารณะ กล้องของคุณเอง หรือรูปของคุณก็ได้ เปลี่ยนเมื่อไรก็ได้ เครื่องมือทุกบทจะเปลี่ยนตาม</p>
-      <p class="lede en" lang="en">Every chapter studies the same picture, chosen in the black bar below: a public camera, your own camera, or a photo of yours. Change it any time and every instrument follows.</p>
-      <div class="cta">
-        <button class="btn primary" type="button" data-learn-mine><span class="th" lang="th">ใช้กล้องของฉันทั้งหน้า</span><span class="en" lang="en">Use my camera for the whole page</span></button>
-      </div>
+      <p class="lede th" lang="th">เลือกภาพหนึ่งภาพ แล้วตามไปในบทเรียนสั้น ๆ แปดบท ตั้งแต่จุดเล็ก ๆ ที่ประกอบเป็นภาพ ไปจนถึงคำเดาของเครื่องว่าภาพนั้นมีอะไร</p>
+      <p class="lede en" lang="en">Choose a picture. Follow it through eight short lessons, from the tiny dots that make up an image to the computer’s guess about what it shows.</p>
       <p class="micro mine-note"><span class="th" lang="th">ภาพจากกล้องหรือรูปของคุณประมวลผลในเบราว์เซอร์นี้เท่านั้น ไม่มีการส่งหรือบันทึกไว้ที่ไหน</span><span class="en" lang="en">Your camera or photo is processed in this browser only. Nothing is sent or saved anywhere.</span></p>
     </div>
   </header>
 
   <div data-specimen-slot></div>
 
+  <div class="learn-navigation">
+  <details class="learn-contents"><summary><span class="th" lang="th">8 บท</span><span class="en" lang="en">8 chapters</span><span class="zh" lang="zh">8 章</span></summary>
   <nav class="learn-toc" aria-label="Chapters">
     <a href="#numbers"><span class="num">01</span> <span class="th" lang="th">ภาพคือตัวเลข</span><span class="en" lang="en">A picture is numbers</span></a>
     <a href="#colour"><span class="num">02</span> <span class="th" lang="th">สีคือตัวเลขสามตัว</span><span class="en" lang="en">Colour is three numbers</span></a>
@@ -38,8 +36,41 @@
     <a href="#detector"><span class="num">07</span> <span class="th" lang="th">โครงข่ายที่ฝึกแล้ว</span><span class="en" lang="en">A trained network</span></a>
     <a href="#limits"><span class="num">08</span> <span class="th" lang="th">สิ่งที่มันทำไม่ได้</span><span class="en" lang="en">What it cannot do</span></a>
   </nav>
-  <p class="learn-progress" data-progress role="status"></p>
+  </details>
+  <p class="learn-progress" data-progress role="status" hidden></p>
+  </div>
 
+
+
+  <!-- 01 -->
+  <section class="chapter" id="numbers" data-chapter="numbers" aria-labelledby="numbers-title">
+    <header>
+      <span class="chapter-no">01 / 08</span>
+      <h2 id="numbers-title"><span class="th" lang="th">ภาพคือตัวเลข</span><span class="en" lang="en">A picture is numbers</span></h2>
+    </header>
+    <div class="chapter-body split">
+
+      <div class="bench">
+        <div class="bench-view"><canvas data-view role="img" aria-label="ตารางตัวเลขความสว่าง · A grid of brightness numbers"></canvas><div class="bench-state" data-state>…</div></div>
+        <div class="slider numbers-controls">
+          <label for="cols"><span class="th" lang="th">จำนวนช่องตามแนวนอน</span><span class="en" lang="en">Squares across</span></label>
+          <output for="cols" data-cols-out></output>
+          <button class="btn" type="button" data-fullscreen aria-label="Full screen">⛶</button>
+          <input id="cols" type="range" min="6" max="96" step="1" value="16" data-cols>
+        </div>
+        <p class="readout" data-readout></p>
+      </div>
+      <div class="prose">
+        <p class="th" lang="th">ภาพบนจอประกอบด้วยช่องสี่เหลี่ยมเล็ก ๆ เรียกว่า<a href="/handbook/glossary#pixel">พิกเซล</a> คอมพิวเตอร์ไม่ได้เห็นถนนหรือรถ มันได้รับแค่ตัวเลขบอกความสว่างของแต่ละช่อง ตั้งแต่ 0 (ดำสนิท) ถึง 255 (ขาวที่สุด)</p>
+        <p class="en" lang="en">A picture on a screen is made of tiny squares called <a href="/handbook/glossary#pixel">pixels</a>. The computer does not see a road or a car. It receives one number for how bright each square is, from 0 (black) to 255 (white).</p>
+        <p class="th" lang="th">เลื่อนแถบให้เหลือช่องน้อยลง แล้วตัวเลขจะปรากฏในช่อง ภาพจากกล้องจริงหนึ่งภาพมีตัวเลขแบบนี้หลายล้านตัว ทุกอย่างที่เหลือในหน้านี้คือการคิดเลขกับตารางนี้</p>
+        <p class="en" lang="en">Slide to fewer squares and the numbers appear inside them. One real camera picture holds millions of these. Everything else on this page is arithmetic on this grid.</p>
+        <p class="try"><span class="label"><span class="th" lang="th">ลองดู</span><span class="en" lang="en">Try</span></span> <span class="th" lang="th">หาจุดที่สว่างที่สุดในภาพ ตัวเลขของมันใกล้ 255 ไหม</span><span class="en" lang="en">Find the brightest spot. Is its number close to 255?</span></p>
+      </div>
+    </div>
+  </section>
+
+  <details class="learn-overview"><summary><span class="th" lang="th">แผนภาพเชื่อมโยงทั้งแปดบท</span><span class="en" lang="en">How the eight chapters connect</span></summary>
   <figure class="flow-fig learn-map pipe-scroll">
     <svg class="diagram flow" viewBox="0 0 1000 130">
       <path class="stroke" d="M20 60 H980"/>
@@ -102,32 +133,7 @@
     </svg>
     <figcaption><span class="th" lang="th">แปดบทของการมองเห็น ตั้งแต่แสงจนถึงขีดจำกัด กดหมายเลขเพื่อไปที่บทนั้น</span><span class="en" lang="en">Eight chapters of seeing, from light to the limits. Tap a number to jump there.</span></figcaption>
   </figure>
-
-  <!-- 01 -->
-  <section class="chapter" id="numbers" data-chapter="numbers" aria-labelledby="numbers-title">
-    <header>
-      <span class="chapter-no">01 / 08</span>
-      <h2 id="numbers-title"><span class="th" lang="th">ภาพคือตัวเลข</span><span class="en" lang="en">A picture is numbers</span></h2>
-    </header>
-    <div class="chapter-body split">
-      <div class="prose">
-        <p class="th" lang="th">ภาพบนจอประกอบด้วยช่องสี่เหลี่ยมเล็ก ๆ เรียกว่า<a href="/handbook/glossary#pixel">พิกเซล</a> คอมพิวเตอร์ไม่ได้เห็นถนนหรือรถ มันได้รับแค่ตัวเลขบอกความสว่างของแต่ละช่อง ตั้งแต่ 0 (ดำสนิท) ถึง 255 (ขาวที่สุด)</p>
-        <p class="en" lang="en">A picture on a screen is made of tiny squares called <a href="/handbook/glossary#pixel">pixels</a>. The computer does not see a road or a car. It receives one number for how bright each square is, from 0 (black) to 255 (white).</p>
-        <p class="th" lang="th">เลื่อนแถบให้เหลือช่องน้อยลง แล้วตัวเลขจะปรากฏในช่อง ภาพจากกล้องจริงหนึ่งภาพมีตัวเลขแบบนี้หลายล้านตัว ทุกอย่างที่เหลือในหน้านี้คือการคิดเลขกับตารางนี้</p>
-        <p class="en" lang="en">Slide to fewer squares and the numbers appear inside them. One real camera picture holds millions of these. Everything else on this page is arithmetic on this grid.</p>
-        <p class="try"><span class="label"><span class="th" lang="th">ลองดู</span><span class="en" lang="en">Try</span></span> <span class="th" lang="th">หาจุดที่สว่างที่สุดในภาพ ตัวเลขของมันใกล้ 255 ไหม</span><span class="en" lang="en">Find the brightest spot. Is its number close to 255?</span></p>
-      </div>
-      <div class="bench">
-        <div class="bench-view"><canvas data-view role="img" aria-label="ตารางตัวเลขความสว่าง · A grid of brightness numbers"></canvas><div class="bench-state" data-state>…</div></div>
-        <div class="slider">
-          <label for="cols"><span class="th" lang="th">จำนวนช่องตามแนวนอน</span><span class="en" lang="en">Squares across</span></label>
-          <output for="cols" data-cols-out></output>
-          <input id="cols" type="range" min="6" max="96" step="1" value="16" data-cols>
-        </div>
-        <p class="readout" data-readout></p>
-      </div>
-    </div>
-  </section>
+  </details>
 
   <!-- 02 -->
   <section class="chapter field-quiet" id="colour" data-chapter="colour" aria-labelledby="colour-title">
@@ -198,8 +204,8 @@
         <p class="en" lang="en">Lay a 3×3 window on the picture. Multiply the nine numbers under it by the nine numbers of a “<a href="/handbook/glossary#kernel-filter">kernel</a>”, and add them all up: that is one new pixel. Slide one step and repeat, across the whole picture. This is called <a href="/handbook/glossary#convolution">convolution</a>.</p>
         <p class="th" lang="th">เปลี่ยนตัวเลขเก้าตัว ผลก็เปลี่ยน ภาพอาจเบลอ คมขึ้น หรือเหลือแต่ขอบ แตะที่ภาพเพื่อย้ายหน้าต่าง แล้วดูการคำนวณจริงด้านล่าง</p>
         <p class="en" lang="en">Change the nine numbers and the result changes: blur, sharpen, or nothing but edges. Tap the picture to move the window and watch the real arithmetic below it.</p>
-        <p class="th" lang="th">นี่คือเมล็ดพันธุ์ของโครงข่ายประสาทเทียมแบบคอนโวลูชัน (CNN) ต่างกันเพียงว่าไม่มีใครเลือกตัวเลขให้ CNN มันเรียนรู้ตัวเลขเองจากภาพตัวอย่าง และซ้อนหน้าต่างแบบนี้หลายพันอันเป็นชั้น ๆ (LeCun และคณะ, 1998; Krizhevsky และคณะ, 2012)</p>
-        <p class="en" lang="en">This is the seed of convolutional neural networks (CNNs). The only difference: nobody chooses a CNN's numbers. It learns them from example pictures, and stacks thousands of such windows in layers (LeCun et al., 1998; Krizhevsky et al., 2012).</p>
+        <p class="th" lang="th">โครงข่ายประสาทเทียมแบบคอนโวลูชัน หรือ CNN ใช้ตารางเล็ก ๆ แบบนี้หลายตารางในหลายขั้น ขั้นแรกอาจหาเส้น แล้วขั้นต่อไปรวมเบาะแสเป็นรูปแบบใหญ่ขึ้น ระหว่างฝึก เครื่องใช้ภาพตัวอย่างปรับตัวเลขในตาราง (LeCun และคณะ 1998; Krizhevsky และคณะ 2012)</p>
+        <p class="en" lang="en">A convolutional neural network, or CNN, uses many of these small grids in a series of steps. Early steps can pick up lines. Later steps combine those clues into larger patterns. Training adjusts the numbers in the grids using example pictures (LeCun et al., 1998; Krizhevsky et al., 2012).</p>
       </div>
       <div class="bench">
         <div class="bench-view tap"><canvas data-view role="img" aria-label="ภาพหลังผ่านเคอร์เนล แตะเพื่อย้ายหน้าต่าง · The picture after the kernel; tap to move the window"></canvas><div class="bench-state" data-state>…</div></div>

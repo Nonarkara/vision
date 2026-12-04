@@ -79,6 +79,8 @@ The rule the room is built on: **the simulated camera may only name things the s
 
 ---
 
+The 3D scene uses native WebGL2 (`drive/gpu.js`), a procedural metre-scale mesh builder, body/wheel rigs and a depth-tested shadow map. `drive/render.js` owns each canvas and its detector overlay. Models are cached by body/style/lamp state and dynamic vertices use reusable typed storage. A paused or unchanged view does not repaint. WebGL absence or context loss keeps the earlier Canvas camera view working; restoration rebuilds GPU resources. No vehicle assets, new network dependencies or camera access are needed. The renderer does not change traffic decisions, collision arithmetic or training. Suspension cues and the surrounding architecture remain illustrative, not validated dynamics or a surveyed streetscape.
+
 ## Rooms
 
 | URL | Room | What you can do |
@@ -88,7 +90,7 @@ The rule the room is built on: **the simulated camera may only name things the s
 | `/cameras` | 02 Cameras | Tile-free dot map of ~3,400 cameras from 7 sources; filter, study any readable camera, run a polite census. |
 | `/train` | 03 Train | Guided lessons on one video: label frames (supervised nearest neighbours), group unnamed frames (two-cluster k-means), reward alert actions (one-step contextual bandit). The default clip is real iTIC footage (busy Rama IV, quiet Si Sothon), plus public-camera switching and local video files; optional object teaching, trained layer and diagnostic tools. |
 | `/gesture` | 04 Gestures | Teach 2–4 gestures (one finger, palm, …), bind each to a small in-browser action (beep, buzz, flash, lamps, tone, link); honest limits of what a page may do. |
-| `/drive` | 05 Drive | A real street, not a bare track: kerbs, footways, buildings behind them, street lamps, utility poles, parked bicycles and motorbikes, hydrants, benches, planters, people and dogs. Two/four lanes, roundabout or Bangkok-inspired city; 6–24 cars. Click any car for its moving driver's view, with detection boxes and computed acceleration. Day, rain, night, sun glare. Written rules and simulated detections, not a trained driving system. Behind a session gate of real iTIC frames: select every tile with a car, motorbike or person, then a short note on supervised labelling. |
+| `/drive` | 05 Drive | A real street, not a bare track: kerbs, footways, buildings behind them, street lamps, utility poles, parked bicycles and motorbikes, hydrants, benches, planters, people and dogs. Two/four lanes, roundabout, city or mapped Asok study; 6–32 vehicles. Native 3D follow-car, right-hand driver and camera views share the same simulation positions, physical body dimensions and detector tracks. Sedans, open-bed pickups, cargo lorries and buses have rolling/steering wheels, suspension cues and brake/tail lights. Day, rain, night, sun glare. Written rules and simulated detections, not a trained driving system. An optional image-labelling lesson uses recorded public iTIC frames; it does not block the road. |
 | `/games` | 06 Games | Count race vs the detector, fewest-pixels guessing, and "fool the machine" on your own webcam. |
 | `/everyday` | 07 Everyday | Face unlock, QR, OCR, X-rays, lane keeping, self-checkout, crop apps, traffic cameras — how each works and fails. |
 | `/colour` | Colour room | The four plate hues dealt onto four jobs, 24 ways. A machine reads four numbers and a ratio; a person reads a feeling. Deal, answer one word, see what people say. Six plates the machine refuses are behind an explicit button. |

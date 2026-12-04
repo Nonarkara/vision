@@ -134,7 +134,7 @@
   --gap: clamp(16px, 1.8vw, 28px);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --target: 44px;
-  --rail-height: 56px;
+  --rail-height: 44px;
   /* The house tick, as a mask rather than a picture: it is painted in the
      ink of whatever ground it sits on, so it never carries a hex of its own. */
   --tick-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='1.5' y='1.5' width='19' height='19' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M5 11.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E");
@@ -308,19 +308,19 @@ em { font-style: italic; }
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: stretch; gap: 0;
   background: var(--black); color: var(--white);
-  min-height: 56px;
+  min-height: var(--target);
 }
 .rail a { text-decoration: none; }
 .mark {
   display: flex; align-items: center; gap: 12px;
   padding: 0 16px 0 var(--gutter);
-  min-height: 56px; flex: 0 0 auto;
+  min-height: var(--target); flex: 0 0 auto;
   font-family: var(--sans); font-weight: 700; font-size: 1.375rem; letter-spacing: 0.02em;
 }
 .mark svg { width: 28px; height: 28px; flex: none; }
 .rooms {
   display: flex; align-items: stretch; flex: 1 1 auto; min-width: 0;
-  overflow-x: auto; scrollbar-width: none;
+  overflow: visible;
 }
 /* A little air after the last room, only while the chevron is in the row,
    so 10 Legal is not flush against › once you have scrolled to it. */
@@ -331,7 +331,7 @@ em { font-style: italic; }
 .rooms::-webkit-scrollbar { display: none; }
 .rooms a {
   display: flex; align-items: center; gap: 6px;
-  padding: 0 8px; min-width: var(--target); min-height: 56px; justify-content: center; white-space: nowrap;
+  padding: 0 8px; min-width: var(--target); min-height: var(--target); justify-content: center; white-space: nowrap;
   font-size: var(--micro); color: var(--gray);
   transition: color 160ms var(--ease), background-color 160ms var(--ease);
 }
@@ -344,19 +344,19 @@ em { font-style: italic; }
    spend the accent. The rail is black, so the current room is the paper: an
    Ivory Buff field with ink on it — the strongest pair the plate has, and a
    different meaning from the Jasper that only ever marks what the machine sees. */
-.rooms a[aria-current="page"] { background: var(--ivory); color: var(--indigo); }
-.rooms a[aria-current="page"] .num { color: var(--indigo); opacity: 1; }
+.rooms a[aria-current] { background: var(--ivory); color: var(--indigo); }
+.rooms a[aria-current] .num { color: var(--indigo); opacity: 1; }
 .more-room { position: relative; display: flex; flex-direction: column; align-items: stretch; }
 .more-room:not([open]) > .more-list { display: none; }
 .more-room > summary {
   display: flex; align-items: center; gap: 8px;
-  padding: 0 12px; min-height: 56px; cursor: pointer; list-style: none;
+  padding: 0 12px; min-height: var(--target); cursor: pointer; list-style: none;
   font-size: var(--micro); color: var(--gray); white-space: nowrap;
 }
 .more-room > summary::-webkit-details-marker { display: none; }
 .more-room > summary::after { content: "+"; font-family: var(--mono); }
 .more-room[open] > summary::after { content: "–"; }
-.more-room:has(a[aria-current="page"]) > summary { background: var(--ivory); color: var(--indigo); }
+.more-room:has(a[aria-current]) > summary { background: var(--ivory); color: var(--indigo); }
 .more-list {
   position: absolute; z-index: 30; top: 100%; right: 0;
   display: grid; min-width: min(280px, 100vw);
@@ -372,7 +372,7 @@ em { font-style: italic; }
    no shadows and no radius. It only exists while there is somewhere to go. */
 .rail-more {
   display: none; align-items: center; justify-content: center;
-  width: var(--target); min-height: 56px; padding: 0;
+  width: var(--target); min-height: var(--target); padding: 0;
   background: var(--black); color: var(--gray);
   border: 0; border-left: 1px solid var(--indigo); cursor: pointer;
   font-family: var(--mono); font-size: 1.25rem; line-height: 1;
@@ -384,21 +384,45 @@ em { font-style: italic; }
    languages you are not reading stay gray. */
 .lang-toggle {
   display: flex; align-items: center; gap: 6px;
-  min-width: var(--target); min-height: 56px; padding: 0 var(--gutter) 0 16px;
+  min-width: var(--target); min-height: var(--target); padding: 0 var(--gutter) 0 16px;
   background: transparent; border: 0; cursor: pointer;
   font-family: var(--mono); font-size: var(--micro); color: var(--gray);
 }
 .lang-toggle span[aria-hidden] { color: var(--gray); }
 .lang-toggle b { font-weight: 600; color: var(--ivory); }
 
-@media (max-width: 820px) {
-  .rail { flex-wrap: wrap; }
-  .mark { flex: 1 1 auto; }
-  .rooms { order: 3; flex: 1 0 100%; flex-wrap: wrap; background: var(--indigo); }
-  .rooms a, .more-room > summary { min-height: var(--target); }
-  .more-room[open] { flex: 1 0 100%; }
-  .more-list { position: static; width: 100%; min-width: 0; }
-  .more-list a { white-space: normal; }
+/* One navigation row; on a phone its room list opens at the point of choice. */
+.room-navigation { display: contents; }
+.room-toggle { display: none; }
+.more-list { min-width: min(320px, calc(100vw - 24px)); }
+.more-list > a { justify-content: flex-start; white-space: normal; padding-inline: 16px; }
+.more-list .path-title { margin: 0; padding: 12px 16px 4px; font-size: var(--fine); }
+.more-list .path { display: grid; grid-template-columns: 1fr 1fr; padding: 0 8px 8px; overflow: visible; }
+.more-list .path a { padding: 8px; border: 0; gap: 8px; justify-content: flex-start; background: var(--quiet); color: var(--quiet-text); }
+.more-list .path .num { color: inherit; opacity: 1; }
+.more-list nav.path a:is(:hover, :focus-visible) { background: var(--ivory); color: var(--indigo); }
+.more-list .path .step-name { font-size: var(--read); }
+@media (max-width: 55rem) {
+  .rail { flex-wrap: nowrap; }
+  .mark { padding-inline: 12px; gap: 8px; }
+  .mark svg { width: 24px; height: 24px; }
+  .room-navigation { display: flex; flex: 1 1 auto; justify-content: flex-end; min-width: 0; }
+  .room-toggle { display: flex; align-items: center; padding: 0 12px; min-height: var(--target); border: 0; background: transparent; color: var(--white); font-size: var(--read); cursor: pointer; }
+  /* If the module fails to load, keep real navigation links available. */
+  .rail:has(.room-navigation:not([data-collapsible])) { flex-wrap: wrap; }
+  .room-navigation:not([data-collapsible]) { display: contents; }
+  .room-navigation:not([data-collapsible]) > .room-toggle { display: none; }
+  .room-toggle::after { content: "+"; margin-inline-start: 8px; }
+  .room-toggle[aria-expanded="true"]::after { content: "−"; }
+  .room-navigation > .rooms { display: none; position: absolute; top: 100%; inset-inline: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--black); overflow: visible; }
+  .room-navigation[data-open="true"] > .rooms { display: grid; }
+  .room-navigation:not([data-collapsible]) > .rooms { display: grid; position: static; order: 3; flex: 1 0 100%; }
+  .rooms > a, .more-room > summary { min-height: var(--target); white-space: normal; }
+  .more-room { grid-column: 1 / -1; }
+  .more-room > summary { justify-content: flex-start; padding-inline: 16px; }
+  .more-list { position: static; width: 100%; min-width: 0; grid-template-columns: 1fr 1fr; }
+  .more-list > :is(.path-title, .path) { grid-column: 1 / -1; }
+  .lang-toggle { min-height: var(--target); padding-inline: 8px 12px; font-size: var(--fine); }
 }
 
 /* ── The learning path ───────────────────────────────────────────────────
@@ -519,13 +543,22 @@ em { font-style: italic; }
 .index li { margin: 0; }
 .index a {
   display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 16px 24px; align-items: baseline;
+  gap: 16px 24px; align-items: stretch;
   padding: 20px var(--gutter);
   text-decoration: none;
   transition: background-color 160ms var(--ease), color 160ms var(--ease);
 }
 .index a:hover, .index a:focus-visible { background: var(--field); color: var(--field-text); outline-offset: -3px; }
-.index .num { font-size: var(--micro); }
+/* The chapter number is the quietest thing in the row — a number nobody reads
+   first — so it is a quiet field and not loose ink. The column it stands in
+   runs the height of the row, so a reading room's index carries the quiet hue
+   as a real surface instead of a hairline. */
+.index .num {
+  font-size: var(--micro); align-self: stretch;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--quiet); color: var(--quiet-text);
+  padding: 4px 10px;
+}
 .index .title { font-family: var(--sans); font-weight: 700; font-size: clamp(1.5rem, 2.2vw + 0.6rem, 2.5rem); line-height: 1; }
 .index .title [lang="th"], .index .title[lang="th"] { font-family: var(--thai); font-size: 0.85em; line-height: 1.25; }
 .index .desc { max-width: 46ch; }
@@ -542,16 +575,41 @@ em { font-style: italic; }
 
 /* ── Instruments (live canvases + controls) ─────────────────────────── */
 
+/* The quiet hue is the parts nobody is meant to read first, and an
+   instrument's frame and label row are exactly that. They carried black — the
+   hardware, not a plate colour — so every room with an instrument read as two
+   colours: paper and ink. The frame is the quiet hue now, and the picture
+   inside it is the only strong thing on the screen. */
 .bench { background: var(--black); color: var(--white); display: flex; flex-direction: column; min-width: 0; }
-.bench-view { position: relative; background: var(--black); aspect-ratio: 16 / 9; overflow: hidden; }
+.bench-view { position: relative; background: var(--quiet); aspect-ratio: 16 / 9; overflow: hidden; }
 .bench-view canvas, .bench-view video, .bench-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .bench-view video.feed, .bench-view img.feed { visibility: hidden; }
+/* The state message: the instrument saying it has nothing yet. It stands on the
+   view's quiet field, so it is the quiet field with the ink that goes on it —
+   the same pairing the caption row uses, in the same rule, because that is
+   what --quiet-text is for. It was grey ink, which is the quiet hue itself:
+   legible on the black frame the view used to be, and 1.6:1 on the grey it
+   became. */
 .bench-state {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  padding: 24px; text-align: center; font-family: var(--mono); font-size: var(--micro); color: var(--gray);
+  padding: 24px; text-align: center; font-family: var(--mono); font-size: var(--micro);
+  color: var(--quiet-text);
+  background: var(--quiet);
 }
 .bench-state[hidden] { display: none; }
-.bench-caption { padding: 12px 16px; font-size: var(--micro); color: var(--gray); min-height: var(--target); display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: space-between; }
+/* The label row. It is the instrument's own housing: the state at one end,
+   the counters at the other, on the hardware's black.
+
+   The quiet hue goes on the ITEMS, not on the row. It was tried on the row
+   and it was wrong twice over: the row's links and the owner's name are white
+   on black and would have been 1.7:1 on a grey field, and a full-width grey
+   bar holding one short label is a stretched bar — the linter's
+   stretch-to-fill caught it on /games. The state and the counters are exactly
+   what the house calls quiet (what the machine is not yet sure of), and a chip
+   is the house's existing way to wear it: the path steps in the More menu do
+   the same. */
+.bench-caption { padding: 12px 16px; font-size: var(--micro); color: var(--gray); min-height: var(--target); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.bench-caption > .label, .bench-caption > .num { background: var(--quiet); color: var(--quiet-text); padding: 4px 8px; }
 .spotted { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: baseline; color: var(--white); }
 .spotted .micro { color: var(--gray); }
 
@@ -756,13 +814,18 @@ figcaption { font-size: var(--read); padding-top: 12px; max-width: 62ch; }
 }
 .manual li {
   display: grid; grid-template-columns: 28px minmax(0, 1fr);
-  gap: 12px; align-items: start;
+  gap: 12px; align-items: stretch;
   padding: 11px 16px 11px 11px;
   background: var(--field); color: var(--field-text);
 }
+/* The step marker is the quietest thing in the row: a number nobody reads
+   first. It carried the hardware's black; it carries the quiet hue now, and
+   the column it stands in runs the height of the step, so the list reads as a
+   rail of quiet blocks against the ink. A step the machine has confirmed
+   still answers in the signal hue. */
 .manual-n {
-  width: 28px; height: 28px; display: grid; place-items: center;
-  background: var(--black-3); color: var(--white);
+  width: 28px; align-self: stretch; display: grid; place-items: center;
+  background: var(--quiet); color: var(--quiet-text);
   font-family: var(--mono); font-size: var(--micro); font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -912,7 +975,7 @@ html[data-lang="th"] .lens-say { font-family: var(--thai); }
 .specimen-who strong { font-weight: 600; }
 .specimen-who .micro { color: var(--gray); }
 .specimen-who a { color: var(--white); }
-@media (max-width: 820px) { :root { --rail-height: 100px; }
+@media (max-width: 820px) { :root { --rail-height: 44px; }
   .specimen-bar { position: static; }
 }
 .specimen-line .controls { background: transparent; }
@@ -990,16 +1053,52 @@ label.btn:focus-within { outline: 3px solid currentColor; outline-offset: -3px; 
 .room-grid:is(:fullscreen, .is-expanded) [data-fullscreen] { position: fixed; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); z-index: 3; }
 
 /* Home introduces one working viewer; its copy does not stretch to its height. */
-.home-opening { min-height: 0; grid-template-columns: minmax(260px, .65fr) minmax(0, 1.35fr); align-items: start; }
+.home-opening { min-height: 0; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.home-opening .opening-stage:not(:fullscreen):not(.is-expanded) { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); align-items: start; }
+.home-opening .opening-stage > * { grid-column: 1; }
+.home-opening .opening-stage > .opening-text { grid-column: 2; grid-row: 1 / span 2; }
 .home-opening .opening-text { justify-content: flex-start; gap: 20px; padding-block: 24px; }
 .home-opening h1 { font-size: var(--title); line-height: 1.1; }
 .home-opening .stage-view { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
 .home-opening .mine-note { padding: 0 16px 12px; margin-top: 4px; max-width: 65ch; color: var(--field-text); }
 .story-teaser .page-head { grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr); }
-.story-teaser .page-head > div:first-child { grid-column: 1 / -1; }
+.story-teaser .page-head > div { min-width: 0; max-width: 65ch; }
 .story-teaser .teaser-shot { margin: 0; max-width: none; }
 .story-teaser .teaser-shot img { max-height: 360px; object-fit: cover; }
 @media (max-width: 900px) {
-  .home-opening, .story-teaser .page-head { grid-template-columns: 1fr; }
+  .home-opening, .home-opening .opening-stage:not(:fullscreen):not(.is-expanded), .story-teaser .page-head { grid-template-columns: 1fr; }
+  .home-opening .opening-stage > .opening-text { grid-column: 1; grid-row: auto; }
   .home-opening .opening-text { gap: 12px; }
 }
+
+/* Home: changing the picture belongs beside the picture, before the commentary. */
+@media (max-width: 900px) {
+.home-opening .bench-caption:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding-block: 8px; }
+.home-opening .bench-caption:first-child .label { justify-self: start; }
+.home-opening .bench-caption:first-child [data-clock] { grid-column: 2; grid-row: 1; }
+.home-opening .spotted { grid-column: 1 / -1; }
+}
+.home-opening .specimen-line { display: block; padding: 8px 12px 0; }
+.home-opening .specimen-line .controls { background: transparent; }
+.home-source-credit { margin: 0 4px; font-size: var(--micro); }
+.home-source-credit > summary { cursor: pointer; min-height: var(--target); padding-block: 10px; }
+.home-source-credit > div { padding-bottom: 8px; }
+.home-opening .opening-text .home-next { margin: 0; padding: 0; }
+.home-opening .opening-text { background: var(--ground); color: var(--text); }
+.home-opening .opening-stage:is(:fullscreen, .is-expanded) .opening-text { display: none; }
+
+/* Source-quality warnings stay visible; only the ownership detail is optional. */
+.home-opening .home-source-info { display: block; }
+.home-opening .home-source-info .micro { display: block; overflow: visible; -webkit-line-clamp: unset; }
+
+@media (min-width: 901px) {
+  .home-opening .lens-steps { justify-self: start; }
+  .home-opening .lens-steps .btn { flex: 0 0 auto; min-width: var(--target); }
+}
+
+/* Diagram labels occupy their own 205-unit column, never their neighbour's. */
+.pipe-figure .flow text:not(.big) { font-size: 15px; }
+
+/* Explanations remain a reading column inside a wider instrument. */
+.home-opening .lens-say,
+.home-opening + section .terms { max-width: 65ch; }

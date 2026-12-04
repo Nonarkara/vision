@@ -1,4 +1,5 @@
 import { test } from 'node:test'
+import zlib from 'node:zlib'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -107,13 +108,17 @@ test('robots points at the sitemap, and the sitemap names exactly the routed pag
   for (const loc of locs) assert.ok(loc in PAGES, `sitemap names an unrouted path ${loc}`)
 })
 
-test('only face worker may compile WASM; documents keep strict script policy', async () => {
+test('only designated vision workers may compile WASM; documents keep strict script policy', async () => {
   const { createStatic }=await import('../server/http.js')
   const statics=createStatic({root:PUBLIC,version:'t'})
   let headers
   const res={writeHead:(_s,h)=>{headers=h},end(){}}
   statics.serve({method:'HEAD',headers:{}},res,'/js/focus/worker.js')
   assert.match(headers['Content-Security-Policy'], /'wasm-unsafe-eval'/)
+  statics.serve({method:'HEAD',headers:{}},res,'/js/gesture/worker.js')
+  assert.match(headers['Content-Security-Policy'], /'wasm-unsafe-eval'/)
+  statics.serve({method:'HEAD',headers:{}},res,'/js/gesture/fingers.js')
+  assert.doesNotMatch(headers['Content-Security-Policy'], /'wasm-unsafe-eval'/)
   statics.page({method:'HEAD',headers:{}},res,'focus')
   assert.doesNotMatch(headers['Content-Security-Policy'], /'wasm-unsafe-eval'/)
   statics.serve({method:'HEAD',headers:{}},res,'/vendor/mediapipe-0.10.32/wasm/vision_wasm_internal.wasm')
@@ -180,4 +185,50 @@ test('a forwarded client address must look like an address before it becomes a k
   // A non-loopback peer may not set it at all.
   const remote = { socket: { remoteAddress: '198.51.100.7' }, headers: { 'cf-connecting-ip': '203.0.113.9' } }
   assert.equal(clientIp(remote), '198.51.100.7')
+})
+
+
+test('JSON avoids compression for identity clients and compresses once for gzip', async (t) => {
+  const { json } = await import('../server/http.js')
+  const realGzip = zlib.gzipSync
+  const compress = t.mock.method(zlib, 'gzipSync', (...args) => realGzip(...args))
+  const data = { message: 'x'.repeat(2048) }
+  const response = () => ({ writeHead(status, headers) { this.headers = headers }, end(body) { this.body = body } })
+  const plain = response()
+  json({ method: 'GET', headers: { 'accept-encoding': 'identity' } }, plain, 200, data)
+  assert.equal(compress.mock.callCount(), 0)
+  assert.deepEqual(JSON.parse(plain.body), data)
+  const gzip = response()
+  json({ method: 'GET', headers: { 'accept-encoding': 'gzip' } }, gzip, 200, data)
+  assert.equal(compress.mock.callCount(), 1)
+  assert.equal(gzip.headers['Content-Encoding'], 'gzip')
+  assert.deepEqual(JSON.parse(zlib.gunzipSync(gzip.body)), data)
+  const encoded = { body: Buffer.from(JSON.stringify(data)), gz: gzip.body }
+  json({ method: 'GET', headers: { 'accept-encoding': 'gzip' } }, response(), 200, null, {}, encoded)
+  assert.equal(compress.mock.callCount(), 1, 'memoised responses must not compress again')
+})
+
+test('the research preprint is a real downloadable PDF and HTML framing remains forbidden', async () => {
+  const { createStatic } = await import('../server/http.js')
+  const statics = createStatic({ root: PUBLIC, version: 'paper-test' })
+  let headers, body
+  const response = { writeHead(_status, h) { headers = h }, end(value) { body = value } }
+  assert.equal(statics.serve({ method:'GET', headers:{} }, response, '/papers/mother77.pdf'), true)
+  assert.equal(headers['Content-Type'], 'application/pdf')
+  assert.equal(body.subarray(0,5).toString(), '%PDF-')
+  assert.match(headers['Content-Security-Policy'], /frame-ancestors 'none'/)
+  assert.match(headers['Content-Security-Policy'], /object-src 'none'/)
+  statics.serve({ method:'HEAD', headers:{} }, response, '/papers/mother77.pdf')
+  assert.equal(body, undefined)
+  assert.ok(headers['Content-Length'] > 1000)
+})
+
+test('camera capability is limited to rooms with a webcam activity', async () => {
+  const { securityHeaders } = await import('../server/http.js')
+  for (const page of ['drive', 'legal', 'handbook/01', undefined]) {
+    assert.match(securityHeaders(page)['Permissions-Policy'], /^camera=\(\)/)
+  }
+  for (const page of ['index', 'learn', 'cameras', 'train', 'focus', 'gesture', 'reconstruct', 'everyday', 'story']) {
+    assert.match(securityHeaders(page)['Permissions-Policy'], /^camera=\(self\)/)
+  }
 })

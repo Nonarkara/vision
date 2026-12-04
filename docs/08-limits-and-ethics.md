@@ -1,6 +1,6 @@
 # 08 · Limits and ethics · ข้อจำกัดและจริยธรรม
 
-> **In one sentence:** a vision system's answers are guesses about pictures, not facts about the world; it fails most where conditions are worst; and what it is *allowed* to see is decided by design choices made long before any model runs.
+> **Main idea:** A computer can miss things or guess wrong, especially when the picture is small, dark or blocked. Think about who could be harmed before using a guess to make a decision. · **ใจความสำคัญ:** คอมพิวเตอร์อาจมองข้ามสิ่งต่าง ๆ หรือเดาผิด โดยเฉพาะเมื่อภาพเล็ก มืด หรือถูกบัง ก่อนใช้คำเดาตัดสินใจ ให้คิดว่าใครอาจได้รับผลเสีย
 
 [← 07](07-transfer-learning.md) · [Handbook](README.md) · Site: [/learn, chapter 8](https://vision.nonarkara.org/learn) · [/legal](https://vision.nonarkara.org/legal) · Run: `node examples/08-catalogue.mjs`
 

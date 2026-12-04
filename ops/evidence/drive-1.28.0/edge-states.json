@@ -1,0 +1,13 @@
+{
+  "pausedDrawCalls": {
+    "start": 4,
+    "end": 4
+  },
+  "fallback": {
+    "renderer": "canvas2d",
+    "disabled": true,
+    "mode": "camera",
+    "overflow": false
+  },
+  "errors": []
+}

@@ -1,0 +1,209 @@
+[
+  {
+    "width": 390,
+    "lang": "en",
+    "selected": {
+      "top": 643.84375,
+      "bottom": 795.828125
+    },
+    "focus": true,
+    "menu": "true",
+    "expanded": true,
+    "errorName": "The upstream stream failed",
+    "afterError": {
+      "overflow": false,
+      "width": 390,
+      "offenders": [
+        {
+          "tag": "TABLE",
+          "cls": "table",
+          "right": 653.140625
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 653.140625
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 653.140625
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 408.328125
+        },
+        {
+          "tag": "SPAN",
+          "cls": "en",
+          "right": 396.328125
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 480.328125
+        },
+        {
+          "tag": "SPAN",
+          "cls": "en",
+          "right": 468.328125
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 561.9375
+        }
+      ]
+    },
+    "afterFullscreen": {
+      "overflow": false,
+      "width": 390,
+      "offenders": [
+        {
+          "tag": "TABLE",
+          "cls": "table",
+          "right": 653.140625
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 653.140625
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 653.140625
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 408.328125
+        },
+        {
+          "tag": "SPAN",
+          "cls": "en",
+          "right": 396.328125
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 480.328125
+        },
+        {
+          "tag": "SPAN",
+          "cls": "en",
+          "right": 468.328125
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 561.9375
+        }
+      ]
+    },
+    "geometry": {
+      "overflow": false,
+      "width": 390,
+      "offenders": [
+        {
+          "tag": "TABLE",
+          "cls": "table",
+          "right": 653.140625
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 653.140625
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 653.140625
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 408.328125
+        },
+        {
+          "tag": "SPAN",
+          "cls": "en",
+          "right": 396.328125
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 480.328125
+        },
+        {
+          "tag": "SPAN",
+          "cls": "en",
+          "right": 468.328125
+        },
+        {
+          "tag": "TH",
+          "cls": "num",
+          "right": 561.9375
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "width": 1024,
+    "lang": "en",
+    "selected": {
+      "top": 690.390625,
+      "bottom": 846.078125
+    },
+    "focus": true,
+    "menu": null,
+    "expanded": true,
+    "errorName": "The upstream stream failed",
+    "afterError": {
+      "overflow": false,
+      "width": 1024,
+      "offenders": []
+    },
+    "afterFullscreen": {
+      "overflow": false,
+      "width": 1024,
+      "offenders": []
+    },
+    "geometry": {
+      "overflow": false,
+      "width": 1024,
+      "offenders": []
+    },
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "lang": "en",
+    "selected": {
+      "top": 690.390625,
+      "bottom": 829.171875
+    },
+    "focus": true,
+    "menu": null,
+    "expanded": true,
+    "errorName": "The upstream stream failed",
+    "afterError": {
+      "overflow": false,
+      "width": 1440,
+      "offenders": []
+    },
+    "afterFullscreen": {
+      "overflow": false,
+      "width": 1440,
+      "offenders": []
+    },
+    "geometry": {
+      "overflow": false,
+      "width": 1440,
+      "offenders": []
+    },
+    "errors": []
+  }
+]

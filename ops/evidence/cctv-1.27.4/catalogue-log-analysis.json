@@ -1,0 +1,263 @@
+{
+  "scope": "Retained runtime catalogue log events; not uptime, independent samples, camera images, detection accuracy or learning outcomes. UTC days. Restarts/development iterations and missing log events affect denominators. No inference about unlogged intervals.",
+  "inputs": {
+    "org.nonarkara.vision.out.log": {
+      "bytes": 1166119,
+      "sha256": "1a42cfcffcb5695f3a11b33034e312f54b1b0f23d55815d64c6f2ec5f9e542fe"
+    },
+    "org.nonarkara.vision.err.log": {
+      "bytes": 43007,
+      "sha256": "00c726020a4f02695288ce318ed78ec3c8edaecd3eb7af5c6ba37211af02d9c9"
+    }
+  },
+  "period": [
+    "2026-10-04T16:36:41.003Z",
+    "2026-11-29T14:19:07.193Z"
+  ],
+  "successful": 7583,
+  "failed": 242,
+  "logged_attempt_success_percent": 96.907,
+  "catalogue_count_range": [
+    131,
+    4062
+  ],
+  "failures_by_error": {
+    "The operation was aborted due to timeout": 131,
+    "fetch failed": 106,
+    "FloodDash answered 429": 1,
+    "catalogue collapsed from 3430 to 502 cameras (15%); sources not live: itic, nst, pakkret, maholan": 1,
+    "catalogue collapsed from 3432 to 502 cameras (15%); sources not live: itic, nst, pakkret, maholan": 1,
+    "catalogue collapsed from 3432 to 718 cameras (21%); sources not live: itic, pakkret, maholan": 1,
+    "catalogue collapsed from 3432 to 131 cameras (4%); sources not live: gistda, itic, nst, pakkret, maholan": 1
+  },
+  "daily": {
+    "2026-10-04": {
+      "success": 0,
+      "failure": 47
+    },
+    "2026-10-05": {
+      "success": 126,
+      "failure": 20
+    },
+    "2026-10-06": {
+      "success": 143,
+      "failure": 4
+    },
+    "2026-10-07": {
+      "success": 143,
+      "failure": 1
+    },
+    "2026-10-08": {
+      "success": 149,
+      "failure": 1
+    },
+    "2026-10-09": {
+      "success": 144,
+      "failure": 1
+    },
+    "2026-10-10": {
+      "success": 144,
+      "failure": 2
+    },
+    "2026-10-11": {
+      "success": 140,
+      "failure": 7
+    },
+    "2026-10-12": {
+      "success": 141,
+      "failure": 4
+    },
+    "2026-10-13": {
+      "success": 145,
+      "failure": 1
+    },
+    "2026-10-14": {
+      "success": 136,
+      "failure": 11
+    },
+    "2026-10-15": {
+      "success": 144,
+      "failure": 7
+    },
+    "2026-10-16": {
+      "success": 140,
+      "failure": 8
+    },
+    "2026-10-17": {
+      "success": 142,
+      "failure": 4
+    },
+    "2026-10-18": {
+      "success": 143,
+      "failure": 1
+    },
+    "2026-10-19": {
+      "success": 141,
+      "failure": 4
+    },
+    "2026-10-20": {
+      "success": 116,
+      "failure": 6
+    },
+    "2026-10-21": {
+      "success": 109,
+      "failure": 13
+    },
+    "2026-10-22": {
+      "success": 119,
+      "failure": 22
+    },
+    "2026-10-23": {
+      "success": 87,
+      "failure": 18
+    },
+    "2026-10-24": {
+      "success": 48,
+      "failure": 8
+    },
+    "2026-10-25": {
+      "success": 46,
+      "failure": 2
+    },
+    "2026-10-26": {
+      "success": 136,
+      "failure": 8
+    },
+    "2026-10-27": {
+      "success": 144,
+      "failure": 0
+    },
+    "2026-10-28": {
+      "success": 145,
+      "failure": 1
+    },
+    "2026-10-29": {
+      "success": 144,
+      "failure": 3
+    },
+    "2026-10-30": {
+      "success": 141,
+      "failure": 2
+    },
+    "2026-10-31": {
+      "success": 144,
+      "failure": 0
+    },
+    "2026-11-01": {
+      "success": 144,
+      "failure": 0
+    },
+    "2026-11-02": {
+      "success": 131,
+      "failure": 13
+    },
+    "2026-11-03": {
+      "success": 140,
+      "failure": 5
+    },
+    "2026-11-04": {
+      "success": 143,
+      "failure": 1
+    },
+    "2026-11-05": {
+      "success": 143,
+      "failure": 2
+    },
+    "2026-11-06": {
+      "success": 144,
+      "failure": 0
+    },
+    "2026-11-07": {
+      "success": 143,
+      "failure": 1
+    },
+    "2026-11-08": {
+      "success": 144,
+      "failure": 0
+    },
+    "2026-11-09": {
+      "success": 143,
+      "failure": 1
+    },
+    "2026-11-10": {
+      "success": 142,
+      "failure": 1
+    },
+    "2026-11-11": {
+      "success": 143,
+      "failure": 1
+    },
+    "2026-11-12": {
+      "success": 144,
+      "failure": 0
+    },
+    "2026-11-13": {
+      "success": 143,
+      "failure": 1
+    },
+    "2026-11-14": {
+      "success": 144,
+      "failure": 0
+    },
+    "2026-11-15": {
+      "success": 144,
+      "failure": 0
+    },
+    "2026-11-16": {
+      "success": 143,
+      "failure": 1
+    },
+    "2026-11-17": {
+      "success": 143,
+      "failure": 1
+    },
+    "2026-11-18": {
+      "success": 143,
+      "failure": 1
+    },
+    "2026-11-19": {
+      "success": 144,
+      "failure": 0
+    },
+    "2026-11-20": {
+      "success": 144,
+      "failure": 0
+    },
+    "2026-11-21": {
+      "success": 144,
+      "failure": 0
+    },
+    "2026-11-22": {
+      "success": 143,
+      "failure": 1
+    },
+    "2026-11-23": {
+      "success": 144,
+      "failure": 0
+    },
+    "2026-11-24": {
+      "success": 143,
+      "failure": 1
+    },
+    "2026-11-25": {
+      "success": 143,
+      "failure": 1
+    },
+    "2026-11-26": {
+      "success": 142,
+      "failure": 2
+    },
+    "2026-11-27": {
+      "success": 143,
+      "failure": 1
+    },
+    "2026-11-28": {
+      "success": 143,
+      "failure": 1
+    },
+    "2026-11-29": {
+      "success": 86,
+      "failure": 0
+    }
+  }
+}

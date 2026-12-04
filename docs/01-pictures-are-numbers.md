@@ -1,6 +1,6 @@
 # 01 · Pictures are numbers · ภาพคือตัวเลข
 
-> **In one sentence:** a camera turns light into a grid of numbers, and everything a computer "sees" starts — and, for a long while, ends — with those numbers.
+> **Main idea:** A digital picture is made of tiny dots called pixels. A camera records each dot as numbers that describe its colour. · **ใจความสำคัญ:** ภาพดิจิทัลประกอบด้วยจุดเล็ก ๆ ที่เรียกว่าพิกเซล กล้องบันทึกสีของแต่ละจุดเป็นตัวเลข
 
 [← Handbook](README.md) · Site: [/learn, chapter 1](https://vision.nonarkara.org/learn) · Run: `node examples/01-pixels.mjs`
 

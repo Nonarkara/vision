@@ -27,6 +27,7 @@
 //      instead of accumulating memory it cannot shed.
 
 export const FRAME_TTL_MS = 30_000
+export const HEALTH_TTL_MS = 10 * 60_000
 export const MAX_CACHE_ENTRIES = 240
 export const MAX_FRAME_BYTES = 4 * 1024 * 1024
 export const UPSTREAM_TIMEOUT_MS = 9_000
@@ -72,9 +73,16 @@ export function semaphore(limit) {
     const next = queue.shift()
     if (next) { active++; next() }
   }
+  const tryAcquire = () => {
+    if (active >= limit) return null
+    active++
+    return release
+  }
   return {
+    tryAcquire,
     async acquire() {
-      if (active < limit) { active++; return release }
+      const slot = tryAcquire()
+      if (slot) return slot
       await new Promise((resolve) => queue.push(resolve))
       return release
     },
@@ -84,12 +92,14 @@ export function semaphore(limit) {
 }
 
 export function createRelay({ fetchImpl = fetch, now = () => Date.now(), log = () => {}, maxQueue = MAX_QUEUE } = {}) {
-  const cache = new Map()        // id -> { body, type, at }
-  const inflight = new Map()     // id -> Promise
+  const cache = new Map()        // id -> { body, type, at, url }
+  const failures = new Map()     // id -> { url, error, at }; short retry cooldown
+  const inflight = new Map()     // id -> { url, promise }
   const global = semaphore(UPSTREAM_CONCURRENCY)
   const hosts = new Map()        // host -> { sem, fails, openUntil }
   const health = new Map()       // id -> { ok, at, ms }
   let revision = 0
+  let waiting = 0
 
   function hostState(host) {
     let h = hosts.get(host)
@@ -107,17 +117,20 @@ export function createRelay({ fetchImpl = fetch, now = () => Date.now(), log = (
     const host = hostOf(url)
     const hs = hostState(host)
     if (hs.openUntil > now()) throw new RelayError(503, `upstream ${host} is resting after repeated failures`)
-    // Rule 5: the wait queue is bounded. A slow upstream plus a fast client
-    // must not turn this process into a socket warehouse.
-    //
-    // Both queues count. A request parked on the per-host semaphore has not yet
-    // reached the global one, and per-host concurrency (2) is smaller than the
-    // global limit (4) — so a flood of ids on a SINGLE allow-listed host used to
-    // park without limit while global.waiting stayed pinned at zero, which is the
-    // one shape the guard existed to refuse.
-    if (global.waiting + hs.sem.waiting >= maxQueue) throw new RelayError(503, 'relay is busy — too many frames already queued, try again shortly')
-    const releaseHost = await hs.sem.acquire()
-    const releaseGlobal = await global.acquire()
+    // Reserve immediately available slots synchronously. Otherwise every host
+    // shares ONE pending budget, including callers between semaphore awaits.
+    // Counting only this host's queue let several hosts each spend the limit.
+    let releaseHost = hs.sem.tryAcquire()
+    let releaseGlobal = releaseHost ? global.tryAcquire() : null
+    if (releaseHost && !releaseGlobal) { releaseHost(); releaseHost = null }
+    if (!releaseGlobal) {
+      if (waiting >= maxQueue) throw new RelayError(503, 'relay is busy — too many frames already queued, try again shortly')
+      waiting++
+      try {
+        releaseHost = await hs.sem.acquire()
+        releaseGlobal = await global.acquire()
+      } finally { waiting-- }
+    }
     const t0 = now()
     try {
       // Queued requests must respect a breaker opened while they waited.
@@ -133,6 +146,13 @@ export function createRelay({ fetchImpl = fetch, now = () => Date.now(), log = (
         // what it answered was unusable for this camera. hostFault stays — it
         // is what stops eight dead cameras resting an entire host.
         throw new RelayError(UPSTREAM_STATUS, message, { hostFault })
+      }
+      // Respect an owner's explicit quota response immediately, across camera ids.
+      if (res.status === 429) {
+        const retry = res.headers.get('retry-after')
+        const seconds = retry && /^\d+$/.test(retry.trim()) ? Number(retry) : NaN
+        const until = Number.isFinite(seconds) ? now() + seconds * 1000 : Date.parse(retry)
+        hs.openUntil = Math.max(hs.openUntil, Number.isFinite(until) && until > now() ? until : now() + BREAKER_OPEN_MS)
       }
       // A 5xx is the host misbehaving; a 404/410 is one camera being gone.
       if (!res.ok) await refuse(`upstream answered ${res.status}`, { hostFault: res.status >= 500 })
@@ -152,38 +172,37 @@ export function createRelay({ fetchImpl = fetch, now = () => Date.now(), log = (
             size += value.byteLength
             if (size > MAX_FRAME_BYTES) {
               await reader.cancel().catch(() => {})
-        // 424 Failed Dependency, not a bare 502: the upstream answered and
-        // what it answered was unusable for this camera. hostFault stays — it
-        // is what stops eight dead cameras resting an entire host.
-        throw new RelayError(UPSTREAM_STATUS, 'frame too large', { hostFault: false })
+              throw new RelayError(UPSTREAM_STATUS, 'frame too large', { hostFault: false })
             }
             chunks.push(Buffer.from(value))
           }
         } finally { reader.releaseLock() }
       }
       const body = Buffer.concat(chunks, size)
-        // 424 Failed Dependency, not a bare 502: the upstream answered and
-        // what it answered was unusable for this camera. hostFault stays — it
-        // is what stops eight dead cameras resting an entire host.
-        if (body.length < 512) throw new RelayError(UPSTREAM_STATUS, 'frame too small to be a picture', { hostFault: false })
+      if (body.length < 512) throw new RelayError(UPSTREAM_STATUS, 'frame too small to be a picture', { hostFault: false })
       hs.fails = 0
-      const entry = { body, type, at: now() }
-      remember(id, entry)
-      health.set(id, { ok: true, at: entry.at, ms: entry.at - t0 })
-      revision++
+      const entry = { body, type, at: now(), url }
+      if (inflight.get(id)?.url === url) {
+        remember(id, entry)
+        failures.delete(id)
+        health.set(id, { ok: true, at: entry.at, ms: entry.at - t0 })
+        revision++
+      }
       return entry
     } catch (err) {
       if (err instanceof RelayError && err.status === 503) throw err
       // Only host-level faults may rest the host. Per-camera refusals still get
-      // their own health entry and their own 502, but they leave the breaker alone.
+      // their own health entry and their own 424, but they leave the breaker alone.
       if (!(err instanceof RelayError) || err.hostFault) hs.fails++
       if (hs.fails >= BREAKER_FAILS) {
-        hs.openUntil = now() + BREAKER_OPEN_MS
+        hs.openUntil = Math.max(hs.openUntil, now() + BREAKER_OPEN_MS)
         hs.fails = 0
         log('warn', 'relay breaker opened', { host })
       }
-      health.set(id, { ok: false, at: now(), ms: now() - t0 })
-      revision++
+      if (inflight.get(id)?.url === url) {
+        health.set(id, { ok: false, at: now(), ms: now() - t0 })
+        revision++
+      }
       if (err instanceof RelayError) throw err
       const reason = err?.name === 'TimeoutError' ? 'upstream did not answer in time' : 'upstream unreachable'
       throw new RelayError(UPSTREAM_STATUS, reason)
@@ -201,10 +220,22 @@ export function createRelay({ fetchImpl = fetch, now = () => Date.now(), log = (
     const url = resolve(id)
     if (!url) throw new RelayError(404, 'not a relayable camera')
     const hit = cache.get(id)
-    if (hit && now() - hit.at < FRAME_TTL_MS) return { ...hit, cached: true }
-    if (inflight.has(id)) return inflight.get(id)
-    const p = pull(id, url).finally(() => inflight.delete(id))
-    inflight.set(id, p)
+    if (hit && hit.url === url && now() - hit.at < FRAME_TTL_MS) return { ...hit, cached: true }
+    const failed = failures.get(id)
+    if (failed && failed.url === url && now() - failed.at < FRAME_TTL_MS) throw failed.error
+    const active = inflight.get(id)
+    if (active?.url === url) return active.promise
+    const p = pull(id, url).catch((error) => {
+      // One dead camera must not cost its owner another request on every retry.
+      // Busy/resting refusals are not camera failures and are never cached here.
+      if (error instanceof RelayError && error.status === UPSTREAM_STATUS && inflight.get(id)?.url === url) {
+        failures.delete(id)
+        failures.set(id, { url, error, at: now() })
+        while (failures.size > MAX_CACHE_ENTRIES) failures.delete(failures.keys().next().value)
+      }
+      throw error
+    }).finally(() => { if (inflight.get(id)?.promise === p) inflight.delete(id) })
+    inflight.set(id, { url, promise: p })
     return p
   }
 
@@ -215,7 +246,7 @@ export function createRelay({ fetchImpl = fetch, now = () => Date.now(), log = (
     return {
       cached_frames: cache.size,
       inflight: inflight.size,
-      waiting: global.waiting,
+      waiting,
       checked_cameras: health.size,
       last_ok: ok,
       last_failed: failed,
@@ -223,17 +254,14 @@ export function createRelay({ fetchImpl = fetch, now = () => Date.now(), log = (
     }
   }
 
-  /**
-   * Purge expired frames. Called on a timer.
-   *
-   * Frames are dropped; `health` is not, and the docstring used to promise that
-   * "idle memory returns to zero", which was never true of this process. health
-   * is bounded by the catalogue size rather than by time, so it grows to a ceiling
-   * and stays there. That is acceptable, but it should be a choice on record.
-   */
+  /** Forget old frames, refusals and observations; old failures must not blacklist a recovered camera. */
   function sweep() {
     const cutoff = now() - FRAME_TTL_MS
-    for (const [id, e] of cache) if (e.at < cutoff) cache.delete(id)
+    for (const [id, e] of cache) if (e.at <= cutoff) cache.delete(id)
+    for (const [id, e] of failures) if (e.at <= cutoff) failures.delete(id)
+    for (const [id, h] of health) {
+      if (h.at <= now() - HEALTH_TTL_MS) { health.delete(id); revision++ }
+    }
   }
 
   return { frame, stats, sweep, health, get revision() { return revision } }

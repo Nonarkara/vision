@@ -1,8 +1,8 @@
 // The live figures: how many cameras of each kind, and whose they are. Read
 // from the same catalogue the map draws, so the numbers and the dots agree.
 
-import { t, esc, n, onLang } from '../core/i18n.js?v=1.20.1'
-import { SOURCES, isReadable } from '../core/catalog.js?v=1.20.1'
+import { t, esc, n, onLang } from '../core/i18n.js?v=1.29.4'
+import { SOURCES, isReadable } from '../core/catalog.js?v=1.29.4'
 
 const KIND_KEYS = ['video', 'still', 'view', 'off']
 
@@ -32,6 +32,16 @@ export function paintFigures(data) {
   const asOf = document.querySelector('[data-catalog-at]')
 
   function paint() {
+    const summary = document.querySelector('[data-catalog-summary]')
+    if (summary) {
+      const stamps = [data.loadedAt, data.upstreamAt].map(value => typeof value === 'string' ? Date.parse(value) : NaN)
+      const valid = stamps.every(time => Number.isFinite(time) && time <= Date.now())
+      const overdue = valid && Math.min(...stamps) < Date.now() - 30 * 60_000
+      const age = valid ? Math.max(...stamps.map(time => Math.floor((Date.now() - time) / 60000))) : null
+      summary.textContent = age === null
+        ? t('ไม่ทราบอายุรายชื่อ — เวลาในภาพอาจเก่ากว่านี้', 'Catalogue age unknown — picture times may be older.')
+        : t(`รายชื่อเมื่อ ${n(age)} นาทีที่แล้ว${overdue ? ' · อัปเดตล่าช้า' : ''} · ไม่ใช่อายุภาพ`, `Catalogue ${n(age)} min old${overdue ? ' · refresh overdue' : ''} · not picture age`)
+    }
     const set = (k, v) => { const el = document.querySelector(`[data-fig="${k}"]`); if (el) el.textContent = n(v) }
     set('total', data.counts?.total ?? data.cameras.length)
     set('readable', readable)
@@ -55,4 +65,5 @@ export function paintFigures(data) {
   }
   paint()
   onLang(paint)
+  setInterval(paint, 60_000)
 }
