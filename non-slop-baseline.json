@@ -7,217 +7,253 @@
       "key": "accent-border-card@public/css/pages/research.css",
       "rule": "accent-border-card",
       "file": "public/css/pages/research.css",
-      "severity": "P2"
+      "severity": "P2",
+      "scope": "file"
     },
     {
-      "key": "font-not-loaded@scripts/check-fonts.mjs",
+      "key": "font-not-loaded",
       "rule": "font-not-loaded",
       "file": "scripts/check-fonts.mjs",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "project"
     },
     {
       "key": "heavy-image@public/CCTV photos/New Taipei City.jpg",
       "rule": "heavy-image",
       "file": "public/CCTV photos/New Taipei City.jpg",
-      "severity": "P2"
+      "severity": "P2",
+      "scope": "file"
     },
     {
       "key": "heavy-image@public/CCTV photos/Shenzhen Exhibition Center.JPG",
       "rule": "heavy-image",
       "file": "public/CCTV photos/Shenzhen Exhibition Center.JPG",
-      "severity": "P2"
+      "severity": "P2",
+      "scope": "file"
     },
     {
       "key": "heavy-image@public/img/ioc/shenzhen.jpg",
       "rule": "heavy-image",
       "file": "public/img/ioc/shenzhen.jpg",
-      "severity": "P2"
+      "severity": "P2",
+      "scope": "file"
     },
     {
       "key": "hype-copy@public/handbook/07.html",
       "rule": "hype-copy",
       "file": "public/handbook/07.html",
-      "severity": "P2"
+      "severity": "P2",
+      "scope": "file"
     },
     {
       "key": "hype-copy@public/js/story/exhibits.js",
       "rule": "hype-copy",
       "file": "public/js/story/exhibits.js",
-      "severity": "P2"
+      "severity": "P2",
+      "scope": "file"
     },
     {
       "key": "type-scale@public/css/vision.css",
       "rule": "type-scale",
       "file": "public/css/vision.css",
-      "severity": "P2"
+      "severity": "P2",
+      "scope": "file"
     },
     {
       "key": "viewport@public/404.html",
       "rule": "viewport",
       "file": "public/404.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/cameras.html",
       "rule": "viewport",
       "file": "public/cameras.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/colour.html",
       "rule": "viewport",
       "file": "public/colour.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/drive.html",
       "rule": "viewport",
       "file": "public/drive.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/everyday.html",
       "rule": "viewport",
       "file": "public/everyday.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/focus.html",
       "rule": "viewport",
       "file": "public/focus.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/games.html",
       "rule": "viewport",
       "file": "public/games.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/gesture.html",
       "rule": "viewport",
       "file": "public/gesture.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/handbook.html",
       "rule": "viewport",
       "file": "public/handbook.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/handbook/01.html",
       "rule": "viewport",
       "file": "public/handbook/01.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/handbook/02.html",
       "rule": "viewport",
       "file": "public/handbook/02.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/handbook/03.html",
       "rule": "viewport",
       "file": "public/handbook/03.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/handbook/04.html",
       "rule": "viewport",
       "file": "public/handbook/04.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/handbook/05.html",
       "rule": "viewport",
       "file": "public/handbook/05.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/handbook/06.html",
       "rule": "viewport",
       "file": "public/handbook/06.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/handbook/07.html",
       "rule": "viewport",
       "file": "public/handbook/07.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/handbook/08.html",
       "rule": "viewport",
       "file": "public/handbook/08.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/handbook/actions.html",
       "rule": "viewport",
       "file": "public/handbook/actions.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/handbook/glossary.html",
       "rule": "viewport",
       "file": "public/handbook/glossary.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/handbook/reading.html",
       "rule": "viewport",
       "file": "public/handbook/reading.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/index.html",
       "rule": "viewport",
       "file": "public/index.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/learn.html",
       "rule": "viewport",
       "file": "public/learn.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/legal.html",
       "rule": "viewport",
       "file": "public/legal.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/reconstruct.html",
       "rule": "viewport",
       "file": "public/reconstruct.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/research.html",
       "rule": "viewport",
       "file": "public/research.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/story.html",
       "rule": "viewport",
       "file": "public/story.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/system.html",
       "rule": "viewport",
       "file": "public/system.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "viewport@public/train.html",
       "rule": "viewport",
       "file": "public/train.html",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     }
   ]
 }
