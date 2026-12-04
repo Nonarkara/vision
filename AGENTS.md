@@ -29,3 +29,10 @@ The completion report for visual work states: **Found** (element, viewport, task
 4. Write that entry from **measurements taken on the release tree**, not from memory: check the release out in a `git worktree` and count its tests, its references and its linter numbers there. Numbers carried over from an earlier release are how a log starts lying.
 5. Verify the public site afterwards: `/api/health` returns `ok:true` with the new version, the served HTML carries the new `?v=` stamps, and the pages you changed open without a console error or a horizontal overflow.
 6. **A module that changed must be fetched under a new URL.** The server sends `no-cache`, but the edge in front of it rewrites that to a four-hour `max-age`, so a browser that already holds the old response treats it as fresh — the `?v=` stamp on the import is the only thing that stops a stale copy. HTML references carry `{{v}}`, rendered per request, so they need nothing; **a module imported by another module has to have its stamp moved by hand**, and that is exactly what gets forgotten. `npm run deploy` now refuses to publish a changed module that is still imported under its old stamp (`scripts/check-module-stamps.mjs`), so this fails closed rather than shipping a four-hour-old module.
+
+<!-- non-slop:start -->
+## Design quality: Non-Slop
+Before any UI, page, dashboard, deck or visual work, read `.non-slop/AGENTS.md` and follow it.
+`STYLE.md` lists this repo's deliberate choices: it wins over every generic rule, and nothing listed there is stripped.
+Check with `node .non-slop/bin/non-slop.mjs scan .` (and `render <url>` when Playwright is installed). A different agent or person reviews; never self-review.
+<!-- non-slop:end -->
