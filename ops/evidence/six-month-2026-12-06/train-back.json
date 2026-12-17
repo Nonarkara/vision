@@ -1,0 +1,23 @@
+[
+  {
+    "method": "supervised",
+    "pageErrors": [],
+    "status": "Picture saved. Follow the next numbered step above.",
+    "before": "Busy road: 1 / 3 to get started · Quiet road: 0 / 3 to get started",
+    "returns": [
+      {
+        "scene": "quiet",
+        "cached": true,
+        "counts": "Busy road: 1 / 3 to get started · Quiet road: 0 / 3 to get started",
+        "mediaCalls": 0
+      },
+      {
+        "scene": "busy",
+        "cached": true,
+        "counts": "Busy road: 1 / 3 to get started · Quiet road: 0 / 3 to get started",
+        "mediaCalls": 0
+      }
+    ],
+    "mediaCalls": 0
+  }
+]

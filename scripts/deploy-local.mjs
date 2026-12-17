@@ -60,8 +60,6 @@ function restorePrevious() {
   return true
 }
 
-const hadPrevious = backupPrevious()
-
 // A module that changed must be fetched under a new URL. The edge rewrites
 // the server's `no-cache` to a four-hour max-age, so a browser that already
 // has the old response treats it as fresh; the ?v= stamp on the import is the
@@ -70,10 +68,13 @@ const hadPrevious = backupPrevious()
 // has to have its stamp moved by hand, and that is exactly what gets
 // forgotten. Checked here so a release that forgets it fails closed instead
 // of shipping a four-hour-old module.
-if (hadPrevious) {
+if (fs.existsSync(path.join(runtime, 'server'))) {
   const stampCheck = path.join(root, 'scripts', 'check-module-stamps.mjs')
-  execFileSync('node', [stampCheck, path.join(previous, 'public')], { cwd: root, stdio: 'inherit' })
+  execFileSync('node', [stampCheck, path.join(runtime, 'public')], { cwd: root, stdio: 'inherit' })
 }
+
+// Refresh the rollback copy only after the release passes preflight.
+const hadPrevious = backupPrevious()
 
 fs.mkdirSync(path.join(runtime, 'logs'), { recursive: true })
 for (const dir of shipped) {

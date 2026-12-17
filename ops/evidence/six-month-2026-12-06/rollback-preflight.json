@@ -1,0 +1,7 @@
+{
+  "test": "actual module stamp checker rejects a changed module referenced under the original stamp",
+  "setup": "disposable home and release trees; npm gate and launchctl replaced by fixture commands",
+  "before": {"exit": 1, "installed": "1.29.4", "backup": "1.29.4", "launchctlCalls": 0},
+  "after": {"exit": 1, "installed": "1.29.4", "backup": "1.29.3", "launchctlCalls": 0},
+  "startingBackup": "1.29.3"
+}
