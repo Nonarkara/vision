@@ -101,7 +101,7 @@ root.addEventListener('click', (e) => {
   if (!b) return
   if (b.dataset.set) {
     const { set, value } = b.dataset
-    if (set !== 'speed') showTry(null)
+    showTry(null)
     settings[set] = ['speed', 'traffic'].includes(set) ? Number(value) : value
     if (set === 'layout' || set === 'traffic' || set === 'control') {
       if (set === 'layout' && ['city','asok'].includes(value)) { settings.traffic = value === 'asok' ? 32 : 24; settings.people = 'many'; settings.dogs = 'many'; press('traffic', settings.traffic); press('people', 'many'); press('dogs', 'many') }
@@ -184,6 +184,7 @@ function syncPlay() {
 }
 
 function resetWorld() {
+  showTry(null)
   world = createWorld({ seed: scenarioSeed, ...settings })
   selected = Math.min(selected, world.cars.length); bg = null; acc = 0
   buildCards(); syncCards(); syncFocus(); syncHeroName(); render()
@@ -261,6 +262,7 @@ function syncFocus() {
 }
 
 function toggleBlind() {
+  showTry(null)
   const c=world.cars[selected-1];c.blind=!c.blind;c.tracks.clear();syncFocus();syncHeroName()
 }
 function syncHeroName() {
@@ -282,7 +284,7 @@ const windshield = dialog.querySelector('[data-windshield]')
 const driverView = createDriveView(windshield)
 const SKIES = ['day', 'rain', 'night', 'sun']
 function cycleCar(delta) { selected = (selected - 1 + delta + world.cars.length) % world.cars.length + 1; syncFocus(); syncHeroName() }
-function cycleWeather() { settings.weather = world.weather = SKIES[(SKIES.indexOf(world.weather) + 1) % SKIES.length]; press('weather', world.weather); syncHeroName() }
+function cycleWeather() { showTry(null); settings.weather = world.weather = SKIES[(SKIES.indexOf(world.weather) + 1) % SKIES.length]; press('weather', world.weather); syncHeroName() }
 // One painter for both the hero band and the full-screen dialog: size the
 // backing store to the element, then let perspective.js draw the same frame.
 function blitView(cv, view) {
@@ -303,6 +305,9 @@ function syncView() {
   }
   for (const surface of [hero, windshield]) surface.classList.toggle('can-orbit', canOrbit(surface))
   if (!canOrbit(hero)) orbitHint.hidden = true
+  const flat = hero.dataset.renderer !== 'webgl2'
+  root.querySelector('[data-explain]').disabled = flat
+  root.querySelector('[data-flat-note]').hidden = !flat
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-view]')
@@ -320,19 +325,22 @@ function look(yaw, lift, zoom = 1) {
 }
 for (const surface of [hero, windshield]) {
   // Sideways drags turn the view. On touch, up and down still scrolls the page.
+  // One finger or the mouse turns the view; a second finger is a pinch, and
+  // belongs to the browser.
   let from = null
   surface.addEventListener('pointerdown', (e) => {
     if (!canOrbit(surface) || e.button) return
-    from = { x: e.clientX, y: e.clientY }
+    if (from) { from = null; return }
+    from = { id: e.pointerId, x: e.clientX, y: e.clientY }
     surface.setPointerCapture(e.pointerId)
   })
   surface.addEventListener('pointermove', (e) => {
-    if (!from) return
+    if (from?.id !== e.pointerId) return
     const dx = e.clientX - from.x, dy = e.clientY - from.y
-    from = { x: e.clientX, y: e.clientY }
+    from = { id: e.pointerId, x: e.clientX, y: e.clientY }
     look(dx * .008, e.pointerType === 'touch' ? 0 : dy * .006)
   })
-  for (const end of ['pointerup', 'pointercancel']) surface.addEventListener(end, () => { from = null })
+  for (const end of ['pointerup', 'pointercancel', 'lostpointercapture']) surface.addEventListener(end, () => { from = null })
   surface.addEventListener('keydown', (e) => {
     const move = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .08], ArrowDown: [0, -.08], '+': [0, 0, .9], '=': [0, 0, .9], '-': [0, 0, 1.1] }[e.key]
     if (!move || !canOrbit(surface) || e.metaKey || e.ctrlKey || e.altKey) return
@@ -431,3 +439,17 @@ syncCards()
 syncFocus()
 syncHeroName()
 requestAnimationFrame(frame)
+
+// On a phone the street comes first and the buttons that change it follow. The
+// elements themselves move, so Tab and a screen reader meet them in that order.
+const phone = matchMedia('(max-width: 900px)')
+const place = document.createComment('road and try buttons')
+const chooseRow = ['.road-picker', '.scenario-picks', '.try-picks', '.try-note'].map((q) => root.querySelector(q))
+const heroBar = root.querySelector('.hero-bar'), heroPicture = heroBar.nextElementSibling
+chooseRow[0].before(place)
+function arrange() {
+  if (phone.matches) { root.querySelector('.drive-workspace').after(chooseRow[2], chooseRow[3], chooseRow[0], chooseRow[1]); heroPicture.after(heroBar) }
+  else { place.after(...chooseRow); heroPicture.before(heroBar) }
+}
+phone.addEventListener('change', arrange)
+arrange()

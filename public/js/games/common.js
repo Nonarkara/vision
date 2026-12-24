@@ -89,6 +89,19 @@ const isPublic = (src) => src?.kind === 'still' || src?.kind === 'video'
  */
 export async function huntFrame(specimen, { wanted = () => true, minScore = 0.4, tries = 4, say = () => {} } = {}) {
   let last = null
+  if (specimen.source?.skip) {
+    // The toy street: let time pass until something worth counting is in view.
+    for (let i = 0; i < 8; i++) {
+      const src = specimen.source
+      if (!src?.skip) return last
+      src.skip(5)
+      const frame = freeze(src)
+      const { detections } = await detect(frame, { minScore: FLOOR_SCORE })
+      last = { frame, detections, src }
+      if (detections.some((d) => wanted(d) && d.score >= minScore)) return last
+    }
+    return last
+  }
   for (let i = 0; i < tries; i++) {
     const src = specimen.source
     if (!src?.ready) break

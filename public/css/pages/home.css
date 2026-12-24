@@ -1,0 +1,86 @@
+/* Home: one picture, five steps, four things to try.
+   The picture is the entry; its explanation and the next step sit on its exit:
+   beside it on a wide screen, straight after it on a phone. */
+
+.look { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); align-items: start; }
+.look-stage:not(:fullscreen):not(.is-expanded) .stage-view { flex: none; aspect-ratio: 16 / 10; min-height: 0; max-height: calc(100svh - var(--rail-height) - 132px); width: 100%; }
+.look .stage-view { position: relative; background: var(--black) url("/img/toy-street.jpg") center / cover; }
+.look .stage-view .bench-state { background: transparent; color: transparent; }
+.look .stage-view .bench-state.is-problem { background: var(--gray); color: var(--black); }
+.stage-full { position: absolute; right: 8px; top: 8px; }
+
+/* Each step is a picture of itself. */
+.lens-picks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; background: var(--black); }
+.lens-pick { display: grid; gap: 6px; padding: 6px 6px 8px; border: 0; cursor: pointer; background: var(--black-2); color: var(--white); font: 600 var(--read)/1.2 var(--sans); text-align: left; }
+.lens-pick canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+.lens-pick .num { font-weight: 600; color: var(--gray); }
+.lens-pick:hover { background: var(--black-3); }
+.lens-pick[aria-pressed="true"] { background: var(--ivory); color: var(--indigo); }
+.lens-pick[aria-pressed="true"] .num { color: inherit; }
+.lens-pick [lang="th"] { font-family: var(--thai); }
+
+.look-words { display: grid; gap: 16px; justify-items: start; padding: clamp(20px, 2.4vw, 36px) var(--gutter) 24px clamp(20px, 2.4vw, 36px); }
+.look-words h1 { margin: 0; font-size: var(--title); line-height: 1.08; }
+.look-words p { margin: 0; }
+.look-ask { font-size: var(--read); }
+.look-words .lens-say { min-height: 5.6em; font: 400 var(--lede)/1.4 var(--sans); color: var(--text); white-space: pre-wrap; padding: 0; }
+html[data-lang="th"] .look-words .lens-say { font-family: var(--thai); }
+.look-words .lens-line { width: 100%; }
+.look-source .label { font-size: var(--read); }
+.look-source { display: grid; gap: 6px; width: 100%; padding-top: 12px; border-top: 1px solid var(--indigo); }
+.source-picks { display: flex; flex-wrap: wrap; gap: 4px; }
+.source-picks .btn { padding: 0 12px; background: transparent; color: var(--indigo); border: 1px solid var(--indigo); }
+.source-picks .btn:hover, .source-picks .btn[aria-pressed="true"] { background: var(--indigo); color: var(--ivory); }
+
+.walk { padding: clamp(32px, 4vw, 56px) var(--gutter); }
+.walk h2, .keeps h2, .more-doors h2 { margin: 0 0 24px; font-size: var(--subtitle); }
+.walk-steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 260px)); justify-content: space-between; gap: 32px clamp(20px, 3vw, 48px); margin: 0; padding: 0; }
+.walk-steps a { display: grid; gap: 6px; color: var(--text); text-decoration: none; }
+.walk-steps .sketch { margin-bottom: 8px; }
+.step-title { font-size: var(--subtitle); font-weight: 700; line-height: 1.1; }
+.step-title .num { font-weight: 500; }
+.step-line { font-size: var(--read); }
+.walk-steps a:is(:hover, :focus-visible) .step-title { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+.keeps { padding: clamp(28px, 3vw, 44px) var(--gutter); }
+.keeps ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(20px, 3vw, 48px); margin: 0; padding: 0; }
+.keeps li { display: grid; grid-template-columns: 96px minmax(0, 34ch); gap: 16px; align-items: start; margin: 0; }
+.keeps h3 { margin: 0 0 4px; font-size: var(--body); }
+.keeps p { margin: 0; font-size: var(--read); }
+.keeps .see { stroke: var(--jasper); }
+
+.more-doors { padding: clamp(32px, 4vw, 56px) var(--gutter); }
+.door-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(20px, 3vw, 48px); }
+.door-groups h3 { margin: 0 0 4px; font-size: var(--micro); font-weight: 600; }
+.door-groups ul { list-style: none; margin: 0; padding: 0; }
+.door-groups li { margin: 0; border-top: 1px solid var(--indigo); }
+.door-groups a { display: grid; gap: 2px; min-height: var(--target); padding: 10px 0 14px; color: var(--text); text-decoration: none; font-size: var(--read); }
+.door-groups b { font-size: var(--body); line-height: 1.2; }
+.door-groups a:is(:hover, :focus-visible) b { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 1100px) {
+  .walk-steps { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: start; }
+  .keeps ul { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .look { grid-template-columns: minmax(0, 1fr); }
+  /* Title, picture, then the words about the picture. */
+  .look-words { display: contents; }
+  .look-words > * { margin-inline: var(--gutter); }
+  .look-words h1 { order: -2; margin: 16px var(--gutter) 4px; }
+  .look-words .look-ask { order: -1; margin: 0 var(--gutter) 12px; }
+  .look-words .lens-say { margin: 16px var(--gutter) 12px; }
+  .look-words .lens-line, .look-source { width: auto; }
+  .look-words .lens-line { margin-bottom: 16px; }
+  .look-words .btn.big { justify-self: start; }
+  .look-source { margin-block: 24px; }
+  .look-words .lens-say { min-height: 5.6em; }
+  .lens-pick { font-size: var(--micro); padding: 3px 3px 8px; gap: 4px; }
+  .door-groups { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .look-ask { font-size: var(--micro); }
+  .lens-pick .num { display: block; }
+  .walk-steps { gap: 24px 16px; }
+  .step-line { font-size: var(--micro); }
+}

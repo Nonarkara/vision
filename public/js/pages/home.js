@@ -1,12 +1,13 @@
-// Home: one live camera, five lenses. The page's argument in one instrument.
+// Home: one street, five steps. The picture changes only when someone asks it
+// to, so what is on screen is always what they just chose.
 
 import '../core/site.js?v=1.30.0'
 import { t, lang, n, count, onLang } from '../core/i18n.js?v=1.30.0'
-import { loadCatalog, isReadable } from '../core/catalog.js?v=1.30.0'
+import { loadCatalog } from '../core/catalog.js?v=1.30.0'
 import { createSpecimen, startSpecimen } from '../core/specimen.js?v=1.30.0'
-import { runLens, LENS_TEXT, LENS_ORDER, createLensState } from '../cv/lenses.js?v=1.30.0'
+import { runLens, LENSES, LENS_TEXT, LENS_ORDER, createLensState } from '../cv/lenses.js?v=1.30.0'
 import { outlineEdges, mountSaw } from '../cv/feedback.js?v=1.30.0'
-import { onSpotted } from '../cv/spotted.js?v=1.30.0'
+import { drawDetections } from '../cv/draw.js?v=1.30.0'
 import { cocoName } from '../ml/labels.js?v=1.30.0'
 import { detectorFailureSentence } from '../ml/failure.js?v=1.30.0'
 
@@ -21,17 +22,10 @@ const specimen = createSpecimen({ bar: document.querySelector('[data-specimen]')
 
 let lens = 'picture'
 let modelNote = ''
+let saidAt = 0, answered = 0
 let modelSeen = false   // has this page ever finished a detection?
-let machine = document.documentElement.dataset.machine === '1'
-let sweeping = !matchMedia('(prefers-reduced-motion: reduce)').matches
 const lensState = createLensState()
 const saw = mountSaw(document.querySelector('.stage-view'))
-const MACHINE = ['edges', 'motion', 'objects']
-onSpotted((count) => {
-  const el = document.querySelector('[data-spotted]')
-  if (el) el.textContent = n(count)
-})
-
 /** The confidence line: what the network was asked for, and what the page draws. */
 function showLine(on) {
   if (lineEl) lineEl.hidden = !on
@@ -48,13 +42,13 @@ lineInput?.addEventListener('input', () => {
 })
 
 function say() {
-  const [name, text] = LENS_TEXT[lens][lang()]
+  const [, text] = LENS_TEXT[lens][lang()]
   let extra = ''
   // The confidence line is a control for a working detector. When detection is
   // down, offering a slider that changes nothing is worse than offering nothing.
   if (lens === 'objects') {
     showLine(!lensState.error)
-    if (lensState.error) extra = `\n${t('เปิดการตรวจจับไม่ได้ ', 'Detection could not start. ')}${detectorFailureSentence(lensState.error, t)}`
+    if (lensState.error) extra = `\n${t('เปิดการตรวจจับไม่ได้ ', 'Detection could not start. ', '无法开始识别。')}${detectorFailureSentence(lensState.error, t)}`
     else if (modelNote) extra = `\n${modelNote}`
     else if (lensState.detectedAt) {
       const all = lensState.detections
@@ -65,35 +59,40 @@ function say() {
         for (const d of above) counts[d.cls] = (counts[d.cls] ?? 0) + 1
         const list = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([c, k]) => `${cocoName(+c, lang())} ×${k}`).join(' · ')
         const below = all.length - above.length
-        const tail = below ? ` · ${t(`อีก ${n(below)} กรอบอยู่ใต้เส้น`, `${n(below)} below the line`)}` : ''
-        extra = `\n${t('เห็น', 'Sees')}: ${list} — ${Math.round(lensState.detectMs)} ms${tail}`
+        const tail = below ? ` · ${t(`อีก ${n(below)} กรอบอยู่ใต้เส้น`, `${n(below)} below the line`, `另有 ${n(below)} 个框在线下`)}` : ''
+        extra = `\n${t('เห็น', 'Sees', '看到')}: ${list}${tail}`
       } else {
         // The honest sentence, plus the thing that makes it a lesson instead of a
         // dead end: the network did answer, and its weaker answers are one drag away.
-        extra = `\n${t(`ไม่มีอะไรที่มั่นใจ ${at}% ขึ้นไป — ซึ่งไม่ได้แปลว่าไม่มีอะไร`, `Nothing at ${at}% or more — which does not mean nothing is there`)}`
-        if (all.length) extra += `\n${t(`อีก ${n(all.length)} กรอบอยู่ใต้เส้น ลากเส้นลงมาดูว่าเครื่องเดาอะไรไว้`, `${count(all.length, 'box sits below the line', 'boxes sit below the line')} — drag it down and watch the machine guess`)}`
+        extra = `\n${t(`ไม่มีอะไรที่มั่นใจ ${at}% ขึ้นไป — ซึ่งไม่ได้แปลว่าไม่มีอะไร`, `Nothing at ${at}% or more — which does not mean nothing is there`, `没有 ${at}% 以上的猜测，但这不等于什么都没有`)}`
+        if (all.length) extra += `\n${t(`อีก ${n(all.length)} กรอบอยู่ใต้เส้น ลากเส้นลงมาดูว่าเครื่องเดาอะไรไว้`, `${count(all.length, 'box sits below the line', 'boxes sit below the line')} — drag it down and watch the machine guess`, `还有 ${n(all.length)} 个框在线下，把线拖低，看看机器猜了什么`)}`
       }
     }
   }
   if (lens === 'motion' && specimen.source?.kind === 'still') {
-    extra = `\n${t('กล้องนี้ส่งภาพนิ่งทุก ~20 วินาที การเคลื่อนไหวจะเห็นเมื่อภาพถัดไปมาถึง', 'This camera sends a still every ~20 s; motion shows when the next one arrives')}`
+    extra = `\n${t('กล้องนี้ส่งภาพนิ่งทุก ~20 วินาที การเคลื่อนไหวจะเห็นเมื่อภาพถัดไปมาถึง', 'This camera sends a still every ~20 s; motion shows when the next one arrives', '这个摄像头约每 20 秒发来一张照片，下一张到了才看得出变化')}`
   }
-  sayEl.textContent = `${name}. ${text}${extra}`
+  if (lens === 'motion' && specimen.source && !specimen.source.moving && specimen.source.kind !== 'still') {
+    extra = `\n${t('ภาพนี้หยุดนิ่ง จึงยังไม่มีสีส้ม ลองกล้องของคุณแล้วโบกมือ', 'This picture is standing still, so nothing turns orange. Try your own camera and wave.', '这幅画面静止不动，所以没有橙色。试试自己的摄像头，挥挥手。')}`
+  }
+  const words = `${text}${extra}`
+  if (sayEl.textContent !== words) sayEl.textContent = words
+  saidAt = performance.now()
 }
 
-// The lenses take turns on their own until the visitor touches one, and the
-// lens being left behind keeps a short trail so the eye can follow what the
-// machine moved on from.
-function applyLens(name, byUser) {
-  if (byUser) sweeping = false
-  const prev = buttons.find((x) => x.getAttribute('aria-pressed') === 'true')
+// The words are read aloud to some people, so a moving street may change them
+// only now and then: at once for the first answer, then every few seconds.
+function sayNews() {
+  const first = !answered && lensState.detectedAt
+  if (!first && !lensState.error && performance.now() - saidAt < 3000) return
+  answered = lensState.detectedAt
+  say()
+}
+
+function applyLens(name) {
+  answered = 0
   lens = name
-  const b = buttons.find((x) => x.dataset.lens === name)
-  const allowTrail = prev && prev !== b && !matchMedia('(prefers-reduced-motion: reduce)').matches
-  for (const x of buttons) {
-    x.setAttribute('aria-pressed', String(x === b))
-    x.classList.toggle('machine-trail', allowTrail && x === prev)
-  }
+  for (const x of buttons) x.setAttribute('aria-pressed', String(x.dataset.lens === name))
   if (lens === 'objects') { lensState.error = null; lensState.detectedAt = 0; lensState.detectedFrame = null }
   // Two things this branch's refactor had dropped, kept because the page makes
   // both promises: "first time only" is a claim about THIS visitor's browser, so
@@ -102,27 +101,27 @@ function applyLens(name, byUser) {
   // without it that lens has nothing to say.
   if (lens === 'objects' && !lensState.detectedAt) {
     modelNote = modelSeen
-      ? t('กำลังอ่านภาพใหม่…', 'Reading the new picture…')
-      : t('กำลังโหลดโครงข่ายประสาทเทียม (18 MB ครั้งแรกเท่านั้น)…', 'Loading the neural network (18 MB, first time only)…')
+      ? t('กำลังอ่านภาพใหม่…', 'Reading the new picture…', '正在看新画面…')
+      : t('กำลังโหลดโครงข่ายประสาทเทียม (18 MB ครั้งแรกเท่านั้น)…', 'Loading the neural network (18 MB, first time only)…', '正在加载神经网络（18 MB，仅第一次）…')
   }
   showLine(lens === 'objects')
   say()
 }
 
-for (const b of buttons) b.addEventListener('click', () => applyLens(b.dataset.lens, true))
+for (const b of buttons) b.addEventListener('click', () => applyLens(b.dataset.lens))
 
 document.addEventListener('modelprogress', (e) => {
   if (e.detail.name !== 'detector') return
-  modelNote = e.detail.done ? '' : `${t('กำลังโหลดโครงข่ายประสาทเทียม', 'Loading the neural network')} ${Math.round(e.detail.p * 100)}%`
+  modelNote = e.detail.done ? '' : `${t('กำลังโหลดโครงข่ายประสาทเทียม', 'Loading the neural network', '正在加载神经网络')} ${Math.round(e.detail.p * 100)}%`
   if (lens === 'objects') say()
 })
 
 runLens(canvas, () => specimen.source, () => ({ name: lens }), {
-  fps: 12,
+  fps: 24,
   state: lensState,
   onFrame: (rect, state, src) => {
     stateEl.hidden = true
-    if (lens === 'objects') { if (lensState.detectedAt && !lensState.error) modelSeen = true; say() }
+    if (lens === 'objects') { if (lensState.detectedAt && !lensState.error) modelSeen = true; sayNews() }
     const person = src?.kind === 'webcam' && (lens === 'objects' || lens === 'picture')
       ? state.detections.filter((d) => d.cls === 1 && d.score >= 0.45).sort((a, b) => b.score - a.score)[0]
       : null
@@ -144,35 +143,41 @@ specimen.on((src) => {
 
 onLang(say)
 say()
-stateEl.textContent = t('กำลังหากล้องที่ตอบ…', 'Finding a camera that answers…')
-startSpecimen(specimen).then((src) => { if (!src) stateEl.textContent = t('ยังไม่มีกล้องตอบ ลองกด ↻ หรือใช้กล้องของคุณ', 'No camera answered yet — press ↻ or use your own camera') })
+stateEl.textContent = t('กำลังเปิดถนนของเล่น…', 'Opening the toy street…', '正在打开玩具街道…')
+startSpecimen(specimen).then((src) => { if (!src) problem(t('ยังไม่มีภาพ ลองใช้รูปหรือกล้องของคุณ', 'No picture yet. Try your own photo or camera.', '还没有画面，请试试自己的照片或摄像头。')) })
 
-// "Try it on your own camera": open the webcam, jump to the objects lens, bring the stage into view.
-const stage = document.querySelector('.opening-stage')
 function pickLens(name) {
   document.querySelector(`[data-lens="${name}"]`)?.click()
 }
-// Detection is on when the page opens. If motion is welcome, the lenses take
-// turns: picture, numbers, edges, motion, objects. Any deliberate choice stops
-// this for good — `sweeping` is cleared inside applyLens and never set back.
-// Detection is on when the page opens. If motion is welcome, the five lenses
-// then take turns: picture, numbers, edges, motion, objects.
-modelNote = t('กำลังโหลดโครงข่ายประสาทเทียม (18 MB ครั้งแรกเท่านั้น)…', 'Loading the neural network (18 MB, first time only)…')
-document.addEventListener('machinevision', (e) => {
-  machine = e.detail.on
-  if (!machine) return
-  sweeping = !matchMedia('(prefers-reduced-motion: reduce)').matches
-  applyLens('edges', false)
-})
+document.addEventListener('machinevision', (e) => { if (e.detail.on) applyLens('edges') })
+
+// Each step's button shows what that step does to this very picture. The guess
+// waits for a tap: its network is an 18 MB download, so nobody gets it unasked.
+const minis = [...document.querySelectorAll('[data-mini]')].map((el) => ({ el, name: el.dataset.mini, state: createLensState() }))
+let turn = 0
+function paintMini({ el, name, state }) {
+  const src = specimen.source
+  if (!src?.ready) return
+  const ctx = el.getContext('2d')
+  if (name !== 'objects') { LENSES[name](ctx, src, state, { numbers: { cols: 14 }, edges: { width: 160 } }[name] ?? {}); return }
+  const rect = LENSES.picture(ctx, src)
+  if (lensState.detections.length) drawDetections(ctx, lensState.detections.filter((d) => d.score >= lensState.minScore).slice(0, 4).map((d) => ({ ...d })), rect)
+  else {
+    ctx.fillStyle = '#eb5324'
+    ctx.font = '700 64px "IBM Plex Sans", sans-serif'
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+    ctx.fillText('?', el.width / 2, el.height / 2)
+    ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic'
+  }
+}
 setInterval(() => {
-  if (!sweeping || document.hidden) return
-  const order = machine ? MACHINE : LENS_ORDER
-  const i = order.indexOf(lens)
-  applyLens(order[(i + 1) % order.length], false)
-}, 4200)
+  if (document.hidden || scrollY > innerHeight) return
+  try { paintMini(minis[turn++ % minis.length]) } catch { /* the big picture reports its own trouble */ }
+}, 160)
 
-
-specimen.onError((text, kept) => { if (!kept) { stateEl.hidden = false; stateEl.textContent = text } })
+// Until the street opens, a photograph of it holds the place; only trouble needs words.
+function problem(text) { stateEl.hidden = false; stateEl.classList.add('is-problem'); stateEl.textContent = text }
+specimen.onError((text, kept) => { if (!kept) problem(text) })
 
 // Number keys 1–5 switch lenses, like the labels on the buttons say.
 document.addEventListener('keydown', (e) => {
@@ -181,19 +186,12 @@ document.addEventListener('keydown', (e) => {
   if (lensName) pickLens(lensName)
 })
 
-// Figures, from the live catalogue.
+// An older version counted cars per day on this device. Nothing shows it now, so it goes.
+try { localStorage.removeItem('vision_cars_day_v1') } catch { /* private mode */ }
+
+// How many cameras the map holds today, from the live catalogue.
 loadCatalog().then((data) => {
-  const set = (k, v) => { const el = document.querySelector(`[data-fig="${k}"]`); if (el) el.textContent = n(v) }
-  const paint = () => {
-    set('total', data.counts.total)
-    set('readable', data.cameras.filter(isReadable).length)
-    set('video', data.counts.video)
-  }
+  const paint = () => { for (const el of document.querySelectorAll('[data-fig="total"]')) el.textContent = n(data.counts.total) }
   paint()
   onLang(paint)
-}).catch(() => { /* figures stay as dashes: honest */ })
-
-const clock = document.querySelector('[data-clock]')
-const tick = () => { clock.textContent = new Date().toLocaleTimeString(lang() === 'th' ? 'th-TH' : 'en-GB', { hour12: false }) }
-tick()
-setInterval(tick, 1000)
+}).catch(() => { /* the dash stays: honest */ })

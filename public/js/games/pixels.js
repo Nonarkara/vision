@@ -13,7 +13,7 @@ import { pixelate } from '../cv/ops.js?v=1.30.0'
 import { drawDetections } from '../cv/draw.js?v=1.30.0'
 import { startSpecimen } from '../core/specimen.js?v=1.30.0'
 import { sleep } from '../core/site.js?v=1.30.0'
-import { paint, drawUnsure, huntFrame, readyDetector, benchSpecimen, readBest, writeBest, biClass, shuffle, FLOOR_SCORE } from './common.js?v=1.30.0'
+import { paint, freeze, drawUnsure, huntFrame, readyDetector, benchSpecimen, readBest, writeBest, biClass, shuffle, FLOOR_SCORE } from './common.js?v=1.30.0'
 
 const ROUNDS = 5
 const BLOCKS = [64, 40, 24, 14, 8, 4, 1] // pixels per block on a 640-wide frame; 1 is the sharp picture
@@ -145,7 +145,7 @@ export function initPixels(root) {
     try {
       await readyDetector(state)
       if (!specimen.source?.ready) {
-        state(t('กำลังหากล้องที่ตอบ…', 'Finding a camera that answers…'))
+        state(t('กำลังเปิดภาพ…', 'Opening a picture…', '正在打开画面…'))
         await startSpecimen(specimen)
       }
       if (!specimen.source?.ready) throw new Error(t('ยังไม่มีภาพ ลองกด ↻ หรือใช้กล้องหรือรูปของคุณ', 'No picture yet — press ↻, or use your own camera or photo'))
@@ -244,6 +244,17 @@ export function initPixels(root) {
   voidBtn.addEventListener('click', voidRound)
   onLang(render)
   new ResizeObserver(() => { if (round?.result) drawFinal(); else if (round?.view) paint(canvas, work, { smooth: false }) }).observe(canvas)
-  state(t('ยังไม่ได้โหลดอะไร กด “เริ่มเกม” เมื่อพร้อม', 'Nothing loaded yet. Press “Start” when you are ready.'))
+  // Before the first round, the street at its coarsest: the game is visible in the picture.
+  const preview = () => {
+    if (phase !== 'idle' || !specimen.source?.ready) return
+    state('')
+    const frame = freeze(specimen.source), g = frame.getContext('2d')
+    const blocky = pixelate(g.getImageData(0, 0, frame.width, frame.height), BLOCKS[0])
+    g.putImageData(new ImageData(blocky.data, frame.width, frame.height), 0, 0)
+    paint(canvas, frame, { smooth: false })
+  }
+  specimen.on(preview)
+  new ResizeObserver(preview).observe(canvas)
+  startSpecimen(specimen)
   render()
 }

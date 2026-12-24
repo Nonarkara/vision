@@ -6,35 +6,34 @@
 import * as ops from './ops.js?v=1.30.0'
 import { paintImageData, drawDetections, drawBlobs, drawMask, clear, IVORY } from './draw.js?v=1.30.0'
 import { detect, DETECTOR_INPUT_WIDTH } from '../ml/detector.js?v=1.30.0'
-import { noteVehicles } from './spotted.js?v=1.30.0'
 
 export const LENS_ORDER = ['picture', 'numbers', 'edges', 'motion', 'objects']
 
 export const LENS_TEXT = {
   picture: {
-    zh: ['图像', '这是摄像头传来的画面。人看到的是道路；对计算机来说，它还没有含义。'],
-    th: ['ภาพ', 'นี่คือสิ่งที่กล้องส่งมา สำหรับเรา มันคือถนน สำหรับคอมพิวเตอร์ ยังไม่มีความหมายอะไรเลย'],
-    en: ['Picture', 'This is what the camera sends. To you it is a road. To the computer it does not mean anything yet.'],
+    zh: ['图像', '你一眼就知道这是什么。电脑还不知道。'],
+    th: ['ภาพ', 'คุณมองปุ๊บก็รู้ว่านี่คืออะไร แต่คอมพิวเตอร์ยังไม่รู้เลย'],
+    en: ['Picture', 'You know what this is at a glance. The computer does not, yet.'],
   },
   numbers: {
-    zh: ['数字', '图像是一格格的小方块。每格有一个亮度值，从 0（黑）到 255（白）。计算机先得到这些数字。'],
-    th: ['ตัวเลข', 'ภาพคือตารางช่องสี่เหลี่ยมเล็ก ๆ แต่ละช่องคือตัวเลขความสว่าง 0 (ดำ) ถึง 255 (ขาว) คอมพิวเตอร์เห็นแค่นี้'],
-    en: ['Numbers', 'A picture is a grid of tiny squares. Each holds a brightness number from 0 (black) to 255 (white). This is all the computer gets.'],
+    zh: ['数字', '画面被切成小方块。每块变成一个数字：0 是黑，255 是白。电脑只拿到这些。'],
+    th: ['ตัวเลข', 'ภาพถูกตัดเป็นช่องเล็ก ๆ แต่ละช่องกลายเป็นตัวเลข 0 คือดำ 255 คือขาว คอมพิวเตอร์ได้แค่นี้'],
+    en: ['Numbers', 'The picture is cut into little squares. Each one becomes a number: 0 is black, 255 is white. That is all the computer gets.'],
   },
   edges: {
-    zh: ['边缘', '相邻数字差别大的地方可能是边缘。边缘是形状的第一条线索。'],
-    th: ['ขอบ', 'ตรงไหนที่ตัวเลขข้างกันต่างกันมาก ตรงนั้นคือขอบ ขอบคือร่องรอยแรกของรูปร่าง'],
-    en: ['Edges', 'Where neighbouring numbers differ a lot, there is an edge. Edges are the first trace of shape.'],
+    zh: ['边缘', '相邻的数字突然变化，那里就有一条边。边缘是形状的第一条线索。'],
+    th: ['ขอบ', 'ตรงไหนที่ตัวเลขข้างกันเปลี่ยนทันที ตรงนั้นมีขอบ ขอบคือเบาะแสแรกของรูปร่าง'],
+    en: ['Edges', 'Where the numbers jump, there is an edge. Edges are the first clue to a shape.'],
   },
   motion: {
-    zh: ['运动', '用这一帧减去上一帧。数字发生变化的方块可能有东西在动。橙色标出机器注意到的变化。'],
-    th: ['การเคลื่อนไหว', 'เอาภาพนี้ลบกับภาพก่อนหน้า ช่องที่ตัวเลขเปลี่ยนคือสิ่งที่ขยับ สีส้มคือสิ่งที่เครื่องสังเกตเห็น'],
-    en: ['Motion', 'Subtract the previous frame from this one. Squares whose numbers changed are things that moved. Orange marks what the machine noticed.'],
+    zh: ['运动', '电脑拿现在的画面和刚才的比一比。橙色就是变了的地方：有东西在动。'],
+    th: ['การเคลื่อนไหว', 'คอมพิวเตอร์เทียบภาพตอนนี้กับภาพเมื่อครู่ สีส้มคือตรงที่เปลี่ยนไป แปลว่ามีอะไรขยับ'],
+    en: ['Motion', 'The computer compares this picture with the one just before. Orange is what changed: something moved.'],
   },
   objects: {
-    zh: ['物体', '用大量图片训练过的神经网络猜测物体在哪里，并给出置信度。这仍然可能猜错。'],
-    th: ['สิ่งของ', 'โครงข่ายประสาทเทียมที่ฝึกจากภาพนับแสนภาพ เดาว่ามีอะไรอยู่ตรงไหน พร้อมบอกว่ามั่นใจกี่เปอร์เซ็นต์'],
-    en: ['Objects', 'A neural network trained on hundreds of thousands of photos guesses what is where — and says how sure it is.'],
+    zh: ['猜测', '现在它来猜。它练习过十万多张写好答案的照片。百分比是它的把握，不是对错。'],
+    th: ['คำเดา', 'ทีนี้มันเดา มันฝึกจากรูปที่มีคำตอบกว่าแสนรูป เปอร์เซ็นต์บอกว่ามันมั่นใจแค่ไหน ไม่ได้บอกว่าถูก'],
+    en: ['Guess', 'Now it guesses. It practised on over 100,000 photos with the answers written in. The % is how sure it is, not whether it is right.'],
   },
 }
 
@@ -170,7 +169,6 @@ export function objects(ctx, src, state, { every = 700, onResult = null } = {}) 
         state.detectedAt = performance.now()
         state.detectedFrame = frameAt
         state.error = null
-        noteVehicles(detections)
         onResult?.(detections, ms)
       })
       .catch((err) => { if (!src.closed && state.source === src) { state.error = err; state.detectedAt = performance.now() + 5000; state.detectedFrame = frameAt } })

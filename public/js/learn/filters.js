@@ -2,7 +2,7 @@
 // window can find, and what changes between one moment and the next. Still
 // no learning anywhere — every number here was chosen by a person.
 
-import { t, pct } from '../core/i18n.js?v=1.30.0'
+import { t, pct, count } from '../core/i18n.js?v=1.30.0'
 import * as ops from '../cv/ops.js?v=1.30.0'
 import { edges as edgesLens, motion as motionLens, createLensState } from '../cv/lenses.js?v=1.30.0'
 import { clear, containRect } from '../cv/draw.js?v=1.30.0'
@@ -128,6 +128,7 @@ function describeMotion(state, src) {
     ? `${pct(m.changed, 1)} ${t('ของพิกเซลเปลี่ยน', 'of pixels changed')} · ${count(m.found.length, t('กลุ่มที่ขยับ', 'moving region'), t('กลุ่มที่ขยับ', 'moving regions'))}`
     : t('ยังไม่มีภาพก่อนหน้าให้เทียบ', 'No earlier picture to compare with yet')
   if (src.moving) return found
+  if (src.kind === 'toy' && !src.moving) return t('ถนนนี้หยุดนิ่งอยู่ จึงไม่มีอะไรขยับ ลองกล้องของคุณแล้วโบกมือ', 'This street is standing still, so nothing moves. Try your own camera and wave.', '这条街静止不动，所以什么都没动。试试自己的摄像头，挥挥手。')
   if (src.kind === 'photo') return t('รูปถ่ายไม่เปลี่ยน จึงไม่มีอะไรขยับ ลองกล้องของคุณแล้วโบกมือ', 'A photo never changes, so nothing moves. Try your own camera and wave.')
   const wait = Math.max(0, STILL_EVERY_S - Math.round((Date.now() - src.frameAt) / 1000))
   return `${found}\n${t(`กล้องนี้ส่งภาพนิ่ง ภาพถัดไปในอีกราว ${wait} วินาที`, `This camera sends stills; the next arrives in about ${wait} s`)}`

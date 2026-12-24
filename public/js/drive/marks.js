@@ -44,10 +44,21 @@ export function insight(car,world) {
   const d=car.decision,front=(car.dims?.L??4.4)/2
   if(car.blind||car.frozen>0||!Number.isFinite(d.desiredGap))return null
   const sight=sightRange(car,world.weather),reacting=d.acc<-.3||(d.action==='waiting'&&d.reason!=='clear')
-  const stopFor=/^(light_|blocked_exit|person_waiting)/.test(d.reason)
+  // Where it means to stop is a place on the road, so it is read from the road.
+  // Adding a ten-times-a-second distance to a moving car made the line creep.
+  let stopS=null
+  if(/^(light_|blocked_exit)/.test(d.reason))stopS=car.route.stopS??null
+  else if(d.reason==='person_waiting'){
+    const who=car.tracks?.get(d.targetId)?.obj,z=(car.route.zebras??[]).find(o=>o.zebra.id===who?.zebra?.id)
+    if(z)stopS=z.s-2.5
+  }
+  const gap=Math.max(1.5,d.desiredGap)
   return {
-    start:car.s+front,wanted:Math.max(1.5,Math.min(d.desiredGap,sight-front)),sight,has:d.dist??null,reacting,
-    targetId:d.targetId,stopS:stopFor&&d.dist!=null?car.s+front+d.dist:null,
+    // `gap` is what the car wants; `wanted` is how much of it fits in what it can see.
+    start:car.s+front,gap,wanted:Math.max(1.5,Math.min(gap,sight-front)),sight,has:d.dist??null,reacting,
+    targetId:d.targetId,stopS,
+    // Orange is for what the machine sees. Slowing for a bend stays ivory.
+    signal:reacting&&(d.targetId!=null||stopS!=null),
   }
 }
 
@@ -91,12 +102,12 @@ export function createMarks() {
     }
     const info=explain?insight(car,world):null
     if(info){
-      const colour=info.reacting?JASPER:IVORY,end=info.start+info.wanted
+      const colour=info.signal?JASPER:IVORY,end=info.start+info.wanted
       strip(m,car.route,info.start,end,.92,.066,3,colour,.78)
       const limit=car.s+info.sight
       if(limit>end+1)strip(m,car.route,limit-.18,limit+.18,LANE*.82,.066,0,IVORY,.62)
       if(info.stopS!=null)strip(m,car.route,info.stopS,info.stopS+.35,LANE*.9,.070,0,JASPER,.9)
-      const cause=info.targetId==null?null:car.tracks.get(info.targetId)?.obj
+      const held=info.targetId==null?null:car.tracks.get(info.targetId)?.obj,cause=held?.kind==='car'?world.cars[held.id-1]??held:held
       if(cause){const size=Math.max(2.0,(cause.dims?.L??1.2)*1.25);ground(m,cause,cause.h??0,size,Math.max(2.0,(cause.dims?.W??.8)*1.8),.072,5,JASPER,.95)}
     }
     return m.array()

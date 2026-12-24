@@ -46,7 +46,7 @@ out vec4 colour;
 ${TONE}
 float shadow(){
  vec3 p=vShadow.xyz*.5+.5;
- vec2 edge=smoothstep(vec2(.5),vec2(.44),abs(p.xy-.5));
+ vec2 edge=1.-smoothstep(vec2(.44),vec2(.5),abs(p.xy-.5));
  if(edge.x*edge.y<=0.||p.z>1.)return 1.;
  float sum=0.;
  for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)sum+=texture(uShadow,vec3(p.xy+vec2(x,y)/2048.,p.z-.0009));
@@ -99,9 +99,9 @@ void main(){
  // Street lamps pool on the ground beneath them, and streak on a wet road.
  for(int i=0;i<uLampCount;i++){
   vec3 to=uLamps[i]-vWorld;float d=length(to);to/=d;
-  float fall=smoothstep(26.,3.,d)*max(0.,to.z)*(24./(6.+d*d*.55));
+  float fall=(1.-smoothstep(3.,26.,d))*max(0.,to.z)*(24./(6.+d*d*.55));
   result+=base*vec3(1.,.70,.38)*fall*(max(0.,dot(n,to))*.85+.12);
-  result+=vec3(1.,.72,.42)*(wet+paint*.5)*pow(max(0.,dot(mirror,to)),38.)*smoothstep(40.,8.,d)*.55;
+  result+=vec3(1.,.72,.42)*(wet+paint*.5)*pow(max(0.,dot(mirror,to)),38.)*(1.-smoothstep(8.,40.,d))*.55;
  }
  // The selected car's headlamps, in the dark and in rain.
  vec3 beamTo=vWorld-uLamp.xyz;float depth=dot(beamTo.xy,vec2(cos(uLamp.w),sin(uLamp.w)));
@@ -156,14 +156,14 @@ precision highp float;in vec3 vColour;in vec2 vUv;flat in float vShape;in float 
 void main(){
  float a=vAlpha,add=0.,r=length(vUv);
  if(vShape<.5){}
- else if(vShape<1.5)a*=smoothstep(1.,.25,r);                                 // soft contact shadow
- else if(vShape<2.5){float g=max(0.,1.-r);a*=g*g*g+smoothstep(.22,.05,r);add=1.;} // glow
+ else if(vShape<1.5)a*=(1.-smoothstep(.25,1.,r));                                 // soft contact shadow
+ else if(vShape<2.5){float g=max(0.,1.-r);a*=g*g*g+(1.-smoothstep(.05,.22,r));add=1.;} // glow
  else if(vShape<3.5){                                                        // chevrons, one every two metres
-  float edge=smoothstep(1.,.93,abs(vUv.x)),w=fwidth(vUv.y)*1.2;
-  float k=fract(vUv.y*.5+abs(vUv.x)*.42),bar=smoothstep(0.,w,k)*smoothstep(.46+w,.46,k);
+  float edge=(1.-smoothstep(.93,1.,abs(vUv.x))),w=fwidth(vUv.y)*1.2;
+  float k=fract(vUv.y*.5+abs(vUv.x)*.42),bar=smoothstep(0.,w,k)*(1.-smoothstep(.46,.46+w,k));
   a*=edge*mix(.34,1.,bar*(1.-smoothstep(.25,.7,w)));
- }else if(vShape<4.5){a*=smoothstep(0.,.10,vUv.y)*pow(1.-vUv.y,1.6)*smoothstep(1.,.2,abs(vUv.x));add=1.;} // headlamp pool
- else a*=smoothstep(.70,.78,r)*smoothstep(1.,.94,r);                         // ring round the cause
+ }else if(vShape<4.5){a*=smoothstep(0.,.10,vUv.y)*pow(1.-vUv.y,1.6)*(1.-smoothstep(.2,1.,abs(vUv.x)));add=1.;} // headlamp pool
+ else a*=smoothstep(.70,.78,r)*(1.-smoothstep(.94,1.,r));                         // ring round the cause
  if(a<=.002)discard;
  colour=vec4(vColour*a,a*(1.-add));
 }`

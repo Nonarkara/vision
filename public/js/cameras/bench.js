@@ -21,7 +21,7 @@ function summarise(detections) {
 }
 
 export function createBench(root) {
-  root.querySelector('[data-specimen-slot]').innerHTML = specimenBarHtml()
+  root.querySelector('[data-specimen-slot]').innerHTML = specimenBarHtml({ toy: false })
   const canvas = root.querySelector('[data-eye]')
   const stateEl = root.querySelector('[data-eye-state]')
   const sayEl = root.querySelector('[data-lens-say]')
@@ -97,7 +97,7 @@ export function createBench(root) {
       if (started) return
       started = true
       showState(t('กำลังหากล้องที่ตอบ…', 'Finding a camera that answers…'))
-      const src = await startSpecimen(specimen)
+      const src = await startSpecimen(specimen, { real: true })
       if (!src && !specimen.source) showState(t('ยังไม่มีกล้องตอบ ลองกด ↻ หรือใช้กล้องของคุณ', 'No camera answered yet — press ↻ or use your own camera'))
     },
     /** Put one catalogue camera on the bench. Resolves true if it answered. */

@@ -32,31 +32,37 @@ export function detectorFailure(err, t) {
     why = t(
       'เบราว์เซอร์โหลดไลบรารีของเครื่องไม่ได้ (มักเป็นเพราะเครือข่ายหรือนโยบายกั้นสคริปต์)',
       'the browser could not fetch the model library — often a network or script policy blocks it',
+      '浏览器无法下载模型程序，多半是网络或脚本限制',
     )
   } else if (KIND.weights.test(message)) {
     why = t(
       'โหลดน้ำหนักแบบจำลอง (18 MB) ไม่สำเร็จ มักเป็นเพราะอินเทอร์เน็ตหยุดหรือถูกบล็อก',
       'the model weights (18 MB) did not finish downloading — often the connection dropped or was blocked',
+      '模型数据（18 MB）没有下载完，多半是网络断了或被拦住',
     )
   } else if (KIND.backend.test(message)) {
     why = t(
       'เบราว์เซอร์นี้เปิดการคำนวณกราฟิกไม่ได้',
       'this browser could not start its graphics engine',
+      '这个浏览器无法启动图形计算',
     )
   } else if (KIND.memory.test(message)) {
     why = t(
       'เครื่องนี้แรมไม่พอสำหรับแบบจำลอง',
       'this device ran out of memory for the model',
+      '这台设备的内存不够运行模型',
     )
   } else {
     why = t(
       'มีอะไรบางอย่างผิดพลาดขณะเปิดใช้การตรวจจับ',
       'something went wrong while starting detection',
+      '启动识别时出了问题',
     )
   }
   const next = t(
     'เลนส์อื่นยังใช้ได้ตามปกติ (ภาพ ตัวเลข ขอบ การเคลื่อนไหว) — ลองกดปุ่ม 1–4 หรือรีเฟรชแล้วลองอีกครั้ง',
     'the other lenses still work (picture, numbers, edges, motion) — try buttons 1–4, or refresh and try again',
+      '其他步骤仍然可用（图像、数字、边缘、移动）——试试按钮 1–4，或刷新后再试',
   )
   return `${why}. ${next}`
 }

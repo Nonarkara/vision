@@ -4,7 +4,7 @@
 <!--#head-->
 <link rel="stylesheet" href="/css/pages/games.css?v={{v}}">
 <title>Games: you vs the machine · เกม: คนกับเครื่อง — Vision</title>
-<meta name="description" content="Three games against a real object detector: out-count it on a public camera, out-guess it from the fewest pixels, and use your own camera to fool it. Everything runs in your browser.">
+<meta name="description" content="Three games against a real object detector: out-count it on a toy street, out-guess it from the fewest pixels, and use your own camera to fool it. Everything runs in your browser.">
 </head>
 <body>
 <!--#nav-->
@@ -13,13 +13,10 @@
 
   <header class="page-head">
     <div>
-      <span class="eyebrow label"><span class="th" lang="th">ห้อง 06 · เกม</span><span class="en" lang="en">Room 06 · Games</span></span>
       <h1><span class="th" lang="th">เล่นกับเครื่อง</span><span class="en" lang="en">Play against the machine</span></h1>
     </div>
     <div>
-      <p class="lede th" lang="th">ลองนับสิ่งที่เห็น ลดรายละเอียดในภาพ หรือเลือกภาพที่อาจหลอกเครื่องได้ แล้วเทียบคำตอบของคุณกับคำเดาของเครื่อง ทั้งสองฝ่ายอาจตอบผิด</p>
-      <p class="lede en" lang="en">Count what you see, take away picture detail, or choose a picture that might trick the computer. Compare your answer with its guess. Both answers can be wrong.</p>
-      <p class="micro games-privacy"><span class="th" lang="th">ภาพของคุณและคะแนนสูงสุดอยู่ในเบราว์เซอร์นี้เท่านั้น</span><span class="en" lang="en">Your pictures and best scores stay in this browser.</span></p>
+      <p class="lede"><span class="th" lang="th">ใครมองเก่งกว่ากัน คุณหรือเครื่อง ทั้งคู่ตอบผิดได้</span><span class="en" lang="en">Who sees better, you or the machine? Both can be wrong.</span><span class="zh" lang="zh-Hans">谁看得更准，你还是机器？两边都可能错。</span></p>
     </div>
   </header>
 
@@ -87,7 +84,8 @@
         <div class="bench-caption specimen-line" data-specimen>
           <span><span class="who" data-specimen-name><span class="th" lang="th">ยังไม่ได้เปิดกล้อง</span><span class="en" lang="en">No camera open yet</span></span><br><span data-specimen-meta></span></span>
           <span class="controls">
-            <button class="btn" type="button" data-specimen-next>↻ <span class="th" lang="th">กล้องสาธารณะ</span><span class="en" lang="en">Public camera</span></button>
+            <button class="btn" type="button" data-specimen-toy aria-pressed="false"><span class="th" lang="th">ถนนของเล่น</span><span class="en" lang="en">Toy street</span><span class="zh" lang="zh-Hans">玩具街道</span></button>
+            <button class="btn" type="button" data-specimen-next>↻ <span class="th" lang="th">กล้องถนนจริง</span><span class="en" lang="en">Real road</span><span class="zh" lang="zh-Hans">真实道路</span></button>
             <button class="btn" type="button" data-specimen-webcam aria-pressed="false"><span class="th" lang="th">กล้องของฉัน</span><span class="en" lang="en">My camera</span></button>
             <button class="btn" type="button" data-specimen-flip hidden>⇄ <span class="th" lang="th">สลับกล้อง</span><span class="en" lang="en">Switch</span></button>
             <label class="btn"><span class="th" lang="th">รูปของฉัน</span><span class="en" lang="en">My photo</span><input type="file" accept="image/*" class="vh" data-specimen-photo></label>
@@ -100,8 +98,8 @@
         <li><span class="manual-n" aria-hidden="true">3</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">+</code> หรือ <code class="part">−</code> จนได้จำนวนที่คิดว่าถูก</span><span class="en" lang="en">Press <code class="part">+</code> or <code class="part">−</code> until the number you believe is right</span></span></li>
         <li><span class="manual-n" aria-hidden="true">4</span><span class="manual-body"><span class="th" lang="th">กด <code class="part">นับเสร็จ</code> — กรอบของเครื่องจะปรากฏ พร้อมความมั่นใจของแต่ละกรอบ</span><span class="en" lang="en">Press <code class="part">Done</code> — the machine's boxes appear, each with its confidence</span></span></li>
         <li><span class="manual-n" aria-hidden="true">5</span><span class="manual-body"><span class="th" lang="th">ตัดสินว่าใครใกล้ความจริงกว่า — กด <code class="part">ฉันใกล้กว่า</code> หรือ <code class="part">เครื่องใกล้กว่า</code></span><span class="en" lang="en">Decide who was closer — press <code class="part">I was closer</code> or <code class="part">The machine was closer</code></span><span class="manual-warn th" lang="th">ดูอีกครั้งให้ดีก่อนตัดสิน — ห้ารอบต่อหนึ่งเกม</span><span class="manual-warn en" lang="en">Look again carefully before you decide — five rounds a match</span></span></li>
-      </ol></details>
-      <p class="note"><span class="th" lang="th">กล้องสาธารณะ: เราข้ามภาพที่เครื่องไม่เห็นอะไรเลย เพื่อให้ทุกรอบมีของให้นับ นั่นแปลว่าคุณจะไม่ได้เห็นภาพที่เครื่องพลาดหมดทุกคัน ซึ่งก็มีอยู่จริง กล้องของคุณและรูปของคุณใช้ภาพที่หยุดไว้ตรง ๆ ไม่ข้าม</span><span class="en" lang="en">Public cameras: we skip frames where the machine sees nothing at all, so every round has something to count. That means you never see the frames where it missed every single vehicle — and those exist. Your camera and photos use the frozen frame as it is, no skipping.</span></p>
+      </ol>
+      <p class="note"><span class="th" lang="th">กล้องถนนจริงและถนนของเล่น: เราข้ามภาพที่เครื่องไม่เห็นอะไรเลย เพื่อให้ทุกรอบมีของให้นับ นั่นแปลว่าคุณจะไม่ได้เห็นภาพที่เครื่องพลาดหมดทุกคัน ซึ่งก็มีอยู่จริง กล้องของคุณและรูปของคุณใช้ภาพที่หยุดไว้ตรง ๆ ไม่ข้าม</span><span class="en" lang="en">Real road cameras and the toy street: we skip frames where the machine sees nothing at all, so every round has something to count. That means you never see the frames where it missed every single vehicle — and those exist. Your camera and photos use the frozen frame as it is, no skipping.</span></p></details>
     </div>
   </section>
 
@@ -139,7 +137,8 @@
         <div class="bench-caption specimen-line" data-specimen>
           <span><span class="who" data-specimen-name><span class="th" lang="th">ยังไม่ได้เปิดกล้อง</span><span class="en" lang="en">No camera open yet</span></span><br><span data-specimen-meta></span></span>
           <span class="controls">
-            <button class="btn" type="button" data-specimen-next>↻ <span class="th" lang="th">กล้องสาธารณะ</span><span class="en" lang="en">Public camera</span></button>
+            <button class="btn" type="button" data-specimen-toy aria-pressed="false"><span class="th" lang="th">ถนนของเล่น</span><span class="en" lang="en">Toy street</span><span class="zh" lang="zh-Hans">玩具街道</span></button>
+            <button class="btn" type="button" data-specimen-next>↻ <span class="th" lang="th">กล้องถนนจริง</span><span class="en" lang="en">Real road</span><span class="zh" lang="zh-Hans">真实道路</span></button>
             <button class="btn" type="button" data-specimen-webcam aria-pressed="false"><span class="th" lang="th">กล้องของฉัน</span><span class="en" lang="en">My camera</span></button>
             <button class="btn" type="button" data-specimen-flip hidden>⇄ <span class="th" lang="th">สลับกล้อง</span><span class="en" lang="en">Switch</span></button>
             <label class="btn"><span class="th" lang="th">รูปของฉัน</span><span class="en" lang="en">My photo</span><input type="file" accept="image/*" class="vh" data-specimen-photo></label>
@@ -190,7 +189,8 @@
             <button class="btn" type="button" data-specimen-webcam aria-pressed="false"><span class="th" lang="th">กล้องของฉัน</span><span class="en" lang="en">My camera</span></button>
             <button class="btn" type="button" data-specimen-flip hidden>⇄ <span class="th" lang="th">สลับกล้อง</span><span class="en" lang="en">Switch</span></button>
             <label class="btn"><span class="th" lang="th">รูปของฉัน</span><span class="en" lang="en">My photo</span><input type="file" accept="image/*" class="vh" data-specimen-photo></label>
-            <button class="btn" type="button" data-specimen-next>↻ <span class="th" lang="th">กล้องสาธารณะ</span><span class="en" lang="en">Public camera</span></button>
+            <button class="btn" type="button" data-specimen-toy aria-pressed="false"><span class="th" lang="th">ถนนของเล่น</span><span class="en" lang="en">Toy street</span><span class="zh" lang="zh-Hans">玩具街道</span></button>
+            <button class="btn" type="button" data-specimen-next>↻ <span class="th" lang="th">กล้องถนนจริง</span><span class="en" lang="en">Real road</span><span class="zh" lang="zh-Hans">真实道路</span></button>
           </span>
         </div>
         <p class="bench-caption"><span class="th" lang="th">ภาพจากกล้องของคุณอยู่ในเครื่องนี้เท่านั้น ภาพที่เก็บไว้อยู่ในหน่วยความจำของแท็บนี้ และหายไปเมื่อคุณออกจากหน้า ไม่มีการอัปโหลด</span><span class="en" lang="en">Your camera's picture stays on this device. Captures live in this tab's memory and vanish when you leave. Nothing is uploaded.</span></p>

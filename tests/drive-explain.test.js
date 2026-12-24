@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { createWorld, step, DT } from '../public/js/drive/sim.js'
 import { sightRange } from '../public/js/drive/perceive.js'
-import { insight, lampsNear } from '../public/js/drive/marks.js'
+import { insight, lampsNear, createMarks } from '../public/js/drive/marks.js'
 import { viewState, between } from '../public/js/drive/render.js'
 import { ITEMS, detectable, unnameable } from '../public/js/drive/street.js'
 import { ageText } from '../public/js/cameras/figures.js'
@@ -15,15 +15,56 @@ const run = (options, seconds = 4) => {
   return world
 }
 
-test('the road stripe is the gap the car wants, and never longer than it can see', () => {
+test('the label and stripe say what the car decided, not a tidier number', () => {
+  let clipped = 0, stops = 0, targets = 0, calm = 0
   for (const weather of ['day', 'rain', 'night', 'sun']) {
-    const world = run({ layout: 'city', traffic: 12, weather })
+    const world = createWorld({ layout: 'practice', traffic: 12, people: 'many', weather, seed: 7 })
+    for (let i = 0; i < 40 / DT; i++) {
+      step(world)
+      for (const car of world.cars) {
+        const seen = insight(car, world), d = car.decision
+        if (!seen) continue
+        const sight = sightRange(car, world.weather)
+        assert.equal(seen.gap, Math.max(1.5, d.desiredGap), 'the printed gap is the decided gap')
+        assert.ok(seen.wanted <= Math.max(1.5, sight), 'the drawn stripe stops where sight does')
+        assert.equal(seen.has, d.dist ?? null)
+        assert.equal(seen.targetId, d.targetId)
+        if (seen.gap > seen.wanted + 2) clipped++
+        if (seen.targetId != null) targets++
+        if (/^light_/.test(d.reason)) { stops++; assert.equal(seen.stopS, car.route.stopS, 'the stop line is painted on the road, not carried by the car') }
+        if (seen.reacting && seen.targetId == null && seen.stopS == null) { calm++; assert.equal(seen.signal, false, 'orange needs something seen') }
+      }
+    }
+  }
+  assert.ok(clipped && stops && targets && calm, 'every case above really happened')
+})
+
+test('the stripe, the ring and the stop line reach the picture', () => {
+  const world = createWorld({ layout: 'practice', traffic: 12, people: 'many', seed: 7 }), marks = createMarks(), found = new Set()
+  for (let i = 0; i < 60 / DT && found.size < 2; i++) {
+    step(world)
+    if (i % 15) continue
     for (const car of world.cars) {
-      const seen = insight(car, world)
-      if (!seen) continue
-      assert.ok(seen.wanted > 0 && seen.wanted <= Math.max(1.5, sightRange(car, world.weather)))
-      assert.equal(seen.sight, sightRange(car, world.weather))
-      assert.equal(seen.has, car.decision.dist ?? null)
+      const view = viewState(car, 'follow', world)
+      const count = (explain) => marks(world, car, view, 'follow', explain).length
+      const shown = insight(car, world)
+      if (!shown) { assert.equal(count(true), count(false)); continue }
+      const extra = count(true) - count(false)
+      assert.ok(extra > 0, 'a deciding car always draws its stripe')
+      if (shown.targetId != null && car.tracks.has(shown.targetId)) found.add('ring')
+      if (shown.stopS != null) found.add('stop')
+    }
+  }
+  assert.equal(found.size, 2)
+})
+
+test('no tree stands in a driving lane, on any road, in any world', () => {
+  for (const layout of ['two', 'four', 'practice', 'city']) for (let seed = 1; seed <= 25; seed++) {
+    const world = createWorld({ layout, seed })
+    for (const o of world.street.items) if (o.kind === 'tree') {
+      for (const route of Object.values(world.track)) for (const p of route.pts ?? []) {
+        assert.ok(Math.hypot(p.x - o.x, p.y - o.y) > 3.2, `${layout} seed ${seed}`)
+      }
     }
   }
 })

@@ -20,13 +20,13 @@ const partials = Object.fromEntries(
 )
 const assemble = (page, route) => assemblePage(read(`public/${page}.html`), { partials, page, version: '1.17.1', route })
 
-const STEPS = ['begin', 'look', 'teach', 'judge']
+const STEPS = ['see', 'teach', 'trick', 'drive']
 
 test('the path is four steps, in order, each naming where it goes', () => {
   const rail = partials.path
   const found = [...rail.matchAll(/data-step="([a-z]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]])
   assert.deepEqual(found.map(([s]) => s), STEPS)
-  assert.deepEqual(found.map(([, href]) => href), ['/learn', '/cameras', '/train', '/games'])
+  assert.deepEqual(found.map(([, href]) => href), ['/learn', '/train', '/games', '/drive'])
 })
 
 test('each step says what it is, in Thai, English and Chinese', () => {
@@ -37,13 +37,13 @@ test('each step says what it is, in Thai, English and Chinese', () => {
 })
 
 test('every room of the path shows the rail', () => {
-  for (const page of ['learn', 'cameras', 'train', 'games']) {
+  for (const page of ['learn', 'train', 'games', 'drive']) {
     assert.match(read(`public/${page}.html`), /<!--#path-->/, `${page} does not carry the learning path`)
   }
 })
 
 test('a room marks its own step, so "where am I" is answered by the markup', () => {
-  for (const [route, page, step] of [['/learn', 'learn', 'begin'], ['/cameras', 'cameras', 'look'], ['/train', 'train', 'teach'], ['/games', 'games', 'judge']]) {
+  for (const [route, page, step] of [['/learn', 'learn', 'see'], ['/train', 'train', 'teach'], ['/games', 'games', 'trick'], ['/drive', 'drive', 'drive']]) {
     const html = assemble(page, route)
     const marked = [...html.matchAll(/data-step="([a-z]+)"( aria-current="step")?/g)]
       .filter((m) => m[2]).map((m) => m[1])
@@ -77,13 +77,14 @@ function spanCounts(html) {
   return { th: of('th'), en: of('en'), zh: of('zh') }
 }
 
-test('only one room is finished in Chinese, and the rest are honest about it', () => {
+test('a room not finished in Chinese is honest about it', () => {
   // The note is shown when a page has under half as many Chinese lines as
   // Thai ones. These counts are the evidence that line sits where it must:
   // a finished room clears it by a mile, an unfinished one is nowhere near.
   const finished = spanCounts(read('public/reconstruct.html'))
   assert.ok(finished.zh >= finished.th / 2, 'a finished room must not be mistaken for an unfinished one')
-  for (const page of ['learn', 'train', 'cameras', 'games', 'colour']) {
+  for (const page of ['learn', 'train', 'cameras', 'games', 'colour', 'everyday']) {
+    if (/<main[^>]* data-zh-partial/.test(read(`public/${page}.html`))) continue
     const counts = spanCounts(read(`public/${page}.html`))
     assert.ok(counts.zh < counts.th / 2, `${page} looks translated enough to hide the note`)
   }
@@ -103,7 +104,7 @@ test('a room with no Chinese keeps its English rather than going blank', () => {
   assert.match(css, /html\[data-lang="zh"\] \.en:has\(\+ \.zh\)/)
 })
 test('the four-step path lives inside room navigation, without a second page band', () => {
-  for (const [route, page] of [['/learn', 'learn'], ['/cameras', 'cameras'], ['/train', 'train'], ['/games', 'games']]) {
+  for (const [route, page] of [['/learn', 'learn'], ['/train', 'train'], ['/games', 'games'], ['/drive', 'drive']]) {
     const html = assemble(page, route)
     const end = html.indexOf('</header>')
     const header = html.slice(0, end)

@@ -7,7 +7,7 @@ import { t, bi, n, count, onLang } from '../core/i18n.js?v=1.30.0'
 import { STREET } from '../ml/labels.js?v=1.30.0'
 import { drawDetections } from '../cv/draw.js?v=1.30.0'
 import { startSpecimen } from '../core/specimen.js?v=1.30.0'
-import { paint, drawUnsure, huntFrame, readyDetector, benchSpecimen, readBest, writeBest, sayDetections } from './common.js?v=1.30.0'
+import { paint, freeze, drawUnsure, huntFrame, readyDetector, benchSpecimen, readBest, writeBest, sayDetections } from './common.js?v=1.30.0'
 
 const ROUNDS = 5
 const COUNT_MS = 15_000
@@ -124,7 +124,7 @@ export function initCount(root) {
     try {
       await readyDetector(state)
       if (!specimen.source?.ready) {
-        state(t('กำลังหากล้องที่ตอบ…', 'Finding a camera that answers…'))
+        state(t('กำลังเปิดภาพ…', 'Opening a picture…', '正在打开画面…'))
         await startSpecimen(specimen)
       }
       if (!specimen.source?.ready) throw new Error(t('ยังไม่มีภาพ ลองกด ↻ หรือใช้กล้องหรือรูปของคุณ', 'No picture yet — press ↻, or use your own camera or photo'))
@@ -190,6 +190,10 @@ export function initCount(root) {
 
   onLang(render)
   new ResizeObserver(draw).observe(canvas)
-  state(t('ยังไม่ได้โหลดอะไร กด “เริ่มเกม” เมื่อพร้อม', 'Nothing loaded yet. Press “Start” when you are ready.'))
+  // The street is on screen before the game is: nobody should press Start at a black box.
+  const preview = () => { if (phase === 'idle' && specimen.source?.ready) { state(''); paint(canvas, freeze(specimen.source)) } }
+  specimen.on(preview)
+  new ResizeObserver(preview).observe(canvas)
+  startSpecimen(specimen)
   render()
 }

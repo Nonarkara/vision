@@ -47,7 +47,7 @@ And here is a 16 × 8 window at the red car's top-left corner, as brightness:
 
 Read it slowly. Road (~70) on the top and left. The car body (~80) begins on row 4. The windscreen (~50) appears bottom right. **Nowhere in this table is the word "car".** A person looking at the picture sees a car instantly; the computer has only this. Every technique in this handbook is a way to get from a table like this one to a word like "car" — and to say how sure it is.
 
-> **Try it on the site.** On [/learn](https://vision.nonarkara.org/learn), chapter 1 shows a live camera as this grid of numbers. Slide the control to the left: the squares grow, and once they are big enough each one prints its own brightness. The readout tells you how many numbers the grid holds against the full picture.
+> **Try it on the site.** On [/learn](https://vision.nonarkara.org/learn), chapter 1 shows a street as this grid of numbers. Slide the control to the left: the squares grow, and once they are big enough each one prints its own brightness. The readout tells you how many numbers the grid holds against the full picture.
 
 ## 3. Three numbers become one: brightness
 

@@ -15,9 +15,8 @@
   font-family: var(--sans); font-size: var(--read);
 }
 .game-picker .btn .game-picker-n { font-family: var(--mono); font-size: var(--micro); }
-/* On an instrument the accent stays, because here "on" really does mean
-   "this is the mode the machine is in". */
-.game-picker .btn[aria-pressed="true"] { background: var(--jasper); color: var(--black); }
+.game-picker .btn { background: transparent; color: var(--indigo); border: 1px solid var(--indigo); }
+.game-picker .btn[aria-pressed="true"] { background: var(--indigo); color: var(--ivory); }
 .game-picker .btn:hover { background: var(--gray); color: var(--black); }
 .game-score { margin: 0; padding: 10px 12px; background: var(--black); color: var(--white); font-size: var(--micro); min-height: var(--target); }
 .game-score:empty { display: none; }
@@ -33,7 +32,9 @@ html[data-lang="th"] .game-say { font-family: var(--thai); }
    controls rows still fill their bar — but a button stretched to five times
    its words is not a choice anybody made. */
 .game-choice .btn { flex: 0 0 auto; min-width: 0; padding: 0 16px; }
-.game-go { flex: 0 0 auto; }
+/* The one thing to press first looks like it. */
+.bench .game-go.btn { flex: 0 0 auto; margin: 6px; background: var(--ivory); color: var(--indigo); font-size: var(--read); padding: 0 24px; }
+.bench .game-go.btn:hover { background: var(--white); }
 .clock { color: var(--white); }
 
 /* The counter is a counter: minus, the number, plus, and the button that

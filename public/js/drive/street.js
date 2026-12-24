@@ -281,7 +281,7 @@ export function buildStreet(track, { seed = 1, layout = 'practice', people = 'fe
     for (let s = fw.startS + 22; s < fw.startS + (fw.kerb.length - 1) * STEP - 6; s += 17 + grow() * 9) {
       const p = at(route, s), scale = 0.8 + grow() * 0.45
       const spot = offset(p, (LANE + 0.75) * fw.side)
-      const crowded = p.ring || p.junction || (route.stopS != null && Math.abs(route.stopS - s) < 14)
+      const crowded = p.ring || p.junction || nearestRoad(track, spot.x, spot.y) < LANE + 0.4 || (route.stopS != null && Math.abs(route.stopS - s) < 14)
         || (route.zebras ?? []).some((z) => Math.abs(z.s - s) < 9)
         || items.some((it) => !it.walker && it.kind !== 'building' && Math.hypot(it.x - spot.x, it.y - spot.y) < 2)
       if (crowded) continue

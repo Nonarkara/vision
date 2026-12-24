@@ -13,3 +13,19 @@
 [data-bench] .specimen-bar { position: static; padding: 8px 16px; }
 [data-bench] .controls .btn { flex: 1 1 auto; }
 #bench .cta { margin-top: 0; }
+
+/* Eight pictures instead of eight paragraphs. */
+.every-head { padding: clamp(20px, 2.4vw, 36px) var(--gutter) 20px; }
+.every-head h1 { margin: 0 0 8px; font-size: var(--title); line-height: 1.1; }
+.every-head p { margin: 0; }
+.every-tiles { list-style: none; margin: 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(4, minmax(0, 220px)); justify-content: space-between; gap: 28px clamp(16px, 3vw, 48px); }
+.every-tiles li { margin: 0; }
+.every-tiles a { display: grid; gap: 4px; color: var(--text); text-decoration: none; font-size: var(--read); line-height: 1.4; }
+.every-tiles .sketch { margin-bottom: 6px; }
+.every-tiles strong { font-size: var(--body); line-height: 1.2; }
+.every-tiles a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 4px; }
+.every-try { padding: 28px var(--gutter) 40px; margin: 0; }
+.case > header .sketch { max-width: 220px; margin-top: 16px; }
+.every-what { margin: 0; font-size: var(--lede); line-height: 1.4; max-width: 40ch; }
+.every-more > summary { cursor: pointer; min-height: var(--target); padding-block: 10px; font-weight: 600; font-size: var(--read); }
+@media (max-width: 900px) { .every-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; } }

@@ -34,7 +34,7 @@ let lastLiveKey = ''      // what the live loop last looked at, so a still is no
 
 // ── The source: your camera, a public camera, or a photo ────────────────
 
-$('[data-specimen-slot]').outerHTML = specimenBarHtml()
+$('[data-specimen-slot]').outerHTML = specimenBarHtml({ toy: false })
 const specimen = createSpecimen({ bar: $('[data-specimen]'), prefer: 'video' })
 const viewState = $('[data-view-state]')
 const statusEl = $('[data-status]')

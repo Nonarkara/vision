@@ -182,7 +182,7 @@ export function initFool(root) {
       go.hidden = false
       go.disabled = false
       captureBtn.disabled = true
-      state(t('เปิดกล้องของคุณไม่ได้ ใช้ “รูปของฉัน” หรือ “กล้องสาธารณะ” ด้านล่างแทนได้', 'Your camera did not open — use “My photo” or “Public camera” below instead'))
+      state(t('เปิดกล้องของคุณไม่ได้ ใช้ “รูปของฉัน” หรือ “ถนนของเล่น” ด้านล่างแทนได้', 'Your camera did not open — use “My photo” or “Toy street” below instead'))
       return
     }
     started = true

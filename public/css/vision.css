@@ -610,8 +610,6 @@ em { font-style: italic; }
    the same. */
 .bench-caption { padding: 12px 16px; font-size: var(--micro); color: var(--gray); min-height: var(--target); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
 .bench-caption > .label, .bench-caption > .num { background: var(--quiet); color: var(--quiet-text); padding: 4px 8px; }
-.spotted { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: baseline; color: var(--white); }
-.spotted .micro { color: var(--gray); }
 
 /* Confidence, drawn on the picture. Jasper Red is the reading, not a tile. */
 .saw {
@@ -658,9 +656,8 @@ em { font-style: italic; }
 .btn [lang="th"], .btn[lang="th"] { font-family: var(--thai); letter-spacing: 0; }
 .btn:hover { background: var(--black); color: var(--white); }
 /* "On" is a state, not a machine finding. The accent is reserved for what the
-   machine sees, so a selected control is the darkest ground in the plate.
-   Inside a machine instrument the accent stays: there, "on" really does mean
-   "this is the mode the machine is in", and the scoped rules below keep it. */
+   machine sees, so a selected control is the darkest ground in the plate, and
+   on a black instrument, where that would vanish, it is the paper instead. */
 .btn[aria-pressed="true"], .btn.is-on { background: var(--black); color: var(--ivory); }
 /* A disabled button used to be the accent at half opacity, which turned Jasper
    into a colour that existed nowhere on the plate and put the label at 2.03:1
@@ -670,7 +667,7 @@ em { font-style: italic; }
 .bench .btn, .field-ink .btn, .field-black .btn { background: var(--black-2); color: var(--white); }
 .bench .btn:hover, .field-ink .btn:hover, .field-black .btn:hover { background: var(--gray); color: var(--black); }
 .bench .btn[aria-pressed="true"], .field-ink .btn[aria-pressed="true"], .field-black .btn[aria-pressed="true"],
-.bench .btn.is-on, .field-ink .btn.is-on { background: var(--jasper); color: var(--black); }
+.bench .btn.is-on, .field-ink .btn.is-on { background: var(--ivory); color: var(--indigo); }
 .bench .btn:disabled, .field-ink .btn:disabled, .field-black .btn:disabled { background: var(--black-2); color: var(--gray); }
 /* The call to action is a human act, so it does not spend the accent either.
    The house's darkest ground carries it: neutral black, which reads as the
@@ -782,7 +779,7 @@ figcaption { font-size: var(--read); padding-top: 12px; max-width: 62ch; }
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: step; }
 .steps li { background: var(--quiet); color: var(--quiet-text); padding: 12px 14px 16px; font-size: var(--micro); counter-increment: step; margin: 0; }
 .steps li::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--mono); margin-bottom: 6px; }
-.steps li:last-child { background: var(--jasper); color: var(--black); }
+.steps li:last-child { background: var(--indigo); color: var(--ivory); }
 @media (max-width: 700px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ── The manual ─────────────────────────────────────────────────────────
@@ -1052,53 +1049,33 @@ label.btn:focus-within { outline: 3px solid currentColor; outline-offset: -3px; 
 .instrument:is(:fullscreen, .is-expanded) .instrument-tools { position: sticky; top: 0; z-index: 2; min-height: 44px; }
 .room-grid:is(:fullscreen, .is-expanded) [data-fullscreen] { position: fixed; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); z-index: 3; }
 
-/* Home introduces one working viewer; its copy does not stretch to its height. */
-.home-opening { min-height: 0; grid-template-columns: minmax(0, 1fr); align-items: start; }
-.home-opening .opening-stage:not(:fullscreen):not(.is-expanded) { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); align-items: start; }
-.home-opening .opening-stage > * { grid-column: 1; }
-.home-opening .opening-stage > .opening-text { grid-column: 2; grid-row: 1 / span 2; }
-.home-opening .opening-text { justify-content: flex-start; gap: 20px; padding-block: 24px; }
-.home-opening h1 { font-size: var(--title); line-height: 1.1; }
-.home-opening .stage-view { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
-.home-opening .mine-note { padding: 0 16px 12px; margin-top: 4px; max-width: 65ch; color: var(--field-text); }
 .story-teaser .page-head { grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr); }
 .story-teaser .page-head > div { min-width: 0; max-width: 65ch; }
 .story-teaser .teaser-shot { margin: 0; max-width: none; }
 .story-teaser .teaser-shot img { max-height: 360px; object-fit: cover; }
 @media (max-width: 900px) {
-  .home-opening, .home-opening .opening-stage:not(:fullscreen):not(.is-expanded), .story-teaser .page-head { grid-template-columns: 1fr; }
-  .home-opening .opening-stage > .opening-text { grid-column: 1; grid-row: auto; }
-  .home-opening .opening-text { gap: 12px; }
-}
-
-/* Home: changing the picture belongs beside the picture, before the commentary. */
-@media (max-width: 900px) {
-.home-opening .bench-caption:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding-block: 8px; }
-.home-opening .bench-caption:first-child .label { justify-self: start; }
-.home-opening .bench-caption:first-child [data-clock] { grid-column: 2; grid-row: 1; }
-.home-opening .spotted { grid-column: 1 / -1; }
-}
-.home-opening .specimen-line { display: block; padding: 8px 12px 0; }
-.home-opening .specimen-line .controls { background: transparent; }
-.home-source-credit { margin: 0 4px; font-size: var(--micro); }
-.home-source-credit > summary { cursor: pointer; min-height: var(--target); padding-block: 10px; }
-.home-source-credit > div { padding-bottom: 8px; }
-.home-opening .opening-text .home-next { margin: 0; padding: 0; }
-.home-opening .opening-text { background: var(--ground); color: var(--text); }
-.home-opening .opening-stage:is(:fullscreen, .is-expanded) .opening-text { display: none; }
-
-/* Source-quality warnings stay visible; only the ownership detail is optional. */
-.home-opening .home-source-info { display: block; }
-.home-opening .home-source-info .micro { display: block; overflow: visible; -webkit-line-clamp: unset; }
-
-@media (min-width: 901px) {
-  .home-opening .lens-steps { justify-self: start; }
-  .home-opening .lens-steps .btn { flex: 0 0 auto; min-width: var(--target); }
+  .story-teaser .page-head { grid-template-columns: 1fr; }
 }
 
 /* Diagram labels occupy their own 205-unit column, never their neighbour's. */
 .pipe-figure .flow text:not(.big) { font-size: 15px; }
 
-/* Explanations remain a reading column inside a wider instrument. */
-.home-opening .lens-say,
-.home-opening + section .terms { max-width: 65ch; }
+/* One ink, one paper, and orange only where the machine is looking. */
+.sketch { display: block; width: 100%; height: auto; overflow: visible; }
+.sketch .fill-ink { fill: var(--indigo); }
+.sketch .fill-gray { fill: var(--gray); }
+.sketch .fill-paper { fill: var(--ivory); }
+.sketch .fill-jasper { fill: var(--jasper); }
+.sketch .line, .sketch .stroke { fill: none; stroke: var(--indigo); stroke-width: 2.5; }
+.sketch .thick { stroke-width: 4; }
+.sketch .see { fill: none; stroke: var(--jasper); stroke-width: 3.5; }
+.sketch .chev { fill: none; stroke: var(--ivory); stroke-width: 5; }
+.sketch .dash { stroke: var(--ivory); stroke-width: 1.5; }
+.sketch text { font: 600 13px var(--sans); fill: var(--indigo); }
+.sketch text.th { font-family: var(--thai); }
+.sketch text.num { font-family: var(--mono); font-weight: 500; }
+.sketch .mid { text-anchor: middle; }
+.sketch .on-ink { fill: var(--ivory); }
+.sketch .q { font-size: 17px; font-weight: 700; text-anchor: middle; }
+.sketch .see.thin { stroke-width: 1.5; }
+.sketch .paper-line { fill: none; stroke: var(--ivory); stroke-width: 3; }

@@ -152,8 +152,8 @@ function explainRoad(g,view,car,world,w,h,language,occupied) {
     occupied.push(box)
     g.fillStyle='#051230';g.fillRect(x,y,tw,20);g.fillStyle=colour;g.fillText(text,x+6,y+14)
   }
-  const wanted=Math.round(info.wanted)
-  place(info.start+info.wanted*.5,1.05,WORDS.wants[language](wanted)+(info.reacting&&info.has!=null?WORDS.has[language](Math.round(info.has)):''),info.reacting?'#eb5324':'#ebd3a2')
+  const wanted=Math.round(info.gap)
+  place(info.start+info.wanted*.5,1.05,WORDS.wants[language](wanted)+(info.reacting&&info.has!=null?WORDS.has[language](Math.round(info.has)):''),info.signal?'#eb5324':'#ebd3a2')
   place(car.s+info.sight,2.7,WORDS.sight[language](Math.round(info.sight)),'#ebd3a2')
 }
 function cockpit(g,car,view,w,h) {
@@ -203,7 +203,7 @@ export function createDriveView(canvas) {
   canvas.before(wrap);wrap.append(canvas)
   const overlay=document.createElement('canvas');overlay.className='drive-overlay';overlay.setAttribute('aria-hidden','true');wrap.append(overlay)
   const g=overlay.getContext('2d')
-  let gpu=null,worldDrawn=null,lastWorld=null,lastKey=null
+  let gpu=null,worldDrawn=null,nightDrawn=null,lastWorld=null,lastKey=null
   const frame=new FrameMesh(),marks=createMarks()
   function initialise(){
     try{gpu=createGpu(canvas)}catch{gpu=null}
@@ -222,7 +222,9 @@ export function createDriveView(canvas) {
       for(const cv of [canvas,overlay])if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
       g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h)
       if(!gpu){drawWindshield(g,car,world,w,h,language);return}
-      if(worldDrawn!==world){gpu.static(streetMesh(world));worldDrawn=world}
+      // Lamp heads are part of the street, so nightfall rebuilds it.
+      const night=world.weather==='night'
+      if(worldDrawn!==world||nightDrawn!==night){gpu.static(streetMesh(world));worldDrawn=world;nightDrawn=night}
       const now=between(world,lead),me=now.cars[car.id-1]??car,view=viewState(me,mode,now,orbit),outside=mode==='follow'||mode==='above'
       gpu.render(movingMesh(now,outside?null:me,frame,view),view,w,h,world.weather,{
         marksData:marks(now,me,view,mode,explain),lamps:lampsNear(now,view),time:now.t,extent:mode==='above'?95:62,

@@ -136,9 +136,9 @@ specimen.on((src) => { stateEl.hidden = !!src })
 specimen.onError((text, kept) => { if (!kept) { stateEl.hidden = false; stateEl.textContent = text } })
 
 function openWith(pending) {
-  stateEl.textContent = t('กำลังหากล้องที่ตอบ…', 'Finding a camera that answers…')
+  stateEl.textContent = t('กำลังเปิดภาพ…', 'Opening a picture…', '正在打开画面…')
   pending.then((src) => {
-    if (!src && !specimen.source) stateEl.textContent = t('ยังไม่มีกล้องตอบ กดใช้กล้องของคุณ หรือเลือกรูป', 'No camera answered yet — use your own camera or a photo')
+    if (!src && !specimen.source) stateEl.textContent = t('ยังไม่มีภาพ ลองใช้รูปหรือกล้องของคุณ', 'No picture yet. Try your own photo or camera.', '还没有画面，请试试自己的照片或摄像头。')
   })
 }
 
@@ -153,7 +153,7 @@ document.querySelector('[data-mine]')?.addEventListener('click', async () => {
   started = true
   bench.scrollIntoView({ behavior: 'smooth', block: 'start' })
   const src = await specimen.useWebcam()
-  if (!src && !specimen.source) openWith(specimen.next())
+  if (!src && !specimen.source) openWith(specimen.useToy())
 })
 
 stateEl.textContent = t('เลื่อนลงมาที่นี่ หรือกดใช้กล้องของคุณ', 'Scroll here, or use your own camera')
