@@ -21,8 +21,8 @@
 // kerb is always 3.2 m from the middle of the road and a sedan really is 4.4 m
 // long beside it.
 
-import { LANE, STEP, at } from './track.js?v=1.29.4'
-import { rng } from './rand.js?v=1.29.4'
+import { LANE, STEP, at } from './track.js?v=1.30.0'
+import { rng } from './rand.js?v=1.30.0'
 
 /** Everything a Thai urban street puts next to the carriageway, in metres. */
 export const STREET = {
@@ -77,6 +77,9 @@ export const STREET_ID_BASE = 50000
 export const ITEMS = {
   lamp: { label: ['เสาไฟ', 'street lamp', '路灯'], coco: null, dims: { L: 0.3, W: 0.3, H: STREET.lampHeight }, detectable: false },
   pole: { label: ['เสาไฟฟ้า', 'utility pole', '电线杆'], coco: null, dims: { L: 0.24, W: 0.24, H: STREET.poleHeight }, detectable: false },
+  // COCO has eighty categories and no tree. Forty of them can line a road and
+  // the detector still has nothing to call them.
+  tree: { label: ['ต้นไม้', 'tree', '树'], coco: null, dims: { L: 0.4, W: 0.4, H: 6 }, detectable: false },
   building: { label: ['อาคาร', 'building', '建筑'], coco: null, dims: { L: 12, W: 9, H: 8 }, detectable: false },
   car: { label: ['รถยนต์', 'car', '汽车'], coco: 3, dims: { L: 4.4, W: 1.8, H: 1.5 }, detectable: true },
   truck: { label: ['รถบรรทุก', 'truck', '卡车'], coco: 8, dims: { L: 9.6, W: 2.5, H: 3.2 }, detectable: true },
@@ -229,7 +232,10 @@ export function buildStreet(track, { seed = 1, layout = 'practice', people = 'fe
   // oncoming traffic, and a driver that sees it would brake for it forever — so
   // nothing is placed near a crossing at all. Real junctions are kept clear for
   // the same reason: sight lines.
-  const CROSSING_CLEAR = LANE + STREET.pavement + 3.5
+  // The parallel carriageways of the two- and four-lane roads never cross, but
+  // they run closer together than a junction's clearance. Measured by that rule
+  // every lamp, pole and parked bicycle on those roads was thrown away.
+  const CROSSING_CLEAR = layout === 'two' || layout === 'four' ? LANE + 2.5 : LANE + STREET.pavement + 3.5
 
   /** Shortest distance from (x, y) to any route's centreline, ignoring one route. */
   function nearestRoad(track, x, y, except) {
@@ -264,6 +270,22 @@ export function buildStreet(track, { seed = 1, layout = 'practice', people = 'fe
       const pose = at(route, s)
       items.push({ kind: 'person', ...offset(pose, lat), h: pose.h + (dir < 0 ? Math.PI : 0),
         route: fw.id, s, lat, span, dir, walker: true, phase: r() * Math.PI * 2, speed: .85 + r() * .55 })
+    }
+  }
+
+  // Street trees stand in the footway. They draw from their own generator, so
+  // planting them moves no person, bicycle or building.
+  const grow = rng(seed + 4242)
+  for (const fw of footways) {
+    const route = track[fw.id]
+    for (let s = fw.startS + 22; s < fw.startS + (fw.kerb.length - 1) * STEP - 6; s += 17 + grow() * 9) {
+      const p = at(route, s), scale = 0.8 + grow() * 0.45
+      const spot = offset(p, (LANE + 0.75) * fw.side)
+      const crowded = p.ring || p.junction || (route.stopS != null && Math.abs(route.stopS - s) < 14)
+        || (route.zebras ?? []).some((z) => Math.abs(z.s - s) < 9)
+        || items.some((it) => !it.walker && it.kind !== 'building' && Math.hypot(it.x - spot.x, it.y - spot.y) < 2)
+      if (crowded) continue
+      items.push({ kind: 'tree', ...spot, h: grow() * Math.PI * 2, side: fw.side, route: fw.id, s, scale })
     }
   }
 

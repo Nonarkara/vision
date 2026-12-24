@@ -356,7 +356,7 @@ em { font-style: italic; }
 .more-room > summary::-webkit-details-marker { display: none; }
 .more-room > summary::after { content: "+"; font-family: var(--mono); }
 .more-room[open] > summary::after { content: "–"; }
-.more-room:has(a[aria-current]) > summary { background: var(--ivory); color: var(--indigo); }
+.more-room:has(a[aria-current="page"]) > summary { background: var(--ivory); color: var(--indigo); }
 .more-list {
   position: absolute; z-index: 30; top: 100%; right: 0;
   display: grid; min-width: min(280px, 100vw);

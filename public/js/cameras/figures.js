@@ -1,8 +1,8 @@
 // The live figures: how many cameras of each kind, and whose they are. Read
 // from the same catalogue the map draws, so the numbers and the dots agree.
 
-import { t, esc, n, onLang } from '../core/i18n.js?v=1.29.4'
-import { SOURCES, isReadable } from '../core/catalog.js?v=1.29.4'
+import { t, esc, n, onLang } from '../core/i18n.js?v=1.30.0'
+import { SOURCES, isReadable } from '../core/catalog.js?v=1.30.0'
 
 const KIND_KEYS = ['video', 'still', 'view', 'off']
 
@@ -18,6 +18,15 @@ function bySource(data) {
     if (KIND_KEYS.includes(c.k)) r[c.k]++
   }
   return [...rows.values()].filter((r) => r.total > 0).sort((a, b) => b.total - a.total)
+}
+
+/** Minutes as the unit a person would say: 24 days, not 35,207 minutes. */
+export function ageText(minutes) {
+  if (minutes < 120) return { th: `${n(minutes)} นาที`, en: `${n(minutes)} min` }
+  const hours = Math.floor(minutes / 60)
+  if (hours < 48) return { th: `${n(hours)} ชั่วโมง`, en: `${n(hours)} hours` }
+  const days = Math.floor(hours / 24)
+  return { th: `${n(days)} วัน`, en: `${n(days)} days` }
 }
 
 function sourceLabel(r) {
@@ -40,7 +49,7 @@ export function paintFigures(data) {
       const age = valid ? Math.max(...stamps.map(time => Math.floor((Date.now() - time) / 60000))) : null
       summary.textContent = age === null
         ? t('ไม่ทราบอายุรายชื่อ — เวลาในภาพอาจเก่ากว่านี้', 'Catalogue age unknown — picture times may be older.')
-        : t(`รายชื่อเมื่อ ${n(age)} นาทีที่แล้ว${overdue ? ' · อัปเดตล่าช้า' : ''} · ไม่ใช่อายุภาพ`, `Catalogue ${n(age)} min old${overdue ? ' · refresh overdue' : ''} · not picture age`)
+        : t(`รายชื่อเมื่อ ${ageText(age).th}ที่แล้ว${overdue ? ' · อัปเดตล่าช้า' : ''} · ไม่ใช่อายุภาพ`, `Catalogue ${ageText(age).en} old${overdue ? ' · refresh overdue' : ''} · not picture age`)
     }
     const set = (k, v) => { const el = document.querySelector(`[data-fig="${k}"]`); if (el) el.textContent = n(v) }
     set('total', data.counts?.total ?? data.cameras.length)
