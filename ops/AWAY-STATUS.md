@@ -2906,3 +2906,9 @@ Detection labels in a crowd now try more places and then shrink to the number al
 Checked: keyboard walk and accessibility tree in Chromium (TH, EN, ZH), touch flows on an emulated iPhone in Safari's engine. Open: many picture descriptions and some control names are still English only in Thai and Chinese. Not checked: Firefox, a real phone, an actual screen reader, children.
 
 Correction: the tag `archive/classroom-1.16.0-zh` is on GitHub.
+
+### Release 1.32.0 — Every room says where next — 2026-12-26
+
+A walk through the site as a curious ten-year-old would click it found most rooms were dead ends: the four-step path sat inside the More menu, and Games, Cameras and Reconstruct offered nowhere to go. Each room, and each handbook page, now ends with one next step and two side doors, so it reads as a straight line (Numbers → Teach → Trick → Drive → Cameras → Fingers → 3D face → back to edges) or as a wander. Reconstruct now offers its hands-on face points before the four steps.
+
+The walk was scripted and judged from screenshots, not watched with a child. `docs/trials/children-trial.md` is still not run.

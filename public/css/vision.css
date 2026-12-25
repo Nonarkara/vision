@@ -1106,3 +1106,19 @@ label.btn:focus-within { outline: 3px solid currentColor; outline-offset: -3px; 
 .sketch .q { font-size: 17px; font-weight: 700; text-anchor: middle; }
 .sketch .see.thin { stroke-width: 1.5; }
 .sketch .paper-line { fill: none; stroke: var(--ivory); stroke-width: 3; }
+
+/* Where next: one step along the path, and two doors off it. */
+.next-rooms { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); background: var(--quiet); color: var(--quiet-text); }
+.next-rooms a { display: grid; align-content: center; gap: 4px; color: inherit; text-decoration: none; min-height: var(--target); }
+.next-rooms a > span { font-size: var(--read); }
+.next-rooms a:is(:hover, :focus-visible) b { text-decoration: underline; text-underline-offset: 5px; }
+.next-rooms .next-main { background: var(--field); color: var(--field-text); padding: clamp(24px, 3vw, 40px) var(--gutter); }
+.next-main b { font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1.1; }
+.next-main b::after { content: " →"; }
+.next-main:focus-visible { outline-offset: -6px; }
+.next-side { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 8px 24px; padding: 20px var(--gutter); }
+.next-side p { grid-column: 1 / -1; margin: 0; font-size: var(--fine); font-family: var(--mono); }
+.next-side a { align-content: start; }
+.next-side b { font-size: var(--body); line-height: 1.25; }
+@media (max-width: 820px) { .next-rooms { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .next-side { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
