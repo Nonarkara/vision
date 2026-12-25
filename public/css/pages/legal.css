@@ -8,7 +8,9 @@
 .short-list { padding: 0; }
 
 /* Rules: numbered, one per line of thought. */
-.rules { margin: 0; padding-left: 1.4em; max-width: 62ch; display: grid; gap: 0.9em; }
+.rules { margin: 0; padding-left: 1.4em; max-width: 48ch; display: grid; gap: 0.9em; }
 .rules li::marker { font-family: var(--mono); font-size: var(--micro); }
 
 .contact .btn { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+
+@media (min-width: 1101px) { .rules { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--gap) + 1.4em); } }

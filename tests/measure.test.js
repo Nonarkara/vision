@@ -5,9 +5,9 @@ import { fileURLToPath } from 'node:url'
 import { join, relative } from 'node:path'
 
 /**
- * THE HOUSE MEASURE — 65ch, and nowhere wider.
+ * THE HOUSE MEASURE — 48ch, and nowhere wider.
  *
- * ANTI-SLOP.md rule 2: "Lines too long to read. ≤65ch for prose." It is the second
+ * ANTI-SLOP.md rule 2: "Lines too long to read. ≤65ch for prose." The house now sets a tighter number. It is the second
  * most common slop pattern in the study — 64% of slop apps went over 40em, median
  * line 61em against 26em for the clean ones.
  *
@@ -36,31 +36,31 @@ function cssFiles(dir = CSS_ROOT, out = []) {
   return out
 }
 
-test('no line on this site is wider than the house measure of 65ch', () => {
+test('no line on this site is wider than the house measure of 48ch', () => {
   const over = []
   for (const file of cssFiles()) {
     const src = readFileSync(file, 'utf8')
     for (const m of src.matchAll(/max-width:\s*(\d+(?:\.\d+)?)ch\b/g)) {
       const n = Number(m[1])
-      if (n > 65) over.push(`${relative(CSS_ROOT, file)}: ${m[0]} (${n}ch)`)
+      if (n > 52) over.push(`${relative(CSS_ROOT, file)}: ${m[0]} (${n}ch)`)
     }
   }
   assert.deepEqual(over, [], `a line is wider than the house measure:\n  ${over.join('\n  ')}`)
 })
 
-test('the prose itself is capped at 62ch, which is the house number', () => {
-  // 65ch is the ceiling; 62ch is what the house actually sets, and it is the
-  // number .prose, .note and the timeline all use. If this moves, the reason
-  // has to be written down.
+test('the prose itself is capped at 48ch, which is the house number', () => {
+  // It was 62ch until 1.31.0. `ch` is the width of a zero, which is wider than
+  // an average letter, so 62ch ran to 16 words a line. Dr Non's rule: 10–12
+  // words is good, 13–14 is the most, 15 is tiring. 48ch gives 10 to 12.
   const src = readFileSync(new URL('../public/css/vision.css', import.meta.url), 'utf8')
-  assert.match(src, /\.prose \{ max-width: 62ch; \}/)
-  assert.match(src, /figcaption \{[^}]*max-width: 62ch; \}/)
-  assert.match(src, /\.note \{[^}]*max-width: 62ch; \}/)
+  assert.match(src, /\.prose \{ max-width: 48ch; \}/)
+  assert.match(src, /figcaption \{[^}]*max-width: 48ch; \}/)
+  assert.match(src, /\.note \{[^}]*max-width: 48ch; \}/)
 })
 
 test('the measure is applied to the text, not only to a container around it', () => {
   // A cap on a container is measured in the container's font-size. The 1.18.0
-  // audit found .prose capped at 62ch but handing a 14px paragraph, so the
+  // audit found `.prose` capped at 62ch but handing a 14px paragraph, so the
   // paragraph underneath got 73ch. The fix was to put the cap on the elements
   // that carry the type. This pins that: the prose children carry the cap at
   // the size the reader sees, and the two elements that set their own size
@@ -68,9 +68,9 @@ test('the measure is applied to the text, not only to a container around it', ()
   const src = readFileSync(new URL('../public/css/vision.css', import.meta.url), 'utf8')
   assert.match(
     src,
-    /\.prose p, \.prose li, \.prose dd,[\s\S]*?\.session-results p \{ max-width: 62ch; \}/,
+    /\.prose p, \.prose li, \.prose dd,[\s\S]*?\.session-results p \{ max-width: 48ch; \}/,
     'the prose children no longer carry the measure themselves',
   )
-  assert.match(src, /figcaption \{[^}]*font-size: var\(--read\)[^}]*max-width: 62ch;/)
-  assert.match(src, /\.note \{[^}]*font-size: var\(--read\)[^}]*max-width: 62ch;/)
+  assert.match(src, /figcaption \{[^}]*font-size: var\(--read\)[^}]*max-width: 48ch;/)
+  assert.match(src, /\.note \{[^}]*font-size: var\(--read\)[^}]*max-width: 48ch;/)
 })

@@ -1,6 +1,5 @@
 /* /system — diagrams, rules and a live status block. Only what vision.css lacks. */
 
-.sys h2 { font-size: clamp(2rem, 2.2vw + 1rem, 3.25rem); }
 .sys .prose h3:first-child { margin-top: 0; }
 .sys code { font-family: var(--mono); font-size: 0.875em; overflow-wrap: anywhere; }
 
@@ -16,7 +15,7 @@
 .field-ink .table th { background: var(--black); color: var(--white); }
 
 /* What we chose not to build: a numbered list, each refusal with its reason. */
-.refusals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--gap); counter-reset: refusal; }
-.refusals li { display: flex; flex-direction: column; gap: 8px; max-width: 40ch; margin: 0; counter-increment: refusal; }
+.refusals { list-style: none; margin: 0; padding: 0; columns: 3 280px; column-gap: var(--gap); counter-reset: refusal; }
+.refusals li { display: flex; flex-direction: column; gap: 4px; max-width: 48ch; margin: 0 0 var(--gap); break-inside: avoid; counter-increment: refusal; }
 .refusals li::before { content: counter(refusal, decimal-leading-zero); font-family: var(--mono); font-size: var(--micro); }
 .refusals strong { font-size: var(--body); }

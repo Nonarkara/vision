@@ -1,13 +1,13 @@
-// Game 1 — Count race. A frame freezes; you count vehicles (or people)
+// Game 4 — Count a photo. A frame freezes; you count vehicles (or people)
 // before the clock runs out; then the detector's boxes appear with their
 // scores. Neither side is the answer key: you referee each round after a
 // second, slower look — which is, not by accident, how training labels get made.
 
-import { t, bi, n, count, onLang } from '../core/i18n.js?v=1.30.0'
-import { STREET } from '../ml/labels.js?v=1.30.0'
-import { drawDetections } from '../cv/draw.js?v=1.30.0'
-import { startSpecimen } from '../core/specimen.js?v=1.30.0'
-import { paint, freeze, drawUnsure, huntFrame, readyDetector, benchSpecimen, readBest, writeBest, sayDetections } from './common.js?v=1.30.0'
+import { t, bi, n, count, onLang } from '../core/i18n.js?v=1.31.0'
+import { STREET } from '../ml/labels.js?v=1.31.0'
+import { drawDetections } from '../cv/draw.js?v=1.31.0'
+import { startSpecimen } from '../core/specimen.js?v=1.31.0'
+import { paint, freeze, drawUnsure, huntFrame, readyDetector, benchSpecimen, readBest, writeBest, sayDetections } from './common.js?v=1.31.0'
 
 const ROUNDS = 5
 const COUNT_MS = 15_000
@@ -194,6 +194,6 @@ export function initCount(root) {
   const preview = () => { if (phase === 'idle' && specimen.source?.ready) { state(''); paint(canvas, freeze(specimen.source)) } }
   specimen.on(preview)
   new ResizeObserver(preview).observe(canvas)
-  startSpecimen(specimen)
+  startSpecimen(specimen, { real: true }).then((src) => src || startSpecimen(specimen))
   render()
 }

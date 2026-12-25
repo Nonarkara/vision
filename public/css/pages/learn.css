@@ -62,7 +62,7 @@ body main.learn .page-head h1 { font-size: var(--title); }
 .chapter-back { opacity: 0.85; }
 @media (max-width: 560px) {
   .chapter-step { padding-bottom: 32px; }
-  .chapter-next { margin-inline-start: 0; width: 100%; justify-content: center; }
+  .chapter-next { margin-inline-start: 0; }
 }
 
 /* Benches */
@@ -109,7 +109,13 @@ body main.learn .page-head h1 { font-size: var(--title); }
   .learn .chapter > header { grid-column: 1; grid-row: 1; }
   .learn .chapter-body.split { display: contents; }
   .learn .chapter-body.split > .prose { grid-column: 1; grid-row: 2; }
-  .learn .chapter-body.split > .bench { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+  /* The way on sits under the words it follows, not a screen below them. */
+  .learn .chapter:has(> .chapter-body.split) > .chapter-step { grid-column: 1; grid-row: 3; align-self: start; justify-content: flex-start; padding: 0; }
+  .learn .chapter:has(> .chapter-body.split) .chapter-next { margin-inline-start: 0; }
+  .learn .chapter-body.split > .bench { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+  .learn .chapter-body.split .lead { font-size: var(--subtitle); line-height: 1.35; }
+  /* Picture, controls and words fit one screen. */
+  .learn .chapter-body.split > .bench > .bench-view { aspect-ratio: auto; height: clamp(300px, calc(100svh - 420px), 560px); }
 }
 
 @media (max-width: 760px) {
@@ -119,7 +125,7 @@ body main.learn .page-head h1 { font-size: var(--title); }
   .learn-toc { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-@media (min-width: 1101px) { .learn .chapter:has(.chapter-body.split) { grid-template-rows: min-content 1fr; } }
+@media (min-width: 1101px) { .learn .chapter:has(.chapter-body.split) { grid-template-rows: min-content min-content 1fr; } }
 
 .learn #numbers { padding-top: 12px; }
 .learn .numbers-controls { padding-block: 6px; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; }

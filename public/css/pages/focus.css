@@ -42,9 +42,11 @@
 .consent { display:flex; align-items:flex-start; gap:12px; }
 .consent .check { margin-top:3px; }
 .session-results { margin-top:32px; }
+.session-results > div > :first-child { margin-top:0; }
+@media(min-width:1001px) { .session-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap); align-items:start; } }
 /* The four readings are a ruled strip sized to their own words, not four
    equal tracks of a grid. */
-.session-metrics { display:flex; flex-wrap:wrap; gap:2px; margin:16px 0; }
+.session-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; margin:16px 0; max-width:480px; }
 .session-metric { flex:0 0 auto; background:var(--black); color:var(--white); padding:16px; }
 .session-metric strong { display:block; font-family:var(--mono); font-size:var(--lede); color:var(--ivory); }
 .session-live { min-height:3em; margin:16px 0; }

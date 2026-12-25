@@ -1,7 +1,13 @@
 /* /everyday — eight cases and one bench. Only what vision.css lacks. */
 
 /* Case titles live in the narrow chapter column; display size would break words mid-way. */
-.case h2 { font-size: clamp(2rem, 2.2vw + 1rem, 3.25rem); }
+.case { padding-block: 20px; align-items: start; }
+.case .chapter-body { gap: 12px; }
+/* The two closed explanations share a row; an open one has room beside it. */
+@media (min-width: 901px) {
+  .case .chapter-body:not(.split) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+  .case .chapter-body:not(.split) > :not(.every-more) { grid-column: 1 / -1; }
+}
 .case .chapter-body { align-content: start; }
 .case .prose h3 { margin-top: 0; }
 .case .steps { margin: 0; }
@@ -25,7 +31,9 @@
 .every-tiles strong { font-size: var(--body); line-height: 1.2; }
 .every-tiles a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 4px; }
 .every-try { padding: 28px var(--gutter) 40px; margin: 0; }
-.case > header .sketch { max-width: 220px; margin-top: 16px; }
+.case > header .sketch { max-width: 160px; margin-top: 4px; }
 .every-what { margin: 0; font-size: var(--lede); line-height: 1.4; max-width: 40ch; }
 .every-more > summary { cursor: pointer; min-height: var(--target); padding-block: 10px; font-weight: 600; font-size: var(--read); }
 @media (max-width: 900px) { .every-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; } }
+
+.case .prose p, .case .prose li { max-width: 45ch; }

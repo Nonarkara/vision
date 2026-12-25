@@ -3,7 +3,6 @@
 .games-privacy { margin: 16px 0 0; max-width: 46ch; }
 
 /* Rules, score and lesson sit in the chapter's narrow left column, so the title steps down a size. */
-.chapter > header h2 { font-size: clamp(2rem, 2.2vw + 1rem, 3.25rem); overflow-wrap: normal; }
 /* Three visible choices, wrapping as a group rather than hiding the last game. */
 .game-picker {
   display: flex; flex-wrap: wrap; gap: 2px;
@@ -79,12 +78,54 @@ html[data-lang="th"] .challenge.btn { font-family: var(--thai); }
 [data-count] > .bench-caption:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; padding: 0; }
 [data-count] > .bench-caption:first-child [data-fullscreen] { margin-inline-start: auto; }
 
-/* The count's instructions accompany its picture on wide screens. */
+/* The room's title and the choice of game share one line. */
+.games-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 20px var(--gutter) 0; }
+.games-head h1 { font-size: var(--title); line-height: 1.05; }
+.game-picker { margin: 0; max-width: 100%; }
+
+/* Game 1. The road, and beside it everything you do about the road. */
+#count { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 16px 24px; }
+#count > .chapter-body { grid-template-columns: minmax(0, 1fr); gap: 16px 28px; align-items: start; }
+#count .bench-view { position: relative; aspect-ratio: 16 / 10; background: var(--black); touch-action: manipulation; }
+#count .bench-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+html[data-lang="th"] #count .btn { font-family: var(--thai); letter-spacing: 0; }
+.traffic-time { position: absolute; inset: auto 0 0; width: 100%; height: 8px; border: 0; appearance: none; background: var(--black); accent-color: var(--ivory); }
+.traffic-time::-webkit-progress-bar { background: var(--black); }
+.traffic-time::-webkit-progress-value { background: var(--ivory); }
+.traffic-time::-moz-progress-bar { background: var(--ivory); }
+.game-panel { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+.game-panel > * { margin: 0; }
+.game-lead { font-size: var(--lede); line-height: 1.4; max-width: 34ch; white-space: pre-line; min-height: 2.8em; }
+.traffic-tally { display: flex; align-items: flex-end; gap: 8px; }
+.traffic-tally:not(:has(> :not([hidden]))) { display: none; }
+.traffic-tap { flex-direction: column; gap: 4px; min-width: 176px; min-height: 144px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.traffic-tap .num { font-size: var(--title); line-height: 1; }
+.traffic-rows { display: grid; gap: 8px; width: 100%; max-width: 420px; }
+.traffic-rows > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 2ch; align-items: center; gap: 12px; font-size: var(--read); }
+.traffic-rows progress { width: 100%; height: 28px; border: 0; appearance: none; background: transparent; }
+.traffic-rows progress::-webkit-progress-bar { background: transparent; }
+.traffic-rows progress::-webkit-progress-value { background: var(--indigo); }
+.traffic-rows progress::-moz-progress-bar { background: var(--indigo); }
+.traffic-rows [data-row="machine"] progress::-webkit-progress-value { background: var(--jasper); }
+.traffic-rows [data-row="machine"] progress::-moz-progress-bar { background: var(--jasper); }
+.traffic-rows [data-row="truth"] progress::-webkit-progress-value { background: var(--gray); }
+.traffic-rows [data-row="truth"] progress::-moz-progress-bar { background: var(--gray); }
+.traffic-rows output { font-size: var(--subtitle); }
+.game-panel .game-guide p { max-width: 40ch; margin: 0 0 10px; font-size: var(--read); }
+
+@media (min-width: 901px) {
+  /* Picture and controls in one screen: the picture is as big as the height
+     allows, and the panel takes what is left. */
+  #count > .chapter-body { grid-template-columns: minmax(0, min(73%, calc((100svh - 210px) * 1.6))) minmax(280px, 1fr); }
+}
+@media (max-width: 900px) {
+  .traffic-tally, .traffic-tap { width: 100%; }
+  .traffic-tap { min-height: 96px; }
+  .traffic-tally [data-traffic-undo] { flex: none; }
+  .game-lead { font-size: var(--read); }
+}
+
+/* The other three: words on the left, picture on the right, both from the top. */
 @media (min-width: 1101px) {
-  #count { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); grid-template-rows: min-content min-content 1fr; gap: 16px 32px; padding-top: 24px; }
-  #count > header { grid-column: 1; grid-row: 1; }
-  #count > .chapter-body { display: contents; }
-  #count .bench { grid-column: 2; grid-row: 1 / span 3; }
-  #count .game-guide { grid-column: 1; grid-row: 2; }
-  #count .chapter-body > .note { grid-column: 1; grid-row: 3; align-self: start; margin: 0; }
+  #photo, #pixels, #fool { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); padding-top: 20px; }
 }

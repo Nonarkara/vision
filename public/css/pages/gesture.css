@@ -9,7 +9,7 @@
 .finger-modes { gap: .4rem; flex: 0 0 auto }
 .finger-modes .btn { font-family: var(--sans); font-size: var(--read); min-height: 44px; padding: .4rem .65rem }
 .finger-modes [aria-pressed="true"] { background: var(--indigo); color: var(--ivory) }
-.finger-instruction { margin: 0; flex: 1 1 22rem; max-width: 65ch; line-height: 1.4; color: var(--indigo) }
+.finger-instruction { margin: 0; flex: 1 1 22rem; max-width: 48ch; line-height: 1.4; color: var(--indigo) }
 
 .finger-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); gap: 1.25rem; align-items: start }
 
@@ -65,7 +65,7 @@
 /* ── the room, opened up ────────────────────────────────────────────────── */
 .finger-help { margin: 1.25rem var(--gutter) }
 .finger-help summary { cursor: pointer; font-weight: 600 }
-.finger-help .prose { margin-top: .75rem; max-width: 65ch }
+.finger-help .prose { margin-top: .75rem; max-width: 48ch }
 .finger-help li { margin: .6rem 0 }
 
 :is(.finger-room.is-expanded, .finger-room:fullscreen) { position: fixed; inset: 0; z-index: 1000; background: var(--ivory); overflow: auto; padding: 1rem; margin: 0 }

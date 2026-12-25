@@ -87,7 +87,7 @@
 
 .plate[data-illegal] { outline: 3px solid var(--jasper); outline-offset: -3px; }
 
-.machine-line, .gloss-line, .illegal-warn { max-width: 62ch; }
+.machine-line, .gloss-line, .illegal-warn { max-width: 48ch; }
 /* The machine's own line, in the site's readout idiom — and not a slab.
    It was a full-width black field, which made the machine's verdict the loudest
    thing on a page whose actual question is a human one. A readout is a line of
@@ -166,14 +166,14 @@
 .feel-btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 .feel-btn [lang="th"] { font-family: var(--thai); }
 
-.consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; max-width: 62ch; font-size: var(--read); cursor: pointer; }
+.consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; max-width: 48ch; font-size: var(--read); cursor: pointer; }
 .consent .check { margin-top: 0.35em; }
 .consent [lang="th"] { font-family: var(--thai); line-height: 1.7; }
 
 .feel-status { margin-top: 12px; font-size: var(--read); color: var(--text); min-height: 1.5em; }
 .feel-status [lang="th"] { font-family: var(--thai); }
 
-.result-intro { max-width: 62ch; }
+.result-intro { max-width: 48ch; }
 .result-intro.en, .result-intro.th { font-family: var(--read); }
 
 .board { display: grid; gap: var(--gap); }
@@ -185,7 +185,7 @@
 .board-n { margin: 0 0 12px; font-family: var(--mono); font-size: var(--micro); color: var(--text); }
 .board-n [lang="th"] { font-family: var(--thai); }
 
-.feel-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 52ch; }
+.feel-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 48ch; }
 .feel-bars li { display: grid; grid-template-columns: 9em 1fr 3em; align-items: center; gap: 10px; }
 .feel-label { font-family: var(--mono); font-size: var(--micro); }
 .feel-label [lang="th"] { font-family: var(--thai); }
@@ -207,7 +207,7 @@
 /* Read in task order: guide, look at the plate, then choose a response. */
 body main .page-head { grid-template-columns: auto minmax(0, 1fr); gap: 12px 24px; padding-block: 16px; align-items: start; }
 body main .page-head h1 { font-size: var(--subtitle); line-height: 1.15; max-width: 20ch; }
-body main .page-head .lede { font-size: var(--read); line-height: 1.5; max-width: 60ch; }
+body main .page-head .lede { font-size: var(--read); line-height: 1.5; max-width: 48ch; }
 #study { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 16px; }
 #study > header { flex-direction: row; align-items: baseline; gap: 12px; }
 #study > header h2 { font-size: var(--body); margin: 0; }

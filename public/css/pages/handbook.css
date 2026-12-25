@@ -40,6 +40,8 @@
   margin: clamp(28px, 3vw, 40px) 0 8px;
   scroll-margin-top: calc(var(--rail-height) + 20px);
 }
+/* The house measure: 10–12 words a line. Pictures and code may be wider. */
+.handbook .doc > :is(p, ul, ol, blockquote), .handbook .doc li, .handbook .doc details p { max-width: 48ch; }
 .handbook .doc p { margin: 0 0 1.1em; }
 .handbook .doc ul, .handbook .doc ol { margin: 0 0 1.3em; padding-left: 1.3em; }
 .handbook .doc li { margin-bottom: 0.5em; }
@@ -185,4 +187,7 @@
 }
 
 /* The resource directory is prose, including its short reading tables. */
-.handbook .doc:has(#build-with-open-tools) .table-wrap { max-width: 65ch; }
+.handbook .doc:has(#build-with-open-tools) .table-wrap { max-width: 48ch; }
+
+/* Sentences in a table keep the same measure as sentences outside it. */
+@media (min-width: 901px) { .handbook .doc .table { width: auto; min-width: 0; } .handbook .doc .table td { max-width: 25rem; } }
