@@ -91,9 +91,10 @@ The 3D scene uses native WebGL2 (`drive/gpu.js`), a procedural metre-scale mesh 
 | `/train` | 03 Train | Guided lessons on one video: label frames (supervised nearest neighbours), group unnamed frames (two-cluster k-means), reward alert actions (one-step contextual bandit). The default clip is real iTIC footage (busy Rama IV, quiet Si Sothon), plus public-camera switching and local video files; optional object teaching, trained layer and diagnostic tools. |
 | `/gesture` | 04 Gestures | Teach 2–4 gestures (one finger, palm, …), bind each to a small in-browser action (beep, buzz, flash, lamps, tone, link); honest limits of what a page may do. |
 | `/drive` | 05 Drive | A real street, not a bare track: kerbs, footways, buildings behind them, street lamps, utility poles, parked bicycles and motorbikes, hydrants, benches, planters, people and dogs. Two/four lanes, roundabout, city or mapped Asok study; 6–32 vehicles. Native 3D follow-car, right-hand driver and camera views share the same simulation positions, physical body dimensions and detector tracks. Sedans, open-bed pickups, cargo lorries and buses have rolling/steering wheels, suspension cues and brake/tail lights. Day, rain, night, sun glare. Written rules and simulated detections, not a trained driving system. An optional image-labelling lesson uses recorded public iTIC frames; it does not block the road. |
-| `/games` | 06 Games | Count race vs the detector, fewest-pixels guessing, and "fool the machine" on your own webcam. |
+| `/games` | 06 Games | Count moving cars against the detector on a 3D street (the street knows the true number), fewest-pixels guessing, counting a photo, and "fool the machine" on your own webcam. |
 | `/everyday` | 07 Everyday | Face unlock, QR, OCR, X-rays, lane keeping, self-checkout, crop apps, traffic cameras — how each works and fails. |
 | `/colour` | Colour room | The four plate hues dealt onto four jobs, 24 ways. A machine reads four numbers and a ratio; a person reads a feeling. Deal, answer one word, see what people say. Six plates the machine refuses are behind an explicit button. |
+| `/history` | History | Six stops from the first scanned photo (1957) to robot taxis, on a timeline drawn to scale, with openly licensed photographs. |
 | `/research` | 08 Research | Sixty years of papers, the ones this site runs on, open questions. |
 | `/system` | 09 System | Diagrams, relay rules, CSP, models, live health, credits. |
 | `/legal` | 10 Fine print | PDPA (B.E. 2562), ownership, what not to do, takedowns. |
@@ -208,12 +209,12 @@ Any instrument with a specimen bar has **My camera**, **Switch camera** (front/b
 
 ```mermaid
 flowchart LR
-  W["workspace<br/>/Volumes/Data/…/computer vision"] -->|npm run deploy:<br/>check → copy server + public| R["runtime<br/>~/Library/Application Support/Vision"]
+  W["workspace<br/>/Volumes/Data/…/computer vision"] -->|npm run deploy:<br/>check → copy server + public| R["live folder<br/>named by the running service"]
   R --> S["launchd<br/>org.nonarkara.vision<br/>127.0.0.1:8430"]
   S --> T["launchd<br/>org.nonarkara.vision-tunnel"] --> CF["Cloudflare"] --> U["vision.nonarkara.org"]
 ```
 
-Production runs as `org.nonarkara.vision` on `127.0.0.1:8430`, behind the dedicated `vision` Cloudflare tunnel (`org.nonarkara.vision-tunnel`). The runtime is `~/Library/Application Support/Vision`: launchd cannot reliably start the app from the external project volume. Service definitions and the tunnel routing template live in `ops/`; credentials remain in `~/.cloudflared`.
+Production runs as `org.nonarkara.vision` on `127.0.0.1:8430`, behind the dedicated `vision` Cloudflare tunnel (`org.nonarkara.vision-tunnel`). The site runs from a deployed copy, not from this checkout; `npm run deploy -- --where` prints the folder and changes nothing. Service definitions and the tunnel routing template live in `ops/`; credentials remain in `~/.cloudflared`.
 
 Bump `version` in `package.json` on every release (it stamps asset URLs and ETags), then run `npm run deploy`. It checks the site, copies code and public assets without original CCTV photos, preserves the production catalogue, and restarts only the app. Verify the public `/api/health` afterwards.
 

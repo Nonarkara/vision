@@ -2,11 +2,11 @@
 // one source and every bench on it reads from that, so ten lenses cost one
 // stream. The bar that controls it always names the camera and its owner.
 
-import { loadCatalog, pickReadable, camName, sourceName, shuffle, isReadable } from './catalog.js?v=1.29.4'
-import { openCamera, openWebcam, openPhoto, openLocalVideo, SourceError, canUseWebcam, countWebcams } from './source.js?v=1.29.4'
-import { t, bi, esc, onLang } from './i18n.js?v=1.29.4'
-import { assessPixels } from '../cv/quality.js?v=1.29.4'
-import { toast } from './site.js?v=1.29.4'
+import { loadCatalog, pickReadable, camName, sourceName, shuffle, isReadable } from './catalog.js?v=1.31.1'
+import { openCamera, openWebcam, openPhoto, openLocalVideo, SourceError, canUseWebcam, countWebcams } from './source.js?v=1.31.1'
+import { t, bi, esc, onLang } from './i18n.js?v=1.31.1'
+import { assessPixels } from '../cv/quality.js?v=1.31.1'
+import { toast } from './site.js?v=1.31.1'
 
 const STILL_REFRESH_MS = 20_000
 const LAST_CAMERA = 'vision.camera'
@@ -40,11 +40,19 @@ export async function probeCameras(cams, openOne) {
   return (await Promise.all(jobs)).find(Boolean) ?? null
 }
 
+/** Two looks at a video, seconds apart, with nothing changed between them. */
+export function isFrozen(a, b) {
+  let changed = 0
+  for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) > 3) changed++
+  return changed < a.length / 4 * .001
+}
+
 export function createSpecimen({ bar = null, prefer = 'video', refreshStills = true } = {}) {
   let source = null
   let cams = []
   let queue = []
   let refreshTimer = null
+  let frozen = false
   let searching = null
   let request = 0
   const barSize = bar?.classList.contains('specimen-bar') && 'ResizeObserver' in window
@@ -56,6 +64,25 @@ export function createSpecimen({ bar = null, prefer = 'video', refreshStills = t
   function emit() {
     for (const fn of listeners) fn(source)
     document.dispatchEvent(new CustomEvent('specimenchange'))
+  }
+
+  // A real road is never perfectly still: even an empty one has camera noise.
+  // An owner's "picture suspended" card is, so say so rather than teach from it.
+  function watchForSign(src) {
+    let before = null, looks = 0
+    const look = () => {
+      if (source !== src || src.closed) return
+      let now
+      try { now = src.grab(160)?.data.slice() } catch { return }
+      if (now && before?.length === now.length) {
+        frozen = isFrozen(before, now)
+        render()
+        if (!frozen || ++looks > 2) return
+      }
+      before = now
+      setTimeout(look, 1500)
+    }
+    setTimeout(look, 1500)
   }
 
   function setSource(next, ticket) {
@@ -72,6 +99,8 @@ export function createSpecimen({ bar = null, prefer = 'video', refreshStills = t
       }
     }
     clearInterval(refreshTimer)
+    frozen = false
+    if (source?.kind === 'video') watchForSign(source)
     if (source?.kind === 'still' && refreshStills) {
       const current = source
       let refreshing = false
@@ -207,6 +236,30 @@ export function createSpecimen({ bar = null, prefer = 'video', refreshStills = t
     }
   }
 
+  /** The toy street from /drive: always there, and no real person in it. */
+  async function useToy() {
+    const ticket = ++request
+    status(t('กำลังเปิดถนนของเล่น…', 'Opening the toy street…', '正在打开玩具街道…'))
+    try {
+      const { openToyStreet } = await import('../drive/toy-street.js?v=1.31.1')
+      if (ticket !== request) return null
+      const src = openToyStreet()
+      src.onended = () => { if (source === src) setTimeout(() => { if (source === src) useToy() }, 300) }
+      return setSource(src, ticket) ? src : null
+    } catch {
+      // No WebGL2 here: the same street, as a photograph of itself.
+      try {
+        const res = await fetch('/img/toy-street.jpg')
+        const src = await openPhoto(await res.blob())
+        src.kind = 'toy'
+        return setSource(src, ticket) ? src : null
+      } catch {
+        if (ticket === request) status(t('เปิดถนนของเล่นไม่ได้ ลองใช้รูปของคุณ', 'Could not open the toy street. Try a photo of your own.', '无法打开玩具街道，请试试自己的照片。'))
+        return null
+      }
+    }
+  }
+
   function flipWebcam() {
     return useWebcam(facing === 'user' ? 'environment' : 'user')
   }
@@ -231,6 +284,7 @@ export function createSpecimen({ bar = null, prefer = 'video', refreshStills = t
     if (!source) return { name: t('เลือกภาพ', 'Choose a picture', '选择画面'), meta: '' }
     if (source.kind === 'webcam') return { name: t('กล้องของคุณ', 'Your camera'), meta: t('ภาพอยู่ในเครื่องของคุณเท่านั้น ไม่ถูกส่งไปไหน', 'The picture stays on this device; nothing is sent anywhere') }
     if (source.kind === 'photo') return { name: t('รูปของคุณ', 'Your photo'), meta: t('เปิดในเครื่องของคุณ ไม่ได้อัปโหลด', 'Opened on this device; not uploaded') }
+    if (source.kind === 'toy') return { name: t('ถนนของเล่น', 'Toy street', '玩具街道'), meta: t('ถนนที่เราสร้างขึ้นเอง ไม่มีคนจริงอยู่ในภาพ', 'A street we built. No real person is in it.', '我们搭建的街道，画面里没有真实的人。') }
     if (source.kind === 'practice') return { name: t('ภาพฝึกจากกล้องสาธารณะ', 'Public-camera practice footage', '公共摄像头练习画面'), meta: t('ภาพที่บันทึกไว้ ไม่ใช่ภาพสด · เลือกฉากรถแน่นหรือถนนโล่ง', 'Recorded frames, not live · choose busy or quiet scenes', '已录制的画面，并非直播；可选择繁忙或清静场景') }
     if (source.kind === 'localvideo') return { name: t('วิดีโอของคุณ', 'Your video'), meta: t('เปิดในเครื่อง ไม่อัปโหลด', 'Played locally; not uploaded') }
     const c = source.cam
@@ -252,7 +306,7 @@ export function createSpecimen({ bar = null, prefer = 'video', refreshStills = t
     if (name) name.textContent = d.name
     if (meta) meta.innerHTML = esc(d.meta) + (d.link ? ` · <a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(t('ดูที่เจ้าของ', 'view at owner'))} ↗</a>` : '')
     let clue = ''
-    if (source?.ready && source.kind !== 'practice') {
+    if (source?.ready && source.kind !== 'practice' && source.kind !== 'toy') {
       let quality
       try {
         const c = document.createElement('canvas'); c.width = 80; c.height = Math.max(1, Math.round(80 * source.height / source.width))
@@ -266,6 +320,7 @@ export function createSpecimen({ bar = null, prefer = 'video', refreshStills = t
           : quality.state === 'unknown'
             ? t('ยังประเมินพิกเซลภาพนี้ไม่ได้', 'Cannot assess this frame’s pixels yet.', '暂时无法评估此帧像素。') : ''
     }
+    if (frozen && source?.kind === 'video') clue = t('ภาพนี้ไม่ขยับเลย เจ้าของกล้องอาจขึ้นป้ายแทนภาพถนน ลองกล้องอื่น หรือกลับไปที่ถนนของเล่น', 'This picture is not moving. The owner may be showing a sign instead of the road. Try another camera, or go back to the toy street.', '画面完全不动，摄像头主人可能放了一张告示牌。请换一个摄像头，或回到玩具街道。')
     let qualityEl = bar.querySelector('[data-specimen-quality]')
     if (!qualityEl && clue) {
       qualityEl = document.createElement('span'); qualityEl.className = 'micro'; qualityEl.dataset.specimenQuality = ''
@@ -273,6 +328,7 @@ export function createSpecimen({ bar = null, prefer = 'video', refreshStills = t
     }
     if (qualityEl) { qualityEl.textContent = clue; qualityEl.hidden = !clue }
     const mine = source?.kind === 'webcam'
+    bar.querySelector('[data-specimen-toy]')?.setAttribute('aria-pressed', String(source?.kind === 'toy'))
     bar.querySelector('[data-specimen-webcam]')?.setAttribute('aria-pressed', String(mine))
     const flip = bar.querySelector('[data-specimen-flip]')
     if (flip) flip.hidden = !(mine && webcamCount > 1)
@@ -280,6 +336,7 @@ export function createSpecimen({ bar = null, prefer = 'video', refreshStills = t
 
   if (bar) {
     bar.querySelector('[data-specimen-next]')?.addEventListener('click', () => next())
+    bar.querySelector('[data-specimen-toy]')?.addEventListener('click', () => useToy())
     const cam = bar.querySelector('[data-specimen-webcam]')
     if (cam && !canUseWebcam()) cam.hidden = true
     cam?.addEventListener('click', () => useWebcam())
@@ -292,7 +349,7 @@ export function createSpecimen({ bar = null, prefer = 'video', refreshStills = t
 
   return {
     get source() { return source },
-    next, useCamera, useWebcam, flipWebcam, usePhoto,
+    next, useToy, useCamera, useWebcam, flipWebcam, usePhoto,
     async useVideo(file) {
       const ticket = ++request
       try { const src = await openLocalVideo(file); return setSource(src, ticket) ? src : null }
@@ -311,19 +368,20 @@ export function wantsWebcam() {
 }
 
 /**
- * Start a page's specimen: the visitor's camera when asked for by URL, a
- * public camera otherwise. If the webcam is refused, fall back to a public one.
+ * Start a page's specimen: the visitor's camera when asked for by URL, the toy
+ * street otherwise. A lesson must never depend on whether somebody else's
+ * camera is answering today; `real` is for the room that is about real cameras.
  */
-export async function startSpecimen(specimen) {
+export async function startSpecimen(specimen, { real = false } = {}) {
   if (wantsWebcam()) {
     const src = await specimen.useWebcam()
     if (src) return src
   }
-  return specimen.next()
+  return real ? specimen.next() : specimen.useToy()
 }
 
 /** The standard specimen bar markup — controls for choosing what to study. */
-export function specimenBarHtml() {
+export function specimenBarHtml({ toy = true } = {}) {
   return `
   <div class="specimen-bar field-black" data-specimen>
     <div class="specimen-who">
@@ -332,10 +390,11 @@ export function specimenBarHtml() {
       <span class="micro" data-specimen-meta></span>
     </div>
     <div class="controls">
-      <button class="btn" type="button" data-specimen-next>↻ ${bi('กล้องอื่น', 'Another camera')}</button>
-      <button class="btn" type="button" data-specimen-webcam aria-pressed="false">● ${bi('กล้องของฉัน', 'My camera')}</button>
+      ${toy ? `<button class="btn" type="button" data-specimen-toy aria-pressed="false">${bi('ถนนของเล่น', 'Toy street', '玩具街道')}</button>` : ''}
+      <button class="btn" type="button" data-specimen-next>↻ ${toy ? bi('กล้องถนนจริง', 'Real road camera', '真实道路摄像头') : bi('กล้องอื่น', 'Another camera', '换一个摄像头')}</button>
+      <button class="btn" type="button" data-specimen-webcam aria-pressed="false">● ${bi('กล้องของฉัน', 'My camera', '我的摄像头')}</button>
       <button class="btn" type="button" data-specimen-flip hidden>⇄ ${bi('สลับกล้อง', 'Switch camera')}</button>
-      <label class="btn">${bi('รูปของฉัน', 'My photo')}<input type="file" accept="image/*" class="vh" data-specimen-photo></label>
+      <label class="btn">${bi('รูปของฉัน', 'My photo', '我的照片')}<input type="file" accept="image/*" class="vh" data-specimen-photo></label>
     </div>
   </div>`
 }

@@ -65,7 +65,8 @@ export function noteMissingTranslation(root = document.body) {
   const content = root.querySelector('main .doc') ?? root.querySelector('main') ?? root
   const th = content.querySelectorAll('[lang="th"]').length
   const zh = content.querySelectorAll('[lang|="zh"]').length
-  if (th > 0 && zh >= th / 2) return
+  // A room whose short lines are Chinese but whose long reading is not says so itself.
+  if (th > 0 && zh >= th / 2 && !content.matches?.('[data-zh-partial]')) return
   const note = document.createElement('p')
   note.className = 'lang-note'
   note.setAttribute('role', 'status')

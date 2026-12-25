@@ -8,7 +8,7 @@
 
 /* The room: camera on the left, classes on the right */
 .room { padding: clamp(40px, 6vw, 96px) var(--gutter); }
-.room-head { display: grid; gap: 12px; margin-bottom: var(--gap); max-width: 65ch; }
+.room-head { display: grid; gap: 12px; margin-bottom: var(--gap); max-width: 45ch; }
 .room-head .prose { margin: 0; }
 .room-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
 @media (max-width: 1000px) { .room-grid { grid-template-columns: 1fr; } }
@@ -46,7 +46,7 @@
 .shots:has(.shots-empty) { min-height: 0; padding-block: 4px 8px; }
 .shots-empty { align-self: center; color: var(--gray); }
 .room-more { background: transparent; padding-top: 2px; }
-.tips { margin: 12px 0 0; max-width: 60ch; }
+.tips { margin: 12px 0 0; max-width: 45ch; }
 .room-classes .note { margin: 14px 0 0; }
 
 /* Two learners side by side */
@@ -123,7 +123,7 @@ a.training-choice { text-decoration: none; }
 /* One workspace: choose a method, see a frame, teach beside it. */
 .page-head { padding-top:24px; padding-bottom:20px; gap:20px; }
 .page-head h1 { font-size:var(--title); max-width:18ch; }
-.page-head .lede { font-size:1rem; line-height:1.55; max-width:52ch; }
+.page-head .lede { font-size:1rem; line-height:1.55; max-width:45ch; }
 .video-lesson { padding:0 var(--gutter) 24px; display:grid; gap:12px; }
 .video-lesson h2 { font-size:var(--body); margin:0; }
 .lesson-topline { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px 20px; }
@@ -177,7 +177,7 @@ a.training-choice { text-decoration: none; }
 .lesson-samples:empty { display:none; }
 .lesson-samples .micro { font-size:var(--fine); }
 .lesson-samples .btn { min-height:44px; white-space:normal; padding:8px; font-size:var(--fine); width:100%; }
-.lesson-credit { margin: 0; padding: 8px 12px 0; max-width: 65ch; }
+.lesson-credit { margin: 0; padding: 8px 12px 0; max-width: 45ch; }
 .lesson-sample-strip { display:flex; gap:3px; padding:6px 0; }
 .lesson-sample-strip canvas { width:calc((100% - 6px)/3); height:auto; }
 .lesson-groups { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
@@ -188,7 +188,7 @@ a.training-choice { text-decoration: none; }
 .lesson-source-picker > summary,.lesson-notes > summary,.lesson-rename > summary { min-height:44px; padding:10px 0; cursor:pointer; font-size:var(--read); }
 .lesson-heading { display:grid; grid-template-columns:1fr 2fr; gap:20px; padding:12px 0; }
 .lesson-heading p { margin:0; }
-.lesson-notes p { max-width:65ch; font-size:var(--read); line-height:1.55; margin:10px 0; }
+.lesson-notes p { max-width:45ch; font-size:var(--read); line-height:1.55; margin:10px 0; }
 .lesson-source-picker .specimen-bar { position:static; padding:12px; }
 .advanced-training > summary { background:var(--quiet); color:var(--quiet-text); font-size:1rem; padding:16px var(--gutter); }
 .room { padding:24px var(--gutter); }
@@ -236,7 +236,7 @@ a.training-choice { text-decoration: none; }
 /* The note under the chooser says what the four activities share. It is a
    sentence, not a banner: uncapped it ran 152 monospace characters across the
    page — the longest line on the site. */
-.training-note { max-width: 58ch; }
+.training-note { max-width: 45ch; }
 
 /* One picture, three answers: the same frame asked of all three learners.
    The room used to teach each method alone, so the difference between them
@@ -277,10 +277,10 @@ a.training-choice { text-decoration: none; }
    in 390px. */
 body main .page-head { grid-template-columns: auto minmax(0, 1fr); gap: 8px 24px; align-items: start; padding-block: 16px; }
 body main .page-head h1 { font-size: var(--subtitle); max-width: none; }
-body main .page-head .lede { font-size: var(--read); line-height: 1.5; max-width: 60ch; }
+body main .page-head .lede { font-size: var(--read); line-height: 1.5; max-width: 45ch; }
 @media (max-width: 900px) { body main .page-head { grid-template-columns: minmax(0, 1fr); } }
 
-.train-sticker-link { display: inline-flex; align-items: center; min-height: var(--target); max-width: 55ch; font-size: var(--read); line-height: 1.4; }
+.train-sticker-link { display: inline-flex; align-items: center; min-height: var(--target); max-width: 45ch; font-size: var(--read); line-height: 1.4; }
 
 /* Assembly instructions: view → human action → captured evidence. Quiet columns,
    never an enlarged instruction card. The picture and its source stay together. */
@@ -294,7 +294,7 @@ body main .page-head .lede { font-size: var(--read); line-height: 1.5; max-width
 .lesson-bench .lesson-scenes .controls { padding:0; }
 .lesson-bench .lesson-source-picker { margin:0 12px; color:var(--ivory); }
 .lesson-bench .lesson-heading { grid-template-columns:1fr; gap:8px; }
-.lesson-bench .lesson-heading p { max-width:65ch; font-size:var(--micro); }
+.lesson-bench .lesson-heading p { max-width:45ch; font-size:var(--micro); }
 .lesson-bench .lesson-source-picker summary { font-size:var(--micro); }
 .lesson-capture { display:flex; align-items:center; gap:12px; margin:0; }
 .lesson-capture[hidden] { display:none; }
@@ -317,7 +317,7 @@ body main .page-head .lede { font-size: var(--read); line-height: 1.5; max-width
 
 .lesson-bench { position:relative; } /* Anchor the fullscreen control to its own picture. */
 .lesson-actions :is([data-lesson-collect],[data-lesson-act]) { justify-self:start; max-width:100%; white-space:normal; }
-.lesson-actions p { max-width:65ch; }
+.lesson-actions p { max-width:45ch; }
 .lesson-bench .lesson-prediction:empty { display:none; }
 @media(max-width:900px) {
  .lesson-bench .bench-caption { display:flex; padding:8px 120px 8px 12px; min-height:44px; }

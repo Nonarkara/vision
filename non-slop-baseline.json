@@ -200,6 +200,13 @@
       "scope": "file"
     },
     {
+      "key": "viewport@public/history.html",
+      "rule": "viewport",
+      "file": "public/history.html",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
       "key": "viewport@public/index.html",
       "rule": "viewport",
       "file": "public/index.html",

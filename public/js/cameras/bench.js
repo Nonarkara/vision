@@ -3,11 +3,11 @@
 // and offers the visitor's own camera and photos as equals — this room is
 // about every camera, and yours is one of them.
 
-import { t, lang, onLang } from '../core/i18n.js?v=1.29.4'
-import { createSpecimen, startSpecimen, specimenBarHtml } from '../core/specimen.js?v=1.29.4'
-import { SourceError } from '../core/source.js?v=1.29.4'
-import { runLens, LENS_TEXT, createLensState } from '../cv/lenses.js?v=1.29.4'
-import { cocoName } from '../ml/labels.js?v=1.29.4'
+import { t, lang, onLang } from '../core/i18n.js?v=1.31.1'
+import { createSpecimen, startSpecimen, specimenBarHtml } from '../core/specimen.js?v=1.31.1'
+import { SourceError } from '../core/source.js?v=1.31.1'
+import { runLens, LENS_TEXT, createLensState } from '../cv/lenses.js?v=1.31.1'
+import { cocoName } from '../ml/labels.js?v=1.31.1'
 
 const MIN_SCORE = 0.3
 
@@ -21,7 +21,7 @@ function summarise(detections) {
 }
 
 export function createBench(root) {
-  root.querySelector('[data-specimen-slot]').innerHTML = specimenBarHtml()
+  root.querySelector('[data-specimen-slot]').innerHTML = specimenBarHtml({ toy: false })
   const canvas = root.querySelector('[data-eye]')
   const stateEl = root.querySelector('[data-eye-state]')
   const sayEl = root.querySelector('[data-lens-say]')
@@ -97,7 +97,7 @@ export function createBench(root) {
       if (started) return
       started = true
       showState(t('กำลังหากล้องที่ตอบ…', 'Finding a camera that answers…'))
-      const src = await startSpecimen(specimen)
+      const src = await startSpecimen(specimen, { real: true })
       if (!src && !specimen.source) showState(t('ยังไม่มีกล้องตอบ ลองกด ↻ หรือใช้กล้องของคุณ', 'No camera answered yet — press ↻ or use your own camera'))
     },
     /** Put one catalogue camera on the bench. Resolves true if it answered. */

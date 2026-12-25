@@ -47,6 +47,7 @@ export const PAGES = {
   '/games': 'games',
   '/everyday': 'everyday',
   '/colour': 'colour',
+  '/history': 'history',
   '/research': 'research',
   '/system': 'system',
   '/legal': 'legal',
@@ -127,7 +128,7 @@ export function safeResolve(root, urlPath) {
  * them marks its own step, so "where am I" is answered by the markup rather
  * than by a colour only a sighted reader can see.
  */
-const PATH_STEP = { '/learn': 'begin', '/cameras': 'look', '/train': 'teach', '/games': 'judge' }
+const PATH_STEP = { '/learn': 'see', '/train': 'teach', '/games': 'trick', '/drive': 'drive' }
 
 /** Assemble a page: partials in, current page and path step marked, version stamped. */
 export function assemblePage(html, { partials, page, version, route }) {

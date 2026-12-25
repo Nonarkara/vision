@@ -2,13 +2,13 @@
 // what every bench studies — a public camera, the visitor's own camera, or a
 // photo — so switching to your own face re-teaches the whole page at once.
 
-import '../core/site.js?v=1.29.4'
-import { t, bi, esc, onLang } from '../core/i18n.js?v=1.29.4'
-import { createSpecimen, startSpecimen, specimenBarHtml } from '../core/specimen.js?v=1.29.4'
-import { numbersChapter, colourChapter, thresholdChapter } from '../learn/pixels.js?v=1.29.4'
-import { convolutionChapter, edgesChapter, motionChapter } from '../learn/filters.js?v=1.29.4'
-import { detectorChapter, limitsChapter } from '../learn/neural.js?v=1.29.4'
-import { ORDER, currentIndex, readSeen, rememberSeen, progressText, resumeAt } from '../learn/course.js?v=1.29.4'
+import '../core/site.js?v=1.31.1'
+import { t, bi, esc, onLang } from '../core/i18n.js?v=1.31.1'
+import { createSpecimen, startSpecimen, specimenBarHtml } from '../core/specimen.js?v=1.31.1'
+import { numbersChapter, colourChapter, thresholdChapter } from '../learn/pixels.js?v=1.31.1'
+import { convolutionChapter, edgesChapter, motionChapter } from '../learn/filters.js?v=1.31.1'
+import { detectorChapter, limitsChapter } from '../learn/neural.js?v=1.31.1'
+import { ORDER, currentIndex, readSeen, rememberSeen, progressText, resumeAt } from '../learn/course.js?v=1.31.1'
 
 const CHAPTERS = {
   numbers: numbersChapter,
@@ -53,9 +53,6 @@ specimen.on((src) => {
 specimen.onError((text, kept) => { if (!kept) showState(text) })
 onLang(() => { for (const b of benches) b.invalidate() })
 
-// "Use my camera for the whole page": the same as the bar's button, but where people read first.
-document.querySelector('[data-learn-mine]')?.addEventListener('click', () => specimen.useWebcam())
-
 // ── Walking the course ──────────────────────────────────────────────────
 // Eight chapters on one long page is a wall until the page says where you are,
 // what comes next, and how far you have come. Three small answers to that.
@@ -72,12 +69,8 @@ const tocLinks = new Map([...document.querySelectorAll('.learn-toc a[href^="#"]'
 // inside the other's span is how a Thai button ends up saying "A sliding
 // window" — the page would be bilingual and still wrong in both.
 const titlesOf = (id) => {
-  const link = tocLinks.get(id)
-  if (!link) return { th: '', en: '' }
-  return {
-    th: link.querySelector('.th')?.textContent.trim() ?? '',
-    en: link.querySelector('.en')?.textContent.trim() ?? '',
-  }
+  const link = tocLinks.get(id), read = (cls) => link?.querySelector(`.${cls}`)?.textContent.trim() ?? ''
+  return { th: read('th'), en: read('en'), zh: read('zh') }
 }
 
 // 1 · A Next button at the foot of every chapter, carrying the next chapter's
@@ -93,10 +86,10 @@ for (const [index, chapter] of chapters.entries()) {
   const ahead = chapters[index + 1]
   const ahead2 = ahead ? titlesOf(ahead.id) : null
   step.innerHTML = `
-    ${back ? `<a class="chapter-back" href="#${back.id}"><span class="th" lang="th">← บทก่อนหน้า</span><span class="en" lang="en">← Previous chapter</span></a>` : '<span></span>'}
+    ${back ? `<a class="chapter-back" href="#${back.id}">← ${bi('ก่อนหน้า', 'Back', '上一步')}</a>` : '<span></span>'}
     ${ahead
-      ? `<a class="chapter-next" href="#${ahead.id}"><span class="num">${String(here + 1).padStart(2, '0')}</span><span class="th" lang="th">บทถัดไป →</span><span class="en" lang="en">Next chapter →</span><span class="next-name th" lang="th">${esc(ahead2.th)}</span><span class="next-name en" lang="en">${esc(ahead2.en)}</span></a>`
-      : `<a class="chapter-next" href="/train"><span class="th" lang="th">บทสุดท้ายแล้ว · ไปสอนเครื่องเอง →</span><span class="en" lang="en">That was the last chapter · teach one yourself →</span></a>`}`
+      ? `<a class="chapter-next" href="#${ahead.id}"><span class="num">${here + 1}</span> ${bi(esc(ahead2.th), esc(ahead2.en), esc(ahead2.zh))} →</a>`
+      : `<a class="chapter-next" href="/train">${bi('ไปสอนเครื่อง', 'Now teach one', '现在来教它')} →</a>`}`
   chapter.append(step)
 }
 
@@ -153,7 +146,7 @@ paintProgress()
 paintToc()
 measure()
 
-showState(t('กำลังหากล้องที่ตอบ…', 'Finding a camera that answers…'))
+showState(t('กำลังเปิดถนนของเล่น…', 'Opening the toy street…', '正在打开玩具街道…'))
 startSpecimen(specimen).then((src) => {
-  if (!src) showState(t('ยังไม่มีกล้องตอบ ลองกด ↻ หรือใช้กล้องของคุณ', 'No camera answered yet — press ↻ or use your own camera'))
+  if (!src) showState(t('ยังไม่มีภาพ ลองใช้รูปหรือกล้องของคุณ', 'No picture yet. Try your own photo or camera.', '还没有画面，请试试自己的照片或摄像头。'))
 })

@@ -2,11 +2,11 @@
 // only ever what a machine sees — the cones and the boxes. The traffic light
 // is the one exception, because a red light has to look red.
 
-import { WORLD, LANE, RING, ZEBRAS, LIGHT, at } from './track.js?v=1.29.4'
-import { FOV, sightRange } from './perceive.js?v=1.29.4'
-import { VEHICLES } from './sim.js?v=1.29.4'
-import { vehicleState } from './vehicle.js?v=1.29.4'
-import { ITEMS, STREET, offset } from './street.js?v=1.29.4'
+import { WORLD, LANE, RING, ZEBRAS, LIGHT, at } from './track.js?v=1.31.1'
+import { FOV, sightRange } from './perceive.js?v=1.31.1'
+import { VEHICLES } from './sim.js?v=1.31.1'
+import { vehicleState } from './vehicle.js?v=1.31.1'
+import { ITEMS, STREET, offset } from './street.js?v=1.31.1'
 
 const LIGHT_RGB = { red: '#e8412b', amber: '#f4c430', green: '#5fc46b' }
 
@@ -160,7 +160,7 @@ function drawFurniture(ctx, k, world, c) {
     const L = dims.L * k, W = dims.W * k
     // Lamps, poles and signs stand upright; seen from above they are a footprint
     // plus the faint circle of what they shade.
-    if (it.kind === 'lamp' || it.kind === 'pole') {
+    if (it.kind === 'lamp' || it.kind === 'pole' || it.kind === 'tree') {
       ctx.fillStyle = c.gray
       ctx.fillRect(-W / 2, -W / 2, W, W)
       ctx.globalAlpha = 0.18

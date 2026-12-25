@@ -72,7 +72,7 @@ test('the title is not capped, so its column can hug it', () => {
 
 test('the sentence that explains the task stays inside a readable line', () => {
   const lede = lastRule('body main .page-head .lede')
-  assert.match(lede, /max-width:\s*60ch/, 'prose stays within 65ch')
+  assert.match(lede, /max-width:\s*45ch/, 'prose stays within 45ch')
 })
 
 test('the head stacks on a phone, because two columns do not fit in 390px', () => {

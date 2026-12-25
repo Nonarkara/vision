@@ -5,7 +5,7 @@
 
 /* One row per paper: the year in the margin, the work beside it. No rules, only space. */
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(28px, 3vw, 44px); }
-.timeline > li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 4px 24px; margin: 0; max-width: 62ch; }
+.timeline > li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 4px 24px; margin: 0; max-width: 45ch; }
 .timeline .year { font-size: var(--body); font-weight: 600; line-height: 1.3; }
 .timeline h3 { margin: 0 0 4px; }
 .timeline cite { font-style: normal; }
@@ -19,10 +19,12 @@
 
 .questions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
 .questions h3 { margin-top: 0; }
+/* Each question is already a column: do not split it into two more. */
+.chapter-body.questions > .prose:not(p) { columns: 1; }
 
 /* A research case study: diagrams remain readable as columns become rows. */
 .tagid-case h2 { font-size: clamp(2.5rem, 4vw, 4rem); }
-.tagid-case .chapter-body > p { max-width: 65ch; }
+.tagid-case .chapter-body > p { max-width: 45ch; }
 .tagid-source { display: inline-flex; align-items: center; min-height: var(--target); justify-self: start; font-size: var(--micro); }
 .tagid-pipeline, .tagid-research, .face-lineage, .tagid-watch { min-width: 0; }
 .tagid-pipeline { background: var(--black); color: var(--white); padding: 20px; }
@@ -36,7 +38,7 @@
 .feature-sketch { width: 100%; height: 80px; display: block; margin: 12px 0; stroke: var(--ivory); stroke-width: 2; fill: none; }
 .feature-sketch circle { fill: var(--ivory); }
 .sketch-faint { opacity: 0.4; }
-.tagid-caption { margin: 16px 0 0; max-width: 65ch; line-height: 1.55; }
+.tagid-caption { margin: 16px 0 0; max-width: 45ch; line-height: 1.55; }
 .tagid-pipeline .tagid-caption { color: var(--gray); }
 .tagid-research-head h3, .tagid-watch h3, .tagid-reading h3 { margin: 0 0 12px; }
 .tagid-research-head .label { display: block; margin-bottom: 6px; }
@@ -44,7 +46,7 @@
 .tagid-modules details { border-bottom: 1px solid currentColor; }
 .tagid-modules summary { min-height: var(--target); padding: 12px 0; cursor: pointer; font-weight: 600; }
 .tagid-modules summary .num { margin: 0 12px; font-size: var(--micro); }
-.tagid-modules details p { margin: 0; padding: 0 16px 16px; max-width: 65ch; }
+.tagid-modules details p { margin: 0; padding: 0 16px 16px; max-width: 45ch; }
 .face-lineage ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; gap: 2px; }
 .face-lineage li { display: flex; flex-direction: column; gap: 12px; padding: 16px 12px; border-top: 3px solid var(--indigo); background: var(--ivory); color: var(--indigo); }
 .face-lineage li strong { font-size: var(--micro); }
@@ -71,7 +73,7 @@
 /* 74ch, measured. The house rule is 65ch and the base .prose is already 62ch;
    this override pushed the sentence above the timeline to 74 — the widest thing
    in the section I had just rebuilt. Brought back to the house measure. */
-.history-lab > .prose { margin: 0; max-width: 62ch; }
+.history-lab > .prose { margin: 0; max-width: 45ch; }
 /* The camera catalogue is the floor this page stands on, not its subject — the
    subject is sixty years of people teaching machines to see. Six numbers in one
    row, all display-sized, gave it no opening move: 3,425 cameras and 7 agencies
@@ -161,7 +163,7 @@
 .history-panel img { width: 100%; height: auto; display: block; }
 .history-panel figcaption { margin-top: 8px; }
 .history-panel h3 { font-size: clamp(1.35rem, 2vw, 2rem); margin: 8px 0 16px; }
-.history-panel p { max-width: 65ch; }
+.history-panel p { max-width: 45ch; }
 .history-panel .controls { padding: 0; background: transparent; flex-wrap: wrap; align-items: baseline; }
 /* One way into the lesson is a field; the citation is a word. Two equal blocks
    put a DOI link at the same volume as the thing you came here to try. */
@@ -183,7 +185,7 @@
 
 .learning-kinds { padding: clamp(24px, 4vw, 56px) var(--gutter); scroll-margin-top: 90px; }
 .learning-kinds > h2 { font-size: clamp(1.75rem, 3vw, 3rem); margin-bottom: 16px; }
-.learning-kinds > .prose { max-width: 65ch; }
+.learning-kinds > .prose { max-width: 45ch; }
 .learning-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 24px 0; }
 .learning-cards article { min-width: 0; border-top: 3px solid currentColor; padding-top: 16px; }
 .learning-cards h3 { font-size: clamp(1.35rem, 2vw, 1.8rem); margin: 10px 0 16px; }
@@ -215,8 +217,8 @@
 .learning-cards.is-guided { grid-template-columns: 1fr; margin-top: 0; }
 .learning-cards.is-guided article { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--gap); padding-top: 24px; }
 .learning-copy, .learning-demo { min-width: 0; }
-.learning-cards p { max-width: 65ch; }
-.learning-copy > p { max-width: 54ch; }
+.learning-cards p { max-width: 45ch; }
+.learning-copy > p { max-width: 45ch; }
 .learning-task { margin-top: 0; font-weight: 600; }
 .learning-demo .learning-objects { width: fit-content; max-width: 100%; align-items: center; }
 .learning-demo .learning-answer { font-size: var(--body); }
@@ -245,8 +247,8 @@
 .sticker-guide dl { margin: 0; font-size: var(--read); line-height: 1.4; }
 .sticker-guide dl > div + div { margin-top: 16px; }
 .sticker-guide dt { font-weight: 600; }
-.sticker-guide dd { margin: 4px 0 0; max-width: 48ch; }
-.sticker-context { margin-block: 16px; max-width: 65ch; }
+.sticker-guide dd { margin: 4px 0 0; max-width: 45ch; }
+.sticker-context { margin-block: 16px; max-width: 45ch; }
 .learning-try-title { font-size: var(--body); margin: 20px 0 8px; }
 .learning-choices { margin-top: 0; }
 .learning-help { margin-block: 12px; }
@@ -257,9 +259,15 @@
 .learning-demo .learning-objects { margin-top: 0; }
 @media (max-width: 900px) {
   .sticker-lesson { grid-template-columns: 1fr; }
-  .sticker-guide dd { max-width: 65ch; }
+  .sticker-guide dd { max-width: 45ch; }
 }
 
 /* The qualification belongs to the comparison, rather than extending only the film column. */
 .sticker-guide .sticker-context { margin: 16px 0 0; }
 .learning-copy .learning-limit { margin-top: 16px; }
+
+/* A wide screen reads each era as two columns, down and then across. */
+@media (min-width: 1201px) {
+  .timeline { display: block; columns: 2; column-gap: var(--gap); }
+  .timeline > li { break-inside: avoid; margin-bottom: var(--gap); }
+}

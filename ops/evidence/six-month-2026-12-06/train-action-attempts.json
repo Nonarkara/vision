@@ -1,0 +1,26 @@
+[
+  {
+    "method": "supervised",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "result": "Loading the 14 MB model for first use… Your chosen frame is already held.",
+    "savedBefore": "Busy road: 0 / 3 to get started · Quiet road: 0 / 3 to get started",
+    "returns": [],
+    "error": "Error: Timed out"
+  },
+  {
+    "method": "unsupervised",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "error": "Error: Timed out"
+  },
+  {
+    "method": "reinforcement",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "error": "Error: Timed out"
+  }
+]

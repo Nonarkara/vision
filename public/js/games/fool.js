@@ -3,13 +3,13 @@
 // machine cannot referee this game — it has no idea what is really in front
 // of the lens — so you do. Captures live in this tab's memory and nowhere else.
 
-import { t, bi, n, lang, onLang } from '../core/i18n.js?v=1.29.4'
-import { runLens, createLensState } from '../cv/lenses.js?v=1.29.4'
-import { drawDetections } from '../cv/draw.js?v=1.29.4'
-import { cocoName } from '../ml/labels.js?v=1.29.4'
-import { detect } from '../ml/detector.js?v=1.29.4'
-import { toast } from '../core/site.js?v=1.29.4'
-import { readyDetector, benchSpecimen, freeze, paint, sayDetections, biClass, readBest, writeBest, FLOOR_SCORE } from './common.js?v=1.29.4'
+import { t, bi, n, lang, onLang } from '../core/i18n.js?v=1.31.1'
+import { runLens, createLensState } from '../cv/lenses.js?v=1.31.1'
+import { drawDetections } from '../cv/draw.js?v=1.31.1'
+import { cocoName } from '../ml/labels.js?v=1.31.1'
+import { detect } from '../ml/detector.js?v=1.31.1'
+import { toast } from '../core/site.js?v=1.31.1'
+import { readyDetector, benchSpecimen, freeze, paint, sayDetections, biClass, readBest, writeBest, FLOOR_SCORE } from './common.js?v=1.31.1'
 
 const MAX_CAPTURES = 12
 const BEST_KEY = 'vision_games_fool_best_v1'
@@ -182,7 +182,7 @@ export function initFool(root) {
       go.hidden = false
       go.disabled = false
       captureBtn.disabled = true
-      state(t('เปิดกล้องของคุณไม่ได้ ใช้ “รูปของฉัน” หรือ “กล้องสาธารณะ” ด้านล่างแทนได้', 'Your camera did not open — use “My photo” or “Public camera” below instead'))
+      state(t('เปิดกล้องของคุณไม่ได้ ใช้ “รูปของฉัน” หรือ “ถนนของเล่น” ด้านล่างแทนได้', 'Your camera did not open — use “My photo” or “Toy street” below instead'))
       return
     }
     started = true

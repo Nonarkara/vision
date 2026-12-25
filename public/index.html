@@ -2,243 +2,110 @@
 <html lang="th" data-lang="th">
 <head>
 <!--#head-->
-<title>Vision — How a computer sees · คอมพิวเตอร์มองเห็นอย่างไร</title>
-<meta name="description" content="A public classroom for computer vision, built on Thailand's open cameras. Learn, train your own model, play — in Thai and English. Everything runs in your browser.">
+<link rel="stylesheet" href="/css/pages/home.css?v={{v}}">
+<title>Vision — What does a computer see? · คอมพิวเตอร์เห็นอะไร</title>
+<meta name="description" content="What does a computer see? Follow one toy street from a picture to a guess, then teach a machine, trick it and drive with it. For ages 10 and up, in Thai, English and Chinese. Everything runs in your browser.">
 </head>
 <body>
 <!--#nav-->
 <main id="main">
 
-  <section class="opening home-opening" aria-labelledby="title">
-    <div class="opening-stage bench" aria-label="The machine's eye">
-      <div class="bench-caption">
-        <span class="label"><span class="th" lang="th">ตาของเครื่อง</span><span class="en" lang="en">The machine's eye</span></span>
-        <span class="spotted" data-spotted-line data-aria-th="จำนวนรถ รถจักรยานยนต์ รถบัส และรถบรรทุกที่เครื่องเห็นวันนี้ เก็บบนเครื่องนี้แค่ตัวเลขกับวันที่ ไม่มีภาพ ไม่มีสถานที่ ไม่มีตัวตน" data-aria-en="Cars, motorcycles, buses and trucks the machine has seen today. Only a number and a date stay on this device — no picture, no place, no identity.">
-          <span class="th" lang="th">รถที่เห็นวันนี้</span><span class="en" lang="en">Cars spotted today</span>
-          <span class="num" data-spotted>0</span>
-          <span class="micro">COCO</span>
-        </span>
-        <span class="num" data-clock></span>
-      </div>
+  <section class="look" aria-labelledby="title">
+    <div class="look-stage bench opening-stage">
       <div class="bench-view stage-view">
-        <canvas data-eye role="img" aria-label="A live public camera, shown through the selected lens"></canvas>
+        <canvas data-eye role="img" data-aria-th="ภาพเดียวกัน ตามขั้นที่คุณเลือก" data-aria-en="One picture, shown at the step you chose" data-aria-zh="同一幅画面，显示你选择的步骤"></canvas>
         <div class="bench-state" data-eye-state>…</div>
+        <button class="btn stage-full" type="button" data-fullscreen data-aria-th="เต็มจอ" data-aria-en="Full screen" data-aria-zh="全屏">⛶</button>
       </div>
-    <div class="opening-text">
-      <div>
-        <span class="eyebrow label"><span class="th" lang="th">ห้องเรียนคอมพิวเตอร์วิทัศน์</span><span class="en" lang="en">Computer-vision classroom</span></span>
-        <h1 id="title"><span class="th" lang="th">คอมพิวเตอร์มองเห็นอย่างไร</span><span class="en" lang="en">How a computer sees</span></h1>
+      <div class="lens-picks" role="group" data-aria-th="ห้าขั้น จากภาพถึงคำเดา" data-aria-en="Five steps, from a picture to a guess" data-aria-zh="五步，从图像到猜测">
+        <button class="lens-pick" type="button" data-lens="picture" aria-pressed="true"><canvas data-mini="picture" width="160" height="100" aria-hidden="true"></canvas><span><b class="num">1</b> <span class="th" lang="th">ภาพ</span><span class="en" lang="en">Picture</span><span class="zh" lang="zh-Hans">图像</span></span></button>
+        <button class="lens-pick" type="button" data-lens="numbers" aria-pressed="false"><canvas data-mini="numbers" width="160" height="100" aria-hidden="true"></canvas><span><b class="num">2</b> <span class="th" lang="th">ตัวเลข</span><span class="en" lang="en">Numbers</span><span class="zh" lang="zh-Hans">数字</span></span></button>
+        <button class="lens-pick" type="button" data-lens="edges" aria-pressed="false"><canvas data-mini="edges" width="160" height="100" aria-hidden="true"></canvas><span><b class="num">3</b> <span class="th" lang="th">ขอบ</span><span class="en" lang="en">Edges</span><span class="zh" lang="zh-Hans">边缘</span></span></button>
+        <button class="lens-pick" type="button" data-lens="motion" aria-pressed="false"><canvas data-mini="motion" width="160" height="100" aria-hidden="true"></canvas><span><b class="num">4</b> <span class="th" lang="th">ขยับ</span><span class="en" lang="en">Moving</span><span class="zh" lang="zh-Hans">移动</span></span></button>
+        <button class="lens-pick" type="button" data-lens="objects" aria-pressed="false"><canvas data-mini="objects" width="160" height="100" aria-hidden="true"></canvas><span><b class="num">5</b> <span class="th" lang="th">คำเดา</span><span class="en" lang="en">Guess</span><span class="zh" lang="zh-Hans">猜测</span></span></button>
       </div>
-      <div>
-        <p class="lede th" lang="th">เลือกกล้องถนนหรือรูปถ่าย แล้วลองทั้งห้ามุมมองเพื่อดูว่าคอมพิวเตอร์เริ่มจากภาพและเดาว่ามีอะไรอยู่ในนั้นอย่างไร</p>
-        <p class="lede en" lang="en">Choose a street camera or a photo. Use the five views to see how a computer goes from a picture to a guess about what is in it.</p>
-      </div>
-    <div class="cta home-next">
-      <a class="btn primary" href="/learn"><span class="th" lang="th">เริ่มเรียน →</span><span class="en" lang="en">Start learning →</span></a>
     </div>
-    </div>
-      <div class="controls lens-steps" role="group" aria-label="Lenses">
-        <button class="btn" type="button" data-lens="picture" aria-pressed="true"><span class="num">1</span> <span class="th" lang="th">ภาพ</span><span class="en" lang="en">Picture</span></button>
-        <button class="btn" type="button" data-lens="numbers" aria-pressed="false"><span class="num">2</span> <span class="th" lang="th">ตัวเลข</span><span class="en" lang="en">Numbers</span></button>
-        <button class="btn" type="button" data-lens="edges" aria-pressed="false"><span class="num">3</span> <span class="th" lang="th">ขอบ</span><span class="en" lang="en">Edges</span></button>
-        <button class="btn" type="button" data-lens="motion" aria-pressed="false"><span class="num">4</span> <span class="th" lang="th">ขยับ</span><span class="en" lang="en">Motion</span></button>
-        <button class="btn" type="button" data-lens="objects" aria-pressed="false"><span class="num">5</span> <span class="th" lang="th">สิ่งของ</span><span class="en" lang="en">Objects</span></button>
-      </div>
+    <div class="look-words">
+      <h1 id="title"><span class="th" lang="th">คอมพิวเตอร์เห็นอะไร</span><span class="en" lang="en">What does a computer see?</span><span class="zh" lang="zh-Hans">电脑看到了什么？</span></h1>
+      <p class="look-ask"><span class="th" lang="th">แตะ 1 ถึง 5 แล้วดูภาพเปลี่ยน</span><span class="en" lang="en">Tap 1 to 5 and watch the picture change.</span><span class="zh" lang="zh-Hans">点 1 到 5，看画面怎样变化。</span></p>
+      <p class="lens-say" data-lens-say aria-live="polite"></p>
       <div class="slider lens-line" data-lens-line hidden>
-        <label for="lens-min"><span class="th" lang="th">วาดกรอบเมื่อมั่นใจอย่างน้อย</span><span class="en" lang="en">Draw a box only when this sure</span></label>
+        <label for="lens-min"><span class="th" lang="th">ให้เครื่องพูดเมื่อมั่นใจเท่านี้ขึ้นไป</span><span class="en" lang="en">Speak only when this sure</span><span class="zh" lang="zh-Hans">有这么大把握才说</span></label>
         <output for="lens-min" data-lens-min-out>30%</output>
         <input id="lens-min" type="range" min="5" max="90" step="5" value="30" data-lens-min>
       </div>
-      <div class="bench-caption specimen-line" data-specimen>
-        <span class="controls">
-          <button class="btn" type="button" data-specimen-next>↻ <span class="th" lang="th">กล้องสาธารณะ</span><span class="en" lang="en">Public camera</span></button>
-          <button class="btn" type="button" data-specimen-webcam aria-pressed="false"><span class="th" lang="th">กล้องของฉัน</span><span class="en" lang="en">My camera</span></button>
-          <button class="btn" type="button" data-specimen-flip hidden>⇄ <span class="th" lang="th">สลับกล้อง</span><span class="en" lang="en">Switch</span></button>
-          <label class="btn"><span class="th" lang="th">รูปของฉัน</span><span class="en" lang="en">My photo</span><input type="file" accept="image/*" class="vh" data-specimen-photo></label>
-          <button class="btn" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
-        </span>
-        <div class="home-source-info specimen-who">
-        <details class="home-source-credit">
-          <summary class="who" data-specimen-name>…</summary>
-          <div data-specimen-meta></div>
-        </details>
+      <a class="btn primary big" href="/learn"><span class="th" lang="th">เริ่มบทที่ 1 →</span><span class="en" lang="en">Start lesson 1 →</span><span class="zh" lang="zh-Hans">开始第 1 课 →</span></a>
+      <div class="look-source" data-specimen>
+        <p class="label"><span class="th" lang="th">เปลี่ยนภาพ</span><span class="en" lang="en">Change the picture</span><span class="zh" lang="zh-Hans">换一幅画面</span></p>
+        <div class="source-picks">
+          <button class="btn" type="button" data-specimen-toy aria-pressed="true"><span class="th" lang="th">ถนนของเล่น</span><span class="en" lang="en">Toy street</span><span class="zh" lang="zh-Hans">玩具街道</span></button>
+          <button class="btn" type="button" data-specimen-next><span class="th" lang="th">กล้องถนนจริง</span><span class="en" lang="en">Real road</span><span class="zh" lang="zh-Hans">真实道路</span></button>
+          <button class="btn" type="button" data-specimen-webcam aria-pressed="false"><span class="th" lang="th">กล้องของฉัน</span><span class="en" lang="en">My camera</span><span class="zh" lang="zh-Hans">我的摄像头</span></button>
+          <button class="btn" type="button" data-specimen-flip hidden>⇄ <span class="th" lang="th">สลับ</span><span class="en" lang="en">Switch</span><span class="zh" lang="zh-Hans">切换</span></button>
+          <label class="btn"><span class="th" lang="th">รูปของฉัน</span><span class="en" lang="en">My photo</span><span class="zh" lang="zh-Hans">我的照片</span><input type="file" accept="image/*" class="vh" data-specimen-photo></label>
         </div>
+        <div class="specimen-who micro"><strong data-specimen-name></strong> <span data-specimen-meta></span></div>
       </div>
-      <p class="readout lens-say" data-lens-say aria-live="polite"></p>
-      <p class="micro mine-note"><span class="th" lang="th">ภาพจากกล้องของคุณประมวลผลในเบราว์เซอร์นี้เท่านั้น ไม่มีการส่งหรือบันทึกไว้ที่ไหน</span><span class="en" lang="en">Your camera's picture is processed in this browser only. Nothing is sent or saved anywhere.</span></p>
     </div>
   </section>
 
-  <section aria-labelledby="pipe-title">
-    <div class="page-head">
-      <h2 id="pipe-title"><span class="th" lang="th">คอมพิวเตอร์มองเห็นอย่างไร ในห้าขั้น</span><span class="en" lang="en">How a computer sees, in five steps</span></h2>
-      <p class="lede th" lang="th">เครื่องไม่เห็นแบบคน มันเดินทางจากแสงไปสู่ตัวเลข ขอบ การเคลื่อนไหว แล้วจึงเดา พร้อมบอกความมั่นใจเสมอ</p>
-      <p class="lede en" lang="en">A machine does not see the way you do. It walks from light to numbers, edges, motion — then a guess, always with its confidence attached.</p>
-      <p class="micro terms"><span class="th" lang="th">ศัพท์: <a href="/handbook/glossary#pixel">พิกเซล</a> · <a href="/handbook/glossary#edge">ขอบ</a> · <a href="/handbook/glossary#bounding-box">กรอบ</a> · <a href="/handbook/glossary#confidence-score">คะแนนความมั่นใจ</a> — คำอธิบายภาษาอย่างง่ายอยู่ใน<a href="/handbook/glossary">คู่มือศัพท์</a></span><span class="en" lang="en">Terms: <a href="/handbook/glossary#pixel">pixel</a> · <a href="/handbook/glossary#edge">edge</a> · <a href="/handbook/glossary#bounding-box">bounding box</a> · <a href="/handbook/glossary#confidence-score">confidence score</a> — each explained in plain words in the <a href="/handbook/glossary">glossary</a></span></p>
-    </div>
-    <figure class="flow-fig pipe-figure">
-      <div class="pipe-scroll">
-        <svg class="diagram flow" viewBox="0 0 1000 250">
-          <a href="/learn#numbers">
-            <rect class="stroke" x="58" y="30" width="64" height="46"/>
-            <rect class="stroke" x="66" y="22" width="20" height="8"/>
-            <circle class="stroke" cx="90" cy="53" r="13"/>
-            <path class="stroke" d="M16 40 L50 48"/>
-            <path class="stroke" d="M12 53 L50 53"/>
-            <path class="stroke" d="M16 66 L50 58"/>
-            <text class="big en" lang="en" x="90" y="128" text-anchor="middle"><tspan x="90" dy="0">Light enters</tspan></text>
-            <text class="big thai th" lang="th" x="90" y="128" text-anchor="middle"><tspan x="90" dy="0">แสงเข้ากล้อง</tspan></text>
-            <text class="en" lang="en" x="90" y="180" text-anchor="middle">a picture arrives</text>
-            <text class="thai th" lang="th" x="90" y="180" text-anchor="middle">ภาพมาถึงเครื่อง</text>
-            <text class="en" lang="en" x="90" y="234" text-anchor="middle">Chapter 01</text>
-            <text class="thai th" lang="th" x="90" y="234" text-anchor="middle">บทที่ 01</text>
-          </a>
-          <a href="/learn#colour">
-            <rect class="stroke" x="253" y="16" width="84" height="84"/>
-            <path class="stroke" d="M274 16 V100"/>
-            <path class="stroke" d="M295 16 V100"/>
-            <path class="stroke" d="M316 16 V100"/>
-            <path class="stroke" d="M253 37 H337"/>
-            <path class="stroke" d="M253 58 H337"/>
-            <path class="stroke" d="M253 79 H337"/>
-            <rect class="fill-ink" x="296" y="39" width="19" height="18"/>
-            <rect class="fill-gray" x="275" y="60" width="19" height="18"/>
-            <rect class="fill-ivory" x="317" y="81" width="19" height="18"/>
-            <text x="257" y="31">62</text>
-            <text x="278" y="31">9</text>
-            <text x="299" y="31">80</text>
-            <text x="320" y="31">44</text>
-            <text class="big en" lang="en" x="295" y="128" text-anchor="middle"><tspan x="295" dy="0">Pixels are</tspan><tspan x="295" dy="24">numbers</tspan></text>
-            <text class="big thai th" lang="th" x="295" y="128" text-anchor="middle"><tspan x="295" dy="0">พิกเซลคือ</tspan><tspan x="295" dy="24">ตัวเลข</tspan></text>
-            <text class="en" lang="en" x="295" y="180" text-anchor="middle"><tspan x="295" dy="0">every dot</tspan><tspan x="295" dy="20">carries a value</tspan></text>
-            <text class="thai th" lang="th" x="295" y="180" text-anchor="middle">ทุกจุดมีตัวเลขของมัน</text>
-            <text class="en" lang="en" x="295" y="234" text-anchor="middle">Chapter 02</text>
-            <text class="thai th" lang="th" x="295" y="234" text-anchor="middle">บทที่ 02</text>
-          </a>
-          <a href="/learn#convolution">
-            <path class="stroke" d="M432 96 L474 40 L516 96 Z"/>
-            <rect class="stroke-jasper" x="459" y="53" width="30" height="30" stroke-dasharray="4 3"/>
-            <path class="stroke-jasper" d="M540 96 L566 60 L592 96"/>
-            <text class="big en" lang="en" x="500" y="128" text-anchor="middle"><tspan x="500" dy="0">A window</tspan><tspan x="500" dy="24">finds edges</tspan></text>
-            <text class="big thai th" lang="th" x="500" y="128" text-anchor="middle"><tspan x="500" dy="0">หน้าต่างเลื่อน</tspan><tspan x="500" dy="24">หาขอบ</tspan></text>
-            <text class="en" lang="en" x="500" y="180" text-anchor="middle"><tspan x="500" dy="0">outlines replace</tspan><tspan x="500" dy="20">colour</tspan></text>
-            <text class="thai th" lang="th" x="500" y="180" text-anchor="middle">ขอบแทนสี</text>
-            <text class="en" lang="en" x="500" y="234" text-anchor="middle">Chapters 04–05</text>
-            <text class="thai th" lang="th" x="500" y="234" text-anchor="middle">บทที่ 04–05</text>
-          </a>
-          <a href="/learn#motion">
-            <rect class="stroke" x="645" y="20" width="64" height="46"/>
-            <rect class="stroke" x="665" y="42" width="64" height="46"/>
-            <rect class="fill-jasper" x="701" y="58" width="26" height="28"/>
-            <text class="big en" lang="en" x="705" y="128" text-anchor="middle"><tspan x="705" dy="0">Catches what</tspan><tspan x="705" dy="24">moves</tspan></text>
-            <text class="big thai th" lang="th" x="705" y="128" text-anchor="middle"><tspan x="705" dy="0">จับอะไรขยับ</tspan></text>
-            <text class="en" lang="en" x="705" y="180" text-anchor="middle"><tspan x="705" dy="0">two frames,</tspan><tspan x="705" dy="20">one difference</tspan></text>
-            <text class="thai th" lang="th" x="705" y="180" text-anchor="middle">สองภาพ เทียบความต่าง</text>
-            <text class="en" lang="en" x="705" y="234" text-anchor="middle">Chapter 06</text>
-            <text class="thai th" lang="th" x="705" y="234" text-anchor="middle">บทที่ 06</text>
-          </a>
-          <a href="/learn#detector">
-            <rect class="stroke-jasper" x="852" y="26" width="116" height="66"/>
-            <rect class="fill-jasper" x="852" y="8" width="74" height="20"/>
-            <text class="on-signal en" lang="en" x="858" y="22">car 92%</text>
-            <text class="on-signal thai th" lang="th" x="858" y="22">รถ 92%</text>
-            <rect class="stroke" x="872" y="56" width="76" height="22"/>
-            <path class="stroke" d="M884 56 L894 42 L926 42 L936 56"/>
-            <circle class="stroke" cx="888" cy="82" r="8"/>
-            <circle class="stroke" cx="932" cy="82" r="8"/>
-            <text class="big en" lang="en" x="910" y="128" text-anchor="middle"><tspan x="910" dy="0">A guess +</tspan><tspan x="910" dy="24">confidence</tspan></text>
-            <text class="big thai th" lang="th" x="910" y="128" text-anchor="middle"><tspan x="910" dy="0">คำเดา พร้อม</tspan><tspan x="910" dy="24">ความมั่นใจ</tspan></text>
-            <text class="en" lang="en" x="910" y="180" text-anchor="middle">never a certainty</text>
-            <text class="thai th" lang="th" x="910" y="180" text-anchor="middle">ไม่ใช่ความแน่นอน</text>
-            <text class="en" lang="en" x="910" y="234" text-anchor="middle">Chapter 07</text>
-            <text class="thai th" lang="th" x="910" y="234" text-anchor="middle">บทที่ 07</text>
-          </a>
-          <path class="stroke" d="M184 58 H201"/>
-          <path class="stroke" d="M195 52 L202 58 L195 64"/>
-          <path class="stroke" d="M389 58 H406"/>
-          <path class="stroke" d="M400 52 L407 58 L400 64"/>
-          <path class="stroke" d="M594 58 H611"/>
-          <path class="stroke" d="M605 52 L612 58 L605 64"/>
-          <path class="stroke" d="M799 58 H816"/>
-          <path class="stroke" d="M810 52 L817 58 L810 64"/>
-        </svg>
-      </div>
-      <figcaption id="pipe-cap"><span class="th" lang="th">จากแสงสู่คำเดา ห้าขั้นนี้คือทางเดินของเครื่องมองเห็น กดแต่ละขั้นเพื่อเปิดเครื่องมือจริงในห้องเรียน</span><span class="en" lang="en">From light to a guess: the machine's walk in five steps. Tap a step to open its live instrument.</span></figcaption>
-    </figure>
+  <section class="walk" aria-labelledby="walk-title">
+    <h2 id="walk-title"><span class="th" lang="th">ถนนเส้นเดียว สี่เรื่องให้ลอง</span><span class="en" lang="en">One street, four things to try</span><span class="zh" lang="zh-Hans">一条街，四件事</span></h2>
+    <ol class="walk-steps">
+      <li><a href="/learn"><svg class="sketch" viewBox="0 0 260 128" aria-hidden="true"><g transform="translate(4 92) scale(0.92)"><path class="fill-ink" d="M0 0V-17L14-20 27-36H64L80-20 96-16V0Z"/><path class="fill-paper" d="M20-20 30-32H43V-20ZM47-20V-32H61L73-20Z"/><circle class="fill-ink" cx="20" cy="0" r="9"/><circle class="fill-ink" cx="76" cy="0" r="9"/></g><path class="line" d="M100 66h16m-6-6 6 6-6 6"/><rect class="fill-gray" x="128" y="34" width="12" height="12"/><rect class="fill-gray" x="141" y="34" width="12" height="12"/><rect class="fill-gray" x="154" y="34" width="12" height="12"/><rect class="fill-ink" x="167" y="34" width="12" height="12"/><rect class="fill-ink" x="180" y="34" width="12" height="12"/><rect class="fill-ink" x="193" y="34" width="12" height="12"/><rect class="fill-gray" x="206" y="34" width="12" height="12"/><rect class="fill-gray" x="219" y="34" width="12" height="12"/><rect class="fill-gray" x="232" y="34" width="12" height="12"/><rect class="fill-gray" x="245" y="34" width="12" height="12"/><rect class="fill-gray" x="128" y="47" width="12" height="12"/><rect class="fill-gray" x="141" y="47" width="12" height="12"/><rect class="fill-ink" x="154" y="47" width="12" height="12"/><rect class="fill-ink" x="167" y="47" width="12" height="12"/><rect class="fill-ink" x="180" y="47" width="12" height="12"/><rect class="fill-ink" x="193" y="47" width="12" height="12"/><rect class="fill-ink" x="206" y="47" width="12" height="12"/><rect class="fill-gray" x="219" y="47" width="12" height="12"/><rect class="fill-gray" x="232" y="47" width="12" height="12"/><rect class="fill-gray" x="245" y="47" width="12" height="12"/><rect class="fill-ink" x="128" y="60" width="12" height="12"/><rect class="fill-ink" x="141" y="60" width="12" height="12"/><rect class="fill-ink" x="154" y="60" width="12" height="12"/><rect class="fill-ink" x="167" y="60" width="12" height="12"/><rect class="fill-ink" x="180" y="60" width="12" height="12"/><rect class="fill-ink" x="193" y="60" width="12" height="12"/><rect class="fill-ink" x="206" y="60" width="12" height="12"/><rect class="fill-ink" x="219" y="60" width="12" height="12"/><rect class="fill-ink" x="232" y="60" width="12" height="12"/><rect class="fill-gray" x="245" y="60" width="12" height="12"/><rect class="fill-ink" x="128" y="73" width="12" height="12"/><rect class="fill-ink" x="141" y="73" width="12" height="12"/><rect class="fill-ink" x="154" y="73" width="12" height="12"/><rect class="fill-ink" x="167" y="73" width="12" height="12"/><rect class="fill-ink" x="180" y="73" width="12" height="12"/><rect class="fill-ink" x="193" y="73" width="12" height="12"/><rect class="fill-ink" x="206" y="73" width="12" height="12"/><rect class="fill-ink" x="219" y="73" width="12" height="12"/><rect class="fill-ink" x="232" y="73" width="12" height="12"/><rect class="fill-ink" x="245" y="73" width="12" height="12"/><rect class="fill-gray" x="128" y="86" width="12" height="12"/><rect class="fill-ink" x="141" y="86" width="12" height="12"/><rect class="fill-ink" x="154" y="86" width="12" height="12"/><rect class="fill-gray" x="167" y="86" width="12" height="12"/><rect class="fill-gray" x="180" y="86" width="12" height="12"/><rect class="fill-gray" x="193" y="86" width="12" height="12"/><rect class="fill-gray" x="206" y="86" width="12" height="12"/><rect class="fill-ink" x="219" y="86" width="12" height="12"/><rect class="fill-ink" x="232" y="86" width="12" height="12"/><rect class="fill-gray" x="245" y="86" width="12" height="12"/><text class="num" x="128" y="124">9 12 201 198 …</text></svg><span class="step-title"><span class="num">1</span> <span class="th" lang="th">ดู</span><span class="en" lang="en">See</span><span class="zh" lang="zh-Hans">看</span></span><span class="step-line"><span class="th" lang="th">ภาพกลายเป็นตัวเลขได้อย่างไร</span><span class="en" lang="en">How a picture turns into numbers</span><span class="zh" lang="zh-Hans">图像怎样变成数字</span></span></a></li>
+      <li><a href="/train"><svg class="sketch" viewBox="0 0 260 128" aria-hidden="true"><g transform="translate(4 14)"><rect class="fill-gray" width="62" height="46"/><g transform="translate(9 36) scale(0.46)"><path class="fill-ink" d="M0 0V-17L14-20 27-36H64L80-20 96-16V0Z"/><path class="fill-paper" d="M20-20 30-32H43V-20ZM47-20V-32H61L73-20Z"/><circle class="fill-ink" cx="20" cy="0" r="9"/><circle class="fill-ink" cx="76" cy="0" r="9"/></g><rect class="fill-ink" y="46" width="62" height="20"/><text class="th mid on-ink" lang="th" x="31" y="60">รถ</text><text class="en mid on-ink" lang="en" x="31" y="60">car</text><text class="zh mid on-ink" lang="zh-Hans" x="31" y="60">汽车</text></g><g transform="translate(74 14)"><rect class="fill-gray" width="62" height="46"/><circle class="fill-ink" cx="31" cy="12" r="6"/><path class="fill-ink" d="M23 20h16v13h-4v11h-8V33h-4z"/><rect class="fill-ink" y="46" width="62" height="20"/><text class="th mid on-ink" lang="th" x="31" y="60">คน</text><text class="en mid on-ink" lang="en" x="31" y="60">person</text><text class="zh mid on-ink" lang="zh-Hans" x="31" y="60">人</text></g><path class="line" d="M150 47h22m-7-7 7 7-7 7"/><g transform="translate(186 14)"><rect class="fill-gray" width="68" height="66"/><g transform="translate(9 48) scale(0.52)"><path class="fill-ink" d="M0 0V-17L14-20 27-36H64L80-20 96-16V0Z"/><path class="fill-paper" d="M20-20 30-32H43V-20ZM47-20V-32H61L73-20Z"/><circle class="fill-ink" cx="20" cy="0" r="9"/><circle class="fill-ink" cx="76" cy="0" r="9"/></g><rect class="see" x="5" y="22" width="58" height="35"/><text class="q" x="34" y="17">?</text></g><text class="th mid cap" lang="th" x="130" y="112">ตัวอย่าง → คำเดา</text><text class="en mid cap" lang="en" x="130" y="112">examples → a guess</text><text class="zh mid cap" lang="zh-Hans" x="130" y="112">例子 → 猜测</text></svg><span class="step-title"><span class="num">2</span> <span class="th" lang="th">สอน</span><span class="en" lang="en">Teach</span><span class="zh" lang="zh-Hans">教</span></span><span class="step-line"><span class="th" lang="th">ให้ตัวอย่าง แล้วเครื่องจะเดาเอง</span><span class="en" lang="en">Show it examples, then let it guess</span><span class="zh" lang="zh-Hans">给它看例子，再让它猜</span></span></a></li>
+      <li><a href="/games"><svg class="sketch" viewBox="0 0 260 128" aria-hidden="true"><path class="fill-ink" d="M108 108h44v-9h-6V62h10V50h-10c0-14-7-20-16-20s-16 6-16 20h-10v12h10v37h-6z"/><circle class="fill-paper" cx="130" cy="72" r="6"/><rect class="see" x="78" y="16" width="104" height="96"/><g><rect class="fill-jasper" x="50" y="0" width="160" height="19"/><text class="th mid" lang="th" x="130" y="14">ไฟจราจร 69%</text><text class="en mid" lang="en" x="130" y="14">traffic light 69%</text><text class="zh mid" lang="zh-Hans" x="130" y="14">红绿灯 69%</text></g></svg><span class="step-title"><span class="num">3</span> <span class="th" lang="th">แกล้ง</span><span class="en" lang="en">Trick</span><span class="zh" lang="zh-Hans">骗</span></span><span class="step-line"><span class="th" lang="th">มันเรียกหัวดับเพลิงว่าไฟจราจร</span><span class="en" lang="en">It called our fire hydrant a traffic light</span><span class="zh" lang="zh-Hans">它把我们的消防栓叫成红绿灯</span></span></a></li>
+      <li><a href="/drive"><svg class="sketch" viewBox="0 0 260 128" aria-hidden="true"><rect class="fill-ink" y="24" width="260" height="78"/><path class="dash" d="M0 30H260M0 96H260"/><g transform="translate(14 44)"><rect class="fill-paper" width="68" height="38" rx="7"/><path class="fill-ink" d="M46 5h9v28h-9zM12 5h7v28h-7z"/></g><path class="chev" d="M94 47l12 16-12 16"/><path class="chev" d="M114 47l12 16-12 16"/><path class="chev" d="M134 47l12 16-12 16"/><path class="chev" d="M154 47l12 16-12 16"/><circle class="see" cx="212" cy="63" r="22"/><g class="dog"><path class="fill-paper" d="M198 58h20l5-7 7 4-3 7v11h-4v-7h-17v7h-4z"/></g></svg><span class="step-title"><span class="num">4</span> <span class="th" lang="th">ขับ</span><span class="en" lang="en">Drive</span><span class="zh" lang="zh-Hans">开车</span></span><span class="step-line"><span class="th" lang="th">ถ้าเครื่องมองพลาด รถจะเป็นอย่างไร</span><span class="en" lang="en">What a car does when it sees wrong</span><span class="zh" lang="zh-Hans">看错了，汽车会怎样</span></span></a></li>
+    </ol>
   </section>
 
-  <section class="figures field-quiet" aria-label="The system today">
-    <div class="figure"><span class="n" data-fig="total">—</span><span class="micro"><span class="th" lang="th">กล้องในรายชื่อ จาก 7 แหล่ง</span><span class="en" lang="en">cameras listed, from 7 sources</span></span></div>
-    <div class="figure"><span class="n" data-fig="readable">—</span><span class="micro"><span class="th" lang="th">กล้องที่เครื่องอ่านพิกเซลได้</span><span class="en" lang="en">cameras a machine can read</span></span></div>
-    <div class="figure"><span class="n" data-fig="video">—</span><span class="micro"><span class="th" lang="th">สตรีมที่ต้นทางรายงานว่าสด</span><span class="en" lang="en">streams the camera’s own system reports as live</span></span></div>
-    <div class="figure"><span class="n">0</span><span class="micro"><span class="th" lang="th">ภาพที่เราเก็บไว้</span><span class="en" lang="en">pictures we keep</span></span></div>
+  <section class="field-quiet keeps" aria-labelledby="promise-title">
+    <h2 id="promise-title"><span class="th" lang="th">กฎสามข้อของเรา</span><span class="en" lang="en">Our three rules</span><span class="zh" lang="zh-Hans">我们的三条规矩</span></h2>
+    <ul>
+      <li><svg class="sketch" viewBox="0 0 120 84" aria-hidden="true"><rect class="stroke" x="30" y="4" width="44" height="76" rx="4"/><rect class="fill-gray" x="36" y="12" width="32" height="50"/><circle class="fill-ink" cx="52" cy="31" r="7"/><path class="fill-ink" d="M40 56c0-18 24-18 24 0z"/><path class="stroke" d="M84 40h26m-8-8 8 8-8 8"/><path class="stroke thick" d="M88 22l18 36"/></svg><div><h3><span class="th" lang="th">ภาพของคุณอยู่กับคุณ</span><span class="en" lang="en">Your pictures stay with you</span><span class="zh" lang="zh-Hans">你的照片留在你这里</span></h3><p><span class="th" lang="th">ทุกอย่างทำงานในเครื่องนี้ ไม่มีภาพไหนถูกส่งออกไป</span><span class="en" lang="en">Everything runs on this device. No picture is sent away.</span><span class="zh" lang="zh-Hans">一切都在这台设备上运行，不会发送任何照片。</span></p></div></li>
+      <li><svg class="sketch" viewBox="0 0 120 84" aria-hidden="true"><circle class="fill-ink" cx="60" cy="24" r="13"/><path class="fill-ink" d="M36 76c0-42 48-42 48 0z"/><path class="see" d="M26 18V6h12M82 6h12v12M94 68v12H82M38 80H26V68"/><rect class="fill-paper" x="42" y="54" width="36" height="16"/><text class="q" x="60" y="67">?</text></svg><div><h3><span class="th" lang="th">เห็นคน แต่ไม่ถามว่าใคร</span><span class="en" lang="en">It sees a person, not who</span><span class="zh" lang="zh-Hans">它看到人，但不问是谁</span></h3><p><span class="th" lang="th">เครื่องนับคนได้ แต่ไม่พยายามหาชื่อ</span><span class="en" lang="en">It can count people. It never tries to name them.</span><span class="zh" lang="zh-Hans">它能数人数，但从不去认名字。</span></p></div></li>
+      <li><svg class="sketch" viewBox="0 0 120 84" aria-hidden="true"><rect class="fill-jasper" x="6" y="34" width="69" height="16"/><rect class="stroke" x="6" y="34" width="108" height="16"/><text class="mid num" x="60" y="26">64%</text><text class="mid num" x="60" y="72">≠ 100%</text></svg><div><h3><span class="th" lang="th">คำเดาไม่ใช่ความจริง</span><span class="en" lang="en">A guess is not a fact</span><span class="zh" lang="zh-Hans">猜测不是事实</span></h3><p><span class="th" lang="th">มั่นใจ 64% ก็ยังผิดได้ และ “ไม่เจอ” ไม่ได้แปลว่า “ไม่มี”</span><span class="en" lang="en">64% sure can still be wrong. “Not found” does not mean “not there”.</span><span class="zh" lang="zh-Hans">有 64% 的把握也可能错。“没找到”不等于“没有”。</span></p></div></li>
+    </ul>
+  </section>
+
+  <section class="more-doors" aria-labelledby="rooms-title">
+    <h2 id="rooms-title"><span class="th" lang="th">ยังมีอีก</span><span class="en" lang="en">More to explore</span><span class="zh" lang="zh-Hans">更多探索</span></h2>
+    <div class="door-groups">
+      <div><h3><span class="th" lang="th">ลองเล่น</span><span class="en" lang="en">Play</span><span class="zh" lang="zh-Hans">玩一玩</span></h3><ul>
+        <li><a href="/gesture"><b><span class="th" lang="th">สั่งด้วยนิ้ว</span><span class="en" lang="en">Finger tricks</span><span class="zh" lang="zh-Hans">手指游戏</span></b> <span class="th" lang="th">ชูนิ้วให้กล้องนับ</span><span class="en" lang="en">Hold up fingers and it counts</span><span class="zh" lang="zh-Hans">举起手指，让它来数</span></a></li>
+        <li><a href="/reconstruct"><b><span class="th" lang="th">จากรูปเป็นสามมิติ</span><span class="en" lang="en">Photos into 3D</span><span class="zh" lang="zh-Hans">照片变立体</span></b> <span class="th" lang="th">หลายรูปรวมเป็นรูปทรงเดียว</span><span class="en" lang="en">Many pictures become one shape</span><span class="zh" lang="zh-Hans">许多照片合成一个形状</span></a></li>
+        <li><a href="/focus"><b><span class="th" lang="th">หน้าและสายตา</span><span class="en" lang="en">Face and eyes</span><span class="zh" lang="zh-Hans">脸和眼睛</span></b> <span class="th" lang="th">กล้องสังเกตอะไรตอนคุณทำงาน</span><span class="en" lang="en">What a camera notices while you work</span><span class="zh" lang="zh-Hans">你做事时摄像头注意到什么</span></a></li>
+      </ul></div>
+      <div><h3><span class="th" lang="th">ในโลกจริง</span><span class="en" lang="en">In the real world</span><span class="zh" lang="zh-Hans">在真实世界</span></h3><ul>
+        <li><a href="/cameras"><b><span class="th" lang="th">กล้องถนนทั่วไทย</span><span class="en" lang="en">Road cameras of Thailand</span><span class="zh" lang="zh-Hans">泰国的道路摄像头</span></b> <span class="th" lang="th"><span data-fig="total">—</span> ตัวบนแผนที่เดียว</span><span class="en" lang="en"><span data-fig="total">—</span> of them on one map</span><span class="zh" lang="zh-Hans">同一张地图上有 <span data-fig="total">—</span> 个</span></a></li>
+        <li><a href="/everyday"><b><span class="th" lang="th">เรื่องใกล้ตัว</span><span class="en" lang="en">Around you every day</span><span class="zh" lang="zh-Hans">就在你身边</span></b> <span class="th" lang="th">ปลดล็อกมือถือ คิวอาร์โค้ด เอกซเรย์</span><span class="en" lang="en">Phone unlock, QR codes, X-rays</span><span class="zh" lang="zh-Hans">手机解锁、二维码、X 光</span></a></li>
+        <li><a href="/colour"><b><span class="th" lang="th">สีกับความรู้สึก</span><span class="en" lang="en">Colour and feeling</span><span class="zh" lang="zh-Hans">颜色与感受</span></b> <span class="th" lang="th">สีเดียวกัน คนรู้สึกไม่เหมือนกัน</span><span class="en" lang="en">People feel the same colours differently</span><span class="zh" lang="zh-Hans">同样的颜色，感受各不相同</span></a></li>
+      </ul></div>
+      <div><h3><span class="th" lang="th">อ่านให้ลึกขึ้น</span><span class="en" lang="en">Go deeper</span><span class="zh" lang="zh-Hans">深入了解</span></h3><ul>
+        <li><a href="/handbook"><b><span class="th" lang="th">คู่มือ</span><span class="en" lang="en">Handbook</span><span class="zh" lang="zh-Hans">手册</span></b> <span class="th" lang="th">ทฤษฎีและแบบฝึกหัด</span><span class="en" lang="en">The ideas, with exercises</span><span class="zh" lang="zh-Hans">原理和练习</span></a></li>
+        <li><a href="/history"><b><span class="th" lang="th">ประวัติศาสตร์</span><span class="en" lang="en">History</span><span class="zh" lang="zh-Hans">历史</span></b> <span class="th" lang="th">จากรูปสแกนแรกถึงแท็กซี่ไร้คนขับ</span><span class="en" lang="en">From the first scanned photo to robot taxis</span><span class="zh" lang="zh-Hans">从第一张扫描照片到无人出租车</span></a></li>
+        <li><a href="/research"><b><span class="th" lang="th">งานวิจัย</span><span class="en" lang="en">Research</span><span class="zh" lang="zh-Hans">研究</span></b> <span class="th" lang="th">งานวิจัยต้นฉบับ พร้อมแบบทดลอง</span><span class="en" lang="en">The original papers, with things to try</span><span class="zh" lang="zh-Hans">原始论文和小实验</span></a></li>
+        <li><a href="/system"><b><span class="th" lang="th">เว็บนี้ทำงานอย่างไร</span><span class="en" lang="en">How this site works</span><span class="zh" lang="zh-Hans">本站如何运作</span></b> <span class="th" lang="th">และสิ่งที่เราเลือกไม่สร้าง</span><span class="en" lang="en">And what we chose not to build</span><span class="zh" lang="zh-Hans">以及我们选择不做的事</span></a></li>
+      </ul></div>
+    </div>
   </section>
 
   <section class="story-teaser" aria-labelledby="story-title">
     <div class="page-head">
       <figure class="teaser-shot">
           <img src="/img/ioc/shenzhen.jpg" alt="A control room in Shenzhen: a wall of CCTV feeds above a row of empty chairs" width="1600" height="1200" loading="lazy">
-          <figcaption class="micro"><span class="th" lang="th">เซินเจิ้น · จอเต็มผนัง เก้าอี้ว่างทั้งแถว</span><span class="en" lang="en">Shenzhen · full wall, empty chairs</span></figcaption>
+          <figcaption class="micro"><span class="th" lang="th">เซินเจิ้น · จอเต็มผนัง เก้าอี้ว่างทั้งแถว</span><span class="en" lang="en">Shenzhen · full wall, empty chairs</span><span class="zh" lang="zh-Hans">深圳 · 满墙屏幕，空椅子</span></figcaption>
         </figure>
       <div>
-        <span class="eyebrow label"><span class="th" lang="th">ที่มา</span><span class="en" lang="en">Why this exists</span></span>
-        <h2 id="story-title"><span class="th" lang="th">กล้องเต็มเมือง แต่ไม่มีใครดูอยู่</span><span class="en" lang="en">Cameras everywhere. Eyes nowhere.</span></h2>
+        <span class="eyebrow label"><span class="th" lang="th">ที่มา</span><span class="en" lang="en">Why this exists</span><span class="zh" lang="zh-Hans">为什么做这个</span></span>
+        <h2 id="story-title"><span class="th" lang="th">กล้องเต็มเมือง แต่ไม่มีใครดูอยู่</span><span class="en" lang="en">Cameras everywhere. Eyes nowhere.</span><span class="zh" lang="zh-Hans">到处是摄像头，却没有人在看。</span></h2>
 
         <p class="lede th" lang="th">ในห้องควบคุมของเมืองหลายแห่ง ดร.นน อัครประเสริฐกุล เห็นผนังจอนับร้อยกับเจ้าหน้าที่ที่สัปหงก เล่นมือถือ หรือลุกไปพัก แล้วถามว่า เราจะรู้ได้อย่างไรว่าคนไม่ได้พลาดอะไรไป คำถามนั้นพาเขาไปศึกษาคอมพิวเตอร์วิทัศน์ด้วยตัวเอง และสร้างห้องเรียนนี้ขึ้นมา</p>
         <p class="lede en" lang="en">In city control rooms, Dr Non Arkaraprasertkul saw walls of screens and operators dozing, texting, stepping away — and asked how anyone would know what the humans missed. That question led him to teach himself computer vision, and to build this classroom.</p>
-        <p class="cta"><a class="btn big" href="/story"><span class="th" lang="th">อ่านเรื่องเล่า →</span><span class="en" lang="en">Read the story →</span></a></p>
+        <p class="lede zh" lang="zh-Hans">在许多城市的监控室里，Non 博士看到满墙的屏幕，和打瞌睡、玩手机、走开休息的值班人员。他问：人漏看了什么，谁会知道？这个问题让他自学计算机视觉，并做出了这间教室。</p>
+        <p class="cta"><a class="btn big" href="/story"><span class="th" lang="th">อ่านเรื่องเล่า →</span><span class="en" lang="en">Read the story →</span><span class="zh" lang="zh-Hans">读这个故事 →</span></a></p>
       </div>
     </div>
-  </section>
-
-  <section aria-labelledby="rooms-title">
-    <div class="page-head">
-      <h2 id="rooms-title"><span class="th" lang="th">สิบห้อง</span><span class="en" lang="en">Ten rooms</span></h2>
-      <p class="lede th" lang="th">เดินตามลำดับก็ได้ กระโดดไปห้องที่สนใจก็ได้ เกือบทุกห้องใช้กล้องจริง</p>
-      <p class="lede en" lang="en">Walk them in order or jump to the one you want. Almost every room runs on real cameras.</p>
-    </div>
-    <ol class="index">
-      <li><a href="/learn"><span class="num">01</span><span class="title"><span class="th" lang="th">เรียนรู้ว่ามันมองอย่างไร</span><span class="en" lang="en">Learn how it looks</span></span><span class="desc"><span class="th" lang="th">แปดบท ตั้งแต่ “ภาพคือตัวเลข” จนถึง “สิ่งที่มันทำไม่ได้” ทุกบทมีเครื่องมือให้ลองกับกล้องสด</span><span class="en" lang="en">Eight chapters, from “a picture is numbers” to “what it cannot do”, each with a live instrument.</span></span></a></li>
-      <li><a href="/cameras"><span class="num">02</span><span class="title"><span class="th" lang="th">กล้องทุกตัว</span><span class="en" lang="en">Every camera</span></span><span class="desc"><span class="th" lang="th">แผนที่กล้องทั้งหมด เลือกกล้องไหนก็ได้ให้เครื่องวิเคราะห์ หรือนับรถทั้งประเทศพร้อมกัน</span><span class="en" lang="en">A map of them all. Point the machine at any one, or run a census across the country.</span></span></a></li>
-      <li><a href="/train"><span class="num">03</span><span class="title"><span class="th" lang="th">ฝึกเครื่องด้วยตัวเอง</span><span class="en" lang="en">Train a machine yourself</span></span><span class="desc"><span class="th" lang="th">เลือกกิจกรรม ให้ตัวอย่าง แล้วลองภาพใหม่ ไม่มีกล้องก็เริ่มด้วยภาพวาดได้</span><span class="en" lang="en">Choose an activity, teach with examples, then try new pictures. Start with drawings if you have no camera.</span></span></a></li>
-      <li><a href="/gesture"><span class="num">04</span><span class="title"><span class="th" lang="th">เล่นด้วยนิ้ว</span><span class="en" lang="en">Play with your fingers</span></span><span class="desc"><span class="th" lang="th">ชูนิ้วเพื่อฉลอง เล่นโน้ตเพลง หรือเปลี่ยนภาพเป็นขาวดำ พร้อมเล่น ไม่ต้องสอน</span><span class="en" lang="en">Show fingers to celebrate, play musical notes, or fade your picture to black and white. Ready-trained; no examples needed.</span></span></a></li>
-      <li><a href="/drive"><span class="num">05</span><span class="title"><span class="th" lang="th">ขับเอง: รถที่บอกว่าเห็นอะไร</span><span class="en" lang="en">Drive: cars that say what they see</span></span><span class="desc"><span class="th" lang="th">สนามทดสอบมีวงเวียน ไฟจราจร ทางม้าลาย คน และสุนัขจร เลือกสองช่องทาง สี่ช่องทาง หรือเมืองที่มีรถถึง 32 คัน และดูเหตุผลที่แต่ละคันเบรก</span><span class="en" lang="en">A test track with a roundabout, a light, zebras, people and stray dogs. Choose two lanes, four lanes or a crowded city with up to 32 cars — and hear why each car brakes.</span></span></a></li>
-      <li><a href="/focus"><span class="num">EX</span><span class="title"><span class="th" lang="th">ใบหน้าและสมาธิ: ทดลองกับตัวเอง</span><span class="en" lang="en">Face &amp; focus: try it on yourself</span></span><span class="desc"><span class="th" lang="th">ยินยอมเปิดกล้อง ตั้งท่าปกติ แล้วดูช่วงที่หันออกหรือไม่เห็นใบหน้า ภาพอยู่ในอุปกรณ์ อารมณ์ให้คุณบอกเอง</span><span class="en" lang="en">Opt in, set your usual position, and review look-away and face-absent periods. Pictures stay on your device; mood notes come from you.</span></span></a></li>
-      <li><a href="/games"><span class="num">06</span><span class="title"><span class="th" lang="th">เกม: คนกับเครื่อง</span><span class="en" lang="en">Games: you vs the machine</span></span><span class="desc"><span class="th" lang="th">นับรถแข่งกับเครื่อง ทายภาพจากพิกเซลน้อยที่สุด และหาทางหลอกตาเครื่อง</span><span class="en" lang="en">Out-count it, out-guess it from the fewest pixels, and find ways to fool it.</span></span></a></li>
-      <li><a href="/everyday"><span class="num">07</span><span class="title"><span class="th" lang="th">ในชีวิตประจำวัน</span><span class="en" lang="en">In everyday life</span></span><span class="desc"><span class="th" lang="th">ปลดล็อกมือถือ สแกน QR ตรวจเอกซเรย์ รถช่วยเลี้ยว ทำงานอย่างไร และอะไรผิดพลาดได้</span><span class="en" lang="en">Phone unlock, QR codes, X-rays, lane keeping — how each works and what can go wrong.</span></span></a></li>
-      <li><a href="/research"><span class="num">08</span><span class="title"><span class="th" lang="th">วิจัย · เกี่ยวกับ</span><span class="en" lang="en">Research · About</span></span><span class="desc"><span class="th" lang="th">หลักฐานที่ห้องเรียนนี้ยืนอยู่ สี่ก้าวสำคัญของประวัติศาสตร์ กรณีศึกษาในไทย และงานที่เว็บนี้ใช้จริง</span><span class="en" lang="en">The live evidence this classroom stands on, four landmarks of the field, a Thai case study, and the work this site actually runs.</span></span></a></li>
-      <li><a href="/system"><span class="num">09</span><span class="title"><span class="th" lang="th">ระบบทำงานอย่างไร</span><span class="en" lang="en">How the system works</span></span><span class="desc"><span class="th" lang="th">แผนผังทั้งระบบ ภาพเดินทางอย่างไร โมเดลมาจากไหน และอะไรที่เราตั้งใจไม่ทำ</span><span class="en" lang="en">The whole design: how a picture travels, where models come from, and what we chose not to build.</span></span></a></li>
-      <li><a href="/legal"><span class="num">10</span><span class="title"><span class="th" lang="th">ข้อกฎหมายฉบับเต็ม</span><span class="en" lang="en">The fine print</span></span><span class="desc"><span class="th" lang="th">พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล กล้องเป็นของใคร สิ่งที่ห้ามทำ และการขอถอดกล้อง</span><span class="en" lang="en">Thai data-protection law, who owns the cameras, what you must not do, and takedowns.</span></span></a></li>
-    </ol>
-  </section>
-
-  <section class="field-ink promises" aria-labelledby="promise-title">
-    <div class="page-head">
-      <h2 id="promise-title"><span class="th" lang="th">สามข้อที่เราไม่ต่อรอง</span><span class="en" lang="en">Three things we do not bend</span></h2>
-    </div>
-    <ul class="promise-list promise-reading">
-      <li>
-        <h3><span class="th" lang="th">ภาพของคุณอยู่ในเครื่องคุณ</span><span class="en" lang="en">Your pictures stay with you</span></h3>
-        <div>
-          <p><span class="th" lang="th">โมเดลคือโปรแกรมที่ฝึกให้เดาจากภาพ ทุกโมเดลบนเว็บนี้คำนวณในเบราว์เซอร์ของคุณ</span><span class="en" lang="en">A model is a program trained to make guesses from pictures. Every model here runs in your browser.</span></p>
-          <p><span class="th" lang="th">กล้องของคุณและรูปที่คุณเลือกไม่ถูกส่งออกจากอุปกรณ์</span><span class="en" lang="en">Your camera pictures and the photos you choose never leave your device.</span></p>
-        </div>
-      </li>
-      <li>
-        <h3><span class="th" lang="th">เห็นคน ไม่ระบุตัวตน</span><span class="en" lang="en">It sees a person, not an identity</span></h3>
-        <div>
-          <p><span class="th" lang="th">ระบบนับว่ามีคนได้ แต่ไม่พยายามรู้ว่าเป็นใคร ไม่อ่านทะเบียนรถ และไม่เก็บภาพ</span><span class="en" lang="en">It can count people without trying to name them. It does not read number plates or keep pictures.</span></p>
-          <p><span class="th" lang="th">ในห้องทดลองใบหน้าที่คุณเลือกเปิดเอง มันดูว่าตาและศีรษะหันไปทางไหน ไม่ได้หาว่าคุณเป็นใคร</span><span class="en" lang="en">In the face experiment you choose to open, it follows where your eyes and head point. It does not work out who you are.</span></p>
-        </div>
-      </li>
-      <li>
-        <h3><span class="th" lang="th">คำตอบเดา ไม่ใช่ข้อเท็จจริง</span><span class="en" lang="en">A guess is not a fact</span></h3>
-        <div>
-          <p><span class="th" lang="th">ตัวเลขความมั่นใจบอกว่าโมเดลมั่นใจแค่ไหน ไม่ได้รับประกันว่าคำตอบถูก</span><span class="en" lang="en">A confidence number tells you how sure the model is. It does not guarantee the answer is right.</span></p>
-          <p><strong><span class="th" lang="th">“ตรวจไม่พบ” ไม่ได้แปลว่า “ไม่มี”</span><span class="en" lang="en">“Not detected” does not mean “not there”.</span></strong></p>
-        </div>
-      </li>
-    </ul>
   </section>
 
 </main>

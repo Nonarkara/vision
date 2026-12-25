@@ -1,0 +1,110 @@
+/* /history — six stops on one line of time. */
+
+.history-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 32px; padding: 20px var(--gutter) 16px; }
+.history-head h1 { margin: 0; font-size: var(--title); line-height: 1.1; }
+.history-head p { margin: 0; max-width: 44ch; font-size: var(--read); }
+
+/* On a wide screen the tabs ARE the timeline: one column per year, 1955 to 2026.
+   Each tab starts at its first year; the bar inside it is how long it lasted. */
+.era-line { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; margin: 0 var(--gutter); }
+.era-line a {
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  min-width: 0; min-height: 52px; padding: 6px 10px;
+  color: var(--text); text-decoration: none; font-size: var(--read); line-height: 1.3;
+  background-color: var(--ivory-pale);
+}
+.era-line .num { font-size: var(--micro); }
+.era-line a:hover { background-color: var(--quiet); }
+.era-line [aria-selected="true"], .era-line [aria-selected="true"]:hover { background-color: var(--field); color: var(--field-text); }
+.era-ticks, .rows-key { display: none; }
+@media (min-width: 1001px) {
+  .era-line, .era-ticks { grid-template-columns: repeat(72, minmax(0, 1fr)); column-gap: 0; }
+  .era-line { grid-template-rows: 60px 60px; }
+  .rows-key { display: inline; }
+  .era-line a { position: relative; padding: 14px 10px 6px; margin-inline-end: 2px; white-space: nowrap; }
+  .era-line a::before { content: ""; position: absolute; inset: 0 auto auto 0; height: 7px; background: currentColor; }
+  .era-line [aria-selected="true"]::before { background: var(--gray); }
+  .era-ticks { display: grid; margin: 2px var(--gutter) 0; font-size: var(--fine); }
+  .era-ticks .tick { border-left: 1px solid currentColor; padding-left: 4px; line-height: 1.4; }
+  .era-line [data-era="first-picture"] { grid-area: 1 / 3 / 2 / 35; }
+  .era-line [data-era="first-picture"]::before { width: 9%; }
+  .era-line [data-era="learning"] { grid-area: 1 / 35 / 2 / 66; }
+  .era-line [data-era="learning"]::before { width: 74%; }
+  .era-line [data-era="robot"] { grid-area: 2 / 12 / 3 / 32; }
+  .era-line [data-era="robot"]::before { width: 30%; }
+  .era-line [data-era="vans"] { grid-area: 2 / 32 / 3 / 50; }
+  .era-line [data-era="vans"]::before { width: 50%; }
+  .era-line [data-era="desert"] { grid-area: 2 / 50 / 3 / 66; }
+  .era-line [data-era="desert"]::before { width: 9%; }
+  .era-line [data-era="today"] { grid-area: 1 / 66 / 3 / 73; white-space: normal; margin-inline-end: 0; }
+  .era-line [data-era="today"]::before { width: 100%; }
+  .era-ticks .t1960 { grid-column: 6 / 16; }
+  .era-ticks .t1970 { grid-column: 16 / 26; }
+  .era-ticks .t1980 { grid-column: 26 / 36; }
+  .era-ticks .t1990 { grid-column: 36 / 46; }
+  .era-ticks .t2000 { grid-column: 46 / 56; }
+  .era-ticks .t2010 { grid-column: 56 / 66; }
+  .era-ticks .t2020 { grid-column: 66 / 73; }
+}
+
+/* One stop: the photograph first, its story beside it. */
+.era { padding: 24px var(--gutter) 28px; outline: none; scroll-margin-top: 60px; }
+.era[hidden] { display: none; }
+.era h2 { margin: 0 0 16px; font-size: var(--subtitle); }
+.era-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+.era-photo { margin: 0; min-width: 0; width: fit-content; max-width: 100%; }
+.era-photo img { display: block; width: auto; max-width: 100%; height: auto; }
+.era-photo figcaption { display: block; margin-top: 8px; font-size: var(--micro); line-height: 1.5; max-width: 44ch; }
+.era-credit { display: block; }
+.era-photo a, .era-source a { color: inherit; }
+.moments { display: grid; gap: 24px clamp(24px, 3vw, 48px); align-content: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.moment { min-width: 0; max-width: 34rem; }
+.moment h3, .three-ways h3 { margin: 0 0 8px; font-size: var(--lede); line-height: 1.25; }
+.moment h3 .num { display: block; font-size: var(--read); font-weight: 600; }
+.moment p { margin: 0 0 10px; font-size: var(--read); max-width: 44ch; }
+.moment p.era-source, .era-source { margin: 0; font-size: var(--micro); }
+.moment .era-photo { margin: 14px 0; }
+.era-route { margin: 14px 0; }
+.era-route svg { display: block; width: 260px; max-width: 100%; height: auto; }
+.era-route .floor { fill: var(--ivory-pale); }
+.era-route .wall, .era-route circle, .era-route path { fill: var(--indigo); }
+.era-route path { stroke: var(--indigo); stroke-width: 2; }
+.era-route polyline { fill: none; stroke: var(--indigo); stroke-width: 4; }
+.era-route figcaption { font-size: var(--micro); }
+.moment .era-photo img { max-height: 240px; }
+.era-first-picture .era-body > .era-photo img, .era-robot .era-body > .era-photo img { max-height: 60vh; }
+@media (min-width: 1001px) {
+  .era-body { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .era-first-picture .era-body, .era-robot .era-body { grid-template-columns: auto minmax(0, 1fr); }
+  .era-body > .era-photo img { max-height: calc(100vh - 380px); min-height: 340px; object-fit: contain; object-position: left top; }
+  .era-learning .era-body { grid-template-columns: auto minmax(0, 1fr); }
+}
+
+.era-bars, .era-hundred { margin: 0 0 12px; display: grid; gap: 10px; max-width: 30rem; font-size: var(--micro); }
+.era-bars dd, .era-hundred dd { margin: 0; }
+.era-bars svg { display: block; width: 100%; height: 14px; margin: 3px 0; }
+.era-hundred { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.era-hundred svg { display: block; width: 198px; max-width: 100%; height: auto; margin: 4px 0; }
+.era .done { fill: var(--indigo); }
+.era .rest { fill: var(--gray); }
+.era-hundred .rest { fill: var(--ivory-pale); }
+
+.three-ways { margin-top: 28px; }
+.sensors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--gap); margin-bottom: 10px; }
+.sensors figure { margin: 0; }
+.sensors figcaption { margin-top: 8px; font-size: var(--read); max-width: 36ch; }
+.sensors b { display: block; }
+.sensor { display: block; width: 100%; height: auto; }
+.sensor text { font-family: var(--sans); font-weight: 700; font-size: 14px; fill: var(--ivory); }
+.sensor .day { fill: var(--ivory-pale); }
+.sensor .night { fill: var(--indigo); }
+.sensor .body, .sensor .sign, .sensor .wheel { fill: var(--indigo); }
+.sensor .wheel { stroke: var(--ivory-pale); stroke-width: 3; }
+.sensor .glass { fill: var(--gray); }
+.sensor .ground { fill: none; stroke: var(--indigo); stroke-width: 2; }
+/* Jasper: only what the machine measured. */
+.sensor .hit { fill: var(--jasper); }
+.sensor .wave { fill: none; stroke: var(--gray); stroke-width: 1; }
+.sensor .arrow { fill: none; stroke: var(--jasper); stroke-width: 4; }
+
+.era-go { margin-top: 24px; background: transparent; gap: 8px; }

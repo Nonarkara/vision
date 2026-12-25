@@ -12,7 +12,6 @@
 
   <section class="page-head">
     <div>
-      <span class="eyebrow label"><span class="th" lang="th">ห้อง 09 · ระบบ</span><span class="en" lang="en">Room 09 · The system</span></span>
       <h1><span class="th" lang="th">ระบบทำงานอย่างไร</span><span class="en" lang="en">How the system works</span></h1>
     </div>
     <p class="lede th" lang="th">ดูว่าภาพมาถึงคุณอย่างไร เก็บไว้ที่ไหน และเว็บนี้บอกอะไรจากภาพได้บ้าง <a href="#status">ดูสถานะรายชื่อกล้องตอนนี้</a></p>
@@ -142,7 +141,7 @@
       <p class="micro"><span class="th" lang="th">เซิร์ฟเวอร์ของเราส่งต่อภาพนิ่งสาธารณะบางส่วน ขีดจำกัดเหล่านี้ช่วยลดภาระของเจ้าของกล้องและไม่ให้คำขอสะสม</span><span class="en" lang="en">Our server passes along some public still pictures. These limits protect the camera owners and keep requests from piling up.</span></p></header>
     <div class="chapter-body">
       <div class="table-wrap">
-        <table class="table">
+        <table class="table is-text">
           <thead><tr><th><span class="th" lang="th">กติกา</span><span class="en" lang="en">Rule</span></th><th><span class="th" lang="th">ค่า</span><span class="en" lang="en">Value</span></th><th><span class="th" lang="th">ทำไม</span><span class="en" lang="en">Why</span></th></tr></thead>
           <tbody>
             <tr><td><span class="th" lang="th">ในหน่วยความจำเท่านั้น</span><span class="en" lang="en">Memory only</span></td><td class="num"><span class="th" lang="th">30 วินาที</span><span class="en" lang="en">30 s</span></td><td><span class="th" lang="th">หลายคนใช้ภาพที่ดึงมาครั้งเดียวร่วมกันได้ เราใช้ซ้ำได้นานถึง 30 วินาที และล้างสำเนาที่หมดอายุทุก 15 วินาที เซิร์ฟเวอร์ไม่บันทึกภาพลงดิสก์</span><span class="en" lang="en">Several visitors can share a picture fetched once. We reuse it for up to 30 seconds and clear expired copies every 15 seconds. The server does not write them to disk.</span></td></tr>
@@ -188,7 +187,7 @@
     <header><span class="chapter-no">04</span><h2 id="cache-h"><span class="th" lang="th">อะไรถูกเก็บไว้ที่ไหน</span><span class="en" lang="en">What is cached, where</span></h2></header>
     <div class="chapter-body">
       <div class="table-wrap">
-        <table class="table">
+        <table class="table is-text">
           <thead><tr><th><span class="th" lang="th">อะไร</span><span class="en" lang="en">What</span></th><th><span class="th" lang="th">นานแค่ไหน</span><span class="en" lang="en">How long</span></th><th><span class="th" lang="th">หมายเหตุ</span><span class="en" lang="en">Note</span></th></tr></thead>
           <tbody>
             <tr><td><span class="th" lang="th">โมเดล ฟอนต์ ไลบรารี</span><span class="en" lang="en">Models, fonts, libraries</span></td><td><span class="th" lang="th">1 ปี</span><span class="en" lang="en">1 year</span></td><td><span class="th" lang="th">ไม่เปลี่ยนภายใต้ที่อยู่เดิม รุ่นใหม่ได้โฟลเดอร์ใหม่ ดาวน์โหลดครั้งแรกครั้งเดียว</span><span class="en" lang="en">Never change under the same path; a new version gets a new folder. Downloaded once.</span></td></tr>
@@ -272,13 +271,13 @@
   <section class="chapter sys field-quiet" id="credits" aria-labelledby="credits-h">
     <header><span class="chapter-no">08</span><h2 id="credits-h"><span class="th" lang="th">ที่มาและเครดิต</span><span class="en" lang="en">Sources and credits</span></h2></header>
     <div class="chapter-body">
-      <div class="prose">
+      <div class="prose is-short">
         <h3><span class="th" lang="th">เจ้าของกล้อง</span><span class="en" lang="en">The camera owners</span></h3>
         <p class="th" lang="th">กล้องทุกตัวเป็นของหน่วยงานที่ติดตั้งและดูแล เราเพียงลิงก์ไปและส่งต่อภาพ ขอขอบคุณที่เปิดภาพเหล่านี้ให้สาธารณะ</p>
         <p class="en" lang="en">Every camera belongs to the agency that installed and runs it. We only link to them and pass frames along. Thank you for making them public.</p>
       </div>
       <div class="table-wrap">
-        <table class="table">
+        <table class="table is-text is-pair">
           <thead><tr><th><span class="th" lang="th">แหล่ง</span><span class="en" lang="en">Source</span></th><th><span class="th" lang="th">ใคร</span><span class="en" lang="en">Who</span></th></tr></thead>
           <tbody>
             <tr><td>GISTDA</td><td><span class="th" lang="th">สำนักงานพัฒนาเทคโนโลยีอวกาศและภูมิสารสนเทศ (องค์การมหาชน) รวมกล้องถนนของกรุงเทพมหานคร กรมทางหลวง และ iTIC</span><span class="en" lang="en">Geo-Informatics and Space Technology Development Agency, carrying road cameras of the Bangkok Metropolitan Administration, the Department of Highways and iTIC</span></td></tr>
@@ -298,6 +297,7 @@
           <li><a href="https://www.tensorflow.org/js">TensorFlow.js</a> 4.22.0 โดย Google, Apache-2.0 พร้อมน้ำหนักโมเดลจากคลังโมเดลของ TensorFlow.js (Apache-2.0)</li>
           <li><a href="https://github.com/video-dev/hls.js">hls.js</a> 1.5.20, Apache-2.0 ใช้เล่นวิดีโอสด</li>
           <li>ฟอนต์ภายใต้ SIL Open Font License 1.1: IBM Plex Sans และ IBM Plex Sans Thai (<a href="/fonts/OFL-IBM-Plex.txt">สัญญาอนุญาต</a>) กับ IBM Plex Mono (<a href="/fonts/OFL-IBM-Plex-Mono.txt">สัญญาอนุญาต</a>) ข้อความจีนใหม่ของห้องสอนและประตูห้องขับใช้ชุดย่อยของ WenQuanYi Micro Hei (<a href="/fonts/Apache-2.0-WenQuanYi.txt">Apache-2.0</a>)</li>
+          <li>ภาพถ่ายในหน้า<a href="/history">ประวัติ</a>: สาธารณสมบัติ, CC BY 4.0 หรือ CC BY-SA 4.0 จาก Wikimedia Commons ชื่อผู้ถ่ายและสัญญาอนุญาตอยู่ใต้ภาพทุกภาพ ภาพถูกย่อขนาด และภาพเชกกี้ถูกตัดขอบ</li>
           <li>ชุดข้อมูล: COCO (Lin et al., 2014) สำหรับตัวตรวจจับ และ ImageNet (Deng et al., 2009) สำหรับ MobileNetV2 ใช้ผ่านน้ำหนักที่ฝึกไว้แล้ว ภาพจากชุดข้อมูลไม่ได้อยู่บนเว็บนี้</li>
           <li>สี: จานที่ 303 ของซันโซ วาดะ (1883–1967) ตามการแปลงเป็นค่าดิจิทัลใน <a href="https://colors.nonarkara.org/#plate-303">Palette</a> แต่ละเฉดมีสามขั้นความเข้ม ด้วยสูตรเดียวกันทั้งสี่เฉด</li>
           <li>ห้องขับรถ: แบบจำลองการขับของ Treiber, Hennecke &amp; Helbing (2000) และแนวคิดคาดแล้วค่อยตรวจของ Frenetix · เรื่องข้อมูลภาพถนนจากการท้าทายของมนุษย์อ้างอิง <a href="https://www.google.com/recaptcha/intro/">คำอธิบาย reCAPTCHA ของกูเกิล</a>, von Ahn et al. (2008) และ Goodfellow et al. (2014)</li>
@@ -307,6 +307,7 @@
           <li><a href="https://www.tensorflow.org/js">TensorFlow.js</a> 4.22.0 by Google, Apache-2.0, with model weights from the TensorFlow.js model zoo (Apache-2.0).</li>
           <li><a href="https://github.com/video-dev/hls.js">hls.js</a> 1.5.20, Apache-2.0, plays the live video.</li>
           <li>Fonts under the SIL Open Font License 1.1: IBM Plex Sans and IBM Plex Sans Thai (<a href="/fonts/OFL-IBM-Plex.txt">licence</a>), and IBM Plex Mono (<a href="/fonts/OFL-IBM-Plex-Mono.txt">licence</a>). Simplified Chinese on the new Teach and Drive-gate lines is a subset of WenQuanYi Micro Hei (<a href="/fonts/Apache-2.0-WenQuanYi.txt">Apache-2.0</a>).</li>
+          <li>Photographs in <a href="/history">History</a>: public domain, CC BY 4.0 or CC BY-SA 4.0, from Wikimedia Commons. Each picture names its maker and licence. All were made smaller, and the Shakey photograph was cropped.</li>
           <li>Datasets: COCO (Lin et al., 2014) for the detector and ImageNet (Deng et al., 2009) for MobileNetV2, used through pretrained weights. No dataset images are on this site.</li>
           <li>Colour: four hues from Sanzo Wada's archive (1883–1967) — Ivory Buff, Deep Indigo, Neutral Gray, Jasper Red — as converted to digital values in <a href="https://colors.nonarkara.org/">Palette</a>. Each of the four hues also carries a three-step tone ladder, built on one shared formula.</li>
           <li>The Drive room: the driving model of Treiber, Hennecke &amp; Helbing (2000) and the predict-then-check idea behind Frenetix · on human-labelled street imagery, see <a href="https://www.google.com/recaptcha/intro/">Google's own description of reCAPTCHA</a>, von Ahn et al. (2008) and Goodfellow et al. (2014)</li>

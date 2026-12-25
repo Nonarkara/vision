@@ -14,7 +14,7 @@ const css = read('public/css/vision.css')
 const manuals = []
 for (const file of pages) {
   const html = read(`public/${file}`)
-  for (const m of html.matchAll(/<ol class="manual"[^>]*>([\s\S]*?)<\/ol>/g)) {
+  for (const m of html.matchAll(/<ol class="manual(?: is-wide)?"[^>]*>([\s\S]*?)<\/ol>/g)) {
     manuals.push({ file, markup: m[0], body: m[1] })
   }
 }
@@ -120,7 +120,7 @@ test('the manual plate is as wide as its own longest step, and no wider', () => 
   const plate = css.match(/\.manual\s*\{([\s\S]*?)\}/)
   assert.ok(plate, 'vision.css must carry the manual component')
   assert.ok(/width:\s*fit-content/.test(plate[1]), 'the manual plate must be as wide as its content')
-  assert.ok(/max-width:\s*62ch/.test(plate[1]), 'the manual plate must stay inside the house prose measure')
+  assert.ok(/max-width:\s*45ch/.test(plate[1]), 'the manual plate must stay inside the house prose measure')
   const step = css.match(/\.manual li\s*\{([\s\S]*?)\}/)
   assert.ok(step, 'vision.css must carry the manual step')
   assert.ok(!/width\s*:/.test(step[1]), 'a step row must not set its own width — a row that fills the plate is the stretch')

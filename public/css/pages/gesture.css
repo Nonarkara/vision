@@ -1,7 +1,7 @@
 /* Gesture uses the approved house superfamily, including its Thai and Chinese faces. */
 :root { --play:var(--sans); }
 /* ── the room ───────────────────────────────────────────────────────────── */
-.finger-room { background: var(--ivory); color: var(--indigo); padding: 1rem; margin: 0 var(--gutter) }
+.finger-room { background: var(--ivory); color: var(--indigo); padding: 1rem 0; margin: 0 var(--gutter) }
 
 /* The modes and the sentence that explains them, on one line: a row of
    buttons with a long empty band to the right of it is a void, not a header. */
@@ -9,7 +9,7 @@
 .finger-modes { gap: .4rem; flex: 0 0 auto }
 .finger-modes .btn { font-family: var(--sans); font-size: var(--read); min-height: 44px; padding: .4rem .65rem }
 .finger-modes [aria-pressed="true"] { background: var(--indigo); color: var(--ivory) }
-.finger-instruction { margin: 0; flex: 1 1 22rem; max-width: 65ch; line-height: 1.4; color: var(--indigo) }
+.finger-instruction { margin: 0; flex: 1 1 22rem; max-width: 45ch; line-height: 1.4; color: var(--indigo) }
 
 .finger-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); gap: 1.25rem; align-items: start }
 
@@ -65,7 +65,7 @@
 /* ── the room, opened up ────────────────────────────────────────────────── */
 .finger-help { margin: 1.25rem var(--gutter) }
 .finger-help summary { cursor: pointer; font-weight: 600 }
-.finger-help .prose { margin-top: .75rem; max-width: 65ch }
+.finger-help .prose { margin-top: .75rem; max-width: 45ch }
 .finger-help li { margin: .6rem 0 }
 
 :is(.finger-room.is-expanded, .finger-room:fullscreen) { position: fixed; inset: 0; z-index: 1000; background: var(--ivory); overflow: auto; padding: 1rem; margin: 0 }

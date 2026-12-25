@@ -1,6 +1,6 @@
 // One enlarged instrument, with its controls intact. Native fullscreen when
 // available; an accessible viewport mode on phones that do not offer it.
-import { t, bi, onLang } from './i18n.js?v=1.29.4'
+import { t, bi, onLang } from './i18n.js?v=1.31.1'
 
 export function initFullscreen() {
   let active = null
@@ -83,7 +83,8 @@ export function initFullscreen() {
   }
 
   for (const bench of document.querySelectorAll('.bench, .finger-room')) {
-    if (!bench.querySelector('canvas')) continue
+    // A game whose buttons live beside the picture cannot be played enlarged.
+    if (!bench.querySelector('canvas') || bench.dataset?.fullscreenMode === 'none') continue
     // Training needs its example buttons beside the camera while enlarged.
     const panel = bench.closest('.focus-room') ?? bench.closest('.video-lesson') ?? (bench.classList.contains('room-bench') ? bench.closest('.room-grid') : bench)
     panel.classList.add('instrument')

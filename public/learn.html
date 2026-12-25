@@ -3,57 +3,43 @@
 <head>
 <!--#head-->
 <link rel="stylesheet" href="/css/pages/learn.css?v={{v}}">
-<title>Learn — How a computer sees, in eight chapters · เรียนรู้ว่าเครื่องมองอย่างไร</title>
-<meta name="description" content="Eight short chapters, from 'a picture is numbers' to 'what it cannot do', each with a live instrument you can point at a Thai public camera, your own webcam or a photo. In Thai and English; everything runs in your browser.">
+<title>See: from a picture to a guess, in eight steps · จากภาพถึงคำเดา — Vision</title>
+<meta name="description" content="Eight short steps from a picture to a guess. Each one is a working picture you can change, with one thing to try. Use the toy street, a real road, your camera or a photo. Everything runs in your browser.">
 </head>
 <body>
 <!--#nav-->
 <!--#path-->
-<main id="main" class="learn">
+<main id="main" class="learn" data-zh-partial>
 
-  <header class="page-head">
-    <div>
-      <h1><span class="th" lang="th">เครื่องมองเห็นอย่างไร</span><span class="en" lang="en">How a computer sees</span></h1>
-    </div>
-    <div>
-      <p class="lede th" lang="th">เลือกภาพหนึ่งภาพ แล้วตามไปในบทเรียนสั้น ๆ แปดบท ตั้งแต่จุดเล็ก ๆ ที่ประกอบเป็นภาพ ไปจนถึงคำเดาของเครื่องว่าภาพนั้นมีอะไร</p>
-      <p class="lede en" lang="en">Choose a picture. Follow it through eight short lessons, from the tiny dots that make up an image to the computer’s guess about what it shows.</p>
-      <p class="micro mine-note"><span class="th" lang="th">ภาพจากกล้องหรือรูปของคุณประมวลผลในเบราว์เซอร์นี้เท่านั้น ไม่มีการส่งหรือบันทึกไว้ที่ไหน</span><span class="en" lang="en">Your camera or photo is processed in this browser only. Nothing is sent or saved anywhere.</span></p>
-    </div>
+  <header class="learn-head">
+    <h1><span class="th" lang="th">จากภาพถึงคำเดา ในแปดก้าว</span><span class="en" lang="en">From a picture to a guess, in eight steps</span><span class="zh" lang="zh-Hans">从图像到猜测，八步走完</span></h1>
+    <nav class="learn-toc" data-aria-th="แปดบท" data-aria-en="Eight chapters" data-aria-zh="八课">
+    <a href="#numbers"><svg class="glyph" viewBox="0 0 64 42" aria-hidden="true"><rect class="fill-gray" x="8" y="4" width="11" height="11"/><rect class="fill-ink" x="8" y="16" width="11" height="11"/><rect class="fill-ink" x="8" y="28" width="11" height="11"/><rect class="fill-ink" x="20" y="4" width="11" height="11"/><rect class="fill-gray" x="20" y="16" width="11" height="11"/><rect class="fill-ink" x="20" y="28" width="11" height="11"/><rect class="fill-ink" x="32" y="4" width="11" height="11"/><rect class="fill-ink" x="32" y="16" width="11" height="11"/><rect class="fill-gray" x="32" y="28" width="11" height="11"/><rect class="fill-gray" x="44" y="4" width="11" height="11"/><rect class="fill-ink" x="44" y="16" width="11" height="11"/><rect class="fill-ink" x="44" y="28" width="11" height="11"/></svg><span class="toc-name"><span class="num">1</span> <span class="th" lang="th">ตัวเลข</span><span class="en" lang="en">Numbers</span><span class="zh" lang="zh-Hans">数字</span></span></a>
+    <a href="#colour"><svg class="glyph" viewBox="0 0 64 42" aria-hidden="true"><rect class="stroke" x="4" y="8" width="16" height="26"/><rect class="stroke" x="24" y="8" width="16" height="26"/><rect class="stroke" x="44" y="8" width="16" height="26"/><text x="12" y="26">R</text><text x="32" y="26">G</text><text x="52" y="26">B</text></svg><span class="toc-name"><span class="num">2</span> <span class="th" lang="th">สี</span><span class="en" lang="en">Colour</span><span class="zh" lang="zh-Hans">颜色</span></span></a>
+    <a href="#threshold"><svg class="glyph" viewBox="0 0 64 42" aria-hidden="true"><circle class="stroke" cx="32" cy="21" r="16"/><path class="fill-ink" d="M32 5a16 16 0 0 1 0 32z"/></svg><span class="toc-name"><span class="num">3</span> <span class="th" lang="th">สว่างหรือมืด</span><span class="en" lang="en">Light or dark</span><span class="zh" lang="zh-Hans">亮或暗</span></span></a>
+    <a href="#convolution"><svg class="glyph" viewBox="0 0 64 42" aria-hidden="true"><path class="stroke thin" d="M4 5h56v32H4zM18 5v32M32 5v32M46 5v32M4 16h56M4 27h56"/><rect class="stroke thick" x="18" y="5" width="28" height="32"/></svg><span class="toc-name"><span class="num">4</span> <span class="th" lang="th">หน้าต่างเล็ก</span><span class="en" lang="en">Small window</span><span class="zh" lang="zh-Hans">小窗口</span></span></a>
+    <a href="#edges"><svg class="glyph" viewBox="0 0 64 42" aria-hidden="true"><path class="stroke" d="M6 32V22l8-2 8-10h20l9 10 8 3v9z"/><circle class="stroke" cx="18" cy="32" r="5"/><circle class="stroke" cx="47" cy="32" r="5"/></svg><span class="toc-name"><span class="num">5</span> <span class="th" lang="th">ขอบ</span><span class="en" lang="en">Edges</span><span class="zh" lang="zh-Hans">边缘</span></span></a>
+    <a href="#motion"><svg class="glyph" viewBox="0 0 64 42" aria-hidden="true"><path class="fill-ink" d="M24 32V22l6-2 6-9h14l6 9 5 3v9z"/><path class="stroke" d="M2 16h16M6 23h12M2 30h16"/></svg><span class="toc-name"><span class="num">6</span> <span class="th" lang="th">ขยับ</span><span class="en" lang="en">Moving</span><span class="zh" lang="zh-Hans">移动</span></span></a>
+    <a href="#detector"><svg class="glyph" viewBox="0 0 64 42" aria-hidden="true"><path class="fill-ink" d="M14 30V22l6-2 6-7h12l6 7 6 2v8z"/><path class="see" d="M5 14V5h9M50 5h9v9M59 28v9h-9M14 37H5v-9"/></svg><span class="toc-name"><span class="num">7</span> <span class="th" lang="th">คำเดา</span><span class="en" lang="en">A guess</span><span class="zh" lang="zh-Hans">猜测</span></span></a>
+    <a href="#limits"><svg class="glyph" viewBox="0 0 64 42" aria-hidden="true"><path class="stroke" d="M5 21c14-18 40-18 54 0-14 18-40 18-54 0z"/><circle class="fill-ink" cx="32" cy="21" r="7"/><path class="stroke thick" d="M12 38 52 4"/></svg><span class="toc-name"><span class="num">8</span> <span class="th" lang="th">พลาดตรงไหน</span><span class="en" lang="en">Limits</span><span class="zh" lang="zh-Hans">局限</span></span></a>
+    </nav>
+    <p class="learn-progress" data-progress role="status" hidden></p>
   </header>
 
   <div data-specimen-slot></div>
 
-  <div class="learn-navigation">
-  <details class="learn-contents"><summary><span class="th" lang="th">8 บท</span><span class="en" lang="en">8 chapters</span><span class="zh" lang="zh">8 章</span></summary>
-  <nav class="learn-toc" aria-label="Chapters">
-    <a href="#numbers"><span class="num">01</span> <span class="th" lang="th">ภาพคือตัวเลข</span><span class="en" lang="en">A picture is numbers</span></a>
-    <a href="#colour"><span class="num">02</span> <span class="th" lang="th">สีคือตัวเลขสามตัว</span><span class="en" lang="en">Colour is three numbers</span></a>
-    <a href="#threshold"><span class="num">03</span> <span class="th" lang="th">สว่างหรือมืด</span><span class="en" lang="en">Light or dark</span></a>
-    <a href="#convolution"><span class="num">04</span> <span class="th" lang="th">หน้าต่างเล็ก ๆ</span><span class="en" lang="en">A sliding window</span></a>
-    <a href="#edges"><span class="num">05</span> <span class="th" lang="th">ขอบ</span><span class="en" lang="en">Edges</span></a>
-    <a href="#motion"><span class="num">06</span> <span class="th" lang="th">อะไรขยับ</span><span class="en" lang="en">What moved</span></a>
-    <a href="#detector"><span class="num">07</span> <span class="th" lang="th">โครงข่ายที่ฝึกแล้ว</span><span class="en" lang="en">A trained network</span></a>
-    <a href="#limits"><span class="num">08</span> <span class="th" lang="th">สิ่งที่มันทำไม่ได้</span><span class="en" lang="en">What it cannot do</span></a>
-  </nav>
-  </details>
-  <p class="learn-progress" data-progress role="status" hidden></p>
-  </div>
-
-
-
   <!-- 01 -->
   <section class="chapter" id="numbers" data-chapter="numbers" aria-labelledby="numbers-title">
     <header>
-      <span class="chapter-no">01 / 08</span>
-      <h2 id="numbers-title"><span class="th" lang="th">ภาพคือตัวเลข</span><span class="en" lang="en">A picture is numbers</span></h2>
+      <span class="chapter-no">1</span>
+      <h2 id="numbers-title"><span class="th" lang="th">ภาพคือตัวเลข</span><span class="en" lang="en">A picture is numbers</span><span class="zh" lang="zh-Hans">图像就是数字</span></h2>
     </header>
     <div class="chapter-body split">
 
       <div class="bench">
         <div class="bench-view"><canvas data-view role="img" aria-label="ตารางตัวเลขความสว่าง · A grid of brightness numbers"></canvas><div class="bench-state" data-state>…</div></div>
         <div class="slider numbers-controls">
-          <label for="cols"><span class="th" lang="th">จำนวนช่องตามแนวนอน</span><span class="en" lang="en">Squares across</span></label>
+          <label for="cols"><span class="th" lang="th">จำนวนช่องตามแนวนอน</span><span class="en" lang="en">Squares across</span><span class="zh" lang="zh-Hans">横向方块数</span></label>
           <output for="cols" data-cols-out></output>
           <button class="btn" type="button" data-fullscreen aria-label="Full screen">⛶</button>
           <input id="cols" type="range" min="6" max="96" step="1" value="16" data-cols>
@@ -61,101 +47,42 @@
         <p class="readout" data-readout></p>
       </div>
       <div class="prose">
+        <p class="lead"><span class="th" lang="th">คอมพิวเตอร์ไม่เห็นรถ มันได้ตัวเลขหนึ่งตัวต่อหนึ่งช่อง 0 คือดำ 255 คือขาว</span><span class="en" lang="en">The computer does not see a car. It gets one number for each square: 0 is black, 255 is white.</span><span class="zh" lang="zh-Hans">电脑看不到汽车。每个方块只给它一个数字：0 是黑，255 是白。</span></p>
+        <p class="try"><strong><span class="th" lang="th">ลองดู</span><span class="en" lang="en">Try</span><span class="zh" lang="zh-Hans">试一试</span></strong> <span class="th" lang="th">เลื่อนแถบไปทางขวา ต้องกี่ช่องคุณถึงดูออกว่าเป็นถนน</span><span class="en" lang="en">Slide right. How many squares before you can tell it is a street?</span><span class="zh" lang="zh-Hans">向右滑。要多少个方块，你才看得出这是一条街？</span></p>
+        <details class="why"><summary><span class="th" lang="th">อ่านให้ลึกขึ้น</span><span class="en" lang="en">How it works</span><span class="zh" lang="zh-Hans">它是怎么做到的</span></summary>
         <p class="th" lang="th">ภาพบนจอประกอบด้วยช่องสี่เหลี่ยมเล็ก ๆ เรียกว่า<a href="/handbook/glossary#pixel">พิกเซล</a> คอมพิวเตอร์ไม่ได้เห็นถนนหรือรถ มันได้รับแค่ตัวเลขบอกความสว่างของแต่ละช่อง ตั้งแต่ 0 (ดำสนิท) ถึง 255 (ขาวที่สุด)</p>
         <p class="en" lang="en">A picture on a screen is made of tiny squares called <a href="/handbook/glossary#pixel">pixels</a>. The computer does not see a road or a car. It receives one number for how bright each square is, from 0 (black) to 255 (white).</p>
         <p class="th" lang="th">เลื่อนแถบให้เหลือช่องน้อยลง แล้วตัวเลขจะปรากฏในช่อง ภาพจากกล้องจริงหนึ่งภาพมีตัวเลขแบบนี้หลายล้านตัว ทุกอย่างที่เหลือในหน้านี้คือการคิดเลขกับตารางนี้</p>
         <p class="en" lang="en">Slide to fewer squares and the numbers appear inside them. One real camera picture holds millions of these. Everything else on this page is arithmetic on this grid.</p>
-        <p class="try"><span class="label"><span class="th" lang="th">ลองดู</span><span class="en" lang="en">Try</span></span> <span class="th" lang="th">หาจุดที่สว่างที่สุดในภาพ ตัวเลขของมันใกล้ 255 ไหม</span><span class="en" lang="en">Find the brightest spot. Is its number close to 255?</span></p>
+        </details>
       </div>
     </div>
   </section>
 
-  <details class="learn-overview"><summary><span class="th" lang="th">แผนภาพเชื่อมโยงทั้งแปดบท</span><span class="en" lang="en">How the eight chapters connect</span></summary>
-  <figure class="flow-fig learn-map pipe-scroll">
-    <svg class="diagram flow" viewBox="0 0 1000 130">
-      <path class="stroke" d="M20 60 H980"/>
-      <a href="#numbers">
-        <circle class="mark" cx="63" cy="60" r="15"/>
-        <text class="en" lang="en" x="63" y="65" text-anchor="middle">01</text>
-        <text class="thai th" lang="th" x="63" y="65" text-anchor="middle">01</text>
-        <text class="en" lang="en" x="63" y="104" text-anchor="middle">Numbers</text>
-        <text class="thai th" lang="th" x="63" y="104" text-anchor="middle">ตัวเลข</text>
-      </a>
-      <a href="#colour">
-        <circle class="mark" cx="188" cy="60" r="15"/>
-        <text class="en" lang="en" x="188" y="65" text-anchor="middle">02</text>
-        <text class="thai th" lang="th" x="188" y="65" text-anchor="middle">02</text>
-        <text class="en" lang="en" x="188" y="104" text-anchor="middle">Colour</text>
-        <text class="thai th" lang="th" x="188" y="104" text-anchor="middle">สี</text>
-      </a>
-      <a href="#threshold">
-        <circle class="mark" cx="313" cy="60" r="15"/>
-        <text class="en" lang="en" x="313" y="65" text-anchor="middle">03</text>
-        <text class="thai th" lang="th" x="313" y="65" text-anchor="middle">03</text>
-        <text class="en" lang="en" x="313" y="104" text-anchor="middle">Threshold</text>
-        <text class="thai th" lang="th" x="313" y="104" text-anchor="middle">เกณฑ์</text>
-      </a>
-      <a href="#convolution">
-        <circle class="mark" cx="438" cy="60" r="15"/>
-        <text class="en" lang="en" x="438" y="65" text-anchor="middle">04</text>
-        <text class="thai th" lang="th" x="438" y="65" text-anchor="middle">04</text>
-        <text class="en" lang="en" x="438" y="104" text-anchor="middle">The window</text>
-        <text class="thai th" lang="th" x="438" y="104" text-anchor="middle">หน้าต่าง</text>
-      </a>
-      <a href="#edges">
-        <circle class="mark" cx="563" cy="60" r="15"/>
-        <text class="en" lang="en" x="563" y="65" text-anchor="middle">05</text>
-        <text class="thai th" lang="th" x="563" y="65" text-anchor="middle">05</text>
-        <text class="en" lang="en" x="563" y="104" text-anchor="middle">Edges</text>
-        <text class="thai th" lang="th" x="563" y="104" text-anchor="middle">ขอบ</text>
-      </a>
-      <a href="#motion">
-        <circle class="mark" cx="688" cy="60" r="15"/>
-        <text class="en" lang="en" x="688" y="65" text-anchor="middle">06</text>
-        <text class="thai th" lang="th" x="688" y="65" text-anchor="middle">06</text>
-        <text class="en" lang="en" x="688" y="104" text-anchor="middle">Motion</text>
-        <text class="thai th" lang="th" x="688" y="104" text-anchor="middle">ขยับ</text>
-      </a>
-      <a href="#detector">
-        <circle class="mark-signal" cx="813" cy="60" r="15"/>
-        <text class="on-signal en" lang="en" x="813" y="65" text-anchor="middle">07</text>
-        <text class="on-signal thai th" lang="th" x="813" y="65" text-anchor="middle">07</text>
-        <text class="en" lang="en" x="813" y="104" text-anchor="middle">A guess</text>
-        <text class="thai th" lang="th" x="813" y="104" text-anchor="middle">คำเดา</text>
-      </a>
-      <a href="#limits">
-        <circle class="mark" cx="938" cy="60" r="15"/>
-        <text class="en" lang="en" x="938" y="65" text-anchor="middle">08</text>
-        <text class="thai th" lang="th" x="938" y="65" text-anchor="middle">08</text>
-        <text class="en" lang="en" x="938" y="104" text-anchor="middle">The limits</text>
-        <text class="thai th" lang="th" x="938" y="104" text-anchor="middle">ขีดจำกัด</text>
-      </a>
-    </svg>
-    <figcaption><span class="th" lang="th">แปดบทของการมองเห็น ตั้งแต่แสงจนถึงขีดจำกัด กดหมายเลขเพื่อไปที่บทนั้น</span><span class="en" lang="en">Eight chapters of seeing, from light to the limits. Tap a number to jump there.</span></figcaption>
-  </figure>
-  </details>
-
   <!-- 02 -->
   <section class="chapter field-quiet" id="colour" data-chapter="colour" aria-labelledby="colour-title">
     <header>
-      <span class="chapter-no">02 / 08</span>
-      <h2 id="colour-title"><span class="th" lang="th">สีคือตัวเลขสามตัว</span><span class="en" lang="en">Colour is three numbers</span></h2>
+      <span class="chapter-no">2</span>
+      <h2 id="colour-title"><span class="th" lang="th">สีคือตัวเลขสามตัว</span><span class="en" lang="en">Colour is three numbers</span><span class="zh" lang="zh-Hans">颜色是三个数字</span></h2>
     </header>
     <div class="chapter-body split">
       <div class="prose">
+        <p class="lead"><span class="th" lang="th">แต่ละช่องมีตัวเลขสามตัว บอกว่าใส่แสงแดง เขียว และน้ำเงินเท่าไร</span><span class="en" lang="en">Each square has three numbers: how much red, green and blue light to mix.</span><span class="zh" lang="zh-Hans">每个方块有三个数字：红光、绿光、蓝光各要多少。</span></p>
+        <p class="try"><strong><span class="th" lang="th">ลองดู</span><span class="en" lang="en">Try</span><span class="zh" lang="zh-Hans">试一试</span></strong> <span class="th" lang="th">กด “แดง” ฟุตบาทแดงขาวเปลี่ยนไปอย่างไร</span><span class="en" lang="en">Press Red. What happens to the red and white kerb?</span><span class="zh" lang="zh-Hans">按“红”。红白相间的路沿怎么变了？</span></p>
+        <details class="why"><summary><span class="th" lang="th">อ่านให้ลึกขึ้น</span><span class="en" lang="en">How it works</span><span class="zh" lang="zh-Hans">它是怎么做到的</span></summary>
         <p class="th" lang="th">ภาพสีเก็บตัวเลขสามตัวต่อหนึ่งพิกเซล คือ แดง เขียว และน้ำเงิน (R G B) แต่ละตัวมีค่า 0 ถึง 255 จอของคุณผสมแสงสามสีนี้เข้าด้วยกัน ตาเราจึงเห็นเป็นสีเดียว</p>
         <p class="en" lang="en">A colour picture stores three numbers per pixel: red, green and blue (R G B), each from 0 to 255. Your screen mixes those three lights, and your eye sees one colour.</p>
         <p class="th" lang="th">ดูทีละช่องสีแล้วจะเห็นว่าท้องฟ้าสว่างในช่องน้ำเงิน ต้นไม้สว่างในช่องเขียว ไฟท้ายรถสว่างในช่องแดง เครื่องใช้ความต่างแบบนี้แยกสิ่งต่าง ๆ ออกจากกันได้ ก่อนจะรู้ด้วยซ้ำว่าสิ่งนั้นคืออะไร</p>
         <p class="en" lang="en">Look at one channel at a time: sky is bright in blue, trees in green, tail-lights in red. A machine can use differences like these to tell things apart before it knows what anything is.</p>
-        <p class="try"><span class="label"><span class="th" lang="th">ลองดู</span><span class="en" lang="en">Try</span></span> <span class="th" lang="th">ถือของสีแดงไว้หน้ากล้องของคุณ แล้วดูว่ามันสว่างในช่องไหน</span><span class="en" lang="en">Hold something red up to your camera. Which channel lights up?</span></p>
+        </details>
       </div>
       <div class="bench">
         <div class="bench-view"><canvas data-view role="img" aria-label="ภาพแยกเป็นช่องแดง เขียว น้ำเงิน · The picture split into red, green and blue"></canvas><div class="bench-state" data-state>…</div></div>
         <div class="controls" role="group" aria-label="Channel">
-          <button class="btn" type="button" data-channel="grid" aria-pressed="true"><span class="th" lang="th">ทั้งสี่</span><span class="en" lang="en">All four</span></button>
-          <button class="btn" type="button" data-channel="r" aria-pressed="false"><span class="th" lang="th">แดง</span><span class="en" lang="en">Red</span> R</button>
-          <button class="btn" type="button" data-channel="g" aria-pressed="false"><span class="th" lang="th">เขียว</span><span class="en" lang="en">Green</span> G</button>
-          <button class="btn" type="button" data-channel="b" aria-pressed="false"><span class="th" lang="th">น้ำเงิน</span><span class="en" lang="en">Blue</span> B</button>
+          <button class="btn" type="button" data-channel="grid" aria-pressed="true"><span class="th" lang="th">ทั้งสี่</span><span class="en" lang="en">All four</span><span class="zh" lang="zh-Hans">四张都看</span></button>
+          <button class="btn" type="button" data-channel="r" aria-pressed="false"><span class="th" lang="th">แดง</span><span class="en" lang="en">Red</span><span class="zh" lang="zh-Hans">红</span> R</button>
+          <button class="btn" type="button" data-channel="g" aria-pressed="false"><span class="th" lang="th">เขียว</span><span class="en" lang="en">Green</span><span class="zh" lang="zh-Hans">绿</span> G</button>
+          <button class="btn" type="button" data-channel="b" aria-pressed="false"><span class="th" lang="th">น้ำเงิน</span><span class="en" lang="en">Blue</span><span class="zh" lang="zh-Hans">蓝</span> B</button>
         </div>
         <p class="readout" data-readout></p>
       </div>
@@ -165,27 +92,30 @@
   <!-- 03 -->
   <section class="chapter" id="threshold" data-chapter="threshold" aria-labelledby="threshold-title">
     <header>
-      <span class="chapter-no">03 / 08</span>
-      <h2 id="threshold-title"><span class="th" lang="th">สว่างหรือมืด</span><span class="en" lang="en">Light or dark</span></h2>
+      <span class="chapter-no">3</span>
+      <h2 id="threshold-title"><span class="th" lang="th">สว่างหรือมืด</span><span class="en" lang="en">Light or dark</span><span class="zh" lang="zh-Hans">亮还是暗</span></h2>
     </header>
     <div class="chapter-body split">
       <div class="prose">
+        <p class="lead"><span class="th" lang="th">เลือกตัวเลขหนึ่งตัวเป็นเส้นแบ่ง สว่างกว่าเส้นเป็นขาว ที่เหลือเป็นดำ</span><span class="en" lang="en">Pick one number as the line. Brighter turns white, the rest turns black.</span><span class="zh" lang="zh-Hans">选一个数字当分界线。更亮的变白，其余的变黑。</span></p>
+        <p class="try"><strong><span class="th" lang="th">ลองดู</span><span class="en" lang="en">Try</span><span class="zh" lang="zh-Hans">试一试</span></strong> <span class="th" lang="th">เลื่อนเส้นจนถนนดำสนิท แต่ทางม้าลายยังขาวอยู่</span><span class="en" lang="en">Move the line until the road is black but the zebra crossing is still white.</span><span class="zh" lang="zh-Hans">移动分界线，让路面全黑，而斑马线还是白的。</span></p>
+        <details class="why"><summary><span class="th" lang="th">อ่านให้ลึกขึ้น</span><span class="en" lang="en">How it works</span><span class="zh" lang="zh-Hans">它是怎么做到的</span></summary>
         <p class="th" lang="th">วิธีที่ง่ายที่สุดในการแยกสิ่งของออกจากพื้นหลัง คือเลือกตัวเลขหนึ่งตัวเป็นเส้นแบ่ง พิกเซลที่สว่างกว่าเส้นนี้นับเป็น “สว่าง” ที่เหลือนับเป็น “มืด” วิธีนี้เรียกว่าการตัดด้วยค่าขีดแบ่ง (<a href="/handbook/glossary#threshold">thresholding</a>)</p>
         <p class="en" lang="en">The simplest way to separate something from its background: pick one number as a line. Pixels brighter than the line count as “light”, the rest as “dark”. This is called <a href="/handbook/glossary#threshold">thresholding</a>.</p>
         <p class="th" lang="th">กราฟใต้ภาพคือ<a href="/handbook/glossary#histogram">ฮิสโตแกรม</a> นับว่ามีพิกเซลกี่จุดในแต่ละระดับความสว่าง ปุ่ม “อัตโนมัติ” ใช้วิธีของ<a href="/handbook/glossary#otsus-method">โอตสึ (Otsu, 1979)</a> หาเส้นแบ่งที่แยกพิกเซลเป็นสองกลุ่มได้ชัดที่สุด เครื่องสแกนเอกสารยังใช้หลักนี้อยู่ทุกวันนี้</p>
         <p class="en" lang="en">The chart under the picture is a <a href="/handbook/glossary#histogram">histogram</a>: how many pixels sit at each brightness. “Automatic” uses <a href="/handbook/glossary#otsus-method">Otsu’s method</a> (Otsu, 1979) to find the line that splits the pixels most cleanly into two groups. Document scanners still work this way.</p>
-        <p class="try"><span class="label"><span class="th" lang="th">ลองดู</span><span class="en" lang="en">Try</span></span> <span class="th" lang="th">ส่องกล้องไปที่กระดาษที่มีตัวหนังสือ แล้วกด “อัตโนมัติ”</span><span class="en" lang="en">Point your camera at a page of writing and press “Automatic”.</span></p>
+        </details>
       </div>
       <div class="bench">
         <div class="bench-view"><canvas data-view role="img" aria-label="ภาพขาวดำตามเส้นแบ่ง · The picture as light or dark"></canvas><div class="bench-state" data-state>…</div></div>
         <div class="hist-view"><canvas data-hist role="img" aria-label="ฮิสโตแกรมความสว่าง · Brightness histogram"></canvas></div>
         <div class="slider">
-          <label for="level"><span class="th" lang="th">เส้นแบ่ง (0–255)</span><span class="en" lang="en">The line (0–255)</span></label>
+          <label for="level"><span class="th" lang="th">เส้นแบ่ง (0–255)</span><span class="en" lang="en">The line (0–255)</span><span class="zh" lang="zh-Hans">分界线（0–255）</span></label>
           <output for="level" data-level-out></output>
           <input id="level" type="range" min="0" max="255" step="1" value="128" data-level>
         </div>
         <div class="controls">
-          <button class="btn" type="button" data-otsu aria-pressed="false"><span class="th" lang="th">อัตโนมัติ (โอตสึ)</span><span class="en" lang="en">Automatic (Otsu)</span></button>
+          <button class="btn" type="button" data-otsu aria-pressed="false"><span class="th" lang="th">อัตโนมัติ (โอตสึ)</span><span class="en" lang="en">Automatic (Otsu)</span><span class="zh" lang="zh-Hans">自动（大津法）</span></button>
         </div>
         <p class="readout" data-readout></p>
       </div>
@@ -195,35 +125,39 @@
   <!-- 04 -->
   <section class="chapter field-quiet" id="convolution" data-chapter="convolution" aria-labelledby="convolution-title">
     <header>
-      <span class="chapter-no">04 / 08</span>
-      <h2 id="convolution-title"><span class="th" lang="th">หน้าต่างเล็ก ๆ ที่เลื่อนไป</span><span class="en" lang="en">Sliding a small window</span></h2>
+      <span class="chapter-no">4</span>
+      <h2 id="convolution-title"><span class="th" lang="th">หน้าต่างเล็ก ๆ ที่เลื่อนไป</span><span class="en" lang="en">Sliding a small window</span><span class="zh" lang="zh-Hans">滑动一个小窗口</span></h2>
     </header>
     <div class="chapter-body split">
       <div class="prose">
+        <p class="lead"><span class="th" lang="th">เครื่องดูทีละเก้าช่อง คูณ บวก แล้วได้ช่องใหม่หนึ่งช่อง ทำแบบนี้ทั้งภาพ</span><span class="en" lang="en">The machine looks at nine squares at a time, multiplies, adds, and gets one new square. Then it slides along.</span><span class="zh" lang="zh-Hans">机器每次看九个方块，相乘、相加，得到一个新方块，然后往旁边滑。</span></p>
+        <p class="try"><strong><span class="th" lang="th">ลองดู</span><span class="en" lang="en">Try</span><span class="zh" lang="zh-Hans">试一试</span></strong> <span class="th" lang="th">แตะที่ภาพเพื่อย้ายหน้าต่าง แล้วลองกด “เบลอ” และ “ขอบ”</span><span class="en" lang="en">Tap the picture to move the window. Then try Blur and Edges.</span><span class="zh" lang="zh-Hans">点画面移动窗口，再试试“模糊”和“边缘”。</span></p>
+        <details class="why"><summary><span class="th" lang="th">อ่านให้ลึกขึ้น</span><span class="en" lang="en">How it works</span><span class="zh" lang="zh-Hans">它是怎么做到的</span></summary>
         <p class="th" lang="th">วางหน้าต่างขนาด 3×3 ช่องลงบนภาพ เอาตัวเลขเก้าตัวใต้หน้าต่างคูณกับตัวเลขเก้าตัวของ “เคอร์เนล” แล้วบวกกันทั้งหมด ได้พิกเซลใหม่หนึ่งจุด จากนั้นเลื่อนไปหนึ่งช่องแล้วทำซ้ำจนทั่วภาพ ขั้นตอนนี้เรียกว่า<a href="/handbook/glossary#convolution">คอนโวลูชัน (convolution)</a></p>
         <p class="en" lang="en">Lay a 3×3 window on the picture. Multiply the nine numbers under it by the nine numbers of a “<a href="/handbook/glossary#kernel-filter">kernel</a>”, and add them all up: that is one new pixel. Slide one step and repeat, across the whole picture. This is called <a href="/handbook/glossary#convolution">convolution</a>.</p>
         <p class="th" lang="th">เปลี่ยนตัวเลขเก้าตัว ผลก็เปลี่ยน ภาพอาจเบลอ คมขึ้น หรือเหลือแต่ขอบ แตะที่ภาพเพื่อย้ายหน้าต่าง แล้วดูการคำนวณจริงด้านล่าง</p>
         <p class="en" lang="en">Change the nine numbers and the result changes: blur, sharpen, or nothing but edges. Tap the picture to move the window and watch the real arithmetic below it.</p>
         <p class="th" lang="th">โครงข่ายประสาทเทียมแบบคอนโวลูชัน หรือ CNN ใช้ตารางเล็ก ๆ แบบนี้หลายตารางในหลายขั้น ขั้นแรกอาจหาเส้น แล้วขั้นต่อไปรวมเบาะแสเป็นรูปแบบใหญ่ขึ้น ระหว่างฝึก เครื่องใช้ภาพตัวอย่างปรับตัวเลขในตาราง (LeCun และคณะ 1998; Krizhevsky และคณะ 2012)</p>
         <p class="en" lang="en">A convolutional neural network, or CNN, uses many of these small grids in a series of steps. Early steps can pick up lines. Later steps combine those clues into larger patterns. Training adjusts the numbers in the grids using example pictures (LeCun et al., 1998; Krizhevsky et al., 2012).</p>
+        </details>
       </div>
       <div class="bench">
         <div class="bench-view tap"><canvas data-view role="img" aria-label="ภาพหลังผ่านเคอร์เนล แตะเพื่อย้ายหน้าต่าง · The picture after the kernel; tap to move the window"></canvas><div class="bench-state" data-state>…</div></div>
         <div class="controls" role="group" aria-label="Kernel">
-          <button class="btn" type="button" data-kernel="identity" aria-pressed="true"><span class="th" lang="th">เหมือนเดิม</span><span class="en" lang="en">Identity</span></button>
-          <button class="btn" type="button" data-kernel="blur" aria-pressed="false"><span class="th" lang="th">เบลอ</span><span class="en" lang="en">Blur</span></button>
-          <button class="btn" type="button" data-kernel="sharpen" aria-pressed="false"><span class="th" lang="th">คมขึ้น</span><span class="en" lang="en">Sharpen</span></button>
-          <button class="btn" type="button" data-kernel="edges" aria-pressed="false"><span class="th" lang="th">ขอบ</span><span class="en" lang="en">Edges</span></button>
-          <button class="btn" type="button" data-kernel="vertical" aria-pressed="false"><span class="th" lang="th">เส้นตั้ง</span><span class="en" lang="en">Vertical</span></button>
-          <button class="btn" type="button" data-kernel="horizontal" aria-pressed="false"><span class="th" lang="th">เส้นนอน</span><span class="en" lang="en">Horizontal</span></button>
-          <button class="btn" type="button" data-kernel="emboss" aria-pressed="false"><span class="th" lang="th">นูน</span><span class="en" lang="en">Emboss</span></button>
+          <button class="btn" type="button" data-kernel="identity" aria-pressed="true"><span class="th" lang="th">เหมือนเดิม</span><span class="en" lang="en">Identity</span><span class="zh" lang="zh-Hans">不变</span></button>
+          <button class="btn" type="button" data-kernel="blur" aria-pressed="false"><span class="th" lang="th">เบลอ</span><span class="en" lang="en">Blur</span><span class="zh" lang="zh-Hans">模糊</span></button>
+          <button class="btn" type="button" data-kernel="sharpen" aria-pressed="false"><span class="th" lang="th">คมขึ้น</span><span class="en" lang="en">Sharpen</span><span class="zh" lang="zh-Hans">锐化</span></button>
+          <button class="btn" type="button" data-kernel="edges" aria-pressed="false"><span class="th" lang="th">ขอบ</span><span class="en" lang="en">Edges</span><span class="zh" lang="zh-Hans">边缘</span></button>
+          <button class="btn" type="button" data-kernel="vertical" aria-pressed="false"><span class="th" lang="th">เส้นตั้ง</span><span class="en" lang="en">Vertical</span><span class="zh" lang="zh-Hans">竖线</span></button>
+          <button class="btn" type="button" data-kernel="horizontal" aria-pressed="false"><span class="th" lang="th">เส้นนอน</span><span class="en" lang="en">Horizontal</span><span class="zh" lang="zh-Hans">横线</span></button>
+          <button class="btn" type="button" data-kernel="emboss" aria-pressed="false"><span class="th" lang="th">นูน</span><span class="en" lang="en">Emboss</span><span class="zh" lang="zh-Hans">浮雕</span></button>
         </div>
         <div class="kmath" aria-live="off">
-          <figure><figcaption class="label"><span class="th" lang="th">ใต้หน้าต่าง</span><span class="en" lang="en">Under the window</span></figcaption><div class="kgrid num" data-patch></div></figure>
+          <figure><figcaption class="label"><span class="th" lang="th">ใต้หน้าต่าง</span><span class="en" lang="en">Under the window</span><span class="zh" lang="zh-Hans">窗口下面</span></figcaption><div class="kgrid num" data-patch></div></figure>
           <span class="kop" aria-hidden="true">×</span>
-          <figure><figcaption class="label"><span class="th" lang="th">เคอร์เนล</span><span class="en" lang="en">Kernel</span></figcaption><div class="kgrid num" data-kernel-grid></div></figure>
+          <figure><figcaption class="label"><span class="th" lang="th">เคอร์เนล</span><span class="en" lang="en">Kernel</span><span class="zh" lang="zh-Hans">卷积核</span></figcaption><div class="kgrid num" data-kernel-grid></div></figure>
           <span class="kop" aria-hidden="true">=</span>
-          <figure><figcaption class="label"><span class="th" lang="th">พิกเซลใหม่</span><span class="en" lang="en">New pixel</span></figcaption><div class="kout num" data-kresult>—</div></figure>
+          <figure><figcaption class="label"><span class="th" lang="th">พิกเซลใหม่</span><span class="en" lang="en">New pixel</span><span class="zh" lang="zh-Hans">新像素</span></figcaption><div class="kout num" data-kresult>—</div></figure>
         </div>
         <p class="readout" data-readout></p>
       </div>
@@ -233,21 +167,24 @@
   <!-- 05 -->
   <section class="chapter" id="edges" data-chapter="edges" aria-labelledby="edges-title">
     <header>
-      <span class="chapter-no">05 / 08</span>
-      <h2 id="edges-title"><span class="th" lang="th">ขอบ</span><span class="en" lang="en">Edges</span></h2>
+      <span class="chapter-no">5</span>
+      <h2 id="edges-title"><span class="th" lang="th">ขอบ</span><span class="en" lang="en">Edges</span><span class="zh" lang="zh-Hans">边缘</span></h2>
     </header>
     <div class="chapter-body split">
       <div class="prose">
+        <p class="lead"><span class="th" lang="th">ตรงไหนที่ความสว่างเปลี่ยนทันที ตรงนั้นคือขอบ รูปร่างเริ่มโผล่ขึ้นมาแล้ว</span><span class="en" lang="en">Where the brightness jumps, there is an edge. Now shapes start to appear.</span><span class="zh" lang="zh-Hans">亮度突然变化的地方就是边缘。形状开始出现了。</span></p>
+        <p class="try"><strong><span class="th" lang="th">ลองดู</span><span class="en" lang="en">Try</span><span class="zh" lang="zh-Hans">试一试</span></strong> <span class="th" lang="th">หารถให้เจอจากเส้นอย่างเดียว แล้วลดความไวจนมันหายไป</span><span class="en" lang="en">Find a car from the lines alone. Then turn the gain down until it is gone.</span><span class="zh" lang="zh-Hans">只看线条找一辆车，再把灵敏度调低，直到它消失。</span></p>
+        <details class="why"><summary><span class="th" lang="th">อ่านให้ลึกขึ้น</span><span class="en" lang="en">How it works</span><span class="zh" lang="zh-Hans">它是怎么做到的</span></summary>
         <p class="th" lang="th">ขอบคือตรงที่ความสว่างเปลี่ยนเร็ว เช่น ตรงที่ตัวรถตัดกับพื้นถนน ตัวกรองโซเบล (Sobel) ใช้หน้าต่างสองแบบจากบทที่แล้ว แบบหนึ่งหาการเปลี่ยนจากซ้ายไปขวา อีกแบบหาจากบนลงล่าง แล้วรวมกันเป็นความแรงของขอบ</p>
         <p class="en" lang="en">An edge is where brightness changes fast, like where a car meets the road. The Sobel filter uses two windows from the last chapter, one for left-to-right change and one for top-to-bottom, and combines them into edge strength.</p>
         <p class="th" lang="th">ยิ่งสว่างยิ่งเป็นขอบที่ชัด เพิ่มความไวเพื่อดูขอบจาง ๆ เครื่องยังไม่รู้ว่าเส้นเหล่านี้คืออะไร แต่รูปร่างเริ่มโผล่ขึ้นมาแล้ว ชั้นแรก ๆ ของ CNN ที่ฝึกเสร็จแล้วมักเรียนรู้ตัวกรองที่หน้าตาคล้ายแบบนี้ขึ้นมาเอง</p>
         <p class="en" lang="en">Brighter means a stronger edge. Raise the gain to see faint ones. The machine still has no idea what any line is, but shape is starting to appear. The first layers of a trained CNN often end up learning filters much like this on their own.</p>
-        <p class="try"><span class="label"><span class="th" lang="th">ลองดู</span><span class="en" lang="en">Try</span></span> <span class="th" lang="th">ใช้กล้องของคุณแล้วขยับมือช้า ๆ ขอบนิ้วชัดแค่ไหนเมื่อพื้นหลังสว่างหรือมืด</span><span class="en" lang="en">Use your camera and move a hand slowly. How clear are your fingers against a light or a dark background?</span></p>
+        </details>
       </div>
       <div class="bench">
         <div class="bench-view"><canvas data-view role="img" aria-label="ความแรงของขอบ · Edge strength"></canvas><div class="bench-state" data-state>…</div></div>
         <div class="slider">
-          <label for="gain"><span class="th" lang="th">ความไว</span><span class="en" lang="en">Gain</span></label>
+          <label for="gain"><span class="th" lang="th">ความไว</span><span class="en" lang="en">Gain</span><span class="zh" lang="zh-Hans">灵敏度</span></label>
           <output for="gain" data-gain-out></output>
           <input id="gain" type="range" min="0.5" max="5" step="0.25" value="1.5" data-gain>
         </div>
@@ -258,23 +195,26 @@
   <!-- 06 -->
   <section class="chapter field-quiet" id="motion" data-chapter="motion" aria-labelledby="motion-title">
     <header>
-      <span class="chapter-no">06 / 08</span>
-      <h2 id="motion-title"><span class="th" lang="th">อะไรขยับ</span><span class="en" lang="en">What moved</span></h2>
+      <span class="chapter-no">6</span>
+      <h2 id="motion-title"><span class="th" lang="th">อะไรขยับ</span><span class="en" lang="en">What moved</span><span class="zh" lang="zh-Hans">什么动了</span></h2>
     </header>
     <div class="chapter-body split">
       <div class="prose">
+        <p class="lead"><span class="th" lang="th">เครื่องเทียบภาพตอนนี้กับภาพเมื่อครู่ สีส้มคือช่องที่ตัวเลขเปลี่ยน</span><span class="en" lang="en">The machine compares now with a moment ago. Orange is where the numbers changed.</span><span class="zh" lang="zh-Hans">机器拿现在和刚才比较。橙色是数字变了的地方。</span></p>
+        <p class="try"><strong><span class="th" lang="th">ลองดู</span><span class="en" lang="en">Try</span><span class="zh" lang="zh-Hans">试一试</span></strong> <span class="th" lang="th">หาของที่อยู่นิ่ง ๆ มันเคยเป็นสีส้มไหม แล้วทำไมถึงไม่</span><span class="en" lang="en">Find something that stays still. Does it ever turn orange? Why not?</span><span class="zh" lang="zh-Hans">找一样不动的东西。它会变橙色吗？为什么不会？</span></p>
+        <details class="why"><summary><span class="th" lang="th">อ่านให้ลึกขึ้น</span><span class="en" lang="en">How it works</span><span class="zh" lang="zh-Hans">它是怎么做到的</span></summary>
         <p class="th" lang="th">เอาภาพตอนนี้ลบด้วยภาพเมื่อครู่ ช่องที่ตัวเลขเปลี่ยนมากกว่าค่าที่ตั้งไว้คือสิ่งที่ขยับ สีส้มคือสิ่งที่เครื่องสังเกตเห็น กรอบคือกลุ่มพิกเซลที่อยู่ติดกัน</p>
         <p class="en" lang="en">Subtract the picture from a moment ago from the picture now. Squares whose number changed by more than the setting are things that moved. Orange marks what the machine noticed; boxes group pixels that touch.</p>
         <p class="th" lang="th">ตั้งค่าต่ำเกินไป เครื่องจะจับได้แม้แต่ใบไม้ไหวหรือสัญญาณรบกวนของกล้อง ตั้งสูงเกินไป มันจะพลาดรถที่สีคล้ายถนน ไม่มีค่าไหนถูกต้องเสมอ</p>
         <p class="en" lang="en">Set it too low and it catches swaying leaves and camera noise. Too high and it misses a car the same colour as the road. No setting is always right.</p>
         <p class="th" lang="th">กล้องบางตัวส่งภาพนิ่งทุกราว 20 วินาที ไม่ใช่วิดีโอ เครื่องจึงเห็นความเปลี่ยนแปลงได้เฉพาะตอนที่ภาพใหม่มาถึง และในยี่สิบวินาที รถทั้งคันอาจผ่านมาแล้วก็ผ่านไป</p>
         <p class="en" lang="en">Some cameras send a still picture about every 20 seconds, not video. The machine can only see change when the next picture arrives — and in twenty seconds a whole car can come and go.</p>
-        <p class="try"><span class="label"><span class="th" lang="th">ลองดู</span><span class="en" lang="en">Try</span></span> <span class="th" lang="th">เปิดกล้องของคุณ อยู่นิ่ง ๆ แล้วโบกมือ</span><span class="en" lang="en">Open your camera, keep still, then wave.</span></p>
+        </details>
       </div>
       <div class="bench">
         <div class="bench-view"><canvas data-view role="img" aria-label="สิ่งที่เปลี่ยนระหว่างสองภาพ · What changed between two pictures"></canvas><div class="bench-state" data-state>…</div></div>
         <div class="slider">
-          <label for="delta"><span class="th" lang="th">ต้องเปลี่ยนอย่างน้อย (จาก 255)</span><span class="en" lang="en">Minimum change (out of 255)</span></label>
+          <label for="delta"><span class="th" lang="th">ต้องเปลี่ยนอย่างน้อย (จาก 255)</span><span class="en" lang="en">Minimum change (out of 255)</span><span class="zh" lang="zh-Hans">最少变化（满分 255）</span></label>
           <output for="delta" data-delta-out></output>
           <input id="delta" type="range" min="4" max="80" step="1" value="22" data-delta>
         </div>
@@ -286,25 +226,29 @@
   <!-- 07 -->
   <section class="chapter" id="detector" data-chapter="detector" aria-labelledby="detector-title">
     <header>
-      <span class="chapter-no">07 / 08</span>
-      <h2 id="detector-title"><span class="th" lang="th">โครงข่ายที่ฝึกแล้วลองเดา</span><span class="en" lang="en">A trained network guesses</span></h2>
+      <span class="chapter-no">7</span>
+      <h2 id="detector-title"><span class="th" lang="th">เครื่องลองเดา</span><span class="en" lang="en">The machine guesses</span><span class="zh" lang="zh-Hans">机器来猜</span></h2>
     </header>
     <div class="chapter-body split">
       <div class="prose">
+        <p class="lead"><span class="th" lang="th">ไม่มีใครเขียนกฎให้ข้อนี้ มันเรียนจากรูปที่มีคำตอบกว่าแสนรูป เปอร์เซ็นต์คือความมั่นใจ ไม่ใช่ความจริง</span><span class="en" lang="en">Nobody wrote rules for this one. It learned from over 100,000 photos with answers. The % is how sure it is, not the truth.</span><span class="zh" lang="zh-Hans">这一步没有人写规则。它从十万多张带答案的照片里学会。百分比是把握，不是事实。</span></p>
+        <p class="try"><strong><span class="th" lang="th">ลองดู</span><span class="en" lang="en">Try</span><span class="zh" lang="zh-Hans">试一试</span></strong> <span class="th" lang="th">ลดแถบลงไปที่ 10% มันเริ่มเห็นอะไรที่ไม่มีอยู่จริง</span><span class="en" lang="en">Slide down to 10%. What does it see that is not there?</span><span class="zh" lang="zh-Hans">把滑块降到 10%。它看到了什么其实不存在的东西？</span></p>
+        <details class="why"><summary><span class="th" lang="th">อ่านให้ลึกขึ้น</span><span class="en" lang="en">How it works</span><span class="zh" lang="zh-Hans">它是怎么做到的</span></summary>
         <p class="th" lang="th">ทุกอย่างก่อนหน้านี้ทำตามกฎที่คนเขียนไว้ บทนี้ต่างออกไป โครงข่ายประสาทเทียมชื่อ SSDLite-MobileNetV2 เรียนรู้ว่า “รถยนต์” “คน” หรือ “เรือ” หน้าตาเป็นอย่างไร จากภาพที่มีคนติดป้ายไว้กว่าแสนภาพในชุดข้อมูล COCO (Lin และคณะ, 2014) มันดูภาพเพียงครั้งเดียว แล้วเสนอกรอบหลายพันกรอบ แต่ละกรอบมีคะแนน</p>
         <p class="en" lang="en">Everything so far followed rules a person wrote. This is different. A neural network called SSDLite-MobileNetV2 learned what “car”, “person” and “boat” look like from over a hundred thousand labelled photos in the COCO dataset (Lin et al., 2014). It looks at the picture once and proposes thousands of boxes, each with a score.</p>
         <p class="th" lang="th">คะแนนคือความมั่นใจของตัวมันเอง ไม่ใช่ความจริง เลื่อนแถบเพื่อเลือกว่ามันต้องมั่นใจแค่ไหนถึงจะพูด ตั้งต่ำไปจะเห็นของที่ไม่มีอยู่จริง ตั้งสูงไปจะพลาดของที่มีอยู่ ทุกระบบจริงต้องเลือกจุดแลกเปลี่ยนนี้</p>
         <p class="en" lang="en">The score is its own confidence, not the truth. Slide to choose how sure it must be before it speaks. Too low and it sees things that are not there; too high and it misses things that are. Every real system has to choose this trade-off.</p>
         <p class="th" lang="th">โมเดลมีขนาด 18 MB โหลดครั้งเดียวเมื่อคุณกดปุ่ม และคำนวณในเบราว์เซอร์นี้ ไม่มีภาพถูกส่งออกไปไหน</p>
         <p class="en" lang="en">The model is 18 MB, loaded once when you press the button, and computes in this browser. No picture is sent anywhere.</p>
+        </details>
       </div>
       <div class="bench">
         <div class="bench-view"><canvas data-view role="img" aria-label="กรอบที่โครงข่ายพบพร้อมความมั่นใจ · Boxes the network found, with confidence"></canvas><div class="bench-state" data-state>…</div></div>
         <div class="controls">
-          <button class="btn primary load-btn" type="button" data-load><span class="th" lang="th">▶ โหลดโครงข่ายประสาทเทียม</span><span class="en" lang="en">▶ Load the neural network</span></button>
+          <button class="btn primary load-btn" type="button" data-load><span class="th" lang="th">▶ โหลดโครงข่ายประสาทเทียม</span><span class="en" lang="en">▶ Load the neural network</span><span class="zh" lang="zh-Hans">▶ 加载神经网络</span></button>
         </div>
         <div class="slider">
-          <label for="min"><span class="th" lang="th">แสดงเมื่อมั่นใจอย่างน้อย</span><span class="en" lang="en">Show only when at least this sure</span></label>
+          <label for="min"><span class="th" lang="th">แสดงเมื่อมั่นใจอย่างน้อย</span><span class="en" lang="en">Show only when at least this sure</span><span class="zh" lang="zh-Hans">至少有这么大把握才显示</span></label>
           <output for="min" data-min-out></output>
           <input id="min" type="range" min="10" max="95" step="5" value="50" data-min>
         </div>
@@ -316,10 +260,11 @@
 
   <section class="pipe-figure" id="dog-cat-car" aria-labelledby="dcc-title">
     <div class="page-head">
-      <h2 id="dcc-title"><span class="th" lang="th">มันรู้ได้อย่างไรว่านี่คือสุนัข แมว หรือรถ</span><span class="en" lang="en">How does it know: dog, cat or car?</span></h2>
-      <p class="lede th" lang="th">ไม่มีใครบอกมันว่า “สุนัขมีหูตก” มันดูภาพที่มีป้ายกำกับนับแสนภาพ แล้วปรับตัวเลขข้างในทีละนิด จนชิ้นส่วนที่มักอยู่ในภาพสุนัขช่วยดันคะแนน “สุนัข” ขึ้น</p>
-      <p class="lede en" lang="en">Nobody told it “a dog has floppy ears”. It looked at hundreds of thousands of labelled photos and nudged its numbers, little by little, until the parts that tend to appear in dog photos push the “dog” score up.</p>
+      <h2 id="dcc-title"><span class="th" lang="th">มันรู้ได้อย่างไรว่านี่คือสุนัข แมว หรือรถ</span><span class="en" lang="en">How does it know: dog, cat or car?</span><span class="zh" lang="zh-Hans">它怎么知道是狗、猫还是车？</span></h2>
+      <p class="lede th" lang="th">ไม่มีใครบอกมันว่า “สุนัขมีหูตก” มันดูภาพที่มีป้ายกำกับกว่าแสนภาพ แล้วปรับตัวเลขข้างในทีละนิด จนชิ้นส่วนที่มักอยู่ในภาพสุนัขช่วยดันคะแนน “สุนัข” ขึ้น</p>
+      <p class="lede en" lang="en">Nobody told it “a dog has floppy ears”. It looked at over a hundred thousand labelled photos and nudged its numbers, little by little, until the parts that tend to appear in dog photos push the “dog” score up.</p>
     </div>
+    <p class="micro swipe-note"><span class="th" lang="th">เลื่อนภาพไปทางซ้ายเพื่อดูต่อ →</span><span class="en" lang="en">Swipe the picture left to see the rest →</span><span class="zh" lang="zh-Hans">向左滑动图片，查看其余部分 →</span></p>
     <figure class="flow-fig">
       <div class="pipe-scroll">
       <svg class="diagram flow" viewBox="0 0 1000 430">
@@ -362,7 +307,7 @@
         <path class="stroke" d="M362 330 H384 M376 322 L385 330 L376 338"/>
         <path class="stroke" d="M668 330 H690 M682 322 L691 330 L682 338"/>
         <rect class="fill-jasper" x="400" y="96" width="84" height="28"/>
-        <text class="on-signal en" lang="en" x="442" y="115" text-anchor="middle">floppy ear</text>
+        <text class="on-signal en" lang="en" x="442" y="115" text-anchor="middle" textLength="76" lengthAdjust="spacingAndGlyphs">floppy ear</text>
         <text class="on-signal thai th" lang="th" x="442" y="115" text-anchor="middle">หูตก</text>
         <rect class="fill-jasper" x="488" y="96" width="84" height="28"/>
         <text class="on-signal en" lang="en" x="530" y="115" text-anchor="middle">snout</text>
@@ -371,7 +316,7 @@
         <text class="en" lang="en" x="618" y="115" text-anchor="middle">whiskers</text>
         <text class="thai th" lang="th" x="618" y="115" text-anchor="middle">หนวด</text>
         <rect class="fill-jasper" x="400" y="206" width="84" height="28"/>
-        <text class="on-signal en" lang="en" x="442" y="225" text-anchor="middle">pointy ear</text>
+        <text class="on-signal en" lang="en" x="442" y="225" text-anchor="middle" textLength="76" lengthAdjust="spacingAndGlyphs">pointy ear</text>
         <text class="on-signal thai th" lang="th" x="442" y="225" text-anchor="middle">หูตั้ง</text>
         <rect class="fill-jasper" x="488" y="206" width="84" height="28"/>
         <text class="on-signal en" lang="en" x="530" y="225" text-anchor="middle">whiskers</text>
@@ -435,11 +380,14 @@
   <!-- 08 -->
   <section class="chapter field-quiet" id="limits" data-chapter="limits" aria-labelledby="limits-title">
     <header>
-      <span class="chapter-no">08 / 08</span>
-      <h2 id="limits-title"><span class="th" lang="th">สิ่งที่มันทำไม่ได้</span><span class="en" lang="en">What it cannot do</span></h2>
+      <span class="chapter-no">8</span>
+      <h2 id="limits-title"><span class="th" lang="th">มันพลาดตรงไหน</span><span class="en" lang="en">What it cannot do</span><span class="zh" lang="zh-Hans">它做不到什么</span></h2>
     </header>
     <div class="chapter-body split">
       <div class="prose">
+        <p class="lead"><span class="th" lang="th">ของที่ไกล มืด หรือไม่เคยเรียน มันจะพลาด “ไม่เจอ” ไม่ได้แปลว่า “ไม่มี”</span><span class="en" lang="en">Far away, dark, or never taught: it misses. “Not found” does not mean “not there”.</span><span class="zh" lang="zh-Hans">太远、太暗、没学过的，它会漏掉。“没找到”不等于“没有”。</span></p>
+        <p class="try"><strong><span class="th" lang="th">ลองดู</span><span class="en" lang="en">Try</span><span class="zh" lang="zh-Hans">试一试</span></strong> <span class="th" lang="th">ลดพิกเซลลงช้า ๆ อะไรหายไปก่อน คุณยังเห็นมันอยู่ไหม</span><span class="en" lang="en">Take pixels away slowly. What vanishes first? Can you still see it?</span><span class="zh" lang="zh-Hans">慢慢减少像素。什么最先消失？你还看得见吗？</span></p>
+        <details class="why"><summary><span class="th" lang="th">อ่านให้ลึกขึ้น</span><span class="en" lang="en">How it works</span><span class="zh" lang="zh-Hans">它是怎么做到的</span></summary>
         <p class="th" lang="th">เลื่อนแถบเพื่อลดจำนวนพิกเซล นี่คือสิ่งที่เครื่องได้รับเมื่อรถอยู่ไกล กล้องราคาถูก หรือภาพถูกบีบอัดมาก เมื่อพิกเซลน้อยลง สิ่งที่มันเห็นก็หายไปทีละอย่าง ทั้งที่รถยังจอดอยู่ตรงนั้น</p>
         <p class="en" lang="en">Slide to take pixels away. This is what the machine gets when a car is far off, the camera is cheap, or the picture is squeezed hard. As pixels go, its findings vanish one by one — while the car is still standing right there.</p>
         <ul class="th limits" lang="th">
@@ -456,14 +404,15 @@
           <li><strong>Confident is not correct.</strong> 90% is the score it gives itself, not a 90-in-100 chance of being right.</li>
           <li><strong>It can say “person”, never who.</strong> We do not recognise faces or read number plates, on any camera. Research has shown commercial face-analysis systems making far more mistakes for some groups of people than others (Buolamwini &amp; Gebru, 2018), and under Thailand's Personal Data Protection Act (2019) a face that identifies someone is personal data.</li>
         </ul>
+        </details>
       </div>
       <div class="bench">
         <div class="bench-view"><canvas data-view role="img" aria-label="ภาพที่ลดพิกเซล และสิ่งที่โครงข่ายยังเห็น · The picture with fewer pixels, and what the network still finds"></canvas><div class="bench-state" data-state>…</div></div>
         <div class="controls">
-          <button class="btn primary load-btn" type="button" data-load><span class="th" lang="th">▶ โหลดโครงข่ายประสาทเทียม</span><span class="en" lang="en">▶ Load the neural network</span></button>
+          <button class="btn primary load-btn" type="button" data-load><span class="th" lang="th">▶ โหลดโครงข่ายประสาทเทียม</span><span class="en" lang="en">▶ Load the neural network</span><span class="zh" lang="zh-Hans">▶ 加载神经网络</span></button>
         </div>
         <div class="slider">
-          <label for="res"><span class="th" lang="th">จำนวนพิกเซลตามแนวนอน</span><span class="en" lang="en">Pixels across</span></label>
+          <label for="res"><span class="th" lang="th">จำนวนพิกเซลตามแนวนอน</span><span class="en" lang="en">Pixels across</span><span class="zh" lang="zh-Hans">横向像素数</span></label>
           <output for="res" data-res-out></output>
           <input id="res" type="range" min="0" max="100" step="1" value="100" data-res>
         </div>
@@ -473,19 +422,9 @@
   </section>
 
   <section class="field-ink learn-next" aria-labelledby="next-title">
-    <div class="page-head">
-      <h2 id="next-title"><span class="th" lang="th">ต่อจากนี้</span><span class="en" lang="en">Where next</span></h2>
-      <p class="lede th" lang="th">คุณเห็นแล้วว่าเครื่องมองอย่างไร ต่อไปอ่านว่าทำไมมันถึงทำงาน สอนมันเอง หรือหาทางหลอกตามัน</p>
-      <p class="lede en" lang="en">You have seen how it looks. Now read why it works, teach one yourself, or find ways to fool it.</p>
-    </div>
-    <ol class="index">
-      <li><a href="/handbook"><span class="num">HB</span><span class="title"><span class="th" lang="th">คู่มือ: ทฤษฎีและแบบฝึกหัด</span><span class="en" lang="en">Handbook: theory &amp; exercises</span></span><span class="desc"><span class="th" lang="th">อ่านทั้งแปดบทแบบเต็ม พร้อมแบบฝึกหัดให้ลองทำเอง คำถามท้ายบท และอภิธานศัพท์ไทย–อังกฤษ</span><span class="en" lang="en">All eight chapters in full, with exercises you can try yourself, questions to check yourself, and a Thai–English glossary.</span></span></a></li>
-      <li><a href="/train"><span class="num">03</span><span class="title"><span class="th" lang="th">ฝึกเครื่องด้วยตัวเอง</span><span class="en" lang="en">Train a machine yourself</span></span><span class="desc"><span class="th" lang="th">สอนด้วยตัวอย่างไม่กี่ภาพจากกล้องของคุณ ฝึกเสร็จในไม่กี่วินาที</span><span class="en" lang="en">Teach it with a few examples from your camera; training takes seconds.</span></span></a></li>
-      <li><a href="/gesture"><span class="num">04</span><span class="title"><span class="th" lang="th">สั่งสิ่งเล็ก ๆ ด้วยท่ามือ</span><span class="en" lang="en">Gestures that do things</span></span><span class="desc"><span class="th" lang="th">ให้ท่ามือของคุณสั่งสิ่งเล็ก ๆ ในเบราว์เซอร์ พร้อมดูว่าเบราว์เซอร์ไม่ยอมให้ทำอะไร</span><span class="en" lang="en">Let your hand run small things in the browser — and see what a browser will not allow.</span></span></a></li>
-      <li><a href="/drive"><span class="num">05</span><span class="title"><span class="th" lang="th">ขับเอง: รถที่บอกว่าเห็นอะไร</span><span class="en" lang="en">Drive: cars that say what they see</span></span><span class="desc"><span class="th" lang="th">สนามทดสอบมีวงเวียน ไฟจราจร ทางม้าลาย คน และสุนัขจร รถหกคันแข่งกันทำรอบโดยไม่ชนใคร และบอกเหตุผลทุกครั้งที่เบรก</span><span class="en" lang="en">A test track with a roundabout, a light, zebras, people and stray dogs. Six cars race for laps without hitting anyone — and say why every time they brake.</span></span></a></li>
-      <li><a href="/games"><span class="num">06</span><span class="title"><span class="th" lang="th">เกม: คนกับเครื่อง</span><span class="en" lang="en">Games: you vs the machine</span></span><span class="desc"><span class="th" lang="th">นับรถแข่งกับเครื่อง และทายภาพจากพิกเซลน้อยที่สุด</span><span class="en" lang="en">Out-count it, and out-guess it from the fewest pixels.</span></span></a></li>
-      <li><a href="/legal"><span class="num">10</span><span class="title"><span class="th" lang="th">ข้อกฎหมายฉบับเต็ม</span><span class="en" lang="en">The fine print</span></span><span class="desc"><span class="th" lang="th">ทำไมเราไม่ระบุตัวบุคคล และกล้องเป็นของใคร</span><span class="en" lang="en">Why we never identify anyone, and who owns the cameras.</span></span></a></li>
-    </ol>
+    <h2 id="next-title"><span class="th" lang="th">คุณเห็นแล้วว่ามันมองอย่างไร ทีนี้มาสอนมัน</span><span class="en" lang="en">You know how it looks. Now teach it.</span><span class="zh" lang="zh-Hans">你知道它怎么看了。现在来教它。</span></h2>
+    <p><a class="btn primary big" href="/train"><span class="th" lang="th">ไปข้อ 2: สอน →</span><span class="en" lang="en">Go to 2: Teach →</span><span class="zh" lang="zh-Hans">去第 2 步：教 →</span></a></p>
+    <p class="micro"><span class="th" lang="th">อยากอ่านต่อ: <a href="/handbook">คู่มือและแบบฝึกหัด</a></span><span class="en" lang="en">Want to read more: <a href="/handbook">the handbook, with exercises</a></span><span class="zh" lang="zh-Hans">想多读一点：<a href="/handbook">手册与练习</a></span></p>
   </section>
 
 </main>

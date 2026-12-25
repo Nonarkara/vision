@@ -1,0 +1,1 @@
+{"mode":"restore","runtime":"1.29.4","rollback":"1.29.4","launchCalls":["print gui/501/org.nonarkara.vision","kickstart -k gui/501/org.nonarkara.vision","kickstart -k gui/501/org.nonarkara.vision"],"priorFile":true,"candidateFile":false,"data":"marker","message":"Release 1.29.5 did not become healthy — restored 1.29.4."}

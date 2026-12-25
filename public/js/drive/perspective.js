@@ -4,11 +4,11 @@
 // is 4.4 × 1.8 m with a 1.5 m roof, a 6-wheel lorry 9.6 × 2.5 m and 3.2 m
 // tall — so what towers over you in this view is what would tower over you
 // on the road.
-import { at, LANE, STEP } from './track.js?v=1.29.4'
-import { sightRange } from './perceive.js?v=1.29.4'
-import { VEHICLES } from './sim.js?v=1.29.4'
-import { ITEMS, STREET } from './street.js?v=1.29.4'
-import { labelName } from './draw.js?v=1.29.4'
+import { at, LANE, STEP } from './track.js?v=1.31.1'
+import { sightRange } from './perceive.js?v=1.31.1'
+import { VEHICLES } from './sim.js?v=1.31.1'
+import { ITEMS, STREET } from './street.js?v=1.31.1'
+import { labelName } from './draw.js?v=1.31.1'
 
 export function relative(car, point) {
   const dx = point.x - car.x,
@@ -284,7 +284,7 @@ function drawStreetFurniture(g, view, world, w, h, weather, only) {
     // camera stops drawing them there — which is also roughly where a real one
     // stops being recognisable.
     const far = Math.hypot(it.x - view.x, it.y - view.y)
-    if ((it.kind === 'lamp' || it.kind === 'pole') && far > 70) continue
+    if ((it.kind === 'lamp' || it.kind === 'pole' || it.kind === 'tree') && far > 70) continue
     switch (it.kind) {
       case 'lamp':
         post(g, view, it.x, it.y, STREET.lampHeight, 0.28, w, h, metal, STREET.lampArm, it.h)
@@ -292,6 +292,12 @@ function drawStreetFurniture(g, view, world, w, h, weather, only) {
       case 'pole':
         post(g, view, it.x, it.y, STREET.poleHeight, 0.22, w, h, metal)
         break
+      case 'tree': {
+        const leaves = GREENERY[weather] ?? GREENERY.day
+        post(g, view, it.x, it.y, 3, 0.24, w, h, '#5d5245')
+        box(g, view, it.x, it.y, it.h, 2.6, 2.6, 2.6, w, h, { top: leaves, side: leaves }, 2.7)
+        break
+      }
       case 'stopSign':
         post(g, view, it.x, it.y, dims.H - 0.75, 0.08, w, h, metal)
         box(g, view, it.x, it.y, it.h, 0.06, 0.75, 0.75, w, h, { top: '#b0342a', side: '#b0342a' }, dims.H-0.75)

@@ -471,3 +471,20 @@ The [reading list](reference/reading-list.md) remains the paper-by-paper path th
 ข้อที่ต้องจำก่อนนำไปใช้บนเว็บสาธารณะ: Ultralytics YOLO เป็น **AGPL-3.0** และทางโครงการเองแยกสัญญาสำหรับงานโปรดักชันไว้ต่างหาก Depth Anything V2 เฉพาะรุ่น Small ที่เป็น Apache-2.0 รุ่น Base กับ Large เป็น CC-BY-NC ใช้เชิงพาณิชย์ไม่ได้ PaliGemma เป็นสัญญา Gemma และถูกปิดไว้หลังการขอสิทธิ์ ชุดข้อมูลน้ำท่วมที่มีอยู่เป็นภาพโดรนหรือดาวเทียม ไม่ใช่กล้องวงจรปิดของไทย ส่วน V-FloodNet ใกล้โจทย์ที่สุดแต่ไม่มีไฟล์สัญญาอนุญาตในรีโป
 
 งานอักษรไทยให้เริ่มที่ PaddleOCR รุ่น `th_PP-OCRv5_mobile_rec`, Tesseract (`tha.traineddata`) และ EasyOCR แล้วใช้ PyThaiNLP ตัดคำหลังจากอ่านตัวอักษรได้แล้ว เกณฑ์ประเมินคือ ThaiOCRBench ของ SCB 10X อย่าใช้เครื่องมือเหล่านี้เพื่ออ่านป้ายทะเบียน
+
+---
+
+## Photographs in the History room
+
+Every photograph on [/history](https://vision.nonarkara.org/history) is public domain or openly licensed. Licences were read from each Wikimedia Commons file page on 25 December 2026. All copies here were made smaller. The CC BY-SA pictures stay under CC BY-SA 4.0.
+
+| File | What it shows | Maker | Licence |
+|---|---|---|---|
+| `public/img/history/first-scan.jpg` | [First scanned photo, 1957](https://commons.wikimedia.org/wiki/File:NBSFirstScanImageRestored.jpg) | Russell A. Kirsch, NIST | Public domain |
+| `public/img/history/perceptron.jpg` | [Mark I Perceptron, 1960](https://commons.wikimedia.org/wiki/File:330-PSA-80-60_%28USN_710739%29_%2820897323365%29.jpg) | National Museum of the U.S. Navy | Public domain |
+| `public/img/history/shakey.jpg` | [Shakey, 1969 (cropped)](https://commons.wikimedia.org/wiki/File:SRI_Shakey_robot,_1969,_Computer_History_Museum.jpg) | The wub | CC BY-SA 4.0 |
+| `public/img/history/navlab.jpg` | [Navlab 1 to 5](https://commons.wikimedia.org/wiki/File:Navlab-1-5-autonomous-vehicles.jpg) | Firefly4342 | CC BY-SA 4.0 |
+| `public/img/history/digits.png` | [MNIST samples (made grey)](https://commons.wikimedia.org/wiki/File:MnistExamples.png) | Josef Steppan | CC BY-SA 4.0 |
+| `public/img/history/stanley.jpg` | [Stanley, 2005](https://commons.wikimedia.org/wiki/File:Stanley2.JPG) | DARPA | Public domain (US government) |
+| `public/img/history/lidar.jpg` | [San Francisco lidar scan, 2019](https://commons.wikimedia.org/wiki/File:Ouster_OS1-64_lidar_point_cloud_of_intersection_of_Folsom_and_Dore_St,_San_Francisco.png) | Daniel L. Lu | CC BY 4.0 |
+| `public/img/history/robotaxi.jpg` | [Waymo robot taxi, 2025](https://commons.wikimedia.org/wiki/File:Waymo_Zeekr_Vehicle_at_Bayshore_Depot_oblique_view_dllu.jpg) | Dllu | CC BY-SA 4.0 |

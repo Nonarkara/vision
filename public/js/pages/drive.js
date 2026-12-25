@@ -1,24 +1,24 @@
-import { queues } from '../drive/control.js?v=1.29.4'
+import { queues } from '../drive/control.js?v=1.31.1'
 // Drive: six cars on a test track, each telling you what it sees and why it
 // does what it does. The simulation is in /js/drive; this file only wires it
 // to the canvas, the buttons and the car cards.
 
-import '../core/site.js?v=1.29.4'
-import { lang, count, onLang } from '../core/i18n.js?v=1.29.4'
-import { mountGate } from './captcha.js?v=1.29.4'
-import { writeGate } from '../drive/captcha.js?v=1.29.4'
-import { createWorld, step, DT } from '../drive/sim.js?v=1.29.4'
-import { createDriveView } from '../drive/render.js?v=1.29.4'
-import { sightRange } from '../drive/perceive.js?v=1.29.4'
-import { palette, fit, drawTrack, drawWorld } from '../drive/draw.js?v=1.29.4'
-import { sayDecision, saySeen, sayUnnamed, speedKmh, STYLE_NAME } from '../drive/say.js?v=1.29.4'
+import '../core/site.js?v=1.31.1'
+import { lang, count, onLang } from '../core/i18n.js?v=1.31.1'
+import { mountGate } from './captcha.js?v=1.31.1'
+import { writeGate } from '../drive/captcha.js?v=1.31.1'
+import { createWorld, step, DT } from '../drive/sim.js?v=1.31.1'
+import { createDriveView } from '../drive/render.js?v=1.31.1'
+import { sightRange } from '../drive/perceive.js?v=1.31.1'
+import { palette, fit, drawTrack, drawWorld } from '../drive/draw.js?v=1.31.1'
+import { sayDecision, saySeen, sayUnnamed, speedKmh, STYLE_NAME } from '../drive/say.js?v=1.31.1'
 
 const root = document.querySelector('[data-drive]')
 const canvas = root.querySelector('[data-track]')
 const ctx = canvas.getContext('2d')
 const hero = root.querySelector('[data-hero]')
 const heroView = createDriveView(hero)
-hero.parentElement.append(root.querySelector('[data-hero-full]'))
+hero.parentElement.append(root.querySelector('[data-hero-full]'), root.querySelector('[data-orbit-hint]'))
 let viewMode = 'follow'
 const heroName = root.querySelector('[data-hero-name]')
 
@@ -84,6 +84,7 @@ const scenarioSeed = Date.now() % 100000
 let world = createWorld({ seed: scenarioSeed, ...settings })
 let selected = 1
 let showAll = false
+let explain = true // the stripe, sight line and ring drawn on the 3D road
 let playing = !reduced
 let bg = null      // the static track, drawn once per size
 let colours = palette()
@@ -100,6 +101,7 @@ root.addEventListener('click', (e) => {
   if (!b) return
   if (b.dataset.set) {
     const { set, value } = b.dataset
+    showTry(null)
     settings[set] = ['speed', 'traffic'].includes(set) ? Number(value) : value
     if (set === 'layout' || set === 'traffic' || set === 'control') {
       if (set === 'layout' && ['city','asok'].includes(value)) { settings.traffic = value === 'asok' ? 32 : 24; settings.people = 'many'; settings.dogs = 'many'; press('traffic', settings.traffic); press('people', 'many'); press('dogs', 'many') }
@@ -111,6 +113,10 @@ root.addEventListener('click', (e) => {
     syncPlay()
   } else if (b.hasAttribute('data-reset')) {
     resetWorld()
+  } else if (b.hasAttribute('data-explain')) {
+    explain = !explain
+    b.setAttribute('aria-pressed', String(explain))
+    paintHero(performance.now() + 50)
   } else if (b.hasAttribute('data-all')) {
     showAll = !showAll
     b.setAttribute('aria-pressed', String(showAll))
@@ -128,6 +134,22 @@ const TRIES = {
   laps: { set: { weather: 'day', people: 'many', speed: 3 }, car: 3 },
 }
 
+// What to watch for, said beside the picture and not only at the foot of the page.
+const TRY_NOTES = {
+  blind: ['กล้องของรถคันที่ 1 ถูกปิด แถบบนถนนหายไปเพราะรถไม่มีข้อมูลให้ตอบสนอง ดูว่ามันฝ่าไฟแดงและใครต้องหลบ', 'Car 1’s camera is covered. Its stripe is gone because it has nothing to react to. Watch it run the red light, and see who has to dodge.', '1 号车的摄像头被盖住了。条纹消失，因为它没有任何可反应的信息。看它闯红灯，谁不得不躲开。'],
+  night: ['รถคันที่ 3 ใจร้อน ตอนกลางคืนมองเห็นได้ราว 17 เมตร แต่ยังอยากขับ 60 กม./ชม. เทียบเส้นที่มองเห็นถึงกับความเร็ว', 'Car 3 is hasty. At night it sees about 17 m, yet still wants to drive at 60 km/h. Compare its sight line with its speed.', '3 号车很急躁。夜里它只能看见约 17 米，却仍想开到 60 公里/小时。把视线标线和车速对比一下。'],
+  dogs: ['รถคันที่ 1 ขับระวัง ดูว่ามันชะลอก่อนที่สุนัขข้างทางจะวิ่งออกมาไหม', 'Car 1 is careful. Watch whether it slows before a dog at the roadside starts to run.', '1 号车很谨慎。看它会不会在路边的狗跑出来之前就减速。'],
+  laps: ['รถคันที่ 3 ใจร้อน เล่นที่ 3 เท่า เทียบจำนวนรอบกับการชนในรายการ “รถทุกคันและผลลัพธ์”', 'Car 3 is hasty, shown at 3× speed. Compare laps and crashes under “All cars and their results”.', '3 号车很急躁，以 3 倍速播放。在“所有车辆及结果”里比较圈数和碰撞次数。'],
+}
+let trying = null
+function showTry(name) {
+  trying = name
+  const note = root.querySelector('[data-try-note]')
+  note.hidden = !name
+  note.textContent = name ? L(...TRY_NOTES[name]) : ''
+  for (const b of root.querySelectorAll('.try-picks [data-try]')) b.setAttribute('aria-pressed', String(b.dataset.try === name))
+}
+
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-try]')
   const plan = b && TRIES[b.dataset.try]
@@ -138,8 +160,10 @@ document.addEventListener('click', (e) => {
   selected = plan.car
   if (plan.blind) world.cars[selected - 1].blind = true
   playing = true
-  syncPlay(); syncFocus()
-  root.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+  showTry(b.dataset.try)
+  syncPlay(); syncFocus(); syncHeroName()
+  // From the foot of the page, return to the picture. From beside it, stay put.
+  if (!b.closest('.try-picks')) root.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
 })
 
 canvas.addEventListener('click', (e) => {
@@ -160,6 +184,7 @@ function syncPlay() {
 }
 
 function resetWorld() {
+  showTry(null)
   world = createWorld({ seed: scenarioSeed, ...settings })
   selected = Math.min(selected, world.cars.length); bg = null; acc = 0
   buildCards(); syncCards(); syncFocus(); syncHeroName(); render()
@@ -182,8 +207,8 @@ function buildCards() {
   root.querySelector('[data-layout-hint]').textContent = settings.layout === 'asok'
     ? L('อโศก–สุขุมวิท: แนวถนนจากแผนที่จริง เลน จุดข้าม ทางวนกลับ และไฟเป็นข้อสมมติในการสอน', 'Asok–Sukhumvit: mapped road alignment; lanes, crossings, return loops and signals are teaching assumptions.', '阿索克–素坤逸：道路走向来自地图；车道、过街点、回程环路和信号均为教学假设。')
     : L('เลือกถนน แล้วเลือกรถเพื่อดูว่าเห็นอะไรและทำไมจึงเบรก', 'Choose a road, then a car to see what it sees and why it brakes.', '选择道路及车辆，观察它看见什么、为什么刹车。')
-  root.querySelectorAll('[data-set="control"]').forEach(b=>b.disabled=Object.values(world.track).every(r=>r.stopS==null))
-  root.querySelector('[data-keep-clear]').disabled=Object.values(world.track).every(r=>r.stopS==null)
+  // A road without lights has no signal settings to offer.
+  root.querySelector('[data-signals]').hidden = Object.values(world.track).every(r=>r.stopS==null)
 
   cardsEl.innerHTML = world.cars.map((c) => `
     <button class="car-card" type="button" data-car="${c.id}" data-style="${c.styleName}">
@@ -214,9 +239,7 @@ function syncCards() {
   const q=queues(world), passed=world.statistics.passed, stopped=(world.statistics.stoppedSeconds/world.cars.length).toFixed(1)
   const colour={red:L('แดง','red','红'),amber:L('เหลือง','amber','黄'),green:L('เขียว','green','绿')}
   const light={A:colour[world.light.A],B:colour[world.light.B]}
-  const line = Object.values(world.track).some(r=>r.stopS!=null)
-    ? L(`A ${light.A} · B ${light.B} · รถรอ ${q.A}/${q.B} · ผ่านเส้น ${passed} · หยุด ${stopped} วินาที/คัน`, `A ${light.A} · B ${light.B} · queued ${q.A}/${q.B} · crossings ${passed} · stopped ${stopped} s/car`, `A ${light.A} · B ${light.B} · 排队 ${q.A}/${q.B} · 通过 ${passed} · 停车 ${stopped} 秒/车`)
-    : L('ถนนนี้ไม่มีไฟจราจร ลองวงเวียน เมือง หรืออโศกเพื่อทดลองไฟ', 'No signals on this road. Choose Roundabout, City or Asok to experiment with lights.', '这条道路没有信号灯。选择环岛、城市或阿索克来试验信号控制。')
+  const line = L(`A ${light.A} · B ${light.B} · รถรอ ${q.A}/${q.B} · ผ่านเส้น ${passed} · หยุด ${stopped} วินาที/คัน`, `A ${light.A} · B ${light.B} · queued ${q.A}/${q.B} · crossings ${passed} · stopped ${stopped} s/car`, `A ${light.A} · B ${light.B} · 排队 ${q.A}/${q.B} · 通过 ${passed} · 停车 ${stopped} 秒/车`)
   root.querySelector('[data-traffic-readout]').textContent=line
   totalsEl.textContent = l === 'en'
     ? `${mm}:${ss} · ${count(laps, 'lap')} · ${count(crashes, 'crash')} · ${count(people, 'person hit', 'people hit')} · ${count(dogs, 'dog hit', 'dogs hit')}`
@@ -239,6 +262,7 @@ function syncFocus() {
 }
 
 function toggleBlind() {
+  showTry(null)
   const c=world.cars[selected-1];c.blind=!c.blind;c.tracks.clear();syncFocus();syncHeroName()
 }
 function syncHeroName() {
@@ -249,11 +273,10 @@ function syncHeroName() {
   root.querySelector('[data-hero-blind]').textContent=c.blind
     ? L('เปิดกล้องรถคันนี้','Uncover this camera','揭开这辆车的摄像头')
     : L('ปิดกล้องรถคันนี้','Cover this camera','盖住这辆车的摄像头')
-  heroName.textContent = L(
-    ` ${speedKmh(c)} กม./ชม. · มองเห็น ${range} ม.`,
-    `${speedKmh(c)} km/h · sees ${range} m`,
-    `${speedKmh(c)} 公里/小时 · 看见 ${range} 米`,
-  )
+  const speed = `${speedKmh(c)} ${L('กม./ชม.', 'km/h', '公里/小时')}`
+  heroName.textContent = `${speed} · ${c.blind
+    ? L('กล้องถูกปิด', 'camera covered', '摄像头被盖住')
+    : L(`มองเห็น ${range} ม.`, `sees ${range} m`, `看见 ${range} 米`)}`
 }
 
 const dialog = document.querySelector('[data-driver-dialog]')
@@ -261,46 +284,74 @@ const windshield = dialog.querySelector('[data-windshield]')
 const driverView = createDriveView(windshield)
 const SKIES = ['day', 'rain', 'night', 'sun']
 function cycleCar(delta) { selected = (selected - 1 + delta + world.cars.length) % world.cars.length + 1; syncFocus(); syncHeroName() }
-function cycleWeather() { settings.weather = world.weather = SKIES[(SKIES.indexOf(world.weather) + 1) % SKIES.length]; press('weather', world.weather); syncHeroName() }
+function cycleWeather() { showTry(null); settings.weather = world.weather = SKIES[(SKIES.indexOf(world.weather) + 1) % SKIES.length]; press('weather', world.weather); syncHeroName() }
 // One painter for both the hero band and the full-screen dialog: size the
 // backing store to the element, then let perspective.js draw the same frame.
 function blitView(cv, view) {
   if (!cv.clientWidth) return
   const c = world.cars[selected - 1], w = Math.max(1, cv.clientWidth), h = Math.max(1, cv.clientHeight)
-  view.paint(c, world, w, h, lang(), viewMode)
+  view.paint(c, world, w, h, lang(), viewMode, { lead: playing ? Math.min(acc, DT) : 0, orbit, explain })
 }
-const viewLabels = {
-  follow: ['ตามรถ', 'Follow car', '跟车'],
-  driver: ['คนขับ', 'Driver', '驾驶员'],
-  camera: ['กล้อง', 'Camera', '摄像头'],
-}
+function repaint() { paintHero(performance.now() + 50); paintDriver(true) }
+const orbit = { yaw: 0, lift: 0, zoom: 1 }
+const orbitHint = root.querySelector('[data-orbit-hint]')
+const canOrbit = (surface) => surface.dataset.renderer === 'webgl2' && (viewMode === 'follow' || viewMode === 'above')
 function syncView() {
-  for (const select of document.querySelectorAll('[data-drive-view]')) {
-    for (const option of select.options) option.textContent = L(...viewLabels[option.value])
-    const surface = select.closest('.drive-hero') ? hero : windshield
-    select.disabled = surface.dataset.renderer !== 'webgl2'
-    select.value = select.disabled ? 'camera' : viewMode
-    select.setAttribute('aria-label', L('เลือกมุมมอง ตามรถ คนขับ หรือกล้อง', 'Choose view: follow car, driver or camera', '选择视角：跟车、驾驶员或摄像头'))
+  for (const b of document.querySelectorAll('[data-view]')) {
+    const surface = b.closest('dialog') ? windshield : hero, works = surface.dataset.renderer === 'webgl2'
+    // The 2D fallback can only draw the camera's own picture.
+    b.disabled = !works && b.dataset.view !== 'camera'
+    b.setAttribute('aria-pressed', String(b.dataset.view === (works ? viewMode : 'camera')))
   }
+  for (const surface of [hero, windshield]) surface.classList.toggle('can-orbit', canOrbit(surface))
+  if (!canOrbit(hero)) orbitHint.hidden = true
+  const flat = hero.dataset.renderer !== 'webgl2'
+  root.querySelector('[data-explain]').disabled = flat
+  root.querySelector('[data-flat-note]').hidden = !flat
 }
-for (const controls of [root.querySelector('.hero-controls'), dialog.querySelector('.controls')]) {
-  const select = document.createElement('select')
-  select.className = 'drive-view-select'; select.dataset.driveView = ''
-  for (const value of Object.keys(viewLabels)) select.add(new Option('', value))
-  select.addEventListener('change', () => {
-    viewMode = select.value
-    syncView(); paintHero(performance.now() + 50); paintDriver()
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-view]')
+  if (!b) return
+  viewMode = b.dataset.view
+  Object.assign(orbit, { yaw: 0, lift: 0, zoom: 1 })
+  syncView(); repaint()
+})
+function look(yaw, lift, zoom = 1) {
+  orbit.yaw = Math.atan2(Math.sin(orbit.yaw + yaw), Math.cos(orbit.yaw + yaw))
+  orbit.lift = Math.max(-.7, Math.min(1, orbit.lift + lift))
+  orbit.zoom = Math.max(.5, Math.min(2.2, orbit.zoom * zoom))
+  orbitHint.hidden = true
+  repaint()
+}
+for (const surface of [hero, windshield]) {
+  // Sideways drags turn the view. On touch, up and down still scrolls the page.
+  // One finger or the mouse turns the view; a second finger is a pinch, and
+  // belongs to the browser.
+  let from = null
+  surface.addEventListener('pointerdown', (e) => {
+    if (!canOrbit(surface) || e.button) return
+    if (from) { from = null; return }
+    from = { id: e.pointerId, x: e.clientX, y: e.clientY }
+    surface.setPointerCapture(e.pointerId)
   })
-  controls.prepend(select)
+  surface.addEventListener('pointermove', (e) => {
+    if (from?.id !== e.pointerId) return
+    const dx = e.clientX - from.x, dy = e.clientY - from.y
+    from = { id: e.pointerId, x: e.clientX, y: e.clientY }
+    look(dx * .008, e.pointerType === 'touch' ? 0 : dy * .006)
+  })
+  for (const end of ['pointerup', 'pointercancel', 'lostpointercapture']) surface.addEventListener(end, () => { from = null })
+  surface.addEventListener('keydown', (e) => {
+    const move = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .08], ArrowDown: [0, -.08], '+': [0, 0, .9], '=': [0, 0, .9], '-': [0, 0, 1.1] }[e.key]
+    if (!move || !canOrbit(surface) || e.metaKey || e.ctrlKey || e.altKey) return
+    e.preventDefault(); look(...move)
+  })
 }
-syncView(); onLang(syncView)
+syncView()
 document.addEventListener('driveviewchange', syncView)
 
 function openDriver() { if (!dialog.open) dialog.showModal(); paintDriver() }
 root.querySelector('[data-hero-full]').addEventListener('click', openDriver)
-root.querySelector('[data-hero-prev]').addEventListener('click', () => cycleCar(-1))
-root.querySelector('[data-hero-next]').addEventListener('click', () => cycleCar(1))
-root.querySelector('[data-hero-weather]').addEventListener('click', cycleWeather)
 root.querySelector('[data-hero-blind]').addEventListener('click', () => toggleBlind())
 dialog.querySelector('[data-driver-close]').addEventListener('click', () => dialog.close())
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() })
@@ -309,15 +360,23 @@ dialog.querySelector('[data-driver-pause]').addEventListener('click', () => { pl
 dialog.querySelector('[data-driver-blind]').addEventListener('click', () => toggleBlind())
 dialog.querySelector('[data-driver-weather]').addEventListener('click', () => { cycleWeather(); paintDriver() })
 let driverFrameAt = 0, heroFrameAt = 0
+// Draw every display frame where the machine keeps up. When frames arrive late,
+// halve the rate, and try the full rate again after a calm spell.
+let gap = 0, late = 0, calm = 0
+function pace(dt) {
+  if (dt > .024) { late++; calm = 0 } else { calm++; if (calm % 20 === 0) late = Math.max(0, late - 1) }
+  if (late > 12 && !gap) { gap = 30; late = 0 }
+  if (gap && calm > 900) { gap = 0; calm = late = 0 }
+}
 function paintHero(now) {
-  if (now - heroFrameAt < 42) return
+  if (now - heroFrameAt < gap) return
   heroFrameAt = now
   blitView(hero, heroView)
 }
-function paintDriver() {
+function paintDriver(force) {
   if (!dialog.open) return
   const now = performance.now()
-  if (now - driverFrameAt < 42) return
+  if (!force && now - driverFrameAt < gap) return
   driverFrameAt = now
   blitView(windshield, driverView)
   const c = world.cars[selected - 1], d = c.decision
@@ -326,10 +385,10 @@ function paintDriver() {
   dialog.querySelector('[data-driver-title]').textContent = L(`รถ ${c.id} · ${STYLE_NAME[c.styleName][0]}`, `Car ${c.id} · ${STYLE_NAME[c.styleName][1]}`, `第 ${c.id} 辆车 · ${STYLE_NAME[c.styleName][2]}`)
   dialog.querySelector('[data-driver-speed]').textContent = `${speedKmh(c)} ${L('กม./ชม.', 'km/h', '公里/小时')} · ${L('มองเห็น', 'view', '视野')} ${range} ${L('ม.', 'm', '米')} · ${L(...sky)} ${playing ? '' : '⏸'}`
   dialog.querySelector('[data-driver-action]').textContent = sayDecision(c, world, lang())
-  const gap = d.dist == null
+  const room = d.dist == null
     ? L('ยังไม่มีอุปสรรคที่ต้องหยุด', 'No stopping obstacle selected', '尚未选定需要停下的障碍')
     : `${L('ระยะถึงอุปสรรค', 'Gap to obstacle', '与障碍的距离')} ${d.dist.toFixed(1)} ${L('ม.', 'm', '米')}`
-  dialog.querySelector('[data-driver-math]').textContent = `${gap} · ${L('ระยะที่ต้องการ', 'preferred gap', '期望间距')} ${d.desiredGap == null ? '—' : d.desiredGap.toFixed(1)} ${L('ม.', 'm', '米')} · ${L('ปรับความเร็ว', 'speed change', '速度变化')} ${(d.acc * 3.6).toFixed(1)} ${L('กม./ชม. ต่อวินาที', 'km/h each second', '公里/小时每秒')}\n${L('คำนวณจากระยะ ความเร็วที่เข้าใกล้ และระยะปลอดภัย เลือกคำขอเบรกที่ระวังที่สุด', 'Speed comes from distance, closing speed and a safety gap. The strongest braking request wins.', '速度由距离、接近速度和安全间距算出。最谨慎的刹车请求胜出。')}`
+  dialog.querySelector('[data-driver-math]').textContent = `${room} · ${L('ระยะที่ต้องการ', 'preferred gap', '期望间距')} ${d.desiredGap == null ? '—' : d.desiredGap.toFixed(1)} ${L('ม.', 'm', '米')} · ${L('ปรับความเร็ว', 'speed change', '速度变化')} ${(d.acc * 3.6).toFixed(1)} ${L('กม./ชม. ต่อวินาที', 'km/h each second', '公里/小时每秒')}\n${L('คำนวณจากระยะ ความเร็วที่เข้าใกล้ และระยะปลอดภัย เลือกคำขอเบรกที่ระวังที่สุด', 'Speed comes from distance, closing speed and a safety gap. The strongest braking request wins.', '速度由距离、接近速度和安全间距算出。最谨慎的刹车请求胜出。')}`
 }
 
 // ── The loop ──────────────────────────────────────────────────────────
@@ -353,6 +412,7 @@ let last = performance.now(), acc = 0, textT = 0
 function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000)
   last = now
+  pace(dt)
   if (playing && !document.hidden && (inView || heroInView || dialog.open)) {
     acc += dt * settings.speed
     while (acc >= DT) { step(world); acc -= DT }
@@ -371,7 +431,7 @@ function frame(now) {
 
 new ResizeObserver(() => { bg = null }).observe(canvas)
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { bg = null })
-onLang(() => { buildCards(); syncCards(); syncFocus(); syncHeroName() })
+onLang(() => { buildCards(); syncCards(); syncFocus(); syncHeroName(); showTry(trying) })
 
 buildCards()
 syncPlay()
@@ -379,3 +439,17 @@ syncCards()
 syncFocus()
 syncHeroName()
 requestAnimationFrame(frame)
+
+// On a phone the street comes first and the buttons that change it follow. The
+// elements themselves move, so Tab and a screen reader meet them in that order.
+const phone = matchMedia('(max-width: 900px)')
+const place = document.createComment('road and try buttons')
+const chooseRow = ['.road-picker', '.scenario-picks', '.try-picks', '.try-note'].map((q) => root.querySelector(q))
+const heroBar = root.querySelector('.hero-bar'), heroPicture = heroBar.nextElementSibling
+chooseRow[0].before(place)
+function arrange() {
+  if (phone.matches) { root.querySelector('.drive-workspace').after(chooseRow[2], chooseRow[3], chooseRow[0], chooseRow[1]); heroPicture.after(heroBar) }
+  else { place.after(...chooseRow); heroPicture.before(heroBar) }
+}
+phone.addEventListener('change', arrange)
+arrange()

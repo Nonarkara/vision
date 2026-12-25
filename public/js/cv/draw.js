@@ -2,8 +2,8 @@
 // finding, and every finding carries its words and its number — colour is
 // never the only carrier.
 
-import { cocoName } from '../ml/labels.js?v=1.29.4'
-import { lang } from '../core/i18n.js?v=1.29.4'
+import { cocoName } from '../ml/labels.js?v=1.31.1'
+import { lang } from '../core/i18n.js?v=1.31.1'
 
 export const JASPER = '#eb5324'
 export const GRAY = '#b6bfc1'
@@ -51,14 +51,33 @@ export function paintImageData(ctx, img, { smooth = false } = {}) {
   return r
 }
 
-function label(ctx, text, x, y, { fill = JASPER, ink = BLACK } = {}) {
+/**
+ * Where each label goes: above its box, else just under the box's top edge, else
+ * below the box, always inside the picture and clear of labels already placed.
+ * Boxes come surest first. One that finds no free place keeps its first choice
+ * and is marked `crowded`, so it is drawn before (under) the surer ones.
+ */
+export function placeLabels(boxes, W, H) {
+  const taken = []
+  return boxes.map(({ x, y, h, tw, th }) => {
+    const left = Math.max(0, Math.min(W - tw, x))
+    const tops = [y - th, y, y + h].filter((top) => top >= 0 && top + th <= H)
+    const free = tops.find((top) => !taken.some((o) => left < o.x + o.w && left + tw > o.x && top < o.y + o.h && top + th > o.y))
+    const top = free ?? tops[0] ?? Math.max(0, Math.min(H - th, y))
+    if (free !== undefined) taken.push({ x: left, y: top, w: tw, h: th })
+    return { x: left, y: top, crowded: free === undefined }
+  })
+}
+
+function label(ctx, text, x, y, { fill = JASPER, ink = BLACK, top = null } = {}) {
   const dpr = ctx.canvas.width / Math.max(1, ctx.canvas.clientWidth)
   const size = Math.round(12 * dpr)
   ctx.font = `600 ${size}px "IBM Plex Mono", "IBM Plex Sans Thai", monospace`
   const pad = Math.round(4 * dpr)
   const w = ctx.measureText(text).width + pad * 2
   const h = size + pad * 2
-  const ty = y - h < 0 ? y : y - h
+  const ty = top ?? (y - h < 0 ? y : y - h)
+  x = Math.max(0, Math.min(ctx.canvas.width - w, x))
   ctx.fillStyle = fill
   ctx.fillRect(x, ty, w, h)
   ctx.fillStyle = ink
@@ -96,7 +115,7 @@ function glowBox(ctx, x, y, w, h, alpha, blur) {
 }
 
 /** Detector boxes (0–1 coords) over a frame drawn at `rect`. */
-export function drawDetections(ctx, detections, rect, { showScore = true } = {}) {
+export function drawDetections(ctx, detections, rect, { showScore = true, words = true } = {}) {
   const dpr = ctx.canvas.width / Math.max(1, ctx.canvas.clientWidth)
   ctx.lineWidth = Math.max(2, 2 * dpr)
   const ghosts = earlier(ctx, 'det', detections)
@@ -107,13 +126,19 @@ export function drawDetections(ctx, detections, rect, { showScore = true } = {})
   }
   const blur = 10 * dpr
   const l = lang()
-  for (const d of detections) {
+  // Boxes first, words after, so no box is drawn through another's name.
+  const size = Math.round(12 * dpr), pad = Math.round(4 * dpr)
+  ctx.font = `600 ${size}px "IBM Plex Mono", "IBM Plex Sans Thai", monospace`
+  const named = [...detections].sort((a, b) => b.score - a.score).map((d) => {
     const x = rect.x + d.x * rect.w, y = rect.y + d.y * rect.h
     const w = d.w * rect.w, h = d.h * rect.h
     glowBox(ctx, x, y, w, h, 1, blur)
     const text = showScore ? `${cocoName(d.cls, l)} ${Math.round(d.score * 100)}%` : cocoName(d.cls, l)
-    label(ctx, text, x, y)
-  }
+    return { text, x, y, h, tw: ctx.measureText(text).width + pad * 2, th: size + pad * 2 }
+  })
+  if (!words) return
+  const spots = placeLabels(named, ctx.canvas.width, ctx.canvas.height).map((spot, i) => ({ ...spot, text: named[i].text }))
+  for (const s of [...spots.filter((s) => s.crowded).reverse(), ...spots.filter((s) => !s.crowded)]) label(ctx, s.text, s.x, s.y, { top: s.y })
 }
 
 /** Motion or classical blobs, in analysis-pixel coords scaled by `sx, sy`. */

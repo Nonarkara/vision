@@ -5,22 +5,22 @@
 //
 // Everything — examples, weights, predictions — lives in this tab's memory.
 
-import '../core/site.js?v=1.29.4'
-import { mountVideoLesson } from '../train/video-lesson.js?v=1.29.4'
-import { t, n, count, pct, lang, onLang } from '../core/i18n.js?v=1.29.4'
-import { toast, confirmBox } from '../core/site.js?v=1.29.4'
-import { createSpecimen, specimenBarHtml } from '../core/specimen.js?v=1.29.4'
-import { canUseWebcam } from '../core/source.js?v=1.29.4'
-import { runLens, createLensState } from '../cv/lenses.js?v=1.29.4'
-import { knnPredict, leaveOneOutAsync } from '../ml/learner.js?v=1.29.4'
-import * as store from '../train/store.js?v=1.29.4'
-import { snapshot, shrink, embed, isBusy, isLoaded } from '../train/eye.js?v=1.29.4'
-import { createClassList } from '../train/classes-ui.js?v=1.29.4'
-import { createBars } from '../train/bars.js?v=1.29.4'
-import { trainLayer, drawCurve, EPOCHS, layerFile, download, parseLayerFile, fileReason } from '../train/layer.js?v=1.29.4'
-import { createMap } from '../train/map.js?v=1.29.4'
-import { createJudge } from '../train/judge.js?v=1.29.4'
-import { demoFrames, roadScene } from '../train/demo.js?v=1.29.4'
+import '../core/site.js?v=1.31.1'
+import { mountVideoLesson } from '../train/video-lesson.js?v=1.31.1'
+import { t, n, count, pct, lang, onLang } from '../core/i18n.js?v=1.31.1'
+import { toast, confirmBox } from '../core/site.js?v=1.31.1'
+import { createSpecimen, specimenBarHtml } from '../core/specimen.js?v=1.31.1'
+import { canUseWebcam } from '../core/source.js?v=1.31.1'
+import { runLens, createLensState } from '../cv/lenses.js?v=1.31.1'
+import { knnPredict, leaveOneOutAsync } from '../ml/learner.js?v=1.31.1'
+import * as store from '../train/store.js?v=1.31.1'
+import { snapshot, shrink, embed, isBusy, isLoaded } from '../train/eye.js?v=1.31.1'
+import { createClassList } from '../train/classes-ui.js?v=1.31.1'
+import { createBars } from '../train/bars.js?v=1.31.1'
+import { trainLayer, drawCurve, EPOCHS, layerFile, download, parseLayerFile, fileReason } from '../train/layer.js?v=1.31.1'
+import { createMap } from '../train/map.js?v=1.31.1'
+import { createJudge } from '../train/judge.js?v=1.31.1'
+import { demoFrames, roadScene } from '../train/demo.js?v=1.31.1'
 
 const K = 5
 const LIVE_MS = 250
@@ -34,7 +34,7 @@ let lastLiveKey = ''      // what the live loop last looked at, so a still is no
 
 // ── The source: your camera, a public camera, or a photo ────────────────
 
-$('[data-specimen-slot]').outerHTML = specimenBarHtml()
+$('[data-specimen-slot]').outerHTML = specimenBarHtml({ toy: false })
 const specimen = createSpecimen({ bar: $('[data-specimen]'), prefer: 'video' })
 const viewState = $('[data-view-state]')
 const statusEl = $('[data-status]')
