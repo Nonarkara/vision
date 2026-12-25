@@ -19,9 +19,10 @@ function show(id) {
   for (const img of after?.querySelectorAll('img') ?? []) img.loading = 'eager'
 }
 
-function open(id, { focus } = {}) {
+// A click is a step the Back button can undo; arrowing past a tab is not.
+function open(id, { focus, step = true } = {}) {
   show(id)
-  history.replaceState(null, '', `#${id}`)
+  if (location.hash !== `#${id}`) history[step ? 'pushState' : 'replaceState'](null, '', `#${id}`)
   if (focus) document.getElementById(focus).focus({ preventScroll: true })
 }
 
@@ -33,7 +34,7 @@ for (const [i, tab] of tabs.entries()) {
     if (to === undefined) return
     e.preventDefault()
     const next = tabs[(to + tabs.length) % tabs.length]
-    open(next.dataset.era, { focus: next.id })
+    open(next.dataset.era, { focus: next.id, step: false })
   })
 }
 
@@ -45,8 +46,9 @@ for (const link of document.querySelectorAll('[data-era-next]')) link.addEventLi
   window.scrollTo({ top: 0 })
 })
 
-window.addEventListener('hashchange', () => { if (known(location.hash.slice(1))) show(location.hash.slice(1)) })
-show(known(location.hash.slice(1)) ? location.hash.slice(1) : tabs[0].dataset.era)
+const follow = () => show(known(location.hash.slice(1)) ? location.hash.slice(1) : tabs[0].dataset.era)
+window.addEventListener('popstate', follow)
+follow()
 
 function describe() {
   for (const img of document.querySelectorAll('.era-photo img')) img.alt = img.dataset[`alt${lang()[0].toUpperCase()}${lang().slice(1)}`]

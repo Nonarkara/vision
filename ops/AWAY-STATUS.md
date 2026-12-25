@@ -2882,3 +2882,11 @@ Correction, 2026-12-25: at 22:17 on 24 December, about ten minutes after 1.30.0 
 ### Release 1.30.0 published again — 2026-12-25
 
 Published with the corrected `npm run deploy` to `/Volumes/Data/Projects/Vision`, the folder both the running service and its startup file name. The release gate passed 477 tests and the other checks. 1.29.4 is kept in `/Volumes/Data/Projects/Vision-prev`. Local and public health returned 1.30.0 with a fresh catalogue of 3,560 cameras. Eight public pages opened at 390 px in Thai and 1440 px in English with HTTP 200 and no horizontal overflow; the only console error was one HTTP 424 camera picture on Cameras.
+
+### Release 1.31.0 — A moving count, a History room, shorter lines — 2026-12-25
+
+Count the cars is now a moving 3D street: cars cross a line for 20 seconds, the visitor and the detector both count, and the street supplies the true number. The old frozen-picture game is kept as Count a photo. A new History room has six stops, 1957 to today, on a timeline drawn to scale, with eight photographs that are public domain, CC BY 4.0 or CC BY-SA 4.0 (listed in docs/SOURCES.md). The footer went from 452 px to one 44 px line. Pages were rebalanced. Prose is held to 45ch: English lines over 14 words fell from 112 to 4, all in table cells. Chinese now uses the device's own complete font first, because the bundled subset holds 356 characters and the site uses 927.
+
+The gate passed 488 tests and the font, handbook, site, import, privacy, docs and palette checks. Two independent reviews found ten and six points; all were fixed. Browser checks covered 390 to 1920 px in Thai, English and Chinese.
+
+Not checked: Safari, Firefox, a real phone, a screen reader, or children using the site. In our own measurement the detector counted 36 of 41 cars.
