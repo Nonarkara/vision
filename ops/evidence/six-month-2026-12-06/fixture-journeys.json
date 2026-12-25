@@ -1,0 +1,228 @@
+[
+  {
+    "route": "/",
+    "task": "Switch the specimen lens",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "error": "Error: Timed out"
+  },
+  {
+    "route": "/learn",
+    "task": "Inspect the first guided chapter",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "observed": {
+      "clicked": null,
+      "observed": "01 / 08\nA picture is numbers\n…\nSquares across\n⛶\n\nA picture on a screen is made of tiny squares called pixels. The computer does not see a road or a car. It receives one number for "
+    },
+    "mediaRequests": 0
+  },
+  {
+    "route": "/gesture",
+    "task": "Open hands-play tips",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "observed": {
+      "clicked": true,
+      "observed": "Playing tips & how it works\nFace your palms toward the camera and spread your fingers. Use both hands for 6–10.\nHold briefly. Close your fingers between repeated counts to celebrat"
+    },
+    "mediaRequests": 0
+  },
+  {
+    "route": "/focus",
+    "task": "Inspect the camera consent gate",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "observed": {
+      "clicked": null,
+      "observed": "Camera off · Not started"
+    },
+    "mediaRequests": 0
+  },
+  {
+    "route": "/reconstruct",
+    "task": "Inspect the camera consent gate",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "observed": {
+      "clicked": null,
+      "observed": null
+    },
+    "mediaRequests": 0
+  },
+  {
+    "route": "/games",
+    "task": "Read the count challenge",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "observed": {
+      "clicked": null,
+      "observed": "Start\n15.0 s\n⛶\nCount vehicles\nCount people\n−\n0\n+\nDone\n\nNo camera open yet\n\n↻\nPublic camera\nMy camera\nMy photo"
+    },
+    "mediaRequests": 0
+  },
+  {
+    "route": "/everyday",
+    "task": "Choose a demonstration",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "observed": {
+      "clicked": true,
+      "observed": null
+    },
+    "mediaRequests": 0
+  },
+  {
+    "route": "/colour",
+    "task": "Deal another local plate",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "observed": {
+      "clicked": true,
+      "observed": "THE PART NOBODY READS FIRST\n\na sentence a person wrote\n\nThe machine can count that a car is here. It does not know whether that car is turning or stopping.\n\nA dealt colour plate: t"
+    },
+    "mediaRequests": 0
+  },
+  {
+    "route": "/research",
+    "task": "Open the paper tab",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "observed": {
+      "clicked": true,
+      "observed": "Can we teach computer vision to my mother (77)? If so, how?\n\nA one-month case study shaped by user feedback, with a proposed study with the author's mother. Participant learning ha"
+    },
+    "mediaRequests": 0
+  },
+  {
+    "route": "/system",
+    "task": "Refresh fixture status",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "observed": {
+      "clicked": true,
+      "observed": "06\nLive status\n\nA fresh camera list can still have missing or offline cameras. The source table shows which providers could not supply data in the list loaded for this visit. Times"
+    },
+    "mediaRequests": 0
+  },
+  {
+    "route": "/legal",
+    "task": "Read storage and takedown terms",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "observed": {
+      "clicked": null,
+      "observed": "06\nCookies and storage\n\nThis site uses no cookies. It keeps nine things in your browser, and names every one of them here: your language choice (vision_lang_v1), so the next page o"
+    },
+    "mediaRequests": 0
+  },
+  {
+    "route": "/story",
+    "task": "Start the blink drill",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "observed": {
+      "clicked": true,
+      "observed": null
+    },
+    "mediaRequests": 0
+  },
+  {
+    "route": "/handbook",
+    "task": "Open the contents",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "observed": {
+      "clicked": true,
+      "observed": "On this page\nThe course · บทเรียน\nThe system · ระบบ\nReference · อ้างอิง\nHow to use the examples"
+    },
+    "mediaRequests": 0
+  },
+  {
+    "route": "/audit-missing-page",
+    "task": "Check 404 heading",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [
+      [
+        "/audit-missing-page",
+        404
+      ]
+    ],
+    "error": "Error: Timed out"
+  },
+  {
+    "route": "/cameras",
+    "task": "Filter to zero and recover",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "observed": [
+      "Showing 1–6 of 6 cameras",
+      "No camera matches these filters",
+      "Showing 1–6 of 6 cameras"
+    ],
+    "mediaRequests": 0
+  },
+  {
+    "route": "/train?method=supervised",
+    "task": "Open practice and take the first lesson action",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "error": "Error: Timed out"
+  },
+  {
+    "route": "/train?method=unsupervised",
+    "task": "Open practice and take the first lesson action",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "error": "Error: Timed out"
+  },
+  {
+    "route": "/train?method=reinforcement",
+    "task": "Open practice and take the first lesson action",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "observed": {
+      "selected": "supervised",
+      "clicked": null,
+      "results": [
+        "",
+        ""
+      ]
+    },
+    "mediaRequests": 0
+  },
+  {
+    "route": "/train",
+    "task": "Two Back trips with a saved practice example",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "error": "Error: Timed out"
+  },
+  {
+    "route": "/drive",
+    "task": "Switch to Asok, open map and toggle cover",
+    "blocked": [],
+    "exceptions": [],
+    "httpErrors": [],
+    "error": "Error: Timed out"
+  }
+]

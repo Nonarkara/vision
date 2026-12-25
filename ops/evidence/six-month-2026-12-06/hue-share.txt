@@ -1,0 +1,4 @@
+/train        desktop  carried 3 [ivory indigo gray]  ivory 57.3%  indigo 3.91%  gray 8.86%  jasper 0.01%  black 15.64%  photo 0%  other 14.07%
+/train        phone    carried 3 [ivory indigo gray]  ivory 45.54%  indigo 3.27%  gray 8.25%  jasper 0.02%  black 27.13%  photo 0%  other 15.34%
+/drive        desktop  carried 4 [ivory indigo gray jasper]  ivory 30.31%  indigo 8.09%  gray 5.65%  jasper 1.5%  black 31.46%  photo 0%  other 22.86%
+/drive        phone    carried 3 [ivory indigo gray]  ivory 30.43%  indigo 8.1%  gray 6.5%  jasper 0.06%  black 33.13%  photo 0%  other 21.38%

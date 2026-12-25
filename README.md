@@ -208,12 +208,12 @@ Any instrument with a specimen bar has **My camera**, **Switch camera** (front/b
 
 ```mermaid
 flowchart LR
-  W["workspace<br/>/Volumes/Data/…/computer vision"] -->|npm run deploy:<br/>check → copy server + public| R["runtime<br/>~/Library/Application Support/Vision"]
+  W["workspace<br/>/Volumes/Data/…/computer vision"] -->|npm run deploy:<br/>check → copy server + public| R["live folder<br/>named by the running service"]
   R --> S["launchd<br/>org.nonarkara.vision<br/>127.0.0.1:8430"]
   S --> T["launchd<br/>org.nonarkara.vision-tunnel"] --> CF["Cloudflare"] --> U["vision.nonarkara.org"]
 ```
 
-Production runs as `org.nonarkara.vision` on `127.0.0.1:8430`, behind the dedicated `vision` Cloudflare tunnel (`org.nonarkara.vision-tunnel`). The runtime is `~/Library/Application Support/Vision`: launchd cannot reliably start the app from the external project volume. Service definitions and the tunnel routing template live in `ops/`; credentials remain in `~/.cloudflared`.
+Production runs as `org.nonarkara.vision` on `127.0.0.1:8430`, behind the dedicated `vision` Cloudflare tunnel (`org.nonarkara.vision-tunnel`). The site runs from a deployed copy, not from this checkout; `npm run deploy -- --where` prints the folder and changes nothing. Service definitions and the tunnel routing template live in `ops/`; credentials remain in `~/.cloudflared`.
 
 Bump `version` in `package.json` on every release (it stamps asset URLs and ETags), then run `npm run deploy`. It checks the site, copies code and public assets without original CCTV photos, preserves the production catalogue, and restarts only the app. Verify the public `/api/health` afterwards.
 

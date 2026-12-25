@@ -11,7 +11,7 @@
 ```mermaid
 flowchart LR
   W["workspace<br/>/Volumes/Data/Projects/computer vision<br/>(git, external disk)"]
-  R["runtime<br/>~/Library/Application Support/Vision<br/>(internal disk)"]
+  R["live folder<br/>named by the running service<br/>(/Volumes/Data)"]
   S["launchd: org.nonarkara.vision<br/>node server/index.js<br/>127.0.0.1:8430"]
   T["launchd: org.nonarkara.vision-tunnel<br/>cloudflared tunnel run vision"]
   FD["FloodDash :8340<br/>(separate project)"]
@@ -22,16 +22,16 @@ flowchart LR
   S --> T --> CF --> U
 ```
 
-**Why a separate runtime folder?** The workspace lives on an external USB volume. launchd — the Mac's built-in service manager, the thing that starts programs at login — starts services at login, sometimes before that volume is mounted, and a service pointing at an absent path crash-loops. The runtime copy on the internal disk always exists; the deploy script refreshes it.
+**Why a separate live folder?** So that editing the workspace never changes the site. launchd — the Mac's built-in service manager, the thing that starts programs at login — runs the site from a deployed copy. That copy has moved more than once, so the deploy script asks the running service where it is. `npm run deploy -- --where` prints the folder and changes nothing.
 
 | Thing | Where |
 |---|---|
-| App service definition | `ops/org.nonarkara.vision.plist` → copied to `~/Library/LaunchAgents/` by deploy |
+| App service definition | `~/Library/LaunchAgents/org.nonarkara.vision.plist`; `ops/` holds a reference copy that deploy never installs |
 | Tunnel service definition | `ops/org.nonarkara.vision-tunnel.plist` |
 | Tunnel routing | `ops/vision-tunnel.yml` (template) → `~/.cloudflared/vision.yml`: `vision.nonarkara.org → http://127.0.0.1:8430` |
 | Tunnel credentials | `~/.cloudflared/<tunnel-id>.json` — **never in git** |
-| Logs | `~/Library/Application Support/Vision/logs/org.nonarkara.vision.{out,err}.log` (JSON lines) |
-| Catalogue cache | `~/Library/Application Support/Vision/data/cameras.json` (production keeps its own; deploy never overwrites a fresher one) |
+| Logs | `~/Library/Logs/org.nonarkara.vision.{out,err}.log` (JSON lines) |
+| Catalogue cache | `data/cameras.json` in the live folder (production keeps its own; deploy never overwrites a fresher one) |
 
 The tunnel routes to `127.0.0.1`, **not** `localhost`: cloudflared may resolve `localhost` to IPv6 `[::1]` first while Node binds IPv4 only — a known source of intermittent 502s on this machine's other tunnels.
 
@@ -53,11 +53,13 @@ Webcam features need a secure context: `localhost` or https.
 
 1. Bump `version` in `package.json` — it stamps asset URLs and ETags, and the health check proves which version is live.
 2. `npm run deploy`, which ([`scripts/deploy-local.mjs`](../../scripts/deploy-local.mjs)):
+   - reads the live folder from the running service, and refuses if the startup file names another folder, the folder is not on the Data drive, or it is a source checkout;
    - runs `npm run check` and stops on any failure;
-   - copies `server/` and `public/` to the runtime, **excluding** `public/CCTV photos/` (multi-megabyte originals; the site serves web copies from `public/img/ioc/`) and `.DS_Store`;
+   - prepares the release in a folder ending `-next`, then swaps it in by renaming, keeping the replaced version in one ending `-prev`;
+   - copies only `server/`, `public/` and `package.json`, **excluding** `public/CCTV photos/` (multi-megabyte originals; the site serves web copies from `public/img/ioc/`) and `.DS_Store`;
    - keeps production's catalogue if it has one;
-   - installs the plist and `launchctl kickstart -k`s the service (or bootstraps it the first time);
-   - polls `http://127.0.0.1:8430/api/health` for up to 60 s until it reports the new version and `ok: true`.
+   - restarts the service with `launchctl kickstart -k`, leaving its startup file alone;
+   - polls `http://127.0.0.1:8430/api/health` for up to 60 s until it reports the new version and `ok: true`; if it does not, restores the previous version.
 3. Verify from outside:
 
 ```bash
@@ -98,8 +100,8 @@ curl -sS https://vision.nonarkara.org/api/health | python3 -m json.tool
 ```bash
 launchctl list | grep vision                                   # both services present? PID column non-empty?
 curl -sS -m 5 http://127.0.0.1:8430/api/health                 # app answering locally?
-tail -20 ~/Library/Application\ Support/Vision/logs/org.nonarkara.vision.err.log
-tail -20 ~/Library/Application\ Support/Vision/logs/org.nonarkara.vision-tunnel.err.log
+tail -20 ~/Library/Logs/org.nonarkara.vision.err.log
+tail -20 ~/Library/Logs/org.nonarkara.vision-tunnel.err.log
 cloudflared tunnel info vision                                 # connectors registered?
 ```
 
@@ -109,7 +111,7 @@ App down locally → `launchctl kickstart -k gui/$(id -u)/org.nonarkara.vision`.
 
 ```bash
 curl -sS -m 70 -o /dev/null -w '%{http_code} %{time_total}s\n' http://127.0.0.1:8340/api/cctv/all
-grep 'catalogue refresh failed' ~/Library/Application\ Support/Vision/logs/org.nonarkara.vision.err.log | tail -3
+grep 'catalogue refresh failed' ~/Library/Logs/org.nonarkara.vision.err.log | tail -3
 ```
 
 **Worked incident, 4–5 October 2026.** The log showed `"catalogue refresh failed; keeping last good copy", "error": "The operation was aborted due to timeout"` every 10 minutes for ~13 hours. FloodDash's `/api/cctv` and `/api/health` answered in ~20 ms, but `/api/cctv/all` hung past 70 s — locally and on flood.nonarkara.org. Running the same aggregation in an isolated process finished in **2.7 s with 3,857 cameras**, so the sources were fine and the live process was wedged: its shared in-flight promise had never settled, and every request awaited it. FloodDash 4.150.1 added a hard deadline per source so a stuck source becomes `failed` instead of wedging everyone. Vision served its disk copy the whole time — the degradation worked as designed. *Lesson: cache a promise only together with a deadline.*
@@ -171,7 +173,7 @@ Production is unaffected (runtime is on the internal disk). Only `npm run deploy
 
 ### สรุปภาษาไทย
 
-ระบบทำงานบน Mac เครื่องเดียว มีบริการ launchd สองตัว: แอป (`org.nonarkara.vision` ที่พอร์ต 8430) และอุโมงค์ Cloudflare (`org.nonarkara.vision-tunnel`) โค้ดทำงานจากโฟลเดอร์ใน `~/Library/Application Support/Vision` บนดิสก์ภายใน เพราะดิสก์ภายนอกอาจยังไม่ถูกเมานต์ตอนเครื่องเปิด
+ระบบทำงานบน Mac เครื่องเดียว มีบริการ launchd สองตัว: แอป (`org.nonarkara.vision` ที่พอร์ต 8430) และอุโมงค์ Cloudflare (`org.nonarkara.vision-tunnel`) โค้ดทำงานจากโฟลเดอร์สำเนาบน `/Volumes/Data` สคริปต์ปล่อยเวอร์ชันถามที่อยู่จากบริการที่กำลังทำงาน ดูได้ด้วย `npm run deploy -- --where`
 
 ปล่อยเวอร์ชันใหม่: เพิ่มเลขเวอร์ชันใน `package.json` แล้วรัน `npm run deploy` สคริปต์จะตรวจทั้งเว็บ คัดลอกไฟล์ รีสตาร์ตเฉพาะแอป และรอจนเวอร์ชันใหม่รายงานว่าพร้อม จากนั้นตรวจ `/api/health` จากภายนอก
 
@@ -186,7 +188,7 @@ Production is unaffected (runtime is on the internal disk). Only `npm run deploy
 Reproduce the retained-event analysis without reading or saving camera imagery:
 
 ```sh
-python3 scripts/analyze-catalogue-logs.py "$HOME/Library/Application Support/Vision/logs" /Volumes/Data/agent-scratch/vision-analysis/catalogue.json
+python3 scripts/analyze-catalogue-logs.py "$HOME/Library/Logs" /Volumes/Data/agent-scratch/vision-analysis/catalogue.json
 ```
 
 The denominator is logged refresh attempts, not wall-clock uptime. Missing events, restarts and development iterations limit comparison. Raw images, long-term detection results and learner outcomes are not collected by this server; do not infer them from catalogue counts.

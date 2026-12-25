@@ -2157,6 +2157,14 @@ Shipped code b2e28fa. Revised the public rooms' entry points, selected lesson in
 
 Detached b2e28fa and deployment gates each passed 461 tests. The release contains 27 pages, 105 local references, 105 modules with 99 resolved imports, and 17 required palette pairings. Module URL gate passed. Scoped System lint REVIEW, 13 score / 3 points, for existing flat ground, line measure and house-font heuristics. The 81-case English route sweep and 24 targeted Thai and Chinese cases showed no page error or horizontal document overflow. The public 21-case verification at 390, 1024 and 1440 px showed the same. Public System served the 1.29.2 stamp and its status jump and refresh worked. Fixture verification covered a stale list, missing source, failed status request and recovery. Public and local health returned 1.29.2 with 3,423 catalogue entries. App PID 16497 restarted via deployment. Tunnel PID 1394 remained running. No camera access or training during this audit. Full translation and comprehension testing remain open. See ops/VISION-LANGUAGE-2026-12-01.md and ops/evidence/vision-1.29.2/.
 
+### Monitoring — 2026-12-01 14:11 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.2 with 3,423 entries, including 173 video entries. loadedAt 07:05:51.087 UTC and upstreamAt 07:01:40.178 UTC were about six and ten minutes old. The startup refresh and all three scheduled refreshes after deployment succeeded, with no new app warnings. App PID 16497 and tunnel PID 1394 remain running. The four tunnel connections encountered timeouts or terminated around 06:50 UTC and all re-registered by 06:50:31 UTC. Public health took 85 ms. Relay idle with no resting hosts. No sustained failure or recovery action needed.
+
+### Monitoring — 2026-12-01 15:14 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.2 with 3,423 entries, including 173 video entries. loadedAt 08:05:51.033 UTC and upstreamAt 08:02:04.935 UTC were about eight and twelve minutes old. All six scheduled refreshes succeeded. App PID 16497 and tunnel PID 1394 remain running with no new warnings or tunnel events. Public health took 125 ms. Relay idle with no resting hosts. No recovery or UI change needed.
+
 
 ### Release 1.29.3 — Camera coverage and Train readiness — 2026-12-01
 
@@ -2166,6 +2174,30 @@ The deployment check on the detached tree passed 462 tests, 27 pages, 105 local 
 
 Before deployment, the 09:15 UTC refresh accepted 3,219 entries with 44 video and four providers unavailable. The next refresh timed out and 09:35 UTC restored 3,423 entries with 173 video without a restart. No camera devices or relays were used in browser verification. The next audit findings include Train's cached Back navigation, slow DRIVE under throttling and zero detector matches on the synthetic reference set.
 
+### Monitoring — 2026-12-01 16:59 Bangkok
+
+Local and public health returned 1.29.3 with 3,423 entries, including 171 video. The startup refresh succeeded at 09:52:06 UTC, with upstreamAt 09:49:12 UTC. The older timestamp was about ten minutes old. Coverage remained eight reporting providers and one unavailable, Hat Yai. App PID 99545 and tunnel PID 1394 were running. No new app warnings after deployment. A tunnel connection re-registered at 09:28:38 UTC after a brief interruption. Both health checks passed and the relay was idle without resting hosts.
+
+### Monitoring — 2026-12-01 18:01 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.3 with 3,423 catalogue entries, including 173 video. All six scheduled refreshes since the prior check succeeded. loadedAt was 10:52:08.408 UTC and upstreamAt was 10:52:08.344 UTC, both about nine minutes old at the check. One of eight providers remained unavailable. App PID 99545 and tunnel PID 1394 were running, with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-01 19:01 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.3 with 3,423 entries, including 173 video. All six scheduled refreshes succeeded. loadedAt was 11:52:06.161 UTC and upstreamAt was 11:47:45.183 UTC, about nine and thirteen minutes old. One of eight providers remained unavailable. App PID 99545 and tunnel PID 1394 remained running with no new warnings or tunnel events. Public health took 99 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-01 20:06 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.3 with 3,423 entries, including 173 video. All seven scheduled refreshes since the prior check succeeded. loadedAt was 13:02:07.379 UTC and upstreamAt was 13:02:07.268 UTC, both about four minutes old. One of eight providers remained unavailable. App PID 99545 and tunnel PID 1394 were running with no new warnings or tunnel events. Public health took 299 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-01 21:18 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.3 with 3,423 entries, including 173 video. loadedAt was 14:12:06.217 UTC and upstreamAt was 14:09:30.197 UTC, about seven and nine minutes old. The refresh log showed normal ten-minute cadence. One of eight providers remained unavailable. App PID 99545 and tunnel PID 1394 were running with no new warnings or tunnel events. Public health took 130 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-01 22:10 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.3 with 3,423 entries, including 173 video. All five scheduled refreshes since the last check succeeded. loadedAt was 15:02:16.758 UTC and upstreamAt was 15:02:16.672 UTC, both about eight minutes old. One of eight providers remained unavailable. App PID 99545 and tunnel PID 1394 were running with no new warnings or tunnel events. Public health took 93 ms. The relay was idle with no resting hosts.
+
 
 ### Release 1.29.4 — Train history and DRIVE rendering — 2026-12-01
 
@@ -2174,3 +2206,679 @@ Shipped 9620120, including c8fcea3. Train resumes its bundled practice lesson af
 The detached deployment check passed 462 tests, 27 pages, 105 local references, 105 modules, 99 resolved imports, privacy and docs checks, 17 palette pairs and the changed-module URL gate. Scoped lint scored DRIVE 4 (1 point) and Train 22 (5 points). Independent browser review checked both rooms at 390, 1024 and 1440 px. Six public visits served 1.29.4 with working controls, no unexpected console errors and no horizontal overflow. Local and public health reported 3,423 entries, 172 video and one unavailable provider. App PID 64376 restarted through deployment and tunnel PID 1394 stayed running.
 
 The archived detector smoke test found cars in 2 of 6 positive crops and produced no car detections in 10 negative crops. This is a targeted presence check, separate from the synthetic box benchmark. First-time-reader comprehension and performance on physical slower devices remain open. See ops/VISION-AUDIT-2026-12-01-FOLLOWUP.md and ops/evidence/vision-1.29.4/.
+
+### Monitoring — 2026-12-01 23:12 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 with 3,423 entries, including 172 video. Startup and the first scheduled refresh succeeded. loadedAt was 16:03:45.562 UTC and upstreamAt was 16:01:20.016 UTC, about nine and eleven minutes old. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. Public health took 3.51 s and 78 ms on recheck. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 00:10 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 with 3,423 entries, including 173 video. All six scheduled refreshes since the last check succeeded. loadedAt was 17:03:46.808 UTC and upstreamAt was 17:03:46.706 UTC, both about six minutes old. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. Public health took 1.21 s. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 01:16 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 with 3,423 entries, including 173 video. All seven scheduled refreshes since the last check succeeded. loadedAt was 18:13:46.918 UTC and upstreamAt was 18:13:46.821 UTC, both about two minutes old. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. The tunnel logged a version advisory at 17:38 UTC without a connection error. Public health took 142 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 02:17 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 with 3,423 entries, including 172 video. All six scheduled refreshes since the last check succeeded. loadedAt was 19:13:45.620 UTC and upstreamAt was 19:09:19.221 UTC, about three and eight minutes old. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. Public health took 313 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 03:13 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 with 3,423 entries, including 173 video. All five scheduled refreshes since the prior check succeeded. loadedAt was 20:03:46.860 UTC and upstreamAt was 20:03:46.756 UTC, both about ten minutes old. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. One tunnel connection dropped at 20:00:01 UTC and re-registered at 20:00:13 UTC. Public health took 96 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 04:17 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 with 3,423 entries, including 173 video. All seven scheduled refreshes succeeded. loadedAt was 21:13:46.810 UTC and upstreamAt was 21:13:46.730 UTC, both about four minutes old. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. The tunnel logged one DNS resolver timeout at 20:39:44 UTC without further errors or a failed public check. Public health took 92 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 05:14 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4. All six scheduled refreshes succeeded. The 22:03 UTC refresh reduced the catalogue from 3,423 to 3,388 entries, all 35 from the still category. The next refresh retained 3,388 entries and 173 video. loadedAt was 22:13:45.682 UTC and upstreamAt was 22:10:27.714 UTC, about zero and four minutes old. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. Public health took 271 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 06:22 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 with 3,388 entries, including 173 video. All six scheduled refreshes succeeded. loadedAt was 23:13:45.682 UTC and upstreamAt was 23:10:31.818 UTC, about eight and twelve minutes old. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running, with no new app warnings. One tunnel connection dropped at 22:40:50 UTC and re-registered 13 seconds later. Public health took 124 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 07:17 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4. All six scheduled refreshes succeeded. The 00:13 UTC refresh restored the 35 still entries, bringing the total back to 3,423 with 173 video. loadedAt was 00:13:47.948 UTC and upstreamAt was 00:13:47.803 UTC, both about four minutes old. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. Public health took 75 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 08:18 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 with 3,423 entries, including 173 video. All six scheduled refreshes succeeded. loadedAt was 01:13:46.516 UTC and upstreamAt was 01:13:46.404 UTC, both about five minutes old. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. The tunnel logged three canceled frame requests at 00:43–00:48 UTC, with no new connection events or app warnings. Public health took 72 ms. The relay was idle with two successful camera checks, no failures and no resting hosts.
+
+### Monitoring — 2026-12-02 09:18 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 with 3,423 entries, including 173 video. All six scheduled refreshes succeeded. loadedAt was 02:13:46.954 UTC and upstreamAt was 02:13:46.774 UTC, both about five minutes old. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. The tunnel logged one DNS resolver timeout at 01:19:52 UTC, with no later tunnel errors or failed public check. Public health took 80 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 10:19 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 with 3,423 entries, including 173 video. All six scheduled refreshes succeeded. One view-only entry was absent for three refreshes and returned at 03:13 UTC. loadedAt was 03:13:46.618 UTC and upstreamAt was 03:13:46.451 UTC, both about five minutes old. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. Public health took 81 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 11:22 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 with 3,421 entries, including 173 video. All six ten-minute refreshes succeeded. loadedAt was 04:13:46.925 UTC and upstreamAt was 04:13:46.825 UTC, both under nine minutes old. One of eight providers remained unavailable, and the latest refresh had two fewer view-only entries. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel errors. Public health took 73 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 12:21 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 with 3,421 entries, including 173 video. All six ten-minute refreshes succeeded. loadedAt was 05:13:45.851 UTC (about eight minutes old) and upstreamAt was 05:09:01.073 UTC (about 13 minutes old). One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel errors. Public health took 84 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 13:19 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 with 3,419 catalogue entries and 173 video entries. All six ten-minute refreshes succeeded. loadedAt was 06:13:45.825 UTC (about five minutes old) and upstreamAt was 06:09:10.705 UTC (about ten minutes old). One of eight providers remained unavailable. The view-only count ranged from 242 to 247. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel errors. Public health took 85 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 14:21 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 with 3,419 catalogue entries, including 173 video. All six ten-minute refreshes succeeded. loadedAt was 07:13:45.877 UTC and upstreamAt was 07:12:27.402 UTC, both under ten minutes old. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel errors. Public health took 80 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 15:22 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 with 3,419 catalogue entries, including 173 video. All six ten-minute refreshes succeeded. loadedAt was 08:13:47.040 UTC and upstreamAt was 08:13:46.946 UTC, both about nine minutes old. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. One tunnel connection dropped at 08:18:09 UTC and re-registered one second later. Public health still returned HTTP 200 on recheck in 45 ms. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 16:21 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 7 ms and 75 ms. All six catalogue refreshes since the previous check succeeded at ten-minute intervals. loadedAt was 09:13:47.063 UTC and upstreamAt was 09:13:46.959 UTC, both about seven and a half minutes old. The catalogue held 3,419 entries, including 173 video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running, with no new app warnings or tunnel errors. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 17:23 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 78 ms. All six ten-minute catalogue refreshes succeeded. loadedAt was 10:13:47.430 UTC and upstreamAt was 10:13:47.324 UTC, both about nine minutes old. The catalogue held 3,419 entries and the video count returned to 173 after four refreshes at 172. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel errors. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 18:24 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 79 ms. All seven ten-minute catalogue refreshes since the previous check succeeded. loadedAt was 11:23:45.928 UTC (about one minute old) and upstreamAt was 11:21:11.737 UTC (about three and a half minutes old). The catalogue held 3,419 entries, including 173 video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel errors. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 19:21 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 5 ms and 98 ms. All five ten-minute refreshes since the previous check succeeded. loadedAt was 12:13:46.085 UTC (about seven and a half minutes old) and upstreamAt was 12:09:56.740 UTC (about eleven minutes old). The catalogue held 3,419 entries, with the video count varying between 172 and 173. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel errors. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 20:23 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 8 ms and 82 ms. All six ten-minute refreshes succeeded. loadedAt was 13:13:46.020 UTC (about ten minutes old) and upstreamAt was 13:09:58.974 UTC (about thirteen minutes old). The catalogue held 3,419 entries, including 172 video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel errors. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 21:24 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 12 ms and 92 ms. All seven ten-minute refreshes succeeded. loadedAt was 14:23:46.006 UTC (about one minute old) and upstreamAt was 14:20:01.248 UTC (under five minutes old). The catalogue held 3,419 entries, including 173 video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel errors. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 22:22 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 7 ms and 87 ms. All five ten-minute refreshes since the preceding check succeeded. loadedAt was 15:13:46.826 UTC and upstreamAt was 15:13:46.712 UTC, both about eight minutes old. The catalogue held 3,419 entries, including 173 video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel errors. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-02 23:25 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 10 ms and 86 ms. All six ten-minute refreshes succeeded. loadedAt was 16:13:47.276 UTC and upstreamAt was 16:13:47.169 UTC, both about six minutes old. The catalogue held 3,419 entries, including 173 video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel errors. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 00:26 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 69 ms. All seven ten-minute refreshes since the preceding check succeeded. loadedAt was 17:23:49.193 UTC and upstreamAt was 17:23:49.079 UTC, both under three minutes old. The catalogue held 3,419 entries, including 173 video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel errors. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 01:26 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 8 ms and 68 ms. All six ten-minute refreshes succeeded. loadedAt was 18:23:47.306 UTC and upstreamAt was 18:23:47.219 UTC, both under three minutes old. The catalogue held 3,419 entries, including 172 video and 2,683 still. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. The tunnel logged a version advisory for cloudflared 2026.3.0 with no new connection failures. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 02:31 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 6 ms and 66 ms. Five of six scheduled catalogue refreshes succeeded. One timed out at 18:54:46 UTC, retained the last good copy, and the next refresh succeeded at 19:03 UTC. loadedAt was 19:23:47.455 UTC and upstreamAt was 19:23:47.239 UTC, both about seven and a half minutes old. The catalogue held 3,419 entries, including 172 video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 03:26 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 4 ms and 64 ms. All six scheduled ten-minute catalogue refreshes succeeded. loadedAt was 20:23:46.106 UTC (about two and a half minutes old) and upstreamAt was 20:20:27.546 UTC (under six minutes old). The catalogue held 3,418 entries, including 172 video, after one offline entry dropped out. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 04:34 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 4 ms and 68 ms. All seven scheduled ten-minute refreshes succeeded. loadedAt was 21:33:46.182 UTC (about one minute old) and upstreamAt was 21:28:50.543 UTC (about six minutes old). The catalogue held 3,418 entries, including 172 video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new app warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 05:35 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 16 ms and 66 ms. All six scheduled ten-minute refreshes succeeded. loadedAt was 22:33:46.182 UTC and upstreamAt was 22:33:24.156 UTC, both under three minutes old. The catalogue briefly fell from 3,418 to 3,409 entries at 22:03 UTC and recovered on the next refresh. It held 172 video entries, and one of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 06:34 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 48 ms and 82 ms. All six ten-minute catalogue refreshes since the last check succeeded. loadedAt was 23:33:46.532 UTC (about one minute old) and upstreamAt was 23:29:17.044 UTC (about five and a half minutes old). The catalogue held 3,418 entries, including 172 video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 07:39 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 341 ms. All six scheduled ten-minute refreshes succeeded. loadedAt was 00:33:46.277 UTC (about six minutes old) and upstreamAt was 00:29:35.936 UTC (about ten minutes old). The catalogue held 3,418 entries. One entry shifted from video to view-only, leaving 171 video entries, and one of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new app warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 08:40 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 7 ms and 77 ms. All six ten-minute catalogue refreshes succeeded. loadedAt was 01:33:46.305 UTC and upstreamAt was 01:33:23.970 UTC, both under seven minutes old. The catalogue held 3,418 entries, with the video count returning to 172 at 01:03 UTC. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 09:44 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 4 ms and 86 ms. All seven scheduled ten-minute catalogue refreshes succeeded. loadedAt was 02:43:46.286 UTC (33 seconds old) and upstreamAt was 02:38:59.863 UTC (about five minutes old). The catalogue held 3,418 entries, including 172 video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 10:46 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 7 ms and 66 ms. All six scheduled ten-minute refreshes succeeded. loadedAt was 03:43:47.485 UTC and upstreamAt was 03:43:47.367 UTC, both about three minutes old. The video count dropped to 157 at 03:23 UTC, rose to 165 at 03:33 and returned to 172 of 3,418 entries at 03:43. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. One tunnel connection dropped at 02:46:55 UTC and re-registered 13 seconds later. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 11:43 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 6 ms and 77 ms. All five scheduled refreshes since the previous check succeeded. loadedAt was 04:33:46.323 UTC (about ten minutes old) and upstreamAt was 04:29:03.577 UTC (about fourteen minutes old). The catalogue held 3,418 entries, including 171 video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 12:45 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 7 ms and 95 ms. All seven scheduled ten-minute refreshes succeeded. loadedAt was 05:43:46.389 UTC (about two minutes old) and upstreamAt was 05:39:25.990 UTC (about six minutes old). The catalogue held 3,417 entries, including 171 video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. One tunnel connection dropped at 05:36:09 UTC and re-registered 12 seconds later. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 13:47 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4. Local took 7 ms. Public took 3.03 s, then 1.73 s and 0.97 s on rechecks, with 0.80 s elapsed by TLS completion on the last request. All six catalogue refreshes succeeded. loadedAt was 06:43:46.421 UTC and upstreamAt was 06:39:46.230 UTC, about four and eight minutes old. The catalogue held 3,419 entries, including 172 video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. The tunnel logged one canceled catalogue request at 06:33 UTC and no new connection drops. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 14:52 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 12 ms and 82 ms. All six scheduled refreshes succeeded. loadedAt was 07:43:46.371 UTC (about nine minutes old) and upstreamAt was 07:41:33.198 UTC (about eleven minutes old). The catalogue held 3,421 entries, including 173 video. A drop of 58 still entries at 07:23 UTC reversed on the next refresh. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 15:53 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 7 ms and 89 ms. All six ten-minute refreshes succeeded. loadedAt was 08:43:46.426 UTC (about nine minutes old) and upstreamAt was 08:38:56.849 UTC (about fourteen minutes old). The catalogue grew from 3,421 to 3,676 entries, with video rising from 173 to 263. Local catalogue metadata attributed 219 current video entries to iTIC and 44 to GISTDA. Hat Yai remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 16:55 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 12 ms and 71 ms. All seven scheduled catalogue refreshes succeeded. loadedAt was 09:53:46.451 UTC (about one minute old) and upstreamAt was 09:49:30.472 UTC (about five and a half minutes old). The catalogue held 3,684 entries, including 372 listed as video. One of eight providers remained unavailable. Both launchd jobs were running (app PID 64376, tunnel PID 1394), with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 17:54 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 4 ms and 73 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 10:53:46.485 UTC (seven seconds old) and upstreamAt was 10:49:38.802 UTC (about four minutes old). The catalogue held 3,678 entries. Entries listed as video ranged from 348 to 426 across those refreshes, with 348 on the latest. One of eight providers remained unavailable. Both launchd jobs were running (app PID 64376, tunnel PID 1394), with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 18:52 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 133 ms. All five scheduled catalogue refreshes since the previous check succeeded. loadedAt was 11:43:46.523 UTC (about eight minutes old) and upstreamAt was 11:42:26.503 UTC (about nine and a half minutes old). The catalogue held 3,669 entries, including 368 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 20:03 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 12 ms and 136 ms. All seven scheduled catalogue refreshes since the previous check succeeded. loadedAt was 12:53:46.525 UTC (about ten minutes old) and upstreamAt was 12:48:57.677 UTC (about fifteen minutes old). The catalogue held 3,665 entries. Video listings ranged from 292 to 396 and ended at 396. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 21:12 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 89 ms. All seven ten-minute refreshes since the previous check succeeded. loadedAt was 14:03:47.831 UTC and upstreamAt was 14:03:47.619 UTC, both about nine minutes old. The catalogue held 3,662 entries, including 396 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. One tunnel connection dropped at 14:07:43 UTC and re-registered one second later. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 22:07 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 8 ms and 96 ms. All six scheduled ten-minute refreshes succeeded. loadedAt was 15:03:47.816 UTC and upstreamAt was 15:03:47.715 UTC, both under four minutes old. The catalogue held 3,665 entries, including 396 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. One tunnel connection dropped and re-registered at 14:45:31 UTC. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-03 23:00 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 5 ms and 90 ms. All five scheduled catalogue refreshes since the previous check succeeded. loadedAt was 15:53:46.602 UTC (about seven minutes old) and upstreamAt was 15:50:11.887 UTC (about ten minutes old). The catalogue held 3,680 entries. Video listings fell from 395 to 276 at 15:43 UTC and were 277 at this check, including 232 from iTIC, 44 from GISTDA and one from Rangsit. The iTIC list reported live, and Hat Yai remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 00:02 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 23 ms and 69 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 16:53:46.572 UTC and upstreamAt was 16:53:06.015 UTC, both under ten minutes old. The catalogue held 3,676 entries. Video listings recovered from 274 to 409 at 16:23 UTC and were 399 at this check. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 00:59 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 10 ms and 73 ms. All six scheduled ten-minute refreshes succeeded. loadedAt was 17:53:46.594 UTC (about five minutes old) and upstreamAt was 17:49:09.056 UTC (about ten minutes old). The catalogue held 3,643 entries, including 324 listed as video, down from 402 at 17:23 UTC. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. The tunnel logged another version advisory with no new connection failures. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 02:04 Bangkok
+
+Both health endpoints returned HTTP 200 on 1.29.4. The 18:53 UTC catalogue fetch failed and Vision retained the prior list, which reached 18 minutes old at the first check. The next scheduled refresh succeeded. On recheck, loadedAt was 19:03:46.643 UTC and upstreamAt was 19:01:58.756 UTC, both under three minutes old. The catalogue held 3,656 entries, including 329 listed as video. Hat Yai remained unavailable and Maholan used its saved list. Both launchd jobs were running (app PID 64376, tunnel PID 1394), with no new tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 02:58 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 30 ms and 71 ms. All five scheduled ten-minute refreshes since the previous check succeeded. loadedAt was 19:53:46.665 UTC (about five minutes old) and upstreamAt was 19:50:53.949 UTC (about eight minutes old). The catalogue held 3,680 entries, including 397 listed as video. Maholan returned to live catalogue status and Hat Yai remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 04:04 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 4 ms and 67 ms. All seven scheduled ten-minute refreshes succeeded. loadedAt was 21:03:47.512 UTC and upstreamAt was 21:03:47.342 UTC, both about 45 seconds old. The catalogue held 3,652 entries. Video listings dropped to 266 at 20:33 UTC, recovered to 392 on the next refresh and were 384 at this check. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 05:02 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 5 ms and 245 ms, with a 45 ms public recheck. All five scheduled catalogue refreshes succeeded. loadedAt was 21:53:47.559 UTC and upstreamAt was 21:53:47.435 UTC, both about nine minutes old. The catalogue held 3,675 entries including 389 listed as video. One of eight providers remained unavailable. All four tunnel connections timed out around 21:30:27–28 UTC, alongside a DNS resolver error. Three re-registered at 21:31:19 UTC and the fourth at 21:31:20 UTC without intervention. Public availability during that interval was unmeasured. Both launchd jobs remained running (app PID 64376, tunnel PID 1394). The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 06:07 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 18 ms and 105 ms. All seven scheduled catalogue refreshes succeeded. loadedAt was 23:03:46.705 UTC (about three minutes old) and upstreamAt was 23:01:00.044 UTC (about six minutes old). The catalogue held 3,656 entries, including 386 listed as video. A drop of 35 still entries at 22:03 UTC recovered on the next refresh. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events after the prior recovery. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 07:05 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 12 ms and 91 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 00:03:47.819 UTC and upstreamAt was 00:03:47.647 UTC, both about 78 seconds old. The catalogue held 3,661 entries, including 393 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 08:05 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 69 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 01:03:46.871 UTC (about two minutes old) and upstreamAt was 00:58:54.911 UTC (about seven minutes old). The catalogue held 3,659 entries, including 389 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 09:11 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 5 ms and 91 ms. All six scheduled catalogue refreshes completed. loadedAt was 02:03:46.748 UTC (about two and a half minutes old) and upstreamAt was 02:00:46.904 UTC (about five and a half minutes old). FloodDash reported the Nakhon Si Thammarat provider failed with zero entries, alongside the existing Hat Yai failure. The view-only count fell from 272 to 49 at 01:54 UTC and stayed at 49 on the next refresh. The catalogue held 3,445 entries, including 387 listed as video. Both launchd jobs were running with no new app warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 10:14 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 4 ms and 88 ms. All seven scheduled ten-minute refreshes completed. loadedAt was 03:13:47.974 UTC and upstreamAt was 03:13:47.866 UTC, both about 11 seconds old. View-only listings rebounded from 51 to 274 at 02:23 UTC. FloodDash now reports Nakhon Si Thammarat live with 224 entries. Hat Yai remains unavailable. The catalogue held 3,671 entries, including 397 video. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 11:09 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 6 ms and 75 ms. All five scheduled catalogue refreshes since the previous check succeeded. loadedAt was 04:03:46.813 UTC (about five and a half minutes old) and upstreamAt was 03:59:25.134 UTC (about ten minutes old). The catalogue held 3,673 entries, including 365 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 12:11 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 3 ms and 70 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 05:03:46.946 UTC (about seven minutes old) and upstreamAt was 05:00:28.931 UTC (about eleven minutes old). The catalogue held 3,677 entries, including 366 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 13:07 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 6 ms and 72 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 06:03:47.060 UTC and upstreamAt was 06:03:24.382 UTC, both about four minutes old. The catalogue held 3,669 entries, including 383 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 14:09 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 10 ms and 75 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 07:03:46.867 UTC (about five and a half minutes old) and upstreamAt was 06:59:07.226 UTC (about ten minutes old). The catalogue held 3,677 entries. The latest refresh listed 261 video entries, down from 383 at 06:23 UTC, while offline listings rose from 349 to 471. One of eight providers remained unavailable. Both launchd jobs were running (app PID 64376, tunnel PID 1394), with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 15:14 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 8 ms and 70 ms. All seven scheduled catalogue refreshes since the previous check succeeded. loadedAt was 08:13:46.933 UTC (about one minute old) and upstreamAt was 08:13:24.384 UTC (about 81 seconds old). The catalogue held 3,687 entries. Video listings rose from 254 to 404 at 07:43 UTC and reached 408 on the latest refresh. One of eight providers remained unavailable. Both launchd jobs were running (app PID 64376, tunnel PID 1394). The tunnel logged one DNS resolver timeout at 07:40 UTC without a subsequent disconnect. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 16:15 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 4 ms and 69 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 09:13:47.091 UTC (about 84 seconds old) and upstreamAt was 09:08:47.769 UTC (about six and a half minutes old). The catalogue held 3,685 entries. Video listings fell from 402 at 08:43 UTC to 303 at 08:53 and were 306 at this check. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. Two tunnel connections timed out at 08:39:05 UTC and re-registered after one and 13 seconds. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 17:17 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 71 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 10:13:46.997 UTC (about three and a half minutes old) and upstreamAt was 10:09:41.767 UTC (about seven and a half minutes old). The catalogue held 3,680 entries. Video listings recovered to 416 before falling to 318, with offline listings rising to 418. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 18:15 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 10 ms and 128 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 11:13:46.987 UTC (about 86 seconds old) and upstreamAt was 11:10:36.621 UTC (about four and a half minutes old). The catalogue fell from 3,680 to 3,574 entries in two refreshes, with video falling from 404 to 304. The iTIC catalogue still reported live with 296 entries, including 263 listed as video. Hat Yai remained the only unavailable provider. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 19:16 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 10 ms and 71 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 12:13:46.987 UTC and upstreamAt was 12:13:24.441 UTC, both under three minutes old. The catalogue held 3,538 entries, including 278 listed as video. The iTIC list still reported live, with 260 entries and 237 listed as video, down from 296 and 263 at the prior check. Hat Yai remained the only unavailable provider. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 20:17 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 7 ms and 85 ms. All six scheduled ten-minute refreshes succeeded. loadedAt was 13:13:48.917 UTC and upstreamAt was 13:13:48.811 UTC, both about four minutes old. The catalogue held 3,545 entries, including 285 listed as video. iTIC rose from 260 to 267 entries, with 244 listed as video. Hat Yai remained the only unavailable provider. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 21:17 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 96 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 14:13:48.236 UTC and upstreamAt was 14:13:48.103 UTC, both about three and a half minutes old. The catalogue recovered from 3,538 entries at 13:43 UTC to 3,660 on the next refresh and held 3,663 at this check, including 323 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 22:18 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 22 ms and 107 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 15:13:47.185 UTC (about five minutes old) and upstreamAt was 15:09:45.074 UTC (about nine minutes old). The catalogue held 3,664 entries, including 386 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-04 23:21 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 5 ms and 95 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 16:13:47.072 UTC (about eight minutes old) and upstreamAt was 16:11:10.493 UTC (about ten minutes old). The catalogue held 3,665 entries, including 386 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 00:23 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 73 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 17:13:48.590 UTC and upstreamAt was 17:13:48.450 UTC, both about nine and a half minutes old. The catalogue held 3,670 entries. Video listings stayed between 261 and 264 for four refreshes, recovered to 402 at 17:03 UTC, and were 399 at this check. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 01:25 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 6 ms and 75 ms. All seven scheduled catalogue refreshes succeeded. loadedAt was 18:23:48.261 UTC and upstreamAt was 18:23:48.159 UTC, both about 90 seconds old. The catalogue held 3,667 entries. Video listings fell from 365 at 18:03 UTC to 238 at 18:13 and were 243 at this check. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. The tunnel repeated its version advisory without a new connection failure. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 02:22 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 6 ms and 66 ms. Six of seven scheduled refreshes succeeded. The 18:53 UTC fetch failed, Vision retained the last good catalogue, and the next refresh succeeded at 19:03 UTC. loadedAt was 19:13:47.112 UTC (about nine minutes old) and upstreamAt was 19:09:49.957 UTC (about 13 minutes old). The catalogue held 3,671 entries, and video listings recovered from 237 to 394. Maholan used its saved list and Hat Yai remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 03:27 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 66 ms. All seven scheduled ten-minute refreshes succeeded. loadedAt was 20:23:48.362 UTC and upstreamAt was 20:23:48.244 UTC, both about three and a half minutes old. The catalogue held 3,661 entries, including 383 listed as video. Maholan returned to live catalogue status and Hat Yai remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 04:31 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 7 ms and 76 ms. All six scheduled ten-minute refreshes succeeded. loadedAt was 21:23:47.257 UTC (about seven and a half minutes old) and upstreamAt was 21:20:40.277 UTC (about eleven minutes old). The catalogue held 3,670 entries, including 414 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 05:31 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 4 ms and 59 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 22:23:47.174 UTC (about seven and a half minutes old) and upstreamAt was 22:19:38.312 UTC (about twelve minutes old). The catalogue held 3,677 entries, including 405 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 06:31 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 105 ms and 112 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 23:23:47.259 UTC (about eight minutes old) and upstreamAt was 23:21:02.189 UTC (about eleven minutes old). The catalogue held 3,647 entries. Video listings fell from 403 at 23:03 UTC to 248 at 23:13 and 234 at 23:23. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 07:30 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 28 ms and 633 ms, with a 53 ms public recheck. All six scheduled catalogue refreshes succeeded. loadedAt was 00:23:48.555 UTC and upstreamAt was 00:23:48.321 UTC, both about six and a half minutes old. The catalogue held 3,678 entries. Video listings recovered to 411 at 23:53 UTC and reached 416 on the latest refresh. One of eight providers remained unavailable. Both launchd jobs were running (app PID 64376, tunnel PID 1394). The tunnel logged two canceled frame requests at 23:56 UTC and no new connection failures. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 08:36 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 5 ms and 69 ms. All seven scheduled catalogue refreshes succeeded. loadedAt was 01:33:47.262 UTC and upstreamAt was 01:32:39.128 UTC, both under four minutes old. The catalogue held 3,668 entries. Video listings dropped to 318–319 over three refreshes and recovered to 401. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 09:40 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 7 ms and 310 ms, with a 48 ms public recheck. All six scheduled catalogue refreshes succeeded. loadedAt was 02:33:47.446 UTC (about seven minutes old) and upstreamAt was 02:32:23.680 UTC (about eight minutes old). The catalogue held 3,665 entries, including 370 listed as video. One of eight providers remained unavailable. Both launchd jobs were running (app PID 64376, tunnel PID 1394), with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 10:42 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 10 ms and 70 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 03:33:47.321 UTC (about nine minutes old) and upstreamAt was 03:29:48.019 UTC (about 13 minutes old). The catalogue held 3,667 entries, including 398 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 11:41 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 8 ms and 1.11 s, with a 49 ms public recheck. All six scheduled catalogue refreshes succeeded. loadedAt was 04:33:48.700 UTC and upstreamAt was 04:33:48.597 UTC, both about seven and a half minutes old. The catalogue held 3,658 entries, including 362 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 12:43 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 3 ms and 69 ms. All seven scheduled catalogue refreshes since the prior check succeeded. loadedAt was 05:43:47.471 UTC (about eight seconds old) and upstreamAt was 05:40:12.062 UTC (under four minutes old). The catalogue held 3,657 entries, including 381 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 13:46 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 8 ms and 65 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 06:43:48.528 UTC and upstreamAt was 06:43:48.402 UTC, both about two minutes and 37 seconds old. The catalogue held 3,669 entries, including 304 listed as video, down from 381 at the previous check. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 14:44 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 18 ms and 94 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 07:43:48.903 UTC and upstreamAt was 07:43:48.703 UTC, both about 38 seconds old. The catalogue held 3,665 entries. Video listings fell from 304 at the previous check to 272, and offline listings rose from 421 to 445. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 15:48 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 12 ms and 82 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 08:43:48.245 UTC and upstreamAt was 08:43:48.148 UTC, both about four and a half minutes old. The catalogue held 3,667 entries, including 375 listed as video, up from 272 at the previous check. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. One tunnel connection dropped at 08:00:47 UTC and re-registered four seconds later. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 16:48 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 10 ms and 340 ms, with a 50 ms public recheck. All six scheduled catalogue refreshes succeeded. loadedAt was 09:43:48.348 UTC and upstreamAt was 09:43:48.260 UTC, both about five minutes old. The catalogue held 3,659 entries. Video listings reached a low of 264 and partially recovered to 332. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 17:45 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 10 ms and 72 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 10:43:48.687 UTC and upstreamAt was 10:43:48.566 UTC, both about 100 seconds old. The catalogue held 3,667 entries, including 334 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 18:44 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 7 ms and 82 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 11:43:47.531 UTC (about 72 seconds old) and upstreamAt was 11:40:10.656 UTC (under five minutes old). The catalogue held 3,646 entries, including 324 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 19:48 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 11 ms and 99 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 12:43:47.560 UTC (about four minutes old) and upstreamAt was 12:40:11.460 UTC (about eight minutes old). The catalogue held 3,663 entries, including 384 listed as video, up from 324 at the previous check. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 20:51 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 35 ms and 136 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 13:43:47.574 UTC (about seven minutes old) and upstreamAt was 13:39:37.356 UTC (about twelve minutes old). The catalogue held 3,671 entries. Video listings fell from 388 to 322 over the last three refreshes. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 21:51 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 8 ms and 428 ms, with a 53 ms public recheck. All six scheduled catalogue refreshes succeeded. loadedAt was 14:43:47.704 UTC (about eight minutes old) and upstreamAt was 14:39:58.157 UTC (about twelve minutes old). The catalogue held 3,666 entries, including 392 listed as video, up from 322 at the previous check. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 22:47 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 13 ms and 84 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 15:43:47.603 UTC (about four minutes old) and upstreamAt was 15:40:39.484 UTC (about seven minutes old). The catalogue held 3,675 entries, including 370 listed as video. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-05 23:56 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 10 ms and 396 ms, with a 56 ms public recheck. All seven scheduled catalogue refreshes succeeded. loadedAt was 16:53:47.615 UTC and upstreamAt was 16:53:24.490 UTC, both under four minutes old. Video listings fell from 400 at 16:13 UTC to 284–286 over four refreshes. The latest catalogue held 3,668 entries and listed 242 iTIC and 44 GISTDA video entries. iTIC still reported live with 390 entries. Hat Yai remained unavailable. Both launchd jobs were running (app PID 64376, tunnel PID 1394). One tunnel connection dropped at 16:27:38 UTC and re-registered one second later. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 01:01 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 29 ms and 63 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 17:53:48.507 UTC and upstreamAt was 17:53:48.385 UTC, both about seven minutes old. The catalogue held 3,668 entries. Video listings rose to 377 at 17:33 UTC, then fell to 292 for the final two refreshes. One of eight providers remained unavailable. App PID 64376 and tunnel PID 1394 were running. One tunnel connection dropped at 17:48:05 UTC and re-registered 22 seconds later. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 02:04 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 3 ms and 72 ms. All seven scheduled catalogue refreshes succeeded. loadedAt was 19:03:47.704 UTC (16 seconds old) and upstreamAt was 19:01:56.623 UTC (about two minutes old). Of 3,631 catalogue entries, 182 were listed as video, down from 292 at 18:13 UTC and below that count for five refreshes. The matching FloodDash snapshot listed 174 iTIC and eight GISTDA streams live, matching the Vision counts. Both provider lists were available, and Hat Yai remained unavailable. Stream playback was not checked. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 03:06 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 6 ms and 62 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 20:03:48.499 UTC and upstreamAt was 20:03:48.352 UTC, both about two minutes and 19 seconds old. Video listings rebounded from 184 to 329 at 19:33 UTC and ended at 331 of 3,630 entries. The matching FloodDash snapshot listed 323 iTIC streams live, up from 174 at the previous check. GISTDA remained at eight; playback was unverified. Hat Yai remained unavailable. Both launchd jobs were running with no new warnings or tunnel events, and the relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 04:05 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 35 ms and 73 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 21:03:47.938 UTC (about 79 seconds old) and upstreamAt was 20:59:13.103 UTC (about six minutes old). The catalogue held 3,632 entries, including 329 listed as video. iTIC accounted for 321 and GISTDA remained at eight. Hat Yai remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 05:04 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 13 ms and 72 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 22:03:47.720 UTC (about 51 seconds old) and upstreamAt was 21:59:18.609 UTC (about five minutes old). The catalogue held 3,636 entries. Video listings fell from 323 to 270 on the latest refresh, including 261 iTIC, eight GISTDA and one Rangsit listing. Hat Yai remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 06:08 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 36 ms and 115 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 23:03:47.713 UTC (about four minutes old) and upstreamAt was 22:59:31.821 UTC (about nine minutes old). The catalogue held 3,633 entries. Video listings rebounded from 268 to 334 at 22:33 UTC and were 325 at this check, including 316 iTIC, eight GISTDA and one Rangsit listing. Hat Yai remained unavailable. Both launchd jobs were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 07:05 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 44 ms and 79 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 00:03:47.973 UTC (about 82 seconds old) and upstreamAt was 00:00:19.348 UTC (about five minutes old). The catalogue held 3,643 entries, including 304 listed as video: 295 iTIC, eight GISTDA and one Rangsit. Hat Yai remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 08:11 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 89 ms and 127 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 01:03:47.955 UTC (about seven and a half minutes old) and upstreamAt was 01:00:35.103 UTC (about eleven minutes old). The catalogue held 3,638 entries, including 314 listed as video. iTIC accounted for 305, GISTDA remained at eight, and Rangsit accounted for one. Hat Yai remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 09:09 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 45 ms and 127 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 02:03:48.725 UTC (about six minutes old) and upstreamAt was 01:59:54.943 UTC (about ten minutes old). The catalogue held 3,630 entries, with 324 listed as video: 315 iTIC, eight GISTDA and one Rangsit. Hat Yai remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 10:13 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 164 ms and 72 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 03:03:47.886 UTC (about nine minutes old) and upstreamAt was 02:59:20.013 UTC (about fourteen minutes old). The catalogue held 3,632 entries, including 338 listed as video. iTIC accounted for 329, GISTDA remained at eight, and Rangsit accounted for one. Hat Yai remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 11:15 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 43 ms and 145 ms. All seven scheduled catalogue refreshes succeeded. loadedAt was 04:13:49.017 UTC and upstreamAt was 04:13:48.779 UTC, both about 83 seconds old. The catalogue dropped to 3,258 entries at 03:13 UTC, mostly due to fewer offline listings, and recovered to 3,629 on the next refresh. It held 3,627 entries at this check, with 296 iTIC and eight GISTDA video listings. Hat Yai remained unavailable. Both launchd jobs were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 12:13 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 69 ms and 140 ms. All five scheduled catalogue refreshes since the previous check succeeded. loadedAt was 05:03:59.943 UTC and upstreamAt was 05:03:59.783 UTC, both under ten minutes old. The catalogue held 3,628 entries, including 295 iTIC and eight GISTDA video listings. A drop of 58 still entries at 04:34 UTC reversed on the next refresh. Hat Yai remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 13:13 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 43 ms and 85 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 06:03:48.915 UTC and upstreamAt was 06:03:48.812 UTC, both just under ten minutes old. The catalogue held 3,628 entries, including 288 iTIC and eight GISTDA video listings. Hat Yai remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 14:17 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 46 ms and 102 ms. All seven scheduled catalogue refreshes succeeded. loadedAt was 07:13:48.885 UTC and upstreamAt was 07:13:48.784 UTC, both about four minutes old. The catalogue held 3,627 entries. Video listings fell from 297 at 06:33 UTC to 170 at 06:53 and 07:03, then rose to 235 at 07:13. iTIC accounted for 227 and GISTDA remained at eight. Hat Yai remained unavailable. Both launchd jobs were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 15:12 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 10 ms and 114 ms. All five scheduled catalogue refreshes since the previous check succeeded. loadedAt was 08:03:49.180 UTC and upstreamAt was 08:03:49.082 UTC, both about nine minutes old. The catalogue held 3,621 entries. Video listings recovered to 321 at 07:53 UTC and were 309 at this check, including 301 iTIC and eight GISTDA listings. Hat Yai remained unavailable. App PID 64376 and tunnel PID 1394 were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 16:14 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 16 ms and 110 ms. All seven scheduled catalogue refreshes succeeded. loadedAt was 09:13:49.352 UTC and upstreamAt was 09:13:49.154 UTC, both under one minute old. The catalogue held 3,627 entries, with 324 listed as video: 315 iTIC, eight GISTDA and one Rangsit. A drop of 34 still entries at 09:03 UTC reversed on the next refresh. Hat Yai remained unavailable. Both launchd jobs were running with no new warnings or tunnel events. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 17:16 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 12 ms and 120 ms. All six scheduled catalogue refreshes succeeded. loadedAt was 10:13:48.093 UTC (about three minutes old) and upstreamAt was 10:09:11.220 UTC (about eight minutes old). The catalogue held 3,631 entries. Video listings fell from 324 to 250 and rose to 256 at the latest refresh, including 248 iTIC and eight GISTDA. A drop of 58 still listings at 10:03 UTC reversed on the next refresh. Hat Yai remained unavailable. Both launchd jobs were running. The tunnel logged one DNS resolver timeout at 09:55 UTC with no subsequent disconnect. The relay was idle with no resting hosts.
+
+### Monitoring — 2026-12-06 18:15 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4. App PID 64376 and tunnel PID 1394 remain running. Catalogue refreshed six times since the previous check at roughly ten-minute intervals. Latest loadedAt 11:13:48 UTC, upstreamAt 11:12:46 UTC, age 156 s. There are 3,627 entries with 328 videos (319 iTIC, 8 GISTDA, 1 Rangsit), stable across the last two refreshes. Hat Yai remains unavailable. App logs show no new refresh failure, and the tunnel log has no newer event after the previously recorded resolver timeout. Relay idle. No service intervention.
+
+### Six-month audit — 2026-12-06 19:04 Bangkok
+
+Recorded six-month evidence coverage, 8,818 retained catalogue attempts, current route inventory and browser checks, privacy and dependency findings, and the independently reviewed deploy preflight repair in ops/SIX-MONTH-AUDIT-2026-12-06.md. npm run check passed with 462 tests. Discarded candidate now preserves the existing rollback copy. Disposable rollback restored 1.29.4 and pruned candidate files. Production reached 215 video listings at the 19:03 refresh after a partial upstream listing fell to eight. No service restart.
+
+### Audit service follow-up — 2026-12-06 19:20 Bangkok
+
+The 19:14 refresh returned a fresh partial upstream catalogue of 3,218 entries with eight listed videos. iTIC, Pak Kret, Rangsit and Hat Yai reported unavailable. FloodDash metadata comparison at 19:19 timed out. Vision local and public health remained reachable on 1.29.4. The 19:03 recovery was temporary.
+
+The next scheduled refresh at 19:23 recovered to 197 listed videos. Public health at 19:24 was healthy on 1.29.4 with fresh catalogue timestamps.
+
+### Monitoring — 2026-12-06 19:27 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 17 ms and 256 ms. App PID 64376 and tunnel PID 1394 are running. The 12:23 UTC refresh remains current, with loadedAt 12:23:48.596 UTC and upstreamAt 12:20:05.837 UTC. The older timestamp was about seven minutes old. The catalogue held 3,508 entries and 197 video listings (189 iTIC and eight GISTDA). Hat Yai remained unavailable and Maholan supplied its saved listing. Recent app and tunnel logs showed no events beyond those already recorded. Relay idle.
+
+### Monitoring — 2026-12-06 20:30 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 92 ms. Both launchd jobs remain running (app PID 64376 and tunnel PID 1394). All six scheduled catalogue refreshes since the previous check succeeded. Latest loadedAt was 13:23:48.113 UTC and upstreamAt was 13:20:32.390 UTC, with the older timestamp just under ten minutes old. The catalogue held 3,503 entries and 191 video listings (182 iTIC, eight GISTDA and one Rangsit). Video listings stayed between 191 and 201 during this interval. Hat Yai remained unavailable and no provider still relied on a saved listing. No new app warnings or tunnel events. Relay idle.
+
+### Monitoring — 2026-12-06 21:30 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 12 ms and 96 ms. App PID 64376 and tunnel PID 1394 are running. Six catalogue refreshes succeeded. loadedAt was 14:23:48.143 UTC and upstreamAt was 14:21:59.103 UTC, with the older timestamp about eight minutes old. The catalogue held 3,514 entries and 196 video listings (188 iTIC and eight GISTDA). Total listings briefly fell to 3,079 at 14:04 UTC and recovered at the next refresh. Hat Yai remained unavailable. The relay was idle and both logs showed no new warnings.
+
+### Monitoring — 2026-12-06 22:24 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 4 ms and 662 ms. App PID 64376 and tunnel PID 1394 are running. All six scheduled catalogue refreshes succeeded. Latest loadedAt was 15:23:48.984 UTC and upstreamAt was 15:23:48.883 UTC, about 51 seconds old. The catalogue held 3,510 entries. Video listings fell from 198 to 168 at the latest refresh, with 160 iTIC and eight GISTDA listings. Hat Yai remained unavailable. Relay idle, with no new app warnings or tunnel events.
+
+### Monitoring — 2026-12-06 23:29 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 2 ms and 111 ms. App PID 64376 and tunnel PID 1394 are running. All six scheduled catalogue refreshes succeeded. Latest loadedAt was 16:23:50.039 UTC and upstreamAt was 16:23:49.949 UTC, both about five minutes old. The catalogue held 3,513 entries. Video listings recovered from 162 at 15:43 UTC to 215 at this check (207 iTIC and eight GISTDA). Hat Yai remained unavailable. The tunnel logged one canceled frame request at 16:26 UTC. Public health passed afterward. The relay reported three checked cameras, with one success and two failures, zero queued or in-flight requests, and no resting hosts. No new app warnings.
+
+### Monitoring — 2026-12-07 00:26 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 44 ms and 107 ms. App PID 64376 and tunnel PID 1394 remain running. All six scheduled catalogue refreshes succeeded. Latest loadedAt was 17:23:49.466 UTC and upstreamAt was 17:23:49.338 UTC, both about three minutes old. The catalogue held 3,510 entries. Video listings fell from 207 at 17:03 UTC to 174 at this check (166 iTIC and eight GISTDA). Hat Yai remained unavailable. Relay idle, with no new app warnings or tunnel events.
+
+### Monitoring — 2026-12-07 01:29 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 5 ms and 77 ms. App PID 64376 and tunnel PID 1394 are running. All six scheduled catalogue refreshes succeeded. Latest loadedAt was 18:23:48.224 UTC and upstreamAt was 18:18:58.682 UTC (older timestamp 614 s). The catalogue held 3,504 entries and 215 video listings (206 iTIC, eight GISTDA and one Rangsit), up from 174 at the prior check. Hat Yai remained unavailable. Relay idle and no new app warnings. The tunnel logged a version advisory with no new connection errors.
+
+### Monitoring — 2026-12-07 02:28 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 49 ms and 158 ms. App PID 64376 and tunnel PID 1394 are running, with no new tunnel errors. Five catalogue refreshes succeeded and the 18:53 UTC attempt failed once. Latest loadedAt was 19:23:49.634 UTC and upstreamAt was 19:23:49.369 UTC, about five minutes old. Direct video listings fell from 208 at 18:43 UTC to zero for the 19:03, 19:13 and 19:23 UTC refreshes. The matching FloodDash snapshot still listed 600 HLS URLs, all marked unknown (370 GISTDA, 229 iTIC and one Rangsit). Vision requires a live upstream status for direct video. The latest catalogue lists 2,683 still entries and 828 viewer entries. Hat Yai remained unavailable. Relay idle. Diagnosis used catalogue metadata only.
+
+### Monitoring — 2026-12-07 19:24 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 35 ms and 89 ms. App PID 64376 and tunnel PID 1394 remain running. Direct video recovered to 178 at 19:43 UTC on Dec 6. A later partial refresh briefly listed zero videos at 11:43 UTC on Dec 7, followed by 198 at 11:53 UTC. The latest three refreshes listed 184, 184 and 185 videos. Latest loadedAt was 12:23:48.587 UTC and upstreamAt was 12:20:19.031 UTC, with the older timestamp 229 seconds old. There are 3,506 catalogue entries and 185 video listings (176 iTIC, eight GISTDA and one Rangsit). Hat Yai remains unavailable. Relay idle and no new app refresh warnings. All four tunnel connections registered again by 11:41 UTC and public health passed.
+
+### Monitoring — 2026-12-07 20:23 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 31 ms and 296 ms. App PID 64376 and tunnel PID 1394 are running, with no new warnings or connection events. Five scheduled refreshes succeeded. Latest loadedAt was 13:13:49.801 UTC and upstreamAt was 13:13:49.722 UTC, both just under ten minutes old. The catalogue held 3,506 entries and 204 video listings (195 iTIC, eight GISTDA and one Rangsit). A dip of 32 still listings at 13:03 UTC reversed on the next refresh. Hat Yai remained unavailable. Relay idle.
+
+### Monitoring — 2026-12-07 21:26 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 70 ms and 100 ms. App PID 64376 and tunnel PID 1394 are running, with no new app warnings or tunnel events. All seven scheduled catalogue refreshes since the prior check succeeded. Latest loadedAt was 14:23:48.871 UTC and upstreamAt was 14:20:24.277 UTC, with the older timestamp 361 seconds old. The catalogue held 3,504 entries and 204 video listings (195 iTIC, eight GISTDA and one Rangsit). Hat Yai remained unavailable. Relay idle.
+
+### Monitoring — 2026-12-07 22:27 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 37 ms and 877 ms. App PID 64376 and tunnel PID 1394 are running with no new warnings or connection events. All six scheduled refreshes succeeded. Latest loadedAt was 15:23:48.656 UTC and upstreamAt was 15:20:22.929 UTC, with the older timestamp about seven minutes old. Video listings dipped to 158 at 14:43 and 14:53 UTC, then recovered to 211 (202 iTIC, eight GISTDA and one Rangsit) out of 3,506 entries. Hat Yai remained unavailable. Relay idle.
+
+### Monitoring — 2026-12-07 23:31 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 5 ms and 75 ms. App PID 64376 and tunnel PID 1394 remain running with no new app warnings or tunnel events. All six scheduled refreshes succeeded. Latest loadedAt was 16:23:51.153 UTC and upstreamAt was 16:23:51.085 UTC, both about seven minutes old. The catalogue held 3,505 entries and 206 video listings (197 iTIC, eight GISTDA and one Rangsit). Hat Yai remained unavailable. Relay idle.
+
+### Monitoring — 2026-12-08 00:28 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 5 ms and 81 ms. App PID 64376 and tunnel PID 1394 are running. All six scheduled catalogue refreshes succeeded. Latest loadedAt was 17:23:49.765 UTC and upstreamAt was 17:23:49.653 UTC, both under five minutes old. The catalogue held 3,508 entries and 221 video listings (212 iTIC, eight GISTDA and one Rangsit). Hat Yai remained unavailable. Relay idle and no new app warnings. The tunnel logged one DNS resolver timeout at 17:21 UTC. Public health passed afterward.
+
+### Monitoring — 2026-12-08 01:34 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 2 ms and 66 ms. App PID 64376 and tunnel PID 1394 remain running. All seven scheduled catalogue refreshes succeeded. Latest loadedAt was 18:33:48.676 UTC and upstreamAt was 18:31:15.732 UTC, with the older timestamp 160 seconds old. The catalogue held 3,509 entries and 180 video listings (171 iTIC, eight GISTDA and one Rangsit). The last three refreshes listed 182, 179 and 180 videos. Hat Yai remained unavailable. Relay idle and no new app warnings. Tunnel connection 2 re-registered three seconds after termination, and public health passed.
+
+### Monitoring — 2026-12-08 02:35 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 35 ms and 78 ms. App PID 64376 and tunnel PID 1394 are running. Five catalogue refreshes succeeded. The 18:53 UTC fetch failed once and the 19:03 UTC refresh succeeded. Latest loadedAt was 19:33:48.724 UTC and upstreamAt was 19:30:34.788 UTC, with the older timestamp 293 seconds old. The catalogue held 3,509 entries and 178 video listings (169 iTIC, eight GISTDA and one Rangsit). Hat Yai remained unavailable. Relay idle and no new tunnel events.
+
+### Monitoring — 2026-12-08 03:40 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 7 ms and 92 ms. App PID 64376 and tunnel PID 1394 remain running, with no new app warnings or tunnel events. All six scheduled catalogue refreshes succeeded. Latest loadedAt was 20:33:49.822 UTC and upstreamAt was 20:33:49.580 UTC, both about six minutes old. Direct video listings were zero at the 19:43, 19:53 and 20:03 UTC refreshes, repeating the previous night’s pattern. They recovered to 167 at 20:13 UTC and reached 169 at this check (160 iTIC, eight GISTDA and one Rangsit). The latest catalogue held 3,513 entries. FloodDash metadata at 20:38 UTC showed 165 of 598 HLS entries marked live. Hat Yai remained unavailable. Relay idle. Diagnosis used metadata only.
+
+### Monitoring — 2026-12-08 04:43 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 36 ms and 78 ms. App PID 64376 and tunnel PID 1394 are running, with no new app warnings or tunnel events. All six scheduled catalogue refreshes since the prior check succeeded at roughly ten-minute intervals. Latest loadedAt was 21:33:49.610 UTC and upstreamAt was 21:33:49.519 UTC, both 582 seconds old. The catalogue held 3,515 entries and 225 video listings (216 iTIC, eight GISTDA and one Rangsit), with every refresh in this interval listing at least 210 videos. Hat Yai remained unavailable. Relay idle.
+
+### Monitoring — 2026-12-08 05:40 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 36 ms and 82 ms. App PID 64376 and tunnel PID 1394 remain running, with no new app warnings or tunnel events. All six scheduled catalogue refreshes succeeded. Latest loadedAt was 22:33:50.872 UTC and upstreamAt was 22:33:50.660 UTC, both 367 seconds old. The catalogue held 3,511 entries and 219 video listings (210 iTIC, eight GISTDA and one Rangsit). Hat Yai remained unavailable. Relay idle.
+
+### Monitoring — 2026-12-08 06:48 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 10 ms and 76 ms. App PID 64376 and tunnel PID 1394 remain running, with no new app warnings or tunnel events. All seven scheduled catalogue refreshes succeeded. Latest loadedAt was 23:43:49.045 UTC and upstreamAt was 23:41:27.447 UTC, with the older timestamp 392 seconds old. The catalogue held 3,514 entries and 220 video listings (211 iTIC, eight GISTDA and one Rangsit). Video listings ranged from 199 to 220 during the interval. Hat Yai remained unavailable. Relay idle.
+
+### Monitoring — 2026-12-08 07:51 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 47 ms and 94 ms. App PID 64376 and tunnel PID 1394 remain running, with no new app warnings or tunnel events. All six scheduled catalogue refreshes since the previous check succeeded. Latest loadedAt was 00:43:50.636 UTC and upstreamAt was 00:43:50.392 UTC, both 482 seconds old. The catalogue held 3,511 entries and 218 video listings (209 iTIC, eight GISTDA and one Rangsit). Hat Yai remained unavailable. Relay idle.
+
+### Monitoring — 2026-12-08 08:54 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4, including after the 01:53 UTC refresh (33 ms and 80 ms). App PID 64376 and tunnel PID 1394 remained running. All seven scheduled fetches completed. At 01:43 UTC the accepted FloodDash catalogue fell from 3,511 entries with 164 listed videos to 2,625 entries with zero video and five unavailable providers. At 01:53 UTC it recovered to 3,506 entries with only Hat Yai unavailable, but still listed zero direct videos. The matching upstream snapshot reported 595 unverified entries and zero verified live. Latest loadedAt was 01:53:48.829 UTC and upstreamAt was 01:52:22.969 UTC, both under two minutes old at recheck. The tunnel logged three DNS timeouts from 01:37 to 01:42 UTC and both public checks passed afterward. Relay idle. No restart or media probe.
+
+### Monitoring — 2026-12-08 09:55 Bangkok
+
+Direct video listings returned at 02:13 UTC (197) after three zero-video refreshes spanning about 30 minutes. Five consecutive refreshes have listed 185–198 videos since recovery. Local and public health returned HTTP 200 on 1.29.4 (11 ms local, 3.98 s public, then 58 ms public on retry). Latest loadedAt was 02:54:01.434 UTC and upstreamAt was 02:54:00.943 UTC, both under two minutes old. The catalogue held 3,521 entries with 185 listed videos (176 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. App PID 64376 and tunnel PID 1394 remained running with no new warnings or tunnel events. Relay idle. Recovery required no intervention.
+
+### Monitoring — 2026-12-08 10:56 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 5 ms and 84 ms. App PID 64376 and tunnel PID 1394 remain running. All six scheduled catalogue refreshes succeeded, with no new app warnings. Latest loadedAt was 03:53:50.114 UTC and upstreamAt was 03:53:49.981 UTC, both 163 seconds old. The catalogue held 3,551 entries and 239 listed videos (230 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. The tunnel logged one DNS resolver timeout at 03:12 UTC without a subsequent disconnect. Relay idle.
+
+### Monitoring — 2026-12-08 11:57 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 39 ms and 73 ms. App PID 64376 and tunnel PID 1394 remain running. All six scheduled catalogue refreshes succeeded, with no new app warnings. Latest loadedAt was 04:54:02.620 UTC and upstreamAt was 04:54:02.542 UTC, about 3.5 minutes old. The catalogue held 3,559 entries and 257 listed videos (248 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. All four tunnel connections had re-registered by 04:40:03 UTC and again by 04:54:04 UTC after QUIC timeouts. Two timed out again at 04:55 UTC and re-registered by 04:55:27. Public health passed afterward. Availability during the reconnects was unmeasured. Relay idle.
+
+### Monitoring — 2026-12-08 12:54 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 5 ms and 156 ms. App PID 64376 and tunnel PID 1394 are running. All six scheduled catalogue refreshes succeeded with no new app warnings. Latest loadedAt was 05:53:48.932 UTC and upstreamAt was 05:49:59.381 UTC. The older timestamp was 273 seconds old. The catalogue held 3,546 entries and 206 listed videos (197 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. QUIC and DNS timeouts recurred around 05:07 UTC. The first tunnel connection re-registered at 05:08:48 UTC and all four by 05:09:09 UTC. No later tunnel errors observed. Public availability during the reconnect was unmeasured. Relay idle.
+
+### Monitoring — 2026-12-08 13:57 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 11 ms and 84 ms. App PID 64376 and tunnel PID 1394 remain running. All six scheduled catalogue refreshes succeeded with no new app warnings. Latest loadedAt was 06:53:49.083 UTC and upstreamAt was 06:49:16.476 UTC. The older timestamp was 496 seconds old. The catalogue held 3,554 entries and 260 listed videos (251 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. Three tunnel connections timed out in two separate events at 06:29 and 06:43 UTC. Each re-registered within six seconds. Public health passed afterward. Relay idle.
+
+### Monitoring — 2026-12-08 15:03 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 1.13 s. Public recheck passed in 145 ms. App PID 64376 and tunnel PID 1394 remain running. All six scheduled catalogue refreshes succeeded with no new app warnings. Latest loadedAt was 07:53:51.057 UTC and upstreamAt was 07:53:50.889 UTC, both about nine minutes old. The catalogue held 3,551 entries and 248 listed videos (239 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. Tunnel reconnects recurred from 07:55 to 07:59 UTC. All four connections registered again by 07:59:32 UTC. A DNS timeout followed at 08:02:36 UTC, and public health passed afterward. Availability during the reconnects was unmeasured. Relay idle.
+
+### Monitoring — 2026-12-08 16:04 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 throughout the check (2 ms and 194 ms after the 09:03 UTC refresh). App PID 64376 and tunnel PID 1394 remained running. All seven scheduled fetches completed. An 08:03 UTC partial list showed zero videos, then recovered to 242 at 08:13. Four consecutive refreshes from 08:23 through 08:53 listed zero direct videos while the catalogue still held about 3,550 entries. FloodDash metadata reported 251 live by the 08:57 UTC snapshot. Vision recovered to 254 listed videos at 09:03 UTC after roughly 40 minutes at zero. Latest loadedAt was 09:03:50.598 UTC and upstreamAt was 09:03:50.521 UTC, both 15 seconds old at verification. Of 3,549 entries, 245 iTIC, eight GISTDA and one Rangsit were listed as video. Hat Yai remained unavailable. All four tunnel connections re-registered by 08:20:39 UTC after earlier timeouts. The maholan relay breaker opened at 08:34 UTC and the relay was idle with no resting hosts at verification. No restart, media probe or cooldown change.
+
+### Monitoring — 2026-12-08 17:04 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 (5 ms local and 989 ms public after the latest catalogue refresh). App PID 64376 and tunnel PID 1394 remained running. All six scheduled fetches completed. Video listings dipped to nine at 09:33 UTC and recovered to 188 at 09:43 UTC. The 10:03 UTC refresh listed zero videos among 3,558 entries. Its matching FloodDash snapshot reported 647 unverified entries and zero verified live. Hat Yai remained the only unavailable provider. loadedAt was 10:03:49.050 UTC and upstreamAt was 09:59:24.724 UTC, with the older timestamp 289 seconds old at verification. Tunnel reconnects recurred around 09:50 and 10:00 UTC. All four connections registered again by 10:04:04 UTC, and public health passed afterward. Relay idle. No intervention.
+
+### Monitoring — 2026-12-10 16:41 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 5 ms and 207 ms. loadedAt was 09:35:50.895 UTC and upstreamAt was 09:31:52.904 UTC. The older timestamp was 519 seconds old. Twelve recent refreshes ran at roughly ten-minute intervals. The latest catalogue held 3,518 entries and 228 listed videos (219 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. Relay idle. After the host booted on Dec 8 at 10:22 UTC, launchd brought up the app (PID 1073) and tunnel (PID 1066). Vision loaded the saved catalogue, then restored 218 direct video listings at 10:45 UTC after roughly 42 minutes at zero. All 280 successful refreshes since that recovery have listed direct video. The latest app refresh warning was an isolated Dec 8 18:35 UTC failure, followed by success at 18:46 UTC. Today the two latest tunnel reconnects finished by 09:28:15 UTC. Both jobs are running. No intervention this check.
+
+### Monitoring — 2026-12-10 17:44 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 186 ms. App PID 1073 and tunnel PID 1066 are running. All six scheduled catalogue refreshes succeeded with no new app warnings. Latest loadedAt was 10:35:50.871 UTC and upstreamAt was 10:31:28.369 UTC. The older timestamp was 756 seconds old. The catalogue held 3,517 entries and 232 listed videos (223 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. All four tunnel connections registered again by 10:10:37 UTC. One timed out at 10:30:33 UTC and re-registered at 10:30:50 UTC. Public health passed afterward. The tunnel logged its version notice again. Relay idle.
+
+### Monitoring — 2026-12-10 18:46 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 37 ms and 401 ms. App PID 1073 and tunnel PID 1066 remain running. All seven scheduled catalogue refreshes succeeded with no new app warnings. Latest loadedAt was 11:45:50.968 UTC and upstreamAt was 11:42:22.064 UTC. The older timestamp was 222 seconds old. The catalogue held 3,517 entries and 227 listed videos (218 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. All four tunnel connections re-registered by 11:34:53 UTC after QUIC errors, and public health passed afterward. Relay idle.
+
+### Monitoring — 2026-12-10 19:45 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 14 ms and 199 ms. App PID 1073 and tunnel PID 1066 remain running. All five scheduled catalogue refreshes since the last check succeeded with no new app warnings. Latest loadedAt was 12:35:50.945 UTC and upstreamAt was 12:30:59.467 UTC. The older timestamp was 846 seconds old. The catalogue held 3,516 entries and 211 listed videos (202 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. The tunnel logged request cancellations at 12:03 UTC without subsequent connection errors in the logs. Relay idle.
+
+### Monitoring — 2026-12-10 20:42 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 6 ms and 93 ms. App PID 1073 and tunnel PID 1066 remain running. All six scheduled catalogue refreshes succeeded. Latest loadedAt was 13:35:50.953 UTC and upstreamAt was 13:32:00.258 UTC. The older timestamp was 636 seconds old. The catalogue held 3,516 entries and 228 listed videos (219 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. No new app warnings or tunnel events. Relay idle.
+
+### Monitoring — 2026-12-10 21:49 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 36 ms and 211 ms. App PID 1073 and tunnel PID 1066 remain running. All seven scheduled catalogue refreshes succeeded. Latest loadedAt was 14:45:50.976 UTC and upstreamAt was 14:41:10.589 UTC, with the older timestamp 511 seconds old. The catalogue held 3,518 entries and 233 listed videos (224 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. No new app warnings or tunnel events. Relay idle.
+
+### Monitoring — 2026-12-10 22:48 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 3 ms and 101 ms. App PID 1073 and tunnel PID 1066 remain running. All six scheduled catalogue refreshes succeeded. Latest loadedAt was 15:45:50.997 UTC and upstreamAt was 15:43:53.337 UTC, with the older timestamp 259 seconds old. The catalogue held 3,517 entries and 230 listed videos (221 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. No new app warnings or tunnel events. Relay idle.
+
+### Monitoring — 2026-12-10 23:53 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 72 ms. App PID 1073 and tunnel PID 1066 remain running. All six scheduled catalogue refreshes succeeded. Latest loadedAt was 16:45:51.009 UTC and upstreamAt was 16:41:40.764 UTC, with the older timestamp 717 seconds old. The catalogue held 3,518 entries and 233 listed videos (224 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. No new app warnings or tunnel events. Relay idle.
+
+### Monitoring — 2026-12-11 00:50 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 35 ms and 68 ms. App PID 1073 and tunnel PID 1066 remain running. All six scheduled catalogue refreshes succeeded. Latest loadedAt was 17:45:51.031 UTC and upstreamAt was 17:42:50.451 UTC, with the older timestamp 438 seconds old. The catalogue held 3,516 entries and 200 listed videos (191 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. No new app warnings or tunnel events. Relay idle.
+
+### Monitoring — 2026-12-11 01:49 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 11 ms and 194 ms. App PID 1073 and tunnel PID 1066 remain running. Five of six scheduled catalogue refreshes succeeded. The 18:35 UTC attempt timed out, leaving the previous catalogue in service until the next refresh succeeded at 18:45 UTC. Latest loadedAt was 18:45:52.237 UTC and upstreamAt was 18:45:52.172 UTC, both 197 seconds old. The catalogue held 3,515 entries and 222 listed videos (213 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. All four tunnel connections re-registered by 18:06:03 UTC after QUIC timeouts. Public health passed afterward. Relay idle.
+
+### Monitoring — 2026-12-11 02:51 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 12 ms and 73 ms. App PID 1073 and tunnel PID 1066 remain running. All six scheduled catalogue refreshes succeeded. Latest loadedAt was 19:45:51.052 UTC and upstreamAt was 19:45:03.951 UTC, with the older timestamp 366 seconds old. The catalogue held 3,516 entries and 231 listed videos (222 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. No new app warnings or tunnel events. Relay idle.
+
+### Monitoring — 2026-12-11 03:53 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 10 ms and 70 ms. App PID 1073 and tunnel PID 1066 remain running. All six scheduled catalogue refreshes succeeded. Latest loadedAt was 20:45:52.154 UTC and upstreamAt was 20:45:52.091 UTC, both about 7 minutes 18 seconds old. The catalogue held 3,516 entries and 228 listed videos (219 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. No new app warnings or tunnel events. Relay idle.
+
+### Monitoring — 2026-12-11 04:53 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 38 ms and 176 ms. App PID 1073 and tunnel PID 1066 remained running. All six scheduled catalogue refreshes succeeded. Latest loadedAt was 21:45:51.079 UTC and upstreamAt was 21:42:29.361 UTC. The older timestamp was 671 seconds old. The catalogue held 3,513 entries and 229 listed videos (220 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. All four tunnel connections had re-registered by 21:34:18 UTC after QUIC errors. Public health passed afterward. No new app warnings. Relay idle.
+
+### Monitoring — 2026-12-11 05:50 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 35 ms and 177 ms. App PID 1073 and tunnel PID 1066 remain running. All six scheduled catalogue refreshes succeeded with no new app warnings. Latest loadedAt was 22:45:51.091 UTC and upstreamAt was 22:41:44.651 UTC. The older timestamp was 536 seconds old. The catalogue held 3,514 entries and 229 listed videos (220 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. The tunnel logged connection and DNS errors around 22:23 UTC. All four connections re-registered by 22:23:53 UTC, and public health passed afterward. Relay idle.
+
+### Monitoring — 2026-12-11 06:50 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 4 ms and 168 ms. App PID 1073 and tunnel PID 1066 remain running. All six scheduled catalogue refreshes succeeded with no new app warnings. Latest loadedAt was 23:45:51.079 UTC and upstreamAt was 23:41:59.387 UTC. The older timestamp was 492 seconds old. The catalogue held 3,514 entries and 229 listed videos (220 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. The two tunnel connections that timed out around 22:58 UTC re-registered by 22:58:23 UTC. Public health passed afterward. Relay idle.
+
+### Monitoring — 2026-12-11 07:53 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 10 ms and 186 ms. App PID 1073 and tunnel PID 1066 remain running. All six scheduled catalogue refreshes succeeded with no new app warnings. Latest loadedAt was 00:45:51.127 UTC and upstreamAt was 00:41:46.364 UTC. The older timestamp was 717 seconds old. The catalogue held 3,519 entries and 202 listed videos (193 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. One tunnel connection timed out at 00:06:28 UTC and re-registered 17 seconds later. Public health passed afterward. Relay idle.
+
+### Monitoring — 2026-12-11 08:55 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 13 ms and 199 ms. App PID 1073 and tunnel PID 1066 remain running. All six scheduled catalogue refreshes succeeded with no new app warnings. Latest loadedAt was 01:45:51.102 UTC and upstreamAt was 01:41:17.568 UTC. The older timestamp was 867 seconds old. The catalogue held 3,510 entries and 218 listed videos (209 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. All four tunnel connections re-registered by 01:26:50 UTC after QUIC errors. Public health passed afterward. Relay idle.
+
+### Monitoring — 2026-12-11 09:51 Bangkok
+
+Local and public health returned HTTP 200 on 1.29.4 in 9 ms and 389 ms. App PID 1073 and tunnel PID 1066 remain running. All six scheduled catalogue refreshes succeeded. Latest loadedAt was 02:45:51.152 UTC and upstreamAt was 02:41:22.680 UTC. The older timestamp was 593 seconds old. The catalogue held 3,513 entries and 229 listed videos (220 iTIC, eight GISTDA, one Rangsit). Hat Yai remained unavailable. No new app warnings or tunnel events. Relay idle.
+
+### Release 1.30.0 — See, Teach, Trick, Drive — 2026-12-24
+
+Shipped ce79791, including ad1c393. Home, Learn, Everyday, Games and Drive now share one path for young readers: See, Teach, Trick, Drive. A toy street drawn in the browser is the default picture, so lessons no longer depend on a public camera. Long text is folded behind drawings and one short task. The unseen daily car counter was removed, and Home deletes the old stored value.
+
+The release gate passed 475 tests plus the font, handbook, site, import, privacy, docs and palette checks. An independent review found 13 issues, three of them blocking; all were fixed. Browser checks covered 390, 1024 and 1440 px in Thai, English and Chinese. During testing, tests/colour.test.js stalled several times on this Mac while other browser jobs were running, then passed in 17 s and in the full gate. The cause was not found; neither that test nor server/colour.js changed.
+
+Not checked: Safari, Firefox, a real phone, a real webcam, a screen reader, or children using the site.
+
+Deployment note: `npm run deploy` still targets `~/Library/Application Support/Vision`, but the live service runs from `~/Services/m3/vision`. The first attempt therefore restarted 1.29.4 and overwrote the installed startup file with the older one in `ops/`. That file was rebuilt from the settings launchd still held. 1.30.0 was then published to `~/Services/m3/vision` with the same steps; 1.29.4 is kept in `~/Library/Application Support/Vision-prev`. Do not run `npm run deploy` again until its paths and `ops/org.nonarkara.vision.plist` are corrected.
+
+Local and public health returned 1.30.0. Eight public pages opened at 390 px in Thai and 1440 px in English with HTTP 200 and no horizontal overflow. The only console errors were four HTTP 424 picture responses on Cameras.
+
+Correction, 2026-12-25: at 22:17 on 24 December, about ten minutes after 1.30.0 was published, the service was switched to `/Volumes/Data/Projects/Vision`, an older copy, so the public site returned to 1.29.4. `~/Services/m3/vision` no longer exists. `npm run deploy` now reads the live folder from the running service, refuses when the service and its startup file disagree, and never writes the startup file. `npm run deploy -- --where` shows the target. This replaces the "do not run" warning above. 1.30.0 has not been published again.
+
+### Release 1.30.0 published again — 2026-12-25
+
+Published with the corrected `npm run deploy` to `/Volumes/Data/Projects/Vision`, the folder both the running service and its startup file name. The release gate passed 477 tests and the other checks. 1.29.4 is kept in `/Volumes/Data/Projects/Vision-prev`. Local and public health returned 1.30.0 with a fresh catalogue of 3,560 cameras. Eight public pages opened at 390 px in Thai and 1440 px in English with HTTP 200 and no horizontal overflow; the only console error was one HTTP 424 camera picture on Cameras.
