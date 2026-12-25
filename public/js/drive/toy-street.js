@@ -5,13 +5,13 @@
 // It offers the same few methods as a camera (core/source.js), so no lens, game
 // or model knows the difference. The detector that studies it is the real one.
 
-import { createWorld, step, DT } from './sim.js?v=1.31.2'
-import { at, LANE } from './track.js?v=1.31.2'
-import { offset } from './street.js?v=1.31.2'
-import { createGpu } from './gpu.js?v=1.31.2'
-import { streetMesh, movingMesh } from './scene.js?v=1.31.2'
-import { FrameMesh } from './mesh.js?v=1.31.2'
-import { createMarks } from './marks.js?v=1.31.2'
+import { createWorld, step, DT } from './sim.js?v=1.32.0'
+import { at, LANE } from './track.js?v=1.32.0'
+import { offset } from './street.js?v=1.32.0'
+import { createGpu } from './gpu.js?v=1.32.0'
+import { streetMesh, movingMesh } from './scene.js?v=1.32.0'
+import { FrameMesh } from './mesh.js?v=1.32.0'
+import { createMarks } from './marks.js?v=1.32.0'
 
 const W = 800, H = 500
 const SEED = 5

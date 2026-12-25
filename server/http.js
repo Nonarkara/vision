@@ -134,8 +134,11 @@ const PATH_STEP = { '/learn': 'see', '/train': 'teach', '/games': 'trick', '/dri
 export function assemblePage(html, { partials, page, version, route }) {
   const hasPath = html.includes('<!--#path-->')
   const nav = (partials.nav ?? '').replace('<!--#learningpath-->', hasPath ? partials.path ?? '' : '')
-  let out = html.replace('<!--#path-->', '').replace(/<!--#(\w+)-->/g, (m, name) => name === 'nav' ? nav : partials[name] ?? m)
   const room = page.startsWith('handbook/') ? 'handbook' : page
+  // Every room ends by saying where to go: one next step, two side doors.
+  const next = (partials.next ?? '').split('\n').find((line) => line.includes(`data-next="${room}"`)) ?? ''
+  const foot = next + (partials.foot ?? '')
+  let out = html.replace('<!--#path-->', '').replace(/<!--#(\w+)-->/g, (m, name) => name === 'nav' ? nav : name === 'foot' && partials.foot ? foot : partials[name] ?? m)
   const current = room === page ? 'page' : 'location'
   out = out.replace(`data-page="${room}"`, `data-page="${room}" aria-current="${current}"`)
   // `data-step` values are words, never page names, so this can only ever

@@ -8,11 +8,11 @@
 // A game is wired the first time it is chosen, so the detector is not loaded
 // for a game nobody plays.
 
-import '../core/site.js?v=1.31.2'
-import { initTraffic } from '../games/traffic.js?v=1.31.2'
-import { initCount } from '../games/count.js?v=1.31.2'
-import { initPixels } from '../games/pixels.js?v=1.31.2'
-import { initFool } from '../games/fool.js?v=1.31.2'
+import '../core/site.js?v=1.32.0'
+import { initTraffic } from '../games/traffic.js?v=1.32.0'
+import { initCount } from '../games/count.js?v=1.32.0'
+import { initPixels } from '../games/pixels.js?v=1.32.0'
+import { initFool } from '../games/fool.js?v=1.32.0'
 
 const GAMES = ['count', 'pixels', 'fool', 'photo']
 const picker = document.querySelector('[data-game-picker]')

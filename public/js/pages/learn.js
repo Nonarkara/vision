@@ -2,13 +2,13 @@
 // what every bench studies — a public camera, the visitor's own camera, or a
 // photo — so switching to your own face re-teaches the whole page at once.
 
-import '../core/site.js?v=1.31.2'
-import { t, bi, esc, onLang } from '../core/i18n.js?v=1.31.2'
-import { createSpecimen, startSpecimen, specimenBarHtml } from '../core/specimen.js?v=1.31.2'
-import { numbersChapter, colourChapter, thresholdChapter } from '../learn/pixels.js?v=1.31.2'
-import { convolutionChapter, edgesChapter, motionChapter } from '../learn/filters.js?v=1.31.2'
-import { detectorChapter, limitsChapter } from '../learn/neural.js?v=1.31.2'
-import { ORDER, currentIndex, readSeen, rememberSeen, progressText, resumeAt } from '../learn/course.js?v=1.31.2'
+import '../core/site.js?v=1.32.0'
+import { t, bi, esc, onLang } from '../core/i18n.js?v=1.32.0'
+import { createSpecimen, startSpecimen, specimenBarHtml } from '../core/specimen.js?v=1.32.0'
+import { numbersChapter, colourChapter, thresholdChapter } from '../learn/pixels.js?v=1.32.0'
+import { convolutionChapter, edgesChapter, motionChapter } from '../learn/filters.js?v=1.32.0'
+import { detectorChapter, limitsChapter } from '../learn/neural.js?v=1.32.0'
+import { ORDER, currentIndex, readSeen, rememberSeen, progressText, resumeAt } from '../learn/course.js?v=1.32.0'
 
 const CHAPTERS = {
   numbers: numbersChapter,
@@ -89,7 +89,7 @@ for (const [index, chapter] of chapters.entries()) {
     ${back ? `<a class="chapter-back" href="#${back.id}">← ${bi('ก่อนหน้า', 'Back', '上一步')}</a>` : '<span></span>'}
     ${ahead
       ? `<a class="chapter-next" href="#${ahead.id}"><span class="num">${here + 1}</span> ${bi(esc(ahead2.th), esc(ahead2.en), esc(ahead2.zh))} →</a>`
-      : `<a class="chapter-next" href="/train">${bi('ไปสอนเครื่อง', 'Now teach one', '现在来教它')} →</a>`}`
+      : '' /* the where-next strip just below leads on */}`
   chapter.append(step)
 }
 

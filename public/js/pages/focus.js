@@ -1,8 +1,8 @@
-import '../core/site.js?v=1.31.2'
-import { t, bi, onLang } from '../core/i18n.js?v=1.31.2'
-import { openWebcam } from '../core/source.js?v=1.31.2'
-import { faceSignals, createSession } from '../focus/session.js?v=1.31.2'
-import { drawFaceOval, outlineEdges, faceBox, mountSaw } from '../cv/feedback.js?v=1.31.2'
+import '../core/site.js?v=1.32.0'
+import { t, bi, onLang } from '../core/i18n.js?v=1.32.0'
+import { openWebcam } from '../core/source.js?v=1.32.0'
+import { faceSignals, createSession } from '../focus/session.js?v=1.32.0'
+import { drawFaceOval, outlineEdges, faceBox, mountSaw } from '../cv/feedback.js?v=1.32.0'
 
 const root = document.querySelector('[data-focus-room]')
 const el = (name) => root.querySelector(`[data-${name}]`)

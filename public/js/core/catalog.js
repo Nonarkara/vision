@@ -1,6 +1,6 @@
 // The camera catalogue, as the browser sees it. One fetch per page.
 
-import { t } from './i18n.js?v=1.31.2'
+import { t } from './i18n.js?v=1.32.0'
 
 let pending = null
 

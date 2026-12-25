@@ -2,11 +2,11 @@
 // one source and every bench on it reads from that, so ten lenses cost one
 // stream. The bar that controls it always names the camera and its owner.
 
-import { loadCatalog, pickReadable, camName, sourceName, shuffle, isReadable } from './catalog.js?v=1.31.2'
-import { openCamera, openWebcam, openPhoto, openLocalVideo, SourceError, canUseWebcam, countWebcams } from './source.js?v=1.31.2'
-import { t, bi, esc, onLang } from './i18n.js?v=1.31.2'
-import { assessPixels } from '../cv/quality.js?v=1.31.2'
-import { toast } from './site.js?v=1.31.2'
+import { loadCatalog, pickReadable, camName, sourceName, shuffle, isReadable } from './catalog.js?v=1.32.0'
+import { openCamera, openWebcam, openPhoto, openLocalVideo, SourceError, canUseWebcam, countWebcams } from './source.js?v=1.32.0'
+import { t, bi, esc, onLang } from './i18n.js?v=1.32.0'
+import { assessPixels } from '../cv/quality.js?v=1.32.0'
+import { toast } from './site.js?v=1.32.0'
 
 const STILL_REFRESH_MS = 20_000
 const LAST_CAMERA = 'vision.camera'
@@ -241,7 +241,7 @@ export function createSpecimen({ bar = null, prefer = 'video', refreshStills = t
     const ticket = ++request
     status(t('กำลังเปิดถนนของเล่น…', 'Opening the toy street…', '正在打开玩具街道…'))
     try {
-      const { openToyStreet } = await import('../drive/toy-street.js?v=1.31.2')
+      const { openToyStreet } = await import('../drive/toy-street.js?v=1.32.0')
       if (ticket !== request) return null
       const src = openToyStreet()
       src.onended = () => { if (source === src) setTimeout(() => { if (source === src) useToy() }, 300) }
