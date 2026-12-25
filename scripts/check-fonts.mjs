@@ -31,7 +31,7 @@ const GENERIC = new Set([
   'fangsong', '-apple-system', 'blinkmacsystemfont', 'segoe ui', 'segoe ui emoji',
   'segoe ui symbol', 'roboto', 'helvetica', 'helvetica neue', 'arial', 'times',
   'times new roman', 'georgia', 'verdana', 'tahoma', 'trebuchet ms', 'courier',
-  'courier new', 'noto sans thai', 'noto sans', 'noto serif', 'apple color emoji',
+  'courier new', 'noto sans thai', 'pingfang sc', 'microsoft yahei', 'noto sans cjk sc', 'noto sans sc', 'noto sans', 'noto serif', 'apple color emoji',
 ])
 
 function walk(dir, ext) {

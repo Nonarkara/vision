@@ -125,9 +125,10 @@
      equals another token is a second place for the truth to go stale. */
   --sans: "IBM Plex Sans", "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif;
   --thai: "IBM Plex Sans Thai", "IBM Plex Sans", "Noto Sans Thai", system-ui, sans-serif;
-  /* Simplified Chinese is a subset of WenQuanYi Micro Hei. Latin in the same
-     line falls through to IBM Plex, which this face does not try to replace. */
-  --zh: "WenQuanYi Micro Hei", "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
+  /* Latin stays IBM Plex. Chinese uses the device's own complete face first: our
+     WenQuanYi subset holds 356 characters and the site uses 927, so leading with
+     it set single words in two fonts. It remains for a device with none. */
+  --zh: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "WenQuanYi Micro Hei", "IBM Plex Sans Thai", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
 
   --gutter: clamp(16px, 3.2vw, 52px);
@@ -252,13 +253,13 @@ h4 { font-size: var(--body); font-weight: 600; line-height: 1.3; margin: 1.4em 0
    preference. The opening already asked for 400 and had to override this rule to
    get it; the override is now the default and the exception is gone. */
 .lede { font-size: var(--lede); font-weight: 400; max-width: 34ch; }
-/* The house measure. 48ch is 10 to 12 English words, about 58 characters: a
+/* The house measure. 45ch is 10 to 12 English words, about 58 characters: a
    zero is wider than an average letter, so 62ch really ran to 16 words. 10–12
    words a line is good, 13–14 is the most, 15 is tiring. This rule has no
    weight, so it only catches running text that nobody else has capped. */
-:where(main) :where(p, dd, figcaption, blockquote, .bench-caption > span:not(.controls)) { max-width: 48ch; }
+:where(main) :where(p, dd, figcaption, blockquote, .bench-caption > span:not(.controls)) { max-width: 45ch; }
 :where(main) :where(summary, .readout, .check + span, .manual-body > span, label > span) { max-width: 44ch; }
-.prose { max-width: 48ch; }
+.prose { max-width: 45ch; }
 .prose ul, .prose ol { padding-left: 1.2em; }
 .prose li { margin-bottom: 0.5em; }
 /* The measure is counted at the size of the text it constrains. A `ch`
@@ -267,7 +268,7 @@ h4 { font-size: var(--body); font-weight: 600; line-height: 1.3; margin: 1.4em 0
    says 62. These caps sit on the prose itself, at the size the reader sees. */
 .prose p, .prose li, .prose dd,
 .chapter-body p, .chapter-body li, .chapter-body dd,
-.note p, .captcha p, .limits li, .live p, .session-results p { max-width: 48ch; }
+.note p, .captcha p, .limits li, .live p, .session-results p { max-width: 45ch; }
 strong { font-weight: 600; }
 em { font-style: italic; }
 
@@ -756,7 +757,7 @@ select.field-input, .setting select {
 /* `--read` is the dense step: captions, tables and notices sit one notch below
    body text rather than competing with it. */
 figure { margin: 0; }
-figcaption { font-size: var(--read); padding-top: 12px; max-width: 48ch; }
+figcaption { font-size: var(--read); padding-top: 12px; max-width: 45ch; }
 .diagram { width: 100%; height: auto; }
 .diagram text { font-family: var(--mono); font-size: 13px; fill: currentColor; }
 .diagram .thai { font-family: var(--thai); }
@@ -829,10 +830,8 @@ figcaption { font-size: var(--read); padding-top: 12px; max-width: 48ch; }
      The instruction is prose, so it gets the prose width — but a plate
      wider than its longest step is a card with an empty right-hand side,
      so the content decides the width and the measure only caps it. */
-  width: fit-content; max-width: 48ch; font-size: var(--read);
+  width: fit-content; max-width: 45ch; font-size: var(--read);
 }
-/* The plate is the width of the list; the words inside keep the measure. */
-.chapter-body .manual li { max-width: none; }
 /* Steps that sit over or under a wide instrument run across it. */
 .manual.is-wide { width: 100%; max-width: none; }
 @media (min-width: 1001px) { .manual.is-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -842,6 +841,8 @@ figcaption { font-size: var(--read); padding-top: 12px; max-width: 48ch; }
   padding: 11px 16px 11px 11px;
   background: var(--field); color: var(--field-text);
 }
+/* The plate caps the row; the words inside keep the measure. */
+.chapter-body .manual li { max-width: none; }
 /* The step marker is the quietest thing in the row: a number nobody reads
    first. It carried the hardware's black; it carries the quiet hue now, and
    the column it stands in runs the height of the step, so the list reads as a
@@ -891,7 +892,7 @@ figcaption { font-size: var(--read); padding-top: 12px; max-width: 48ch; }
 .bench .manual-warn, .field-ink .manual-warn, .field-black .manual-warn { color: var(--gray); }
 
 /* Notices */
-.note { padding: 16px 20px; background: var(--quiet); color: var(--quiet-text); font-size: var(--read); max-width: 48ch; }
+.note { padding: 16px 20px; background: var(--quiet); color: var(--quiet-text); font-size: var(--read); max-width: 45ch; }
 .note strong { font-weight: 600; }
 .warn-line { font-family: var(--mono); font-size: var(--micro); }
 
@@ -1039,7 +1040,7 @@ html[data-lang="th"] .lens-say { font-family: var(--thai); }
 .bench:not(:fullscreen, .is-expanded) { position: relative; }
 .bench:not(:fullscreen, .is-expanded) > .instrument-tools:has(+ :is(.bench-view, .bench-caption)) { position: absolute; top: 0; right: 0; z-index: 2; background: transparent; }
 /* A caption shares that row, so it leaves the corner free. */
-.bench:not(:fullscreen, .is-expanded) > .instrument-tools + .bench-caption { min-height: var(--target); padding-inline-end: 148px; }
+.bench:not(:fullscreen, .is-expanded) > .instrument-tools + .bench-caption { min-height: var(--target); padding-inline-end: 164px; }
 @media (max-width: 600px) { .bench:not(:fullscreen, .is-expanded) > .instrument-tools:has(+ .bench-view) [lang] { display: none; } .bench:not(:fullscreen, .is-expanded) > .instrument-tools:has(+ .bench-view) .btn { padding: 0; width: var(--target); } }
 .instrument :focus-visible { outline-offset: -3px; }
 label.btn:focus-within { outline: 3px solid currentColor; outline-offset: -3px; }
@@ -1074,7 +1075,7 @@ label.btn:focus-within { outline: 3px solid currentColor; outline-offset: -3px; 
 .room-grid:is(:fullscreen, .is-expanded) [data-fullscreen] { position: fixed; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); z-index: 3; }
 
 .story-teaser .page-head { grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr); }
-.story-teaser .page-head > div { min-width: 0; max-width: 48ch; }
+.story-teaser .page-head > div { min-width: 0; max-width: 45ch; }
 .story-teaser .teaser-shot { margin: 0; max-width: none; }
 .story-teaser .teaser-shot img { max-height: 360px; object-fit: cover; }
 @media (max-width: 900px) {

@@ -27,7 +27,8 @@
   <section class="chapter game" id="count" aria-labelledby="traffic-title">
     <header class="vh"><h2 id="traffic-title"><span class="th" lang="th">นับรถที่ข้ามเส้น</span><span class="en" lang="en">Count the cars</span><span class="zh" lang="zh-Hans">数一数过线的车</span></h2></header>
     <div class="chapter-body">
-      <div class="bench">
+      <!-- No full screen here: Start and the answer sit beside the road. -->
+      <div class="bench" data-fullscreen-mode="none">
         <div class="bench-view">
           <canvas data-traffic-canvas role="img" data-aria-th="ถนนที่รถวิ่งผ่านเส้นสีงาช้าง" data-aria-en="A road with cars driving over an ivory line" data-aria-zh="汽车驶过一条象牙色线的道路"></canvas>
           <div class="bench-state" data-traffic-state></div>
@@ -35,8 +36,7 @@
         </div>
       </div>
       <div class="game-panel">
-        <p class="game-lead" data-traffic-say role="status"></p>
-        <button class="btn primary big" type="button" data-traffic-go disabled></button>
+        <p class="game-lead" data-traffic-say role="status" tabindex="-1"></p>
         <div class="traffic-tally">
           <button class="btn primary traffic-tap" type="button" data-traffic-tap hidden><span class="num" data-traffic-you>0</span><span class="th" lang="th">แตะเมื่อรถข้าม</span><span class="en" lang="en">Tap for each car</span><span class="zh" lang="zh-Hans">每过一辆点一下</span></button>
           <button class="btn" type="button" data-traffic-undo hidden><span class="th" lang="th">ลบหนึ่ง</span><span class="en" lang="en">Undo one</span><span class="zh" lang="zh-Hans">减一</span></button>
@@ -46,6 +46,7 @@
           <div data-row="machine"><span><span class="th" lang="th">เครื่อง</span><span class="en" lang="en">Machine</span><span class="zh" lang="zh-Hans">机器</span></span><progress></progress><output class="num"></output></div>
           <div data-row="truth"><span><span class="th" lang="th">จริง ๆ</span><span class="en" lang="en">Really</span><span class="zh" lang="zh-Hans">实际</span></span><progress></progress><output class="num"></output></div>
         </div>
+        <button class="btn primary big" type="button" data-traffic-go disabled></button>
         <details class="game-guide" open><summary><span class="th" lang="th">เครื่องนับอย่างไร</span><span class="en" lang="en">How does a machine count?</span><span class="zh" lang="zh-Hans">机器怎样数？</span></summary>
           <p><span class="th" lang="th">มันหารถในภาพทีละภาพ เดาว่าคันไหนคือคันเดิมจากภาพก่อน แล้วนับเมื่อกรอบข้ามเส้น ถ้ามองไม่เห็นไปแวบหนึ่ง มันอาจคิดว่าเป็นรถคันใหม่</span><span class="en" lang="en">It finds cars in one picture, then the next. It guesses which is the same car as before, and counts when a box crosses the line. If it loses a car for a moment, it may think a new one came.</span><span class="zh" lang="zh-Hans">它先在一张张画面里找车，再猜哪辆是刚才那辆，框越过线就加一。如果有一瞬间没看到，它可能以为来了一辆新车。</span></p>
           <p><span class="th" lang="th">ถนนนี้เราสร้างเอง จึงรู้จำนวนจริง กล้องจริงไม่มีใครบอกคำตอบ</span><span class="en" lang="en">We built this street, so we know the true number. On a real camera, nobody tells you.</span><span class="zh" lang="zh-Hans">这条街是我们搭的，所以知道真实数目。真实的摄像头可没有标准答案。</span></p>

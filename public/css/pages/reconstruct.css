@@ -41,7 +41,7 @@
 
 .try { padding: 0 var(--gutter) clamp(48px, 6vw, 88px); }
 .try .bench { margin-top: 8px; }
-.consent { display: flex; align-items: flex-start; gap: 12px; max-width: 48ch; }
+.consent { display: flex; align-items: flex-start; gap: 12px; max-width: 45ch; }
 .consent .check { margin-top: 4px; }
 
 .demo-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 2px; align-items: start; }
@@ -86,9 +86,9 @@
 .recon-opening .page-head h1 { margin-bottom: 16px; }
 .recon-opening .page-head .lede { max-width: 45ch; }
 .recon-actions { margin-top: 16px; background: transparent; }
-.recon-intro { margin: 0 var(--gutter) 16px; max-width: 48ch; }
+.recon-intro { margin: 0 var(--gutter) 16px; max-width: 45ch; }
 .recon-intro summary { cursor: pointer; padding-block: 12px; }
-.recon-intro .prose p { max-width: 48ch; }
+.recon-intro .prose p { max-width: 45ch; }
 @media (max-width: 800px) {
   .recon-opening { grid-template-columns: 1fr; gap: 16px; padding-top: 16px; }
 }

@@ -94,6 +94,7 @@ The 3D scene uses native WebGL2 (`drive/gpu.js`), a procedural metre-scale mesh 
 | `/games` | 06 Games | Count moving cars against the detector on a 3D street (the street knows the true number), fewest-pixels guessing, counting a photo, and "fool the machine" on your own webcam. |
 | `/everyday` | 07 Everyday | Face unlock, QR, OCR, X-rays, lane keeping, self-checkout, crop apps, traffic cameras — how each works and fails. |
 | `/colour` | Colour room | The four plate hues dealt onto four jobs, 24 ways. A machine reads four numbers and a ratio; a person reads a feeling. Deal, answer one word, see what people say. Six plates the machine refuses are behind an explicit button. |
+| `/history` | History | Six stops from the first scanned photo (1957) to robot taxis, on a timeline drawn to scale, with openly licensed photographs. |
 | `/research` | 08 Research | Sixty years of papers, the ones this site runs on, open questions. |
 | `/system` | 09 System | Diagrams, relay rules, CSP, models, live health, credits. |
 | `/legal` | 10 Fine print | PDPA (B.E. 2562), ownership, what not to do, takedowns. |

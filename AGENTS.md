@@ -19,7 +19,7 @@ The law is in [MSH.md](MSH.md) and it is not optional:
 5. **Chrome earns its pixels.** Headers, nav, toolbars and sticky bands fit their useful contents. Do not stack identity, title, status and controls into separate bands when they are one coherent group. Measure the combined footprint, gaps and sticky offsets included.
 6. **Evidence before a pass.** Real screenshots at 390, 1024 and 1440; chrome cost, task visibility, geometry failures, hierarchy and preservation recorded per viewport. Source scans and green builds cannot prove a visual pass. If rendering was unavailable, report **unverified**.
 
-**Words per line.** Running text is 10–12 English words a line; 13–14 is the most, 15 or more is too tiring. The house measure is `48ch` (`tests/measure.test.js`). Use two columns or a larger size to fill a wide screen, never a longer line.
+**Words per line.** Running text is 10–12 English words a line; 13–14 is the most, 15 or more is too tiring. The house measure is `45ch` (`tests/measure.test.js`). Use two columns or a larger size to fill a wide screen, never a longer line.
 
 The completion report for visual work states: **Found** (element, viewport, task cost) · **Changed** (the invented spatial demand removed) · **Verified** (screenshots, measured before/after, exercised interactions, independent review) · **Remaining** (unresolved SH or unverified states — never claim a clean pass while any remain).
 

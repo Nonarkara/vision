@@ -91,7 +91,7 @@ export function openToyStreet({ setup = TOY, viewOf = postView, play = false } =
   function sync() {
     if (closed) return
     const now = performance.now()
-    if (!still && last) owed = Math.min(.2, owed + (now - last) / 1000)
+    if (!still && !src.held && last) owed = Math.min(.2, owed + (now - last) / 1000)
     last = now
     while (owed >= DT) { step(world); passed += crossed(depths, world.cars, view); owed -= DT }
     if (drawn === world.tick) return
@@ -100,6 +100,7 @@ export function openToyStreet({ setup = TOY, viewOf = postView, play = false } =
     g.drawImage(glass, 0, 0)
   }
   const src = {
+    held: false, // true stops the street where it is
     kind: 'toy', cam: null, width: W, height: H, moving: !still,
     get closed() { return closed },
     get ready() { return !closed },

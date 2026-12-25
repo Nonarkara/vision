@@ -11,6 +11,7 @@ import { paint, readyDetector } from './common.js?v=1.31.0'
 
 export const ROUND_S = 20
 const OVERTIME_S = 4      // a round may run on a little, so it never ends on a car
+const AFTERGLOW_MS = 1500 // taps meant for the last car must not start a new round
 const LOOK_EVERY_MS = 60  // a rest between looks, so a phone can still draw
 const VEHICLES = new Set([3, 4, 6, 8]) // car, motorcycle, bus, truck
 // Measured on this street over 70 seconds and 41 cars: looking at the road
@@ -43,6 +44,8 @@ export function initTraffic(root) {
   let street = null, passing = null, seenBoxes = []
   let phase = 'opening' // opening · ready · loading · counting · done · broken
   let mine = 0, start = 0, base = 0, looking = false, visible = true, result = null, trouble = ''
+  let round = 0, finishedAt = -Infinity, interrupted = false
+  const calm = matchMedia('(prefers-reduced-motion: reduce)')
 
   const counting = () => phase === 'counting'
 
@@ -55,7 +58,14 @@ export function initTraffic(root) {
       const [left, right] = street.line
       passing = createPassing({ lineY: () => (left.y + right.y) / 2, minScore: MIN_SCORE })
       // A phone may take the graphics away. Open a new street rather than stop.
-      street.onended = () => { street = null; setTimeout(open, 300) }
+      street.onended = () => {
+        interrupted = counting() || phase === 'loading'
+        round += 1
+        street = null
+        phase = 'opening'
+        render()
+        setTimeout(open, 300)
+      }
       phase = 'ready'
     } catch {
       phase = 'broken'
@@ -115,7 +125,10 @@ export function initTraffic(root) {
 
   async function begin() {
     if (phase !== 'ready' && phase !== 'done') return
+    if (performance.now() - finishedAt < AFTERGLOW_MS) return
+    const mineRound = ++round
     phase = 'loading'
+    interrupted = false
     render()
     try {
       await readyDetector(state)
@@ -123,14 +136,16 @@ export function initTraffic(root) {
       state(t('เครื่องกำลังเตรียมตัว…', 'The machine is getting ready…', '机器正在准备…'))
       await detectOnRoad(street.canvas(800))
     } catch {
+      if (mineRound !== round) return
       phase = 'broken'; trouble = 'machine'
       render()
       return
     }
     // Never start with a car already on the line: whose would it be?
+    if (mineRound !== round) return
     const patience = performance.now() + 5000
     while (street?.lineBusy && performance.now() < patience) await new Promise((r) => setTimeout(r, 50))
-    if (!street) return
+    if (mineRound !== round || !street) return
     mine = 0
     result = null
     passing.reset()
@@ -144,8 +159,10 @@ export function initTraffic(root) {
   function finish() {
     result = { you: mine, machine: passing.count, truth: street.passed - base }
     phase = 'done'
+    finishedAt = performance.now()
     render()
-    go.focus({ preventScroll: true })
+    // The answer gets the focus, not the button that would throw it away.
+    sayEl.focus({ preventScroll: true })
   }
 
   function verdict() {
@@ -163,6 +180,8 @@ export function initTraffic(root) {
 
   function render() {
     root.dataset.phase = phase
+    // Someone who asked for less motion sees the cars move only while counting.
+    if (street) street.held = calm.matches && !counting() && phase !== 'loading'
     const busy = phase === 'opening' || phase === 'loading'
     go.hidden = counting() || phase === 'broken'
     go.disabled = busy
@@ -184,6 +203,7 @@ export function initTraffic(root) {
       : phase === 'broken' ? (trouble === 'street'
         ? t('เบราว์เซอร์นี้เปิดถนนสามมิติไม่ได้ ลองเกม “นับในรูป” แทน', 'This browser cannot open the 3D street. Try “Count a photo” instead.', '这个浏览器打不开三维街道，请试试“数照片”。')
         : t('โหลดเครื่องตรวจจับไม่สำเร็จ ลองโหลดหน้าใหม่', 'The detector did not load. Reload the page to try again.', '识别程序没有加载成功，请刷新页面再试。'))
+      : interrupted ? t('ถนนเพิ่งเริ่มใหม่ รอบนั้นเลยหายไป กดเริ่มนับอีกครั้ง', 'The street had to restart, so that round was lost. Press Start to play again.', '街道刚刚重新启动，那一轮没有了。请再按“开始”。')
       : t('รถวิ่ง 20 วินาที นับทุกคันที่ข้ามเส้น เครื่องก็นับอยู่เหมือนกัน', 'Traffic runs for 20 seconds. Count every car that crosses the line. The machine counts too.', '车流持续 20 秒。数一数有多少辆车越过白线，机器也在数。')
   }
 
@@ -191,9 +211,12 @@ export function initTraffic(root) {
   go.addEventListener('click', begin)
   tap.addEventListener('click', () => add(1))
   undo.addEventListener('click', () => { add(-1); tap.focus({ preventScroll: true }) })
-  canvas.addEventListener('pointerdown', () => add(1))
+  // A click, not a pointerdown: dragging the page past the picture is no car.
+  canvas.addEventListener('click', () => add(1))
   document.addEventListener('keydown', (e) => {
-    if (e.code !== 'Space' || !counting() || root.hidden || e.target === tap || e.target === undo) return
+    if (e.code !== 'Space' || root.hidden || e.target.closest('button, a, summary, input, select')) return
+    // Nor should a late Space scroll the answer away.
+    if (!counting() && performance.now() - finishedAt >= AFTERGLOW_MS) return
     e.preventDefault()
     if (!e.repeat) add(1)
   })

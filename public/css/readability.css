@@ -1,7 +1,7 @@
 /* Shared reading roles. Task titles introduce the work instead of filling it. */
 body main .page-head { align-items: start; gap: 16px 24px; padding-top: 24px; padding-bottom: 20px; }
 body main .page-head h1 { font-size: var(--title); line-height: 1.1; max-width: 24ch; }
-body main .page-head .lede { font-size: var(--read); line-height: 1.6; max-width: 48ch; }
+body main .page-head .lede { font-size: var(--read); line-height: 1.6; max-width: 45ch; }
 body main .page-head .eyebrow { margin-bottom: 8px; }
 /* Chinese body leading is comfortable at 1.7; a heading needs a different role. */
 :is(h1, h2, h3, h4) [lang|="zh"], :is(h1, h2, h3, h4)[lang|="zh"] { line-height: 1.2; }
@@ -35,7 +35,7 @@ body .promises .page-head h2 { font-size: var(--subtitle); line-height: 1.15; ma
 body .promise-reading { display: grid; grid-template-columns: 1fr; gap: 2em; padding-bottom: 2em; font-size: var(--read); }
 body .promise-reading > li { display: grid; grid-template-columns: minmax(12em, 1fr) minmax(0, 2fr); column-gap: 2em; row-gap: .5em; max-width: 68em; }
 body .promise-reading h3 { margin: 0; font-size: var(--body); line-height: 1.25; max-width: 22ch; }
-body .promise-reading p { margin: 0; max-width: 48ch; line-height: 1.4; }
+body .promise-reading p { margin: 0; max-width: 45ch; line-height: 1.4; }
 body .promise-reading :is(h3, p) > [lang] { line-height: inherit; }
 body .promise-reading p + p { margin-top: .8em; }
 body .promise-reading p strong { font-size: inherit; }

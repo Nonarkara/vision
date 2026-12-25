@@ -47,6 +47,7 @@ export const PAGES = {
   '/games': 'games',
   '/everyday': 'everyday',
   '/colour': 'colour',
+  '/history': 'history',
   '/research': 'research',
   '/system': 'system',
   '/legal': 'legal',
