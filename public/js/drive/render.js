@@ -1,14 +1,14 @@
 // The live 3D view and its instrument overlay. The original painter remains the
 // working fallback for unavailable/lost WebGL; it never blocks the lesson.
-import { at } from './track.js?v=1.31.0'
-import { FrameMesh } from './mesh.js?v=1.31.0'
-import { createGpu, SKIES } from './gpu.js?v=1.31.0'
-import { streetMesh, movingMesh } from './scene.js?v=1.31.0'
-import { cameraState, screenPoint } from './vehicle.js?v=1.31.0'
-import { createMarks, insight, lampsNear } from './marks.js?v=1.31.0'
-import { drawWindshield } from './perspective.js?v=1.31.0'
-import { labelName } from './draw.js?v=1.31.0'
-import { ITEMS, offset } from './street.js?v=1.31.0'
+import { at } from './track.js?v=1.31.1'
+import { FrameMesh } from './mesh.js?v=1.31.1'
+import { createGpu, SKIES } from './gpu.js?v=1.31.1'
+import { streetMesh, movingMesh } from './scene.js?v=1.31.1'
+import { cameraState, screenPoint } from './vehicle.js?v=1.31.1'
+import { createMarks, insight, lampsNear } from './marks.js?v=1.31.1'
+import { drawWindshield } from './perspective.js?v=1.31.1'
+import { labelName } from './draw.js?v=1.31.1'
+import { ITEMS, offset } from './street.js?v=1.31.1'
 
 // Exact segment/box intersection in each building's own horizontal frame.
 // A long bus on a bend must not put its follow camera inside a shophouse.
@@ -141,8 +141,8 @@ const WORDS={
 }
 /** Words beside the strip and the sight line, so neither needs a legend. */
 function explainRoad(g,view,car,world,w,h,language,occupied) {
-  const info=insight(car,world)
-  if(!info)return
+  const info=insight(car,world),words=[]
+  if(!info)return words
   const place=(s,side,text,colour)=>{
     const p=offset(at(car.route,s),side),q=screenPoint(view,{...p,z:.1},w,h)
     if(!q||q.x<0||q.x>w||q.y<0||q.y>h-22)return
@@ -150,11 +150,12 @@ function explainRoad(g,view,car,world,w,h,language,occupied) {
     const tw=g.measureText(text).width+12,x=Math.max(4,Math.min(w-tw-4,q.x+6)),y=Math.min(h-24,q.y-10),box={x,y,right:x+tw,bottom:y+20}
     if(occupied.some(o=>o.x<box.right&&o.right>x&&o.y<box.bottom&&o.bottom>y))return
     occupied.push(box)
-    g.fillStyle='#051230';g.fillRect(x,y,tw,20);g.fillStyle=colour;g.fillText(text,x+6,y+14)
+    words.push(()=>{g.font='600 12px "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif';g.fillStyle='#051230';g.fillRect(x,y,tw,20);g.fillStyle=colour;g.fillText(text,x+6,y+14)})
   }
   const wanted=Math.round(info.gap)
   place(info.start+info.wanted*.5,1.05,WORDS.wants[language](wanted)+(info.reacting&&info.has!=null?WORDS.has[language](Math.round(info.has)):''),info.signal?'#eb5324':'#ebd3a2')
   place(car.s+info.sight,2.7,WORDS.sight[language](Math.round(info.sight)),'#ebd3a2')
+  return words
 }
 function cockpit(g,car,view,w,h) {
   // A right-hand-drive wheel and a real speed dial, not an invented dashboard.
@@ -231,8 +232,10 @@ export function createDriveView(canvas) {
       })
       weatherGlass(g,now,w,h,mode,view)
       const occupied=[{x:w-56,y:0,right:w,bottom:54}]
-      if(explain)explainRoad(g,view,me,now,w,h,language,occupied)
+      // Places are claimed first and drawn last: a bracket must not cross a word.
+      const words=explain?explainRoad(g,view,me,now,w,h,language,occupied):[]
       detections(g,view,me,now,w,h,language,occupied)
+      for(const draw of words)draw()
       if(mode==='driver')cockpit(g,me,view,w,h)
       if(car.blind){
         if(!outside){g.fillStyle='rgba(5,18,48,.97)';g.fillRect(0,0,w,h)}

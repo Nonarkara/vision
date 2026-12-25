@@ -94,5 +94,7 @@
 }
 
 .recon-opening .pipe-scroll svg { min-width: 0; }
-.recon-opening .diagram { color: var(--ivory); }
+/* The cameras and their labels are ivory, so they need the dark field. */
+.recon-opening .pipe-scroll { margin-top: 0; padding: 16px; background: var(--indigo); }
+.recon-opening .diagram { display: block; color: var(--ivory); }
 .recon-opening .diagram text { font-size: 18px; }

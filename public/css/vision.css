@@ -129,7 +129,7 @@
      WenQuanYi subset holds 356 characters and the site uses 927, so leading with
      it set single words in two fonts. It remains for a device with none. */
   --zh: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "WenQuanYi Micro Hei", "IBM Plex Sans Thai", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+  --mono: "IBM Plex Mono", "IBM Plex Sans Thai", ui-monospace, "SF Mono", monospace;
 
   --gutter: clamp(16px, 3.2vw, 52px);
   --gap: clamp(16px, 1.8vw, 28px);
@@ -782,6 +782,8 @@ figcaption { font-size: var(--read); padding-top: 12px; max-width: 45ch; }
    shrinking into illegibility. */
 .pipe-scroll { overflow-x: auto; scrollbar-width: thin; }
 .pipe-scroll svg { min-width: 780px; }
+.swipe-note { display: none; }
+@media (max-width: 820px) { .swipe-note { display: block; margin: 12px 0 4px; } }
 .flow-fig { margin: 0; }
 .pipe-figure { padding: 0 var(--gutter) clamp(32px, 4vw, 56px); }
 

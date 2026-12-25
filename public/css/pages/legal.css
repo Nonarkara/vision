@@ -1,6 +1,6 @@
 /* /legal — plain terms. Only what vision.css lacks. */
 
-.terms h2 { font-size: clamp(2rem, 2.2vw + 1rem, 3.25rem); }
+.terms h2 { font-size: clamp(1.875rem, 2.9vw, 3.25rem); }
 .terms .prose h3:first-child { margin-top: 0; }
 .updated { margin: 16px 0 0; }
 

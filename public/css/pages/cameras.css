@@ -70,7 +70,7 @@
 .map-zoom { padding: 0 12px; font-size: var(--micro); color: var(--gray); }
 .legend { list-style: none; margin: 0; padding: 12px 16px 0; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--gray); }
 .legend li { display: flex; align-items: center; }
-.map-hint { margin: 0; padding: 8px 16px 0; color: var(--gray); }
+.map-hint { margin: 0; padding: 8px 16px 14px; color: var(--gray); }
 .picked { display: flex; flex-direction: column; gap: 4px; font-family: var(--sans); }
 html[data-lang="th"] .picked { font-family: var(--thai); }
 .picked .micro { color: var(--gray); }
@@ -142,6 +142,7 @@ html[data-lang="th"] .picked { font-family: var(--thai); }
 /* The map gets the working area; its introduction stays in one compact group. */
 .opening-map .opening-text { align-self: start; gap: 16px; padding-block: 24px; }
 .opening-map .opening-note { padding: 0 var(--gutter) 24px; }
+@media (max-width: 900px) { .opening-map .opening-note { padding-top: 14px; } }
 .opening-map .opening-note .lede { font-size: var(--read); line-height: 1.5; }
 .opening-map .opening-note .prose { font-size: var(--read); line-height: 1.5; margin-top: 16px; }
 .opening-map .map-view { height: clamp(380px, calc(100svh - var(--rail-height) - 352px), 760px); min-height: 380px; }

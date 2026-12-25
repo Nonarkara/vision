@@ -1,7 +1,7 @@
 /* Gesture uses the approved house superfamily, including its Thai and Chinese faces. */
 :root { --play:var(--sans); }
 /* ── the room ───────────────────────────────────────────────────────────── */
-.finger-room { background: var(--ivory); color: var(--indigo); padding: 1rem; margin: 0 var(--gutter) }
+.finger-room { background: var(--ivory); color: var(--indigo); padding: 1rem 0; margin: 0 var(--gutter) }
 
 /* The modes and the sentence that explains them, on one line: a row of
    buttons with a long empty band to the right of it is a void, not a header. */

@@ -33,7 +33,9 @@
    cost the page a single point of contrast. */
 .hero-veil { position: absolute; inset: 0; background: rgba(5, 18, 48, 0.70); }
 .hero-text { position: relative; z-index: 1; padding: 12px var(--gutter) clamp(56px, 8vw, 120px); max-width: 1400px; }
-.hero h1 { font-size: clamp(2rem, 10vw, 9.5rem); line-height: 0.92; letter-spacing: -0.035em; text-transform: uppercase; overflow-wrap: normal; word-break: normal; hyphens: manual; color: var(--ivory); }
+/* The black block behind the reversed word is as tall as the face, 1.3em. A
+   line closer than 1.08 lets it cover the feet of the line above. */
+.hero h1 { font-size: clamp(2rem, 10vw, 8.5rem); line-height: 1.08; letter-spacing: -0.035em; text-transform: uppercase; overflow-wrap: normal; word-break: normal; hyphens: manual; color: var(--ivory); }
 .hero h1 [lang="th"] { text-transform: none; font-size: 0.62em; line-height: 1.08; letter-spacing: 0; }
 /* The reversed word. It was Ivory Buff type on a photograph already full of
    Ivory Buff type, so it read as a hole punched in the line rather than as
@@ -42,7 +44,7 @@
    word read as a mark and not as a gap. */
 .hero h1 em { font-style: normal; color: var(--ivory); background: var(--black); padding: 0 0.06em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 @container (min-width: 1px) {
-  .hero h1 { font-size: clamp(2rem, 10.5cqi, 9.5rem); }
+  .hero h1 { font-size: clamp(2rem, 10.5cqi, 8.5rem); }
 }
 .hero-lede { font-size: clamp(1.25rem, 1.2vw + 0.9rem, 2rem); font-weight: 600; max-width: 30ch; margin: 28px 0 0; color: var(--ivory); }
 .hero-cap { position: absolute; right: var(--gutter); bottom: 16px; margin: 0; color: var(--ivory); text-align: right; max-width: 45ch; }
@@ -64,11 +66,13 @@
   .hero { padding-top: 48px; }
   .hero-cap { left: var(--gutter); right: var(--gutter); text-align: left; bottom: 12px; }
   .hero-text { padding-bottom: 72px; }
-  .hero h1 { line-height: 0.96; }
 }
 
 /* ── Chapters on this page talk bigger ───────────────────────────── */
-.story .chapter h2, .exhibits h2 { font-size: clamp(2.5rem, 4vw + 1rem, 5.5rem); }
+.exhibits h2 { font-size: clamp(2.5rem, 4vw + 1rem, 5.5rem); }
+/* "understanding" has to fit its column whole. */
+.story .chapter h2 { font-size: clamp(2.25rem, 3.4vw, 3.5rem); }
+@media (min-width: 761px) { .story .chapter { grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); } }
 .story .chapter h2 [lang="th"] { font-size: 0.72em; }
 .story .prose .big { font-size: clamp(1.25rem, 1vw + 1rem, 1.75rem); font-weight: 600; line-height: 1.4; }
 .story .prose .big[lang="th"] { line-height: 1.65; }
@@ -98,9 +102,9 @@
 .question { background: var(--ivory); color: var(--black); padding: clamp(64px, 10vw, 160px) var(--gutter); }
 .question p {
   margin: 0; font-family: var(--sans); font-weight: 700; text-transform: uppercase;
-  font-size: clamp(2.75rem, 8.5vw, 9rem); line-height: 0.9; letter-spacing: -0.03em;
+  font-size: clamp(2.75rem, 8.5vw, 9rem); line-height: 1.08; letter-spacing: -0.03em;
 }
-.question p[lang="th"] { font-family: var(--thai); text-transform: none; letter-spacing: 0; line-height: 1.2; font-size: clamp(2.25rem, 6vw, 6.5rem); }
+.question p[lang="th"] { font-family: var(--thai); text-transform: none; letter-spacing: 0; line-height: 1.5; font-size: clamp(2.25rem, 6vw, 6.5rem); }
 .question em { font-style: normal; background: var(--black); color: var(--ivory); padding: 0 0.1em; }
 
 /* ── The live wall ──────────────────────────────────────────────── */
@@ -156,11 +160,11 @@
 .drill-tile.is-yours .drill-num { background: var(--ivory); color: var(--black); }
 .drill-tile:focus-visible { outline: 3px solid var(--ivory); outline-offset: 2px; }
 
-.drill-say { white-space: pre-line; color: var(--text); }
+.drill-say { white-space: pre-line; color: var(--ivory); }
 .drill-log { width: 100%; border-collapse: collapse; margin-top: var(--gap); font-size: var(--micro); }
 .drill-log caption { text-align: start; padding-bottom: 8px; color: var(--gray); }
 .drill-log th, .drill-log td { padding: 6px 10px; text-align: start; border-bottom: 1px solid var(--rule); }
-.drill-log th { font-weight: 600; color: var(--text); white-space: nowrap; }
+.drill-log th { font-weight: 600; color: var(--ivory); white-space: nowrap; }
 .drill-log td { font-family: var(--mono); color: var(--gray); }
 .drill-log td.ok { color: var(--ivory); }
 .drill-log td.miss { color: var(--jasper); }

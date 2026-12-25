@@ -2890,3 +2890,11 @@ Count the cars is now a moving 3D street: cars cross a line for 20 seconds, the 
 The gate passed 488 tests and the font, handbook, site, import, privacy, docs and palette checks. Two independent reviews found ten and six points; all were fixed. Browser checks covered 390 to 1920 px in Thai, English and Chinese.
 
 Not checked: Safari, Firefox, a real phone, a screen reader, or children using the site. In our own measurement the detector counted 36 of 41 cars.
+
+### Release 1.31.1 — Walkthrough repairs — 2026-12-25
+
+A page-by-page walkthrough at 1440, 1024 and 390 px in Thai, English and Chinese, in Chromium and in Safari's engine, found faults the checks do not see. Repaired: black word-blocks covering neighbouring lines on Story; words split in half on Story, Terms, Research, Drive and phone handbook tables; dark text on black in the Story test; an ivory drawing on ivory in Reconstruct; the missing footer on Colour; half-empty handbook chapters on wide screens; road labels crossed by detection brackets in Drive; detection labels cut off at the picture's edge or covering each other; Thai captions falling back to a system face. Wide drawings on phones now say they can be swiped.
+
+The gate passed 492 tests and the font, handbook, site, import, privacy, docs, palette and slop checks. One independent review found no blocker and five points; all were fixed. Used by hand in both engines: the counting game to its result, the picture lesson through to a guess, Drive's four tries, Gesture's number buttons, the History tabs and the Story test.
+
+Not checked: Firefox, a real phone, a screen reader, or children using the site. In a tight crowd, labels of less sure detections still sit partly under the surer ones.

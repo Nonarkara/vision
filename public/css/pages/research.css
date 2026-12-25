@@ -19,6 +19,8 @@
 
 .questions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
 .questions h3 { margin-top: 0; }
+/* Each question is already a column: do not split it into two more. */
+.chapter-body.questions > .prose:not(p) { columns: 1; }
 
 /* A research case study: diagrams remain readable as columns become rows. */
 .tagid-case h2 { font-size: clamp(2.5rem, 4vw, 4rem); }
