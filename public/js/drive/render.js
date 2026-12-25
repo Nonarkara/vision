@@ -1,14 +1,14 @@
 // The live 3D view and its instrument overlay. The original painter remains the
 // working fallback for unavailable/lost WebGL; it never blocks the lesson.
-import { at } from './track.js?v=1.31.1'
-import { FrameMesh } from './mesh.js?v=1.31.1'
-import { createGpu, SKIES } from './gpu.js?v=1.31.1'
-import { streetMesh, movingMesh } from './scene.js?v=1.31.1'
-import { cameraState, screenPoint } from './vehicle.js?v=1.31.1'
-import { createMarks, insight, lampsNear } from './marks.js?v=1.31.1'
-import { drawWindshield } from './perspective.js?v=1.31.1'
-import { labelName } from './draw.js?v=1.31.1'
-import { ITEMS, offset } from './street.js?v=1.31.1'
+import { at } from './track.js?v=1.31.2'
+import { FrameMesh } from './mesh.js?v=1.31.2'
+import { createGpu, SKIES } from './gpu.js?v=1.31.2'
+import { streetMesh, movingMesh } from './scene.js?v=1.31.2'
+import { cameraState, screenPoint } from './vehicle.js?v=1.31.2'
+import { createMarks, insight, lampsNear } from './marks.js?v=1.31.2'
+import { drawWindshield } from './perspective.js?v=1.31.2'
+import { labelName } from './draw.js?v=1.31.2'
+import { ITEMS, offset } from './street.js?v=1.31.2'
 
 // Exact segment/box intersection in each building's own horizontal frame.
 // A long bus on a bend must not put its follow camera inside a shophouse.

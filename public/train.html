@@ -20,12 +20,12 @@
   </section>
 
 <section class="video-lesson" data-video-lesson aria-labelledby="lesson-title">
-<div class="lesson-topline"><h2 id="lesson-title"><span class="th" lang="th">เลือกวิธีเรียนรู้</span><span class="en" lang="en">Choose a lesson</span><span class="zh" lang="zh-Hans">选择学习方式</span></h2><span class="micro"><span class="th" lang="th">วิดีโอเดียว · สามวิธีเรียนรู้</span><span class="en" lang="en">One video · three ways to learn</span></span><a class="lesson-jump" href="#three-ways"><span class="th" lang="th">ภาพเดียว สามคำตอบ</span><span class="en" lang="en">One picture, three answers</span></a></div><div class="lesson-methods" role="group" data-aria-th="วิธีเรียนรู้" data-aria-en="Learning method">
+<div class="lesson-topline"><h2 id="lesson-title"><span class="th" lang="th">เลือกวิธีเรียนรู้</span><span class="en" lang="en">Choose a lesson</span><span class="zh" lang="zh-Hans">选择学习方式</span></h2><span class="micro"><span class="th" lang="th">วิดีโอเดียว · สามวิธีเรียนรู้</span><span class="en" lang="en">One video · three ways to learn</span></span><a class="lesson-jump" href="#three-ways"><span class="th" lang="th">ภาพเดียว สามคำตอบ</span><span class="en" lang="en">One picture, three answers</span></a></div><div class="lesson-methods" role="group" data-aria-th="วิธีเรียนรู้" data-aria-en="Learning method" data-aria-zh="学习方法">
 <button class="training-choice" data-method="supervised" aria-pressed="true"><strong><span class="th" lang="th">บอกคำตอบ</span><span class="en" lang="en">Give answers</span><span class="zh" lang="zh-Hans">给答案</span></strong><span><span class="th" lang="th">ให้ตัวอย่างพร้อมคำตอบ แล้วเครื่องจะลองเดาจากคำตอบเหล่านั้น</span><span class="en" lang="en">Give examples with answers. The computer guesses using those answers.</span><span class="zh" lang="zh-Hans">给出带答案的例子，电脑会根据这些答案来猜。</span></span></button><button class="training-choice" data-method="unsupervised" aria-pressed="false"><strong><span class="th" lang="th">หาความคล้าย</span><span class="en" lang="en">Find patterns</span><span class="zh" lang="zh-Hans">找相似</span></strong><span><span class="th" lang="th">ให้ภาพโดยไม่บอกคำตอบ แล้วเครื่องจะจัดกลุ่มภาพที่คล้ายกัน</span><span class="en" lang="en">Give pictures without answers. The computer groups similar ones.</span><span class="zh" lang="zh-Hans">给出没有答案的图片，电脑会把相似的图片分组。</span></span></button><button class="training-choice" data-method="reinforcement" aria-pressed="false"><strong><span class="th" lang="th">ให้รางวัล</span><span class="en" lang="en">Give rewards</span><span class="zh" lang="zh-Hans">给奖励</span></strong><span><span class="th" lang="th">ให้คะแนนหลังเครื่องลงมือทำ ครั้งต่อไปเครื่องจะเอนเอียงไปทางการกระทำที่ได้คะแนนดี</span><span class="en" lang="en">Give a score after an action. Future choices favour actions that scored well.</span><span class="zh" lang="zh-Hans">在动作完成后打分，之后会更倾向于选择得分高的动作。</span></span></button>
 </div>
 <div class="room-grid lesson-grid"><div class="bench lesson-bench">
 <div class="bench-caption"><span><span class="th" lang="th">ภาพที่เครื่องเห็น</span><span class="en" lang="en">Camera view</span><span class="zh" lang="zh-Hans">摄像头画面</span></span><span data-lesson-source></span></div>
-<div class="bench-view" id="teach-video"><canvas data-lesson-view role="img" data-aria-th="วิดีโอและคำตอบจากวิธีที่เลือก" data-aria-en="Video with the selected learner’s result"></canvas><div class="lesson-overlay" data-lesson-result></div></div><p class="readout lesson-prediction" data-lesson-explain></p>
+<div class="bench-view" id="teach-video"><canvas data-lesson-view role="img" data-aria-th="วิดีโอและคำตอบจากวิธีที่เลือก" data-aria-en="Video with the selected learner’s result" data-aria-zh="带所选学习器结果的视频"></canvas><div class="lesson-overlay" data-lesson-result></div></div><p class="readout lesson-prediction" data-lesson-explain></p>
 
 <div class="lesson-scenes" data-practice-controls hidden><p class="micro"><span class="th" lang="th">เปลี่ยนภาพที่แสดง · ยังไม่บันทึกภาพ</span><span class="en" lang="en">Change the view · this does not save a picture</span><span class="zh" lang="zh-Hans">切换画面 · 不会保存图片</span></p><div class="controls" role="group" data-aria-th="ฉากในวิดีโอฝึก" data-aria-en="Practice video scene" data-aria-zh="练习视频场景"><button class="btn" type="button" data-practice-scene="busy" aria-pressed="false"><span class="th" lang="th">รถแน่น</span><span class="en" lang="en">Busy</span><span class="zh" lang="zh-Hans">繁忙</span></button><button class="btn" type="button" data-practice-scene="quiet" aria-pressed="false"><span class="th" lang="th">ถนนโล่ง</span><span class="en" lang="en">Quiet</span><span class="zh" lang="zh-Hans">清静</span></button><button class="btn" type="button" data-practice-scene="auto" aria-pressed="false"><span class="th" lang="th">สลับอัตโนมัติ</span><span class="en" lang="en">Auto</span><span class="zh" lang="zh-Hans">自动切换</span></button></div></div>
 
@@ -47,7 +47,7 @@
 <figure class="lesson-capture" data-lesson-capture hidden><canvas width="224" height="126" data-capture-view role="img" data-aria-th="ภาพล่าสุดที่เก็บไว้ในบทเรียน" data-aria-en="Latest picture saved in the lesson" data-aria-zh="本课最新保存的图片"></canvas><figcaption data-capture-caption></figcaption></figure><p data-lesson-counts class="vh"></p><button class="btn primary" type="button" data-lesson-learn><span class="th" lang="th">เรียนจากคำตอบของฉัน</span><span class="en" lang="en">Learn from my answers</span><span class="zh" lang="zh-Hans">从我的答案中学习</span></button><div class="lesson-samples" data-lesson-samples></div><details class="lesson-rename"><summary><span class="th" lang="th">เปลี่ยนชื่อคำตอบ</span><span class="en" lang="en">Use your own names</span></summary><div class="lesson-labels"><label><span class="th" lang="th">ชื่อกลุ่มแรก</span><span class="en" lang="en">First group name</span><input class="field-input" data-lesson-name="0" maxlength="40" value="Busy road"></label><label><span class="th" lang="th">ชื่อกลุ่มที่สอง</span><span class="en" lang="en">Second group name</span><input class="field-input" data-lesson-name="1" maxlength="40" value="Quiet road"></label></div></details>
 </div>
 <div data-method-panel="unsupervised" hidden><button class="btn primary" type="button" data-lesson-collect><span class="th" lang="th">เก็บภาพแล้วหาสองกลุ่ม</span><span class="en" lang="en">Collect frames &amp; find two groups</span><span class="zh" lang="zh-Hans">收集图片并分成两组</span></button><div class="lesson-groups" data-lesson-groups></div></div>
-<div data-method-panel="reinforcement" hidden><button class="btn primary" type="button" data-lesson-act><span class="th" lang="th">ลองเลือกการกระทำ</span><span class="en" lang="en">Try an action</span><span class="zh" lang="zh-Hans">试着选择行动</span></button><canvas class="lesson-held-frame" data-lesson-held width="224" height="126" hidden role="img" data-aria-th="ภาพที่ค้างไว้เพื่อให้คะแนนการกระทำ" data-aria-en="Held frame for rating this action"></canvas><p data-lesson-action></p><div class="controls"><button class="btn" type="button" data-reward="1" disabled><span class="th" lang="th">✓ เหมาะสม · +1</span><span class="en" lang="en">✓ Good choice · +1</span><span class="zh" lang="zh-Hans">✓ 合适 · +1</span></button><button class="btn" type="button" data-reward="-1" disabled><span class="th" lang="th">× ไม่เหมาะ · −1</span><span class="en" lang="en">× Wrong choice · −1</span><span class="zh" lang="zh-Hans">× 不合适 · −1</span></button></div><p class="micro" data-lesson-rewards></p></div>
+<div data-method-panel="reinforcement" hidden><button class="btn primary" type="button" data-lesson-act><span class="th" lang="th">ลองเลือกการกระทำ</span><span class="en" lang="en">Try an action</span><span class="zh" lang="zh-Hans">试着选择行动</span></button><canvas class="lesson-held-frame" data-lesson-held width="224" height="126" hidden role="img" data-aria-th="ภาพที่ค้างไว้เพื่อให้คะแนนการกระทำ" data-aria-en="Held frame for rating this action" data-aria-zh="用于给这一动作打分的定格画面"></canvas><p data-lesson-action></p><div class="controls"><button class="btn" type="button" data-reward="1" disabled><span class="th" lang="th">✓ เหมาะสม · +1</span><span class="en" lang="en">✓ Good choice · +1</span><span class="zh" lang="zh-Hans">✓ 合适 · +1</span></button><button class="btn" type="button" data-reward="-1" disabled><span class="th" lang="th">× ไม่เหมาะ · −1</span><span class="en" lang="en">× Wrong choice · −1</span><span class="zh" lang="zh-Hans">× 不合适 · −1</span></button></div><p class="micro" data-lesson-rewards></p></div>
 
 <p class="readout" data-lesson-status role="status"></p>
 <button class="btn" type="button" data-lesson-reset><span class="th" lang="th">ล้างบทเรียนนี้แล้วเริ่มใหม่</span><span class="en" lang="en">Clear this lesson &amp; start again</span></button>
@@ -63,7 +63,7 @@
 <div class="three-ways-stage">
 <button class="btn primary" type="button" data-three-ask><span class="th" lang="th">ถามทั้งสาม</span><span class="en" lang="en">Ask all three</span></button>
 <p class="readout" data-three-status role="status"></p>
-<canvas data-three-view width="224" height="126" role="img" data-aria-th="ภาพที่ถามทั้งสาม" data-aria-en="The picture asked to all three" hidden></canvas>
+<canvas data-three-view width="224" height="126" role="img" data-aria-th="ภาพที่ถามทั้งสาม" data-aria-en="The picture asked to all three" data-aria-zh="同时问三种方法的图片" hidden></canvas>
 </div>
 <div class="three-ways-cards" aria-live="polite">
 <article class="three-way" data-way="supervised">
@@ -155,7 +155,7 @@
       <span class="chapter-no">01</span>
       <h2 id="room-title"><span class="th" lang="th">ให้มันดูตัวอย่าง</span><span class="en" lang="en">Show it examples</span></h2>
       <p class="prose"><span class="th" lang="th">ให้เครื่องดูภาพของแต่ละกลุ่ม กด “เพิ่มตัวอย่าง” ตอนที่เห็นสิ่งนั้น ลองเก็บกลุ่มละ 10 ภาพจากหลายมุม แล้วกด “ฝึกแล้วลองทาย”</span><span class="en" lang="en">Show it each group. Press “Add example” when that thing is in the picture. Aim for 10 pictures per group from different angles. Then press “Train and try it”.</span></p>
-      <details class="lesson-steps"><summary><span class="th" lang="th">ดูขั้นตอนทีละข้อ</span><span class="en" lang="en">Step-by-step instructions</span></summary><ol class="manual" data-manual data-aria-th="วิธีใช้ห้องนี้" data-aria-en="How to use this room">
+      <details class="lesson-steps"><summary><span class="th" lang="th">ดูขั้นตอนทีละข้อ</span><span class="en" lang="en">Step-by-step instructions</span></summary><ol class="manual" data-manual data-aria-th="วิธีใช้ห้องนี้" data-aria-en="How to use this room" data-aria-zh="如何使用本页">
         <li data-step="camera">
           <span class="manual-n" aria-hidden="true">1</span>
           <span class="manual-body">
@@ -193,13 +193,13 @@
     </header>
 
     <div class="room-grid">
-      <div class="bench room-bench" data-aria-th="สิ่งที่เครื่องเห็นตอนนี้" data-aria-en="What the machine sees now">
+      <div class="bench room-bench" data-aria-th="สิ่งที่เครื่องเห็นตอนนี้" data-aria-en="What the machine sees now" data-aria-zh="机器现在看到的画面">
         <div class="bench-caption">
           <span class="label"><span class="th" lang="th">ภาพที่เครื่องเห็นตอนนี้</span><span class="en" lang="en">What it sees now</span></span>
           <span class="num" data-model-state></span>
         </div>
         <div class="bench-view">
-          <canvas data-view role="img" data-aria-th="ภาพปัจจุบัน: กล้องของคุณ กล้องสาธารณะ หรือรูปถ่าย" data-aria-en="The current picture: your camera, a public camera or your photo"></canvas>
+          <canvas data-view role="img" data-aria-th="ภาพปัจจุบัน: กล้องของคุณ กล้องสาธารณะ หรือรูปถ่าย" data-aria-en="The current picture: your camera, a public camera or your photo" data-aria-zh="当前画面：你的摄像头、公共摄像头或你的照片"></canvas>
           <div class="bench-state" data-view-state>…</div>
         </div>
         <div class="controls">
@@ -219,7 +219,7 @@
         </div>
 <div class="demo-test" data-demo-test hidden><p class="micro"><span class="th" lang="th">ลองภาพวาดใหม่ที่ไม่ได้ใช้ฝึก แล้วดูคำตอบด้านบน นี่เป็นภาพวาด ไม่ใช่การทดสอบกับถนนจริง</span><span class="en" lang="en">Try a new drawing it did not train on. Watch the answer above. These are drawings, not a test on real roads.</span></p><div class="controls"><button class="btn" type="button" data-test-scene="busy"><span class="th" lang="th">ลองถนนรถแน่น</span><span class="en" lang="en">Try a busy road</span></button><button class="btn" type="button" data-test-scene="empty"><span class="th" lang="th">ลองถนนโล่ง</span><span class="en" lang="en">Try an empty road</span></button></div></div>
         <details class="training-curve"><summary><span class="th" lang="th">ดูว่ามันทายผิดน้อยลงยังไง</span><span class="en" lang="en">See how its mistakes shrink</span></summary>          <div class="bench">
-            <div class="bench-view curve-view"><canvas data-curve role="img" data-aria-th="เส้นฝึก: ค่าผิดพลาดและความแม่นในแต่ละรอบ" data-aria-en="Training curve: loss and accuracy per pass"></canvas></div>
+            <div class="bench-view curve-view"><canvas data-curve role="img" data-aria-th="เส้นฝึก: ค่าผิดพลาดและความแม่นในแต่ละรอบ" data-aria-en="Training curve: loss and accuracy per pass" data-aria-zh="训练曲线：每轮的损失和准确率"></canvas></div>
 
           </div></details>
         <p class="readout live-say" data-live-say aria-live="polite"></p>
@@ -231,7 +231,7 @@
           <label class="label" for="preset"><span class="th" lang="th">หรือเลือกกลุ่มแบบอื่น</span><span class="en" lang="en">Or pick another pair</span></label>
           <select id="preset" class="field-input" data-preset></select><svg class="select-mark" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
         </div>
-        <ol class="klasses" data-classes data-aria-th="กลุ่มทั้งหมด" data-aria-en="Groups"></ol>
+        <ol class="klasses" data-classes data-aria-th="กลุ่มทั้งหมด" data-aria-en="Groups" data-aria-zh="分组"></ol>
         <div class="controls room-more">
           <button class="btn" type="button" data-add-class>+ <span class="th" lang="th">เพิ่มกลุ่ม</span><span class="en" lang="en">Add a group</span></button>
           <button class="btn" type="button" data-demo><span class="th" lang="th">↻ เริ่มกิจกรรมภาพวาดถนน</span><span class="en" lang="en">↻ Start the drawn-road activity</span></button>
@@ -285,7 +285,7 @@
       </div>
 
       <figure class="bench map">
-        <div class="bench-view map-view"><canvas data-map role="img" data-aria-th="แผนที่ตัวอย่างของคุณในสองมิติ พร้อมภาพปัจจุบัน" data-aria-en="Map of your examples in two dimensions, with the current picture"></canvas></div>
+        <div class="bench-view map-view"><canvas data-map role="img" data-aria-th="แผนที่ตัวอย่างของคุณในสองมิติ พร้อมภาพปัจจุบัน" data-aria-en="Map of your examples in two dimensions, with the current picture" data-aria-zh="你的样本的二维分布图，含当前画面"></canvas></div>
         <div class="bench-caption"><span data-legend></span></div>
         <figcaption class="bench-caption map-caption"><span class="th" lang="th">ตัวเลข 1,280 ตัวของตัวอย่างแต่ละภาพถูกบีบเหลือ 2 ตัวด้วยการวิเคราะห์องค์ประกอบหลัก (PCA) รูปทรงบอกกลุ่ม วงสีส้มคือภาพตอนนี้ เส้นบางชี้ไปยังเพื่อนบ้านที่กำลังโหวต นี่เป็นเพียงเงา จุดที่ใกล้กันใน 1,280 มิติอาจดูห่างกันบนแผนที่นี้</span><span class="en" lang="en">Each example's 1,280 numbers squeezed to 2 by principal component analysis (PCA). Shapes mark classes; the orange ring is the picture now; thin lines run to the neighbours currently voting. It is only a shadow — points close in 1,280 dimensions can look far apart here.</span></figcaption>
       </figure>
@@ -322,7 +322,7 @@
       </aside>
 
       <div class="bench judge-bench">
-        <div class="controls" role="group" data-aria-th="ตัดสินด้วยวิธีใด" data-aria-en="Judge with">
+        <div class="controls" role="group" data-aria-th="ตัดสินด้วยวิธีใด" data-aria-en="Judge with" data-aria-zh="用什么来判断">
           <button class="btn" type="button" data-judge-mode="layer" aria-pressed="true"><span class="th" lang="th">ใช้คำตอบหลังฝึก</span><span class="en" lang="en">Use the trained layer</span></button>
           <button class="btn" type="button" data-judge-mode="knn" aria-pressed="false"><span class="th" lang="th">ใช้ภาพที่คล้ายกัน</span><span class="en" lang="en">Use nearest neighbours</span></button>
           <button class="btn" type="button" data-judge-mode="both" aria-pressed="false"><span class="th" lang="th">ทั้งสองวิธีเทียบกัน</span><span class="en" lang="en">Race both</span></button>

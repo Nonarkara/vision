@@ -382,7 +382,7 @@ function docNav(spec) {
   if (spec.route === '/handbook/glossary') links.push(pair('/handbook/reading', 'รายการอ่าน', 'Reading list', 'doc-next'))
   if (spec.route === '/handbook/reading') links.push(pair('/handbook/glossary', 'อภิธานศัพท์', 'Glossary', 'doc-next'))
   if (spec.route === '/handbook/actions') links.push(pair('/handbook/glossary', 'อภิธานศัพท์', 'Glossary', 'doc-next'))
-  return `<nav class="doc-nav" data-aria-th="ไปยังหน้าอื่นในคู่มือ" data-aria-en="Other handbook pages">${links.join('')}</nav>`
+  return `<nav class="doc-nav" data-aria-th="ไปยังหน้าอื่นในคู่มือ" data-aria-en="Other handbook pages" data-aria-zh="手册其他页面">${links.join('')}</nav>`
 }
 
 function tocBlock(toc) {
