@@ -3,11 +3,11 @@
 // without telling you. The street is ours, so for once the true number is known
 // and nobody has to referee.
 
-import { t, n, onLang } from '../core/i18n.js?v=1.31.1'
-import { detect } from '../ml/detector.js?v=1.31.1'
-import { createPassing } from '../cv/passing.js?v=1.31.1'
-import { drawDetections, IVORY, BLACK } from '../cv/draw.js?v=1.31.1'
-import { paint, readyDetector } from './common.js?v=1.31.1'
+import { t, n, onLang } from '../core/i18n.js?v=1.31.2'
+import { detect } from '../ml/detector.js?v=1.31.2'
+import { createPassing } from '../cv/passing.js?v=1.31.2'
+import { drawDetections, IVORY, BLACK } from '../cv/draw.js?v=1.31.2'
+import { paint, readyDetector } from './common.js?v=1.31.2'
 
 export const ROUND_S = 20
 const OVERTIME_S = 4      // a round may run on a little, so it never ends on a car
@@ -53,7 +53,7 @@ export function initTraffic(root) {
     phase = 'opening'
     render()
     try {
-      const { openToyStreet, BUSY, bridgeView } = await import('../drive/toy-street.js?v=1.31.1')
+      const { openToyStreet, BUSY, bridgeView } = await import('../drive/toy-street.js?v=1.31.2')
       street = openToyStreet({ setup: BUSY, viewOf: bridgeView, play: true })
       const [left, right] = street.line
       passing = createPassing({ lineY: () => (left.y + right.y) / 2, minScore: MIN_SCORE })

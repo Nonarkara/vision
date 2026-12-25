@@ -64,7 +64,7 @@
 
 /* ── the room, opened up ────────────────────────────────────────────────── */
 .finger-help { margin: 1.25rem var(--gutter) }
-.finger-help summary { cursor: pointer; font-weight: 600 }
+.finger-help summary { cursor: pointer; font-weight: 600; padding-block: .6rem }
 .finger-help .prose { margin-top: .75rem; max-width: 45ch }
 .finger-help li { margin: .6rem 0 }
 

@@ -60,7 +60,7 @@
   </div></details>
 
 
-  <nav class="recon-toc" data-aria-th="สารบัญห้องนี้" data-aria-en="On this page">
+  <nav class="recon-toc" data-aria-th="สารบัญห้องนี้" data-aria-en="On this page" data-aria-zh="本页内容">
     <a href="#steps"><span class="num">01</span> <span class="th" lang="th">สี่ขั้น</span><span class="en" lang="en">Four steps</span><span class="zh" lang="zh">四步</span></a>
     <a href="#after"><span class="num">02</span> <span class="th" lang="th">หลังจากจุดกระจัดกระจาย</span><span class="en" lang="en">After the sparse cloud</span><span class="zh" lang="zh">稀疏点之后</span></a>
     <a href="#basics"><span class="num">03</span> <span class="th" lang="th">ความคิดพื้นฐาน</span><span class="en" lang="en">The basic idea</span><span class="zh" lang="zh">基本想法</span></a>
@@ -75,7 +75,7 @@
       <h2 id="steps-h"><span class="th" lang="th">โครงสร้างจากการเคลื่อนที่</span><span class="en" lang="en">Structure from motion</span><span class="zh" lang="zh">从运动恢复结构</span></h2>
     </header>
     <div class="chapter-body">
-      <ol class="steps" data-aria-th="สี่ขั้นของ Structure-from-Motion" data-aria-en="The four Structure-from-Motion steps">
+      <ol class="steps" data-aria-th="สี่ขั้นของ Structure-from-Motion" data-aria-en="The four Structure-from-Motion steps" data-aria-zh="运动恢复结构的四个步骤">
         <li><strong><span class="th" lang="th">หาจุดเด่น</span><span class="en" lang="en">Find features</span><span class="zh" lang="zh">找出特征</span></strong><br><span class="th" lang="th">มุมและขอบที่ยังจำได้เมื่อกล้องขยับ</span><span class="en" lang="en">Corners and edges you can find again after the camera moves</span><span class="zh" lang="zh">相机移动后仍能再找到的角和边</span></li>
         <li><strong><span class="th" lang="th">จับคู่ข้ามภาพ</span><span class="en" lang="en">Match across views</span><span class="zh" lang="zh">跨视图匹配</span></strong><br><span class="th" lang="th">จุดเดียวกันในคนละเฟรม คู่ที่เรขาคณิตไม่ยอมรับคือคู่ผิด</span><span class="en" lang="en">The same place in two frames. Geometry throws out the rest</span><span class="zh" lang="zh">同一处出现在两帧里。几何关系淘汰其余配对</span></li>
         <li><strong><span class="th" lang="th">ประมาณกล้อง แล้วหาจุดตัด</span><span class="en" lang="en">Cameras, then points</span><span class="zh" lang="zh">先相机，再交点</span></strong><br><span class="th" lang="th">เส้นสายตาสองเส้นที่เหลื่อมกัน ตัดกันที่จุดสามมิติ</span><span class="en" lang="en">Two sight-lines with a gap between them meet at a 3D point</span><span class="zh" lang="zh">两条隔开的视线交于一个三维点</span></li>
@@ -179,15 +179,15 @@
       <div class="bench">
         <div class="demo-grid">
           <div class="stage">
-            <canvas class="stage-camera" data-camera width="640" height="480" tabindex="-1" role="img" data-aria-th="ภาพกล้องของคุณ จุดสีพีชคือแลนด์มาร์กบนใบหน้า" data-aria-en="Your camera, with peach dots on the face landmarks"></canvas>
+            <canvas class="stage-camera" data-camera width="640" height="480" tabindex="-1" role="img" data-aria-th="ภาพกล้องของคุณ จุดสีพีชคือแลนด์มาร์กบนใบหน้า" data-aria-en="Your camera, with peach dots on the face landmarks" data-aria-zh="摄像头画面，面部关键点以桃色圆点标出"></canvas>
             <p class="stage-note" data-camera-note><span class="th" lang="th">กล้องปิด</span><span class="en" lang="en">Camera off</span><span class="zh" lang="zh">相机已关闭</span></p>
           </div>
           <div class="stage">
-            <canvas class="stage-cloud" data-cloud width="640" height="640" tabindex="0" role="img" data-aria-th="เมฆจุดสามมิติของศีรษะ ลากเพื่อหมุน ใช้ปุ่มลูกศรได้" data-aria-en="A 3D head point cloud. Drag to turn it. Arrow keys work too."></canvas>
+            <canvas class="stage-cloud" data-cloud width="640" height="640" tabindex="0" role="img" data-aria-th="เมฆจุดสามมิติของศีรษะ ลากเพื่อหมุน ใช้ปุ่มลูกศรได้" data-aria-en="A 3D head point cloud. Drag to turn it. Arrow keys work too." data-aria-zh="三维头部点云。拖动可旋转，也可用方向键。"></canvas>
             <p class="stage-note" data-cloud-note><span class="th" lang="th">ยังไม่มีจุด · เริ่มเมื่อคุณยินยอม</span><span class="en" lang="en">No points yet · They start after you agree</span><span class="zh" lang="zh">还没有点 · 同意之后才开始</span></p>
           </div>
         </div>
-        <ul class="cover" data-aria-th="มุมที่ยังขาด" data-aria-en="Angles still missing">
+        <ul class="cover" data-aria-th="มุมที่ยังขาด" data-aria-en="Angles still missing" data-aria-zh="尚缺的角度">
           <li data-angle="left"><span><span class="th" lang="th">หันซ้าย</span><span class="en" lang="en">Turn left</span><span class="zh" lang="zh">向左转</span></span><span class="angle-state"><span class="when-missing"><span class="th" lang="th">ยังไม่มี</span><span class="en" lang="en">missing</span><span class="zh" lang="zh">还没有</span></span><span class="when-seen"><span class="th" lang="th">มีแล้ว</span><span class="en" lang="en">seen</span><span class="zh" lang="zh">已看到</span></span></span></li>
           <li data-angle="right"><span><span class="th" lang="th">หันขวา</span><span class="en" lang="en">Turn right</span><span class="zh" lang="zh">向右转</span></span><span class="angle-state"><span class="when-missing"><span class="th" lang="th">ยังไม่มี</span><span class="en" lang="en">missing</span><span class="zh" lang="zh">还没有</span></span><span class="when-seen"><span class="th" lang="th">มีแล้ว</span><span class="en" lang="en">seen</span><span class="zh" lang="zh">已看到</span></span></span></li>
           <li data-angle="up"><span><span class="th" lang="th">เงยหน้า</span><span class="en" lang="en">Look up</span><span class="zh" lang="zh">抬头</span></span><span class="angle-state"><span class="when-missing"><span class="th" lang="th">ยังไม่มี</span><span class="en" lang="en">missing</span><span class="zh" lang="zh">还没有</span></span><span class="when-seen"><span class="th" lang="th">มีแล้ว</span><span class="en" lang="en">seen</span><span class="zh" lang="zh">已看到</span></span></span></li>

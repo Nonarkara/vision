@@ -2898,3 +2898,11 @@ A page-by-page walkthrough at 1440, 1024 and 390 px in Thai, English and Chinese
 The gate passed 492 tests and the font, handbook, site, import, privacy, docs, palette and slop checks. One independent review found no blocker and five points; all were fixed. Used by hand in both engines: the counting game to its result, the picture lesson through to a guess, Drive's four tries, Gesture's number buttons, the History tabs and the Story test.
 
 Not checked: Firefox, a real phone, a screen reader, or children using the site. In a tight crowd, labels of less sure detections still sit partly under the surer ones.
+
+### Release 1.31.2 — Crowded labels, Chinese control names, phone targets — 2026-12-25
+
+Detection labels in a crowd now try more places and then shrink to the number alone; grey "unsure" labels keep off the sure ones where there is room and go underneath them where there is not. On 2,000 seeded random crowds, overlapping label pairs fell from 2,731 to 1,048. Added 44 missing Chinese accessible names. Road and car menus on narrow screens and the Gesture help line are now tall enough to tap. Added `docs/trials/children-trial.md`, not yet run.
+
+Checked: keyboard walk and accessibility tree in Chromium (TH, EN, ZH), touch flows on an emulated iPhone in Safari's engine. Open: many picture descriptions and some control names are still English only in Thai and Chinese. Not checked: Firefox, a real phone, an actual screen reader, children.
+
+Correction: the tag `archive/classroom-1.16.0-zh` is on GitHub.

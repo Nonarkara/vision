@@ -25,7 +25,7 @@
   <section class="drive" data-drive aria-labelledby="track-title" hidden>
     <h2 id="track-title" class="visually-hidden"><span class="th" lang="th">สนามทดสอบ</span><span class="en" lang="en">The test track</span><span class="zh" lang="zh-Hans">测试道路</span></h2>
     <label class="road-picker"><span class="th" lang="th">ถนน</span><span class="en" lang="en">Road</span><span class="zh" lang="zh-Hans">道路</span><select data-road-picker data-aria-th="เลือกถนน" data-aria-en="Choose a road" data-aria-zh="选择道路"></select></label>
-    <div class="scenario-picks" role="group" data-aria-th="เลือกถนน" data-aria-en="Choose a road">
+    <div class="scenario-picks" role="group" data-aria-th="เลือกถนน" data-aria-en="Choose a road" data-aria-zh="选择道路">
       <button class="btn" data-set="layout" data-value="two" aria-pressed="true"><span class="th" lang="th">1 · สองช่องทาง</span><span class="en" lang="en">1 · Two lanes</span><span class="zh" lang="zh-Hans">1 · 双车道</span></button>
       <button class="btn" data-set="layout" data-value="four" aria-pressed="false"><span class="th" lang="th">2 · สี่ช่องทาง</span><span class="en" lang="en">2 · Four lanes</span><span class="zh" lang="zh-Hans">2 · 四车道</span></button>
       <button class="btn" data-set="layout" data-value="practice" aria-pressed="false"><span class="th" lang="th">3 · วงเวียนและแยก</span><span class="en" lang="en">3 · Roundabout &amp; junction</span><span class="zh" lang="zh-Hans">3 · 环岛与路口</span></button>
@@ -71,19 +71,19 @@
           <span class="label"><span class="th" lang="th">มองจากด้านบน</span><span class="en" lang="en">Seen from above</span><span class="zh" lang="zh-Hans">从上方看</span></span>
           <span class="num" data-totals aria-live="off"></span>
         </div>
-        <canvas class="track" data-track role="img" data-aria-th="ภาพจำลองถนนมองจากด้านบน เลือกถนนและรถ เพื่ออ่านสิ่งที่รถเห็นและการตัดสินใจใต้ภาพสามมิติ" data-aria-en="A road simulation from above. Choose a layout and select a car to read what it sees and decides under the 3D picture."></canvas>
+        <canvas class="track" data-track role="img" data-aria-th="ภาพจำลองถนนมองจากด้านบน เลือกถนนและรถ เพื่ออ่านสิ่งที่รถเห็นและการตัดสินใจใต้ภาพสามมิติ" data-aria-en="A road simulation from above. Choose a layout and select a car to read what it sees and decides under the 3D picture." data-aria-zh="俯视的道路模拟。选择布局并选中一辆车，即可在三维画面下方看到它看见了什么、做了什么决定。"></canvas>
         <div class="controls">
           <button class="btn map-play" type="button" data-play aria-pressed="true"><span data-play-label></span></button>
           <button class="btn" type="button" data-all aria-pressed="false"><span class="th" lang="th">ดูขอบเขตกล้องทุกคัน</span><span class="en" lang="en">Show all detection cones</span><span class="zh" lang="zh-Hans">显示所有识别范围</span></button>
         </div>
       </div><div class="knobs">
-          <div class="knob" role="group" data-aria-th="จำนวนรถ" data-aria-en="Traffic">
+          <div class="knob" role="group" data-aria-th="จำนวนรถ" data-aria-en="Traffic" data-aria-zh="车流量">
             <span class="label"><span class="th" lang="th">รถ</span><span class="en" lang="en">Cars</span><span class="zh" lang="zh-Hans">车辆</span></span>
             <button class="btn" data-set="traffic" data-value="6" aria-pressed="true">6</button>
             <button class="btn" data-set="traffic" data-value="12" aria-pressed="false">12</button>
             <button class="btn" data-set="traffic" data-value="24" aria-pressed="false">24</button><button class="btn" data-set="traffic" data-value="32" aria-pressed="false">32</button>
           </div>
-          <div class="knob" role="group" data-aria-th="สภาพอากาศ" data-aria-en="Weather">
+          <div class="knob" role="group" data-aria-th="สภาพอากาศ" data-aria-en="Weather" data-aria-zh="天气">
             <span class="label"><span class="th" lang="th">ฟ้า</span><span class="en" lang="en">Sky</span><span class="zh" lang="zh-Hans">天气</span></span>
             <button class="btn" type="button" data-set="weather" data-value="day" aria-pressed="true"><span class="th" lang="th">กลางวัน</span><span class="en" lang="en">Day</span><span class="zh" lang="zh-Hans">白天</span></button>
             <button class="btn" type="button" data-set="weather" data-value="rain" aria-pressed="false"><span class="th" lang="th">ฝนตก</span><span class="en" lang="en">Rain</span><span class="zh" lang="zh-Hans">雨</span></button>
@@ -96,7 +96,7 @@
             <button class="btn" type="button" data-set="people" data-value="few" aria-pressed="true"><span class="th" lang="th">น้อย</span><span class="en" lang="en">Few</span><span class="zh" lang="zh-Hans">少</span></button>
             <button class="btn" type="button" data-set="people" data-value="many" aria-pressed="false"><span class="th" lang="th">เยอะ</span><span class="en" lang="en">Many</span><span class="zh" lang="zh-Hans">多</span></button>
           </div>
-          <div class="knob" role="group" data-aria-th="สุนัขจรจัด" data-aria-en="Stray dogs">
+          <div class="knob" role="group" data-aria-th="สุนัขจรจัด" data-aria-en="Stray dogs" data-aria-zh="流浪狗">
             <span class="label"><span class="th" lang="th">สุนัข</span><span class="en" lang="en">Dogs</span><span class="zh" lang="zh-Hans">狗</span></span>
             <button class="btn" type="button" data-set="dogs" data-value="none" aria-pressed="false"><span class="th" lang="th">ไม่มี</span><span class="en" lang="en">None</span><span class="zh" lang="zh-Hans">无</span></button>
             <button class="btn" type="button" data-set="dogs" data-value="few" aria-pressed="true"><span class="th" lang="th">น้อย</span><span class="en" lang="en">Few</span><span class="zh" lang="zh-Hans">少</span></button>

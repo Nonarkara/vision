@@ -8,11 +8,11 @@
 //   desired gap, in metres on the road. A line across the lane is as far as its
 //   camera can see. A ring stands under the thing that is setting its speed.
 //   Jasper appears only when the car is reacting to something it has seen.
-import { FrameMesh } from './mesh.js?v=1.31.1'
-import { at, LANE } from './track.js?v=1.31.1'
-import { STREET, offset } from './street.js?v=1.31.1'
-import { sightRange } from './perceive.js?v=1.31.1'
-import { signalHead } from './scene.js?v=1.31.1'
+import { FrameMesh } from './mesh.js?v=1.31.2'
+import { at, LANE } from './track.js?v=1.31.2'
+import { STREET, offset } from './street.js?v=1.31.2'
+import { sightRange } from './perceive.js?v=1.31.2'
+import { signalHead } from './scene.js?v=1.31.2'
 
 const IVORY=[.922,.827,.635],JASPER=[.922,.325,.141],WARM=[1,.74,.42],WHITE=[1,.95,.82],BRAKE=[1,.20,.12]
 const SIGNAL={red:[0,[1,.30,.22]],amber:[1,[1,.74,.25]],green:[2,[.35,.92,.52]]}

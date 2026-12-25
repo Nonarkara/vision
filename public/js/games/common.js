@@ -1,14 +1,13 @@
-// What the three games share: freezing a moment, painting it, the grey
-// "almost saw it" boxes, a polite hunt for a frame with something in it,
-// model-loading progress, and a best score that survives a reload when the
-// browser allows it (and quietly doesn't when it won't).
+// What the three games share: freezing a moment, painting it, a polite hunt
+// for a frame with something in it, model-loading progress, and a best score
+// that survives a reload when the browser allows it.
 
-import { fitCanvas, containRect, clear, drawLabel, GRAY, BLACK } from '../cv/draw.js?v=1.31.1'
-import { detect, loadDetector, DETECTOR_INPUT_WIDTH } from '../ml/detector.js?v=1.31.1'
-import { cocoName } from '../ml/labels.js?v=1.31.1'
-import { createSpecimen } from '../core/specimen.js?v=1.31.1'
-import { t, bi, lang, onLang } from '../core/i18n.js?v=1.31.1'
-import { sleep } from '../core/site.js?v=1.31.1'
+import { fitCanvas, containRect, clear } from '../cv/draw.js?v=1.31.2'
+import { detect, loadDetector, DETECTOR_INPUT_WIDTH } from '../ml/detector.js?v=1.31.2'
+import { cocoName } from '../ml/labels.js?v=1.31.2'
+import { createSpecimen } from '../core/specimen.js?v=1.31.2'
+import { t, bi, lang, onLang } from '../core/i18n.js?v=1.31.2'
+import { sleep } from '../core/site.js?v=1.31.2'
 
 // Low enough that "almost" boxes exist to be shown; every game filters upward.
 export const FLOOR_SCORE = 0.15
@@ -33,23 +32,6 @@ export function paint(canvas, image, { smooth = true } = {}) {
   ctx.drawImage(image, rect.x, rect.y, rect.w, rect.h)
   ctx.imageSmoothingEnabled = true
   return { ctx, rect }
-}
-
-/**
- * Boxes the machine scored below the threshold, in grey and dashed: things it
- * half-saw and decided not to report. Grey is the colour of "unsure" here.
- */
-export function drawUnsure(ctx, detections, rect) {
-  const dpr = ctx.canvas.width / Math.max(1, ctx.canvas.clientWidth)
-  ctx.save()
-  ctx.lineWidth = Math.max(1, 1.5 * dpr)
-  ctx.strokeStyle = GRAY
-  ctx.setLineDash([6 * dpr, 4 * dpr])
-  for (const d of detections) ctx.strokeRect(rect.x + d.x * rect.w, rect.y + d.y * rect.h, d.w * rect.w, d.h * rect.h)
-  ctx.restore()
-  for (const d of detections) {
-    drawLabel(ctx, `${cocoName(d.cls, lang())} ${Math.round(d.score * 100)}%`, rect.x + d.x * rect.w, rect.y + d.y * rect.h, { fill: GRAY, ink: BLACK })
-  }
 }
 
 /** "car 81% · person 44%" — every name with its number. */
@@ -137,4 +119,4 @@ export function writeBest(key, value) {
   try { localStorage.setItem(key, String(value)) } catch { /* private mode: the best lasts this visit */ }
 }
 
-export { shuffle } from '../core/catalog.js?v=1.31.1'
+export { shuffle } from '../core/catalog.js?v=1.31.2'
