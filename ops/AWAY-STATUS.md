@@ -2926,3 +2926,11 @@ Not tried with a child or on a real phone.
 A walk through the site as a curious ten-year-old would click it found most rooms were dead ends: the four-step path sat inside the More menu, and Games, Cameras and Reconstruct offered nowhere to go. Each room, and each handbook page, now ends with one next step and two side doors, so it reads as a straight line (Numbers → Teach → Trick → Drive → Cameras → Fingers → 3D face → back to edges) or as a wander. Reconstruct now offers its hands-on face points before the four steps.
 
 The walk was scripted and judged from screenshots, not watched with a child. `docs/trials/children-trial.md` is still not run.
+
+### Release 1.35.0 — Less slop around the activities — 2026-12-26
+
+The loud poster had painted over old clutter: tall header bands pushed each activity below the fold. Most rooms now open with one short band. Drive's road and try rows are one aligned panel, and the other choice rows share that style (two by two on a phone). Lesson methods are tabs, "Watch it learn" is red (1.34.0 had left it indigo), and dark mode shows the lesson icons and history dates again. An independent review first blocked it (the home story section squashed, road controls doubled on tablets), then passed the fixes.
+
+Still wrong: several pages are mostly English in Chinese (legal, colour, cameras, face and focus, system); Reconstruct's first working canvas is about six screens down on a phone; cameras and face and focus have walls of small text.
+
+Not tried with a child, on a real phone or in Safari.

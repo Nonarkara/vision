@@ -1169,3 +1169,29 @@ html body main#main .page-head h1 { font-size: var(--title); line-height: 1.04; 
 h1 [lang|="zh"] { word-break: keep-all; overflow-wrap: anywhere; font-size: 0.82em; }
 .opening-map .opening-text { padding-bottom: 20px; }
 .opening-map .opening-text h1 { font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1.05; }
+/* A room's opening is a sign, not a billboard: one short band, the sentence
+   beside the headline, and the thing to do straight underneath. */
+html body main#main :is(.page-head:not(.story-teaser .page-head), .games-head, .every-head, .history-head) {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start;
+  gap: 4px 28px; padding-block: 14px;
+}
+html body main#main :is(.page-head:not(.story-teaser .page-head), .games-head, .every-head, .history-head) h1 {
+  margin: 0; max-width: none; font-size: clamp(1.75rem, 1.4vw + 1.1rem, 2.5rem); line-height: 1.12;
+}
+html body main#main :is(.page-head:not(.story-teaser .page-head), .every-head, .history-head) p:not(.label, .micro, .terms) { margin: 0; max-width: 45ch; font-size: var(--read); }
+.recon-opening { padding-block: 16px; }
+.recon-opening .flow-fig svg { max-height: 280px; }
+/* A set of choices is one control: equal height, one gap, one fill. Loose
+   outlined boxes of different widths are what an unmade layout looks like. */
+html body main#main :is(.games-head, .look-words) :is(.game-picker, .source-picks) { gap: 2px; padding: 2px; background: var(--black); }
+html body main#main :is(.games-head, .look-words) :is(.game-picker, .source-picks) .btn { flex: 1 1 auto; justify-content: center; border: 0; margin: 0; background: var(--black-2); color: var(--white); }
+html body main#main :is(.games-head, .look-words) :is(.game-picker, .source-picks) .btn:is([aria-pressed="true"], :hover) { background: var(--jasper); color: var(--black); }
+/* Four choices on a phone are two and two, never three and a leftover. */
+@media (max-width: 600px) {
+  html body main#main :is(.games-head, .look-words) :is(.game-picker, .source-picks) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+}
+/* The narrowest phones: the name gives way so it never sits under "Rooms". */
+@media (max-width: 360px) {
+  .rail .mark { padding-inline: 8px; gap: 6px; font-size: 1.05rem; }
+  .rail .room-toggle { padding-inline: 6px; }
+}
