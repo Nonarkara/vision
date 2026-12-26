@@ -338,3 +338,10 @@ body main .page-head .lede { font-size: var(--read); line-height: 1.5; max-width
  .lesson-actions .controls:has([data-label-frame]) { display:flex; flex-wrap:wrap; }
  .lesson-actions [data-label-frame] { flex:0 1 auto; }
 }
+
+/* The one press that shows the lesson working, on the picture itself. */
+.lesson-watch { position:absolute; left:12px; bottom:12px; z-index:1; min-height:56px; max-width:calc(100% - 24px); padding:12px 24px; background:var(--field); color:var(--field-text); border:2px solid var(--ivory); font:600 var(--lede)/1.2 var(--sans); cursor:pointer; }
+.lesson-watch:disabled { cursor:progress; }
+.lesson-watch[hidden], .lesson-overlay[hidden] { display:none; }
+.lesson-bench .lesson-prediction { color:var(--ivory); }
+@media (max-width:480px) { .lesson-watch { min-height:48px; padding:8px 16px; font-size:var(--read); } }

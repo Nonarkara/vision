@@ -1,5 +1,5 @@
 // The next human action, not a second description of the learning algorithm.
-export function lessonGuide({ mode, counts, learned, groups, pending, rounds, collecting, practice, names, testPending = null, lastTest = null, review = null, sourceReady = true, t }) {
+export function lessonGuide({ mode, counts, learned, groups, pending, rounds, collecting, practice, names, testPending = null, lastTest = null, review = null, sourceReady = true, canWatch = true, watching = false, t }) {
   const steps = mode === 'supervised'
     ? [t('เก็บภาพพร้อมคำตอบ', 'Save pictures + answers', '保存图片和答案'), t('ให้เครื่องเรียน', 'Let it learn', '让模型学习'), t('ลองภาพใหม่', 'Try a new picture', '试试新图片')]
     : mode === 'unsupervised'
@@ -22,6 +22,15 @@ export function lessonGuide({ mode, counts, learned, groups, pending, rounds, co
       : target === null
         ? t('กดเรียนด้านล่าง เครื่องจะใช้ภาพที่คุณเก็บไว้หาความคล้าย', 'Press Learn below. It will use the pictures you saved to find similarities.', '按下方的学习按钮。模型将使用你保存的图片寻找相似之处。')
         : t(practice ? 'เลือกฉากให้ตรงคำตอบ กดบันทึกหนึ่งครั้งได้หนึ่งภาพ รอภาพเปลี่ยนแล้วกดอีกครั้ง' : 'รอให้จอแสดงสิ่งที่ตรงกับคำตอบ หรือเปลี่ยนกล้อง แล้วกดบันทึกครั้งละภาพ', practice ? 'Choose the matching view. Each Save keeps one picture; wait for it to change.' : 'Wait until the view matches the answer, or change camera. Then press Save below: one click = one picture.', practice ? '在画面下选择相应场景，再按下方保存：每按一次保存一张。等画面变化后再保存。' : '等待画面符合答案，或更换摄像头。再按保存：每按一次保存一张。')
+    if (!learned && practice && canWatch && !counts[0] && !counts[1]) {
+      title = t('กด “ดูมันเรียนรู้” บนวิดีโอ', 'Press “Watch it learn” on the video', '按视频上的“看它学习”')
+      help = t('มันจะเก็บภาพรถแน่น 3 ภาพ ถนนโล่ง 3 ภาพ แล้วเรียน หรือกดบันทึกเองทีละภาพด้านล่าง', 'It saves 3 busy and 3 quiet pictures, then learns. Or save them yourself, one at a time, below.', '它会保存 3 张繁忙和 3 张清静的图片，然后学习。也可以在下面自己一张张保存。')
+    }
+    if (watching) {
+      step = 0
+      title = t('ดูสิ มันกำลังเก็บภาพ', 'Watch: it is saving pictures', '看，它正在保存图片')
+      help = t('รถแน่น 3 ภาพ แล้วถนนโล่ง 3 ภาพ ทุกภาพเก็บพร้อมคำตอบ', '3 busy, then 3 quiet. Each picture is kept with its answer.', '先 3 张繁忙，再 3 张清静。每张都连同答案保存。')
+    }
     if (learned && testPending) {
       title = t('ตรวจภาพที่ค้างไว้นี้', 'Check this held picture', '核对这张暂停的图片')
       help = t('เครื่องทายแล้ว คุณเลือกคำตอบจริงด้านล่าง หรือกดดูไม่ออก ยังไม่ใช้ภาพนี้สอน', 'It has guessed. Choose the true answer below, or Cannot tell. This picture has not been used to teach it.', '模型已预测。请选择下方的真实答案，或“无法判断”。这张图片尚未用于训练。')

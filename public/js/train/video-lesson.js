@@ -1,11 +1,11 @@
-import { lessonGuide } from './lesson-guide.js?v=1.32.0'
-import { t, onLang, count } from '../core/i18n.js?v=1.32.0'
-import { runLens, createLensState } from '../cv/lenses.js?v=1.32.0'
-import { snapshot, shrink, embed, isBusy, isLoaded } from './eye.js?v=1.32.0'
-import { classify, cluster, groupOf, policy } from './video-learning.js?v=1.32.0'
-import { threeWayState, actionLabel } from './three-ways.js?v=1.32.0'
-import { frameKey, testEligibility, testSummary } from './holdout.js?v=1.32.0'
-import { practiceVideo } from './practice-video.js?v=1.32.0'
+import { lessonGuide } from './lesson-guide.js?v=1.33.0'
+import { t, onLang, count } from '../core/i18n.js?v=1.33.0'
+import { runLens, createLensState } from '../cv/lenses.js?v=1.33.0'
+import { snapshot, shrink, embed, isBusy, isLoaded } from './eye.js?v=1.33.0'
+import { classify, cluster, groupOf, policy } from './video-learning.js?v=1.33.0'
+import { threeWayState, actionLabel } from './three-ways.js?v=1.33.0'
+import { frameKey, testEligibility, testSummary } from './holdout.js?v=1.33.0'
+import { practiceVideo } from './practice-video.js?v=1.33.0'
 
 export function mountVideoLesson(specimen) {
   const root = document.querySelector('[data-video-lesson]'),
@@ -29,6 +29,8 @@ export function mountVideoLesson(specimen) {
     pending = null,
     busy = false,
     collecting = false,
+    watching = false,
+    watchClip = null,
     job = 0,
     review = null,
     visible = true,
@@ -114,6 +116,16 @@ export function mountVideoLesson(specimen) {
     $('[data-lesson-counts]').textContent = names
       .map((name, i) => counts[i] < 3 ? `${name}: ${counts[i]} / 3 ${t("ภาพเริ่มต้น", "to get started")}` : `${name}: ${counts[i]} ${t("ภาพ · พร้อม", "examples · ready")}`)
       .join(' · ')
+    const watch = $('[data-lesson-watch]')
+    watch.hidden = !(mode === 'supervised' && specimen.source?.kind === 'practice' && !review && !named.some(Boolean) && (watching || (!learned && !labels.length)))
+    // aria-disabled while running: a disabled button would drop keyboard focus.
+    watch.disabled = !watching && (busy || !sourceReady)
+    watch.setAttribute('aria-disabled', String(watching || busy || !sourceReady))
+    watch.textContent = watching
+      ? t(`กำลังดูภาพที่ ${Math.min(labels.length + 1, 6)} จาก 6`, `Looking at picture ${Math.min(labels.length + 1, 6)} of 6`, `正在看第 ${Math.min(labels.length + 1, 6)} 张，共 6 张`)
+      : t('▶ ดูมันเรียนรู้', '▶ Watch it learn', '▶ 看它学习')
+    $('[data-lesson-result]').hidden = !watch.hidden
+    root.querySelectorAll('[data-lesson-name]').forEach((el) => { el.disabled = watching })
     paintSamples()
     paintThreeWays()
     paintTest()
@@ -124,7 +136,7 @@ export function mountVideoLesson(specimen) {
     root
       .querySelectorAll('[data-reward]')
       .forEach((b) => (b.disabled = !pending))
-    const guide = lessonGuide({ mode, counts, learned, groups, pending, rounds, collecting, practice: specimen.source?.kind === 'practice', names, testPending, lastTest, review, sourceReady, t })
+    const guide = lessonGuide({ mode, counts, learned, groups, pending, rounds, collecting, practice: specimen.source?.kind === 'practice', names, testPending, lastTest, review, sourceReady, canWatch: !named.some(Boolean), watching, t })
     $('[data-lesson-step]').textContent = guide.title
     $('[data-lesson-help]').textContent = guide.help
     const route = $('[data-lesson-route]')
@@ -264,6 +276,8 @@ export function mountVideoLesson(specimen) {
   function cancel() {
     job++
     collecting = false
+    if (watching) watchClip?.setScene('busy')
+    watching = false
     savingGroup = null
     busy = false
     pending = null
@@ -339,11 +353,77 @@ export function mountVideoLesson(specimen) {
     report(
       isLoaded() ? 'กำลังอ่านภาพ…' : 'กำลังโหลดโมเดล 14 MB ครั้งแรก… ภาพที่เลือกถูกเก็บไว้แล้ว',
       isLoaded() ? 'Reading the frame…' : 'Loading the 14 MB model for first use… Your chosen frame is already held.',
+      isLoaded() ? '正在读取图片…' : '首次使用，正在加载 14 MB 的模型…选好的图片已经保留。',
     )
     const key = frameKey(c.getContext('2d').getImageData(0, 0, c.width, c.height))
     const source = sourceIdentity(specimen.source)
     return { x: await embed(c), thumb: shrink(c), canvas: c, key, source }
   }
+  // One press fills both groups from the practice clip, then learns, so the
+  // first answer comes before any work. The clip's scene is the label.
+  $('[data-lesson-watch]').addEventListener('click', async () => {
+    const clip = specimen.source
+    if (busy || clip?.kind !== 'practice' || labels.length) return
+    const hadFocus = document.activeElement === $('[data-lesson-watch]')
+    watchClip = clip
+    const ticket = ++job
+    busy = true
+    watching = true
+    learned = false
+    prediction = null
+    paint()
+    try {
+      for (const y of [0, 1]) {
+        clip.setScene(y ? 'quiet' : 'busy')
+        for (let tries = 0; labels.filter((s) => s.y === y).length < 3; tries++) {
+          if (tries > 20) throw Error('No new frame')
+          // A hidden tab stops the clip; wait for it instead of giving up.
+          do {
+            clip.step()
+            await new Promise((r) => setTimeout(r, 550))
+            if (ticket !== job) return
+          } while (document.hidden)
+          const n = Math.min(labels.length + 1, 6)
+          status(
+            isLoaded() ? `กำลังดูภาพที่ ${n} จาก 6` : 'กำลังโหลดโมเดล 14 MB ครั้งแรก…',
+            isLoaded() ? `Looking at picture ${n} of 6` : 'Loading the 14 MB model for first use…',
+            isLoaded() ? `正在看第 ${n} 张，共 6 张` : '首次使用，正在加载 14 MB 的模型…',
+          )
+          const sample = await read(() => {})
+          if (ticket !== job) return
+          if (!labels.some((s) => s.key === sample.key)) labels.push({ ...sample, y })
+          paint()
+        }
+      }
+      learned = true
+      tests = []
+      lastTest = null
+      lastResult = ''
+      clip.setScene('auto')
+      status(
+        'เก็บภาพรถแน่น 3 ภาพ ถนนโล่ง 3 ภาพ พร้อมคำตอบ แล้วเรียนแล้ว ดูคำตอบเปลี่ยนตามวิดีโอ',
+        'It saved 3 busy and 3 quiet pictures with their answers, and learned. Watch the answer change with the video.',
+        '它保存了 3 张繁忙和 3 张清静的图片及答案，并学会了。看答案随视频变化。',
+      )
+    } catch {
+      if (ticket === job) {
+        clip.setScene('busy')
+        status(
+          'อ่านภาพไม่สำเร็จ ลองกดอีกครั้ง',
+          'Could not read the pictures. Press it again.',
+          '无法读取图片，请再按一次。',
+        )
+      }
+    } finally {
+      if (ticket === job) {
+        busy = false
+        watching = false
+        paint()
+        // The button leaves when the lesson is learned; keep the keyboard nearby.
+        if (hadFocus && learned) $('[data-lesson-test]').focus({ preventScroll: true })
+      }
+    }
+  })
   root.querySelectorAll('[data-label-frame]').forEach((b) =>
     b.addEventListener('click', async () => {
       if (busy) return
@@ -360,6 +440,7 @@ export function mountVideoLesson(specimen) {
           return
         }
         labels.push({ ...sample, y })
+        specimen.source?.step?.()
         tests = []; lastTest = null
         learned = false
         prediction = null
@@ -633,6 +714,11 @@ export function mountVideoLesson(specimen) {
       labels = []
       tests = []; lastTest = null
       learned = false
+      const fresh = [t('ถนนรถแน่น', 'Busy road', '繁忙道路'), t('ถนนโล่ง', 'Quiet road', '清静道路')]
+      root.querySelectorAll('[data-lesson-name]').forEach((el, i) => {
+        el.value = names[i] = fresh[i]
+        named[i] = false
+      })
     } else if (mode === 'unsupervised') {
       frames = []
       groups = null
