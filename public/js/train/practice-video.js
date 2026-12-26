@@ -1,8 +1,8 @@
 // The Teach room's default clip: real public-camera frames, not a drawing.
 // Busy and quiet are two cameras the catalogue already names. The learner
 // captures examples from whichever scene is on screen.
-import { TEACH } from '../footage/library.js?v=1.32.0'
-import { HUES } from '../core/palette.js?v=1.32.0'
+import { TEACH } from '../footage/library.js?v=1.33.0'
+import { HUES } from '../core/palette.js?v=1.33.0'
 
 const W = 640
 const H = 360
@@ -40,7 +40,8 @@ export function practiceVideo() {
   let closed = false,
     t = 0,
     fixedScene = null,
-    last = performance.now()
+    last = performance.now(),
+    still = 0
   const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
   const syncVisibility = () => { last = performance.now() }
   document.addEventListener('visibilitychange', syncVisibility)
@@ -52,7 +53,7 @@ export function practiceVideo() {
     last = now
     if (!document.hidden) t += dt
     const pack = frames()
-    const index = reduced || !pack.length ? 0 : Math.floor(t * 2) % pack.length
+    const index = !pack.length ? 0 : (reduced ? still : Math.floor(t * 2)) % pack.length
     paintFrame(g, pack[index])
   }
   draw(last)
@@ -62,7 +63,7 @@ export function practiceVideo() {
     get scene() { return scene() },
     get sceneMode() { return fixedScene ?? 'auto' },
     setScene(next) { fixedScene = next === 'busy' || next === 'quiet' ? next : null },
-    get ready() { const pack = frames(); const img = pack[reduced || !pack.length ? 0 : Math.floor(t * 2) % pack.length]; return !closed && !!img?.complete && img.naturalWidth > 0 },
+    get ready() { const pack = frames(); const img = pack[!pack.length ? 0 : (reduced ? still : Math.floor(t * 2)) % pack.length]; return !closed && !!img?.complete && img.naturalWidth > 0 },
     width: W,
     height: H,
     get frameAt() { return t },
@@ -70,6 +71,8 @@ export function practiceVideo() {
       const pack = scene() === 'quiet' ? TEACH.quiet : TEACH.busy
       return pack.camera
     },
+    // With reduced motion the clip holds still; this shows its next picture.
+    step() { if (reduced) still++ },
     drawTo(ctx, w, h) {
       draw(performance.now())
       const s = Math.min(w / W, h / H)

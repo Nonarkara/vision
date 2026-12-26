@@ -4,7 +4,8 @@ import { lessonGuide } from '../public/js/train/lesson-guide.js'
 const base = { mode:'supervised', counts:[0,0], learned:false, groups:null, pending:null, rounds:0, collecting:false, practice:true, names:['Busy road','Quiet road'], t:(_th,en)=>en }
 const guide = overrides => lessonGuide({...base,...overrides})
 test('supervised guide follows missing pictures, Learn, then unseen-picture check', () => {
-  assert.match(guide({}).title,/3 more Busy road pictures/)
+  assert.match(guide({}).title,/Watch it learn/)
+  assert.match(guide({practice:false}).title,/3 more Busy road pictures/)
   assert.match(guide({counts:[2,0]}).title,/1 more Busy road picture$/)
   assert.match(guide({counts:[3,1]}).title,/2 more Quiet road pictures/)
   assert.equal(guide({counts:[3,3]}).step,1)

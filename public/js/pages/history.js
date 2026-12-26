@@ -1,7 +1,7 @@
 // /history — six stops, one on screen at a time. Without this script every stop
 // is readable, one under the other, and the timeline is a list of links.
-import '../core/site.js?v=1.32.0'
-import { lang, onLang } from '../core/i18n.js?v=1.32.0'
+import '../core/site.js?v=1.33.0'
+import { lang, onLang } from '../core/i18n.js?v=1.33.0'
 
 const tabs = [...document.querySelectorAll('[data-era]')]
 const panels = [...document.querySelectorAll('[data-era-panel]')]

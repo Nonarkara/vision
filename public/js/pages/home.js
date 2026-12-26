@@ -1,15 +1,15 @@
 // Home: one street, five steps. The picture changes only when someone asks it
 // to, so what is on screen is always what they just chose.
 
-import '../core/site.js?v=1.32.0'
-import { t, lang, n, count, onLang } from '../core/i18n.js?v=1.32.0'
-import { loadCatalog } from '../core/catalog.js?v=1.32.0'
-import { createSpecimen, startSpecimen } from '../core/specimen.js?v=1.32.0'
-import { runLens, LENSES, LENS_TEXT, LENS_ORDER, createLensState } from '../cv/lenses.js?v=1.32.0'
-import { outlineEdges, mountSaw } from '../cv/feedback.js?v=1.32.0'
-import { drawDetections } from '../cv/draw.js?v=1.32.0'
-import { cocoName } from '../ml/labels.js?v=1.32.0'
-import { detectorFailureSentence } from '../ml/failure.js?v=1.32.0'
+import '../core/site.js?v=1.33.0'
+import { t, lang, n, count, onLang } from '../core/i18n.js?v=1.33.0'
+import { loadCatalog } from '../core/catalog.js?v=1.33.0'
+import { createSpecimen, startSpecimen } from '../core/specimen.js?v=1.33.0'
+import { runLens, LENSES, LENS_TEXT, LENS_ORDER, createLensState } from '../cv/lenses.js?v=1.33.0'
+import { outlineEdges, mountSaw } from '../cv/feedback.js?v=1.33.0'
+import { drawDetections } from '../cv/draw.js?v=1.33.0'
+import { cocoName } from '../ml/labels.js?v=1.33.0'
+import { detectorFailureSentence } from '../ml/failure.js?v=1.33.0'
 
 const canvas = document.querySelector('[data-eye]')
 const stateEl = document.querySelector('[data-eye-state]')

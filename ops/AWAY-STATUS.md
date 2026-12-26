@@ -2907,6 +2907,12 @@ Checked: keyboard walk and accessibility tree in Chromium (TH, EN, ZH), touch fl
 
 Correction: the tag `archive/classroom-1.16.0-zh` is on GitHub.
 
+### Release 1.33.0 — Teach learns in one press — 2026-12-26
+
+Teach asked for six careful saves before anything happened. A button on the video now saves three busy and three quiet practice pictures, learns, and lets the clip alternate so the answer visibly changes (about six seconds in a desktop browser with the model on the same machine). Saving by hand still works, and the button steps aside once a picture is saved by hand, the groups are renamed or another source is chosen. An independent review found the clip left on Quiet after a mid-run reset, a failure after a tab switch, a wrong count after hand saves and lost keyboard focus; all were fixed afterwards. With reduced motion the practice clip used to hold one picture per scene, so the lesson could not be finished; each save now moves it on.
+
+Not tried with a child or on a real phone.
+
 ### Release 1.32.0 — Every room says where next — 2026-12-26
 
 A walk through the site as a curious ten-year-old would click it found most rooms were dead ends: the four-step path sat inside the More menu, and Games, Cameras and Reconstruct offered nowhere to go. Each room, and each handbook page, now ends with one next step and two side doors, so it reads as a straight line (Numbers → Teach → Trick → Drive → Cameras → Fingers → 3D face → back to edges) or as a wander. Reconstruct now offers its hands-on face points before the four steps.
