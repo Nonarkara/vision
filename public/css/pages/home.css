@@ -84,3 +84,23 @@ html[data-lang="th"] .look-words .lens-say { font-family: var(--thai); }
   .walk-steps { gap: 24px 16px; }
   .step-line { font-size: var(--micro); }
 }
+
+/* Loud poster: the question is the biggest thing on the page. */
+.look-words h1 { font-size: clamp(2.75rem, 5.6vw, 6rem); line-height: 0.95; letter-spacing: -0.03em; }
+.look-ask { font-size: var(--lede); font-weight: 700; }
+.walk h2, .keeps h2, .more-doors h2 { font-size: var(--title); }
+.walk-steps a { align-content: start; padding: 14px; background: var(--field); color: var(--field-text); }
+.walk-steps a:focus-visible { outline-offset: -6px; }
+.walk-steps li:nth-child(even) a { background: var(--jasper); color: var(--black); }
+.walk-steps a * { color: inherit; }
+.walk-steps .sketch { background: var(--ivory); color: var(--indigo); padding: 8px; width: 100%; height: auto; }
+/* On a phone the words column dissolves into the page, so the poster is painted on the headline itself
+   and everything else takes the page's own ink back. */
+@media (max-width: 900px) {
+  .look-words { --text: inherit; --ground: inherit; background: none; color: inherit; }
+  .look-words h1, .look-words .look-ask { margin: 0; padding: 14px var(--gutter); background: var(--field); color: var(--field-text); }
+  .look-words .look-ask { padding-top: 0; }
+  .look-words .source-picks .btn { color: var(--text); border-color: var(--text); }
+  .look-words .source-picks .btn:is([aria-pressed="true"], :hover) { color: var(--black); border-color: var(--jasper); }
+}
+.look-words h1 [lang|="zh"] { font-size: 0.72em; }

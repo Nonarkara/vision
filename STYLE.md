@@ -10,6 +10,8 @@ Everything here was chosen on purpose. Agents and reviewers read this before any
 - <third family, if any, and its job, e.g. "JetBrains Mono for numbers">
 
 ## Colour
+- **Loud poster (owner chose it, 2026-12-26):** the same four hues in big blocks for ten-year-olds. Jasper rail, indigo room openings, jasper for the main action. Jasper now means "the machine sees this" or "press me"; black text on it.
+- Headlines are sassy and short, in all three languages.
 - Ground <#hex> (<name>), ink <#hex>, accent <#hex> for <its one job>.
 - <more colours, each with a job, or why there are many>
 
