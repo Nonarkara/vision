@@ -2907,6 +2907,14 @@ Checked: keyboard walk and accessibility tree in Chromium (TH, EN, ZH), touch fl
 
 Correction: the tag `archive/classroom-1.16.0-zh` is on GitHub.
 
+### Release 1.34.0 — Loud poster — 2026-12-26
+
+The owner found the site too formal for a ten-year-old and picked the loud poster from three mockups. Same four hues, used in big blocks: jasper rail, indigo room openings, jasper main buttons and where-next step, bigger type and sassier headlines in three languages. This widens jasper's job to "press me" as well as "the machine sees this".
+
+An independent review found invisible text on dark phones, lost focus outlines, Chinese headlines breaking inside words and a crushed cameras headline; all were fixed afterwards and checked by script and screenshots, not by a second reviewer. Older dark-mode contrast faults (history tabs, two drive buttons, some diagram labels) remain. Thai and Chinese wording has had no native check.
+
+Not tried with a child or on a real phone.
+
 ### Release 1.33.0 — Teach learns in one press — 2026-12-26
 
 Teach asked for six careful saves before anything happened. A button on the video now saves three busy and three quiet practice pictures, learns, and lets the clip alternate so the answer visibly changes (about six seconds in a desktop browser with the model on the same machine). Saving by hand still works, and the button steps aside once a picture is saved by hand, the groups are renamed or another source is chosen. An independent review found the clip left on Quiet after a mid-run reset, a failure after a tab switch, a wrong count after hand saves and lost keyboard focus; all were fixed afterwards. With reduced motion the practice clip used to hold one picture per scene, so the lesson could not be finished; each save now moves it on.

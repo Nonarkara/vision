@@ -98,3 +98,4 @@
 .recon-opening .pipe-scroll { margin-top: 0; padding: 16px; background: var(--indigo); }
 .recon-opening .diagram { display: block; color: var(--ivory); }
 .recon-opening .diagram text { font-size: 18px; }
+.recon-opening { --text: var(--field-text); background: var(--field); color: var(--field-text); }
