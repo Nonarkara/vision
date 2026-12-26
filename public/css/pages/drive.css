@@ -328,11 +328,11 @@ body main#main .page-head h1 { font-size:clamp(1.65rem,2.4vw,2.2rem); line-heigh
 /* Safari ignores min-height on a native select, so give it the height. */
 .drive select { height: 44px; }
 
-/* One control panel on one grid: a label column, then five equal columns that
-   both rows share. One height, one gap, one style; its edges are the page's. */
+/* One control panel on one grid: a label column, then equal columns (five roads,
+   four things to try) that fill each row. One gap, one style, shared edges. */
 .drive .scenario-picks, .drive .try-picks { display:grid; grid-template-columns:6rem repeat(5,minmax(0,1fr)); align-items:stretch; gap:2px; margin:0; padding:2px 12px; background:var(--black); }
 .drive .scenario-picks { padding-top:10px; }
-.drive .try-picks { padding-bottom:10px; margin-bottom:8px; }
+.drive .try-picks { grid-template-columns:6rem repeat(4,minmax(0,1fr)); padding-bottom:10px; margin-bottom:8px; }
 .drive :is(.scenario-picks, .try-picks) .label { grid-column:1; align-self:center; margin:0; color:var(--gray); font-size:var(--micro); }
 .drive :is(.scenario-picks, .try-picks) .btn { min-height:44px; margin:0; padding:6px 8px; border:0; background:var(--black-2); color:var(--white); white-space:normal; justify-content:center; text-align:center; }
 .drive :is(.scenario-picks, .try-picks) .btn:hover, .drive :is(.scenario-picks, .try-picks) .btn[aria-pressed="true"] { background:var(--ivory); color:var(--indigo); }

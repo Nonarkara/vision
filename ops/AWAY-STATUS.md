@@ -2934,3 +2934,7 @@ The loud poster had painted over old clutter: tall header bands pushed each acti
 Still wrong: several pages are mostly English in Chinese (legal, colour, cameras, face and focus, system); Reconstruct's first working canvas is about six screens down on a phone; cameras and face and focus have walls of small text.
 
 Not tried with a child, on a real phone or in Safari.
+
+### Release 1.35.1 — Drive's Try row fills its width — 2026-12-27
+
+The four Try buttons sat in five columns and left an empty slot at the right. They now share the row. The road buttons above are unchanged, so the inner button edges no longer line up between the two rows. An independent review passed it.
