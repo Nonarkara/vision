@@ -17,13 +17,13 @@ body main.learn .page-head h1 { font-size: var(--title); }
 /* Read, and being read now: a tick and a bar, so neither is only a colour. */
 .learn-toc a.is-read .num::after { content: " ✓"; }
 .learn-toc a[aria-current="location"] { border-bottom-color: var(--indigo); font-weight: 700; }
-.glyph .fill-ink { fill: var(--indigo); }
+.glyph .fill-ink { fill: var(--text); }
 .glyph .fill-gray { fill: var(--gray); }
-.glyph .stroke { fill: none; stroke: var(--indigo); stroke-width: 2; }
+.glyph .stroke { fill: none; stroke: var(--text); stroke-width: 2; }
 .glyph .thin { stroke-width: 1; }
 .glyph .thick { stroke-width: 3.5; }
 .glyph .see { fill: none; stroke: var(--jasper); stroke-width: 3.5; }
-.glyph text { font: 600 13px var(--mono); fill: var(--indigo); text-anchor: middle; }
+.glyph text { font: 600 13px var(--mono); fill: var(--text); text-anchor: middle; }
 
 /* One idea, one thing to try, and the long version for whoever wants it. */
 .learn .lead { font-size: var(--lede); line-height: 1.4; }

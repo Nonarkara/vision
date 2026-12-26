@@ -327,3 +327,22 @@ body main#main .page-head h1 { font-size:clamp(1.65rem,2.4vw,2.2rem); line-heigh
 
 /* Safari ignores min-height on a native select, so give it the height. */
 .drive select { height: 44px; }
+
+/* One control panel on one grid: a label column, then five equal columns that
+   both rows share. One height, one gap, one style; its edges are the page's. */
+.drive .scenario-picks, .drive .try-picks { display:grid; grid-template-columns:6rem repeat(5,minmax(0,1fr)); align-items:stretch; gap:2px; margin:0; padding:2px 12px; background:var(--black); }
+.drive .scenario-picks { padding-top:10px; }
+.drive .try-picks { padding-bottom:10px; margin-bottom:8px; }
+.drive :is(.scenario-picks, .try-picks) .label { grid-column:1; align-self:center; margin:0; color:var(--gray); font-size:var(--micro); }
+.drive :is(.scenario-picks, .try-picks) .btn { min-height:44px; margin:0; padding:6px 8px; border:0; background:var(--black-2); color:var(--white); white-space:normal; justify-content:center; text-align:center; }
+.drive :is(.scenario-picks, .try-picks) .btn:hover, .drive :is(.scenario-picks, .try-picks) .btn[aria-pressed="true"] { background:var(--ivory); color:var(--indigo); }
+.drive :is(.scenario-picks, .try-picks) .btn:focus-visible { outline:3px solid var(--jasper); outline-offset:-3px; }
+@media (max-width:900px) { .drive .scenario-picks { display:none; } }
+@media (max-width:700px) {
+  .drive .try-picks { grid-template-columns:repeat(2,minmax(0,1fr)); padding-block:8px; }
+  .drive .try-picks .label { grid-column:1 / -1; }
+}
+.drive .drive-view-picks .btn { flex:1 1 0; min-height:44px; border:0; background:var(--black-2); color:var(--white); justify-content:center; }
+.drive .drive-view-picks .btn[aria-pressed="true"] { background:var(--ivory); color:var(--indigo); }
+.drive .drive-view-picks { gap:2px; padding:2px; background:var(--black); }
+@media (min-width:701px) and (max-width:1100px) { .drive .hero-bar .car-picker { margin-left:0; flex-basis:100%; } }
