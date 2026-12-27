@@ -2938,3 +2938,9 @@ Not tried with a child, on a real phone or in Safari.
 ### Release 1.35.1 — Drive's Try row fills its width — 2026-12-27
 
 The four Try buttons sat in five columns and left an empty slot at the right. They now share the row. The road buttons above are unchanged, so the inner button edges no longer line up between the two rows. An independent review passed it.
+
+### Release 1.35.2 — No hole above "Go on, start" — 2026-12-27
+
+The home page held four lines of height for the words beside the picture, so a two-line view left a blank block above the button. Picture, Numbers, Edges and Moving now take only what they need; Guess still keeps room because its words change while it looks. The button moves a little when the view changes. An independent review passed it.
+
+Still wrong: between about 900 and 1024 px the right column runs taller than the picture and leaves a blank area under it (older than this change). On wide desktop screens the spare space sits at the bottom of the dark column, most in Chinese.

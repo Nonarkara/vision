@@ -19,13 +19,16 @@
 .lens-pick[aria-pressed="true"] .num { color: inherit; }
 .lens-pick [lang="th"] { font-family: var(--thai); }
 
-.look-words { display: grid; gap: 16px; justify-items: start; padding: clamp(20px, 2.4vw, 36px) var(--gutter) 24px clamp(20px, 2.4vw, 36px); }
+.look-words { display: grid; align-content: start; align-self: stretch; gap: 16px; justify-items: start; padding: clamp(20px, 2.4vw, 36px) var(--gutter) 24px clamp(20px, 2.4vw, 36px); }
 .look-words h1 { margin: 0; font-size: var(--title); line-height: 1.08; }
 .look-words p { margin: 0; }
 .look-ask { font-size: var(--read); }
-.look-words .lens-say { min-height: 5.6em; font: 400 var(--lede)/1.4 var(--sans); color: var(--text); white-space: pre-wrap; padding: 0; }
+.look-words .lens-say { min-height: 0; font: 400 var(--lede)/1.4 var(--sans); color: var(--text); white-space: pre-wrap; padding: 0; }
 html[data-lang="th"] .look-words .lens-say { font-family: var(--thai); }
 .look-words .lens-line { width: 100%; }
+/* Only Guess keeps room: its words change while it looks, and the button under
+   them must not jump. The other views say one thing, so they take what they need. */
+.look:has([data-lens="objects"][aria-pressed="true"]) .look-words .lens-say { min-height: 5.6em; }
 .look-source .label { font-size: var(--read); }
 .look-source { display: grid; gap: 6px; width: 100%; padding-top: 12px; border-top: 1px solid var(--indigo); }
 .source-picks { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -74,7 +77,6 @@ html[data-lang="th"] .look-words .lens-say { font-family: var(--thai); }
   .look-words .lens-line { margin-bottom: 16px; }
   .look-words .btn.big { justify-self: start; }
   .look-source { margin-block: 24px; }
-  .look-words .lens-say { min-height: 5.6em; }
   .lens-pick { font-size: var(--micro); padding: 3px 3px 8px; gap: 4px; }
   .door-groups { grid-template-columns: minmax(0, 1fr); }
 }
