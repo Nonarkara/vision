@@ -106,3 +106,18 @@ html[data-lang="th"] .look-words .lens-say { font-family: var(--thai); }
   .look-words .source-picks .btn:is([aria-pressed="true"], :hover) { color: var(--black); border-color: var(--jasper); }
 }
 .look-words h1 [lang|="zh"] { font-size: 0.72em; }
+/* Guess about my face: one button, then the answers as a short table. */
+.face-read { display: grid; gap: 8px; justify-items: start; width: 100%; }
+.face-read[hidden], .face-list[hidden] { display: none; }
+.face-status:empty { display: none; }
+.face-list { display: grid; gap: 2px; width: 100%; margin: 0; }
+.face-list div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 8px; }
+.face-list dt { font-weight: 700; }
+.face-list dd { margin: 0; }
+.face-note { max-width: 45ch; }
+@media (min-width: 901px) {
+  .look.is-reading .look-words h1 { font-size: var(--title); }
+  .look.is-reading .look-words .look-ask { display: none; }
+  .look.is-reading:has([data-lens="picture"][aria-pressed="true"]) .look-words .lens-say { display: none; }
+}
+@media (max-width: 900px) { .look-words .face-read { width: auto; margin-bottom: 16px; } }
