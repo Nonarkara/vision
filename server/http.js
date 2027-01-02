@@ -326,7 +326,7 @@ export function createStatic({ root, version, log = () => {} }) {
       return true
     }
     // Memo by the resolved file, not the request path: `/a//b` and `/a/b` are one file, one entry.
-    send(req, res, load(found.full, found.full, found.st), cacheControl('/' + path.relative(fs.realpathSync(root), found.full).split(path.sep).join('/')), 200, ['js/focus/worker.js', 'js/gesture/worker.js'].includes(path.relative(fs.realpathSync(root), found.full)))
+    send(req, res, load(found.full, found.full, found.st), cacheControl('/' + path.relative(fs.realpathSync(root), found.full).split(path.sep).join('/')), 200, ['js/focus/worker.js', 'js/gesture/worker.js', 'js/faceread/worker.js'].includes(path.relative(fs.realpathSync(root), found.full)))
     return true
   }
 

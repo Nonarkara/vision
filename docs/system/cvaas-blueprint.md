@@ -114,7 +114,7 @@ These are product decisions, written down before there is a product, so that no 
 
 - **No face recognition, no person re-identification, no gait recognition.**
 - **No licence-plate reading** as a general feature (a customer's own gate-access system, on its own premises, with signage, is a separate, narrow product question).
-- **No emotion, intent, ethnicity, gender or age inference** from faces or bodies.
+- **No emotion, intent or ethnicity inference** from faces or bodies, and **no gender or age inference** in any service or on any shared camera. One classroom exception, decided by the owner on 2026-12-29: on the home page a visitor may ask for guesses about their own camera or photo. It runs only when pressed, on their device, and keeps nothing.
 - **No "find this person" search** across cameras, at any price, for any customer.
 - **No sale or sharing of footage**, and no training on customers' footage without their explicit, revocable agreement.
 - **No negative claims as safety signals** ("area clear", "no one in water").

@@ -1,15 +1,16 @@
 // Home: one street, five steps. The picture changes only when someone asks it
 // to, so what is on screen is always what they just chose.
 
-import '../core/site.js?v=1.35.2'
-import { t, lang, n, count, onLang } from '../core/i18n.js?v=1.35.2'
-import { loadCatalog } from '../core/catalog.js?v=1.35.2'
-import { createSpecimen, startSpecimen } from '../core/specimen.js?v=1.35.2'
-import { runLens, LENSES, LENS_TEXT, LENS_ORDER, createLensState } from '../cv/lenses.js?v=1.35.2'
-import { outlineEdges, mountSaw } from '../cv/feedback.js?v=1.35.2'
-import { drawDetections } from '../cv/draw.js?v=1.35.2'
-import { cocoName } from '../ml/labels.js?v=1.35.2'
-import { detectorFailureSentence } from '../ml/failure.js?v=1.35.2'
+import '../core/site.js?v=1.36.0'
+import { t, lang, n, count, onLang } from '../core/i18n.js?v=1.36.0'
+import { loadCatalog } from '../core/catalog.js?v=1.36.0'
+import { createSpecimen, startSpecimen } from '../core/specimen.js?v=1.36.0'
+import { runLens, LENSES, LENS_TEXT, LENS_ORDER, createLensState } from '../cv/lenses.js?v=1.36.0'
+import { outlineEdges, mountSaw } from '../cv/feedback.js?v=1.36.0'
+import { drawDetections } from '../cv/draw.js?v=1.36.0'
+import { cocoName } from '../ml/labels.js?v=1.36.0'
+import { detectorFailureSentence } from '../ml/failure.js?v=1.36.0'
+import { mountFaceRead } from '../faceread/panel.js?v=1.36.0'
 
 const canvas = document.querySelector('[data-eye]')
 const stateEl = document.querySelector('[data-eye-state]')
@@ -26,6 +27,7 @@ let saidAt = 0, answered = 0
 let modelSeen = false   // has this page ever finished a detection?
 const lensState = createLensState()
 const saw = mountSaw(document.querySelector('.stage-view'))
+const faceRead = mountFaceRead(document.querySelector('[data-face-read]'))
 /** The confidence line: what the network was asked for, and what the page draws. */
 function showLine(on) {
   if (lineEl) lineEl.hidden = !on
@@ -125,6 +127,7 @@ runLens(canvas, () => specimen.source, () => ({ name: lens }), {
     const person = src?.kind === 'webcam' && (lens === 'objects' || lens === 'picture')
       ? state.detections.filter((d) => d.cls === 1 && d.score >= 0.45).sort((a, b) => b.score - a.score)[0]
       : null
+    faceRead.frame(canvas, rect, src, lens === 'objects' || lens === 'picture')
     if (!person || !rect) { saw.clear(); return }
     const img = src.grab(96)
     if (img) outlineEdges(canvas.getContext('2d'), img, person, rect)
@@ -133,6 +136,7 @@ runLens(canvas, () => specimen.source, () => ({ name: lens }), {
 })
 
 specimen.on((src) => {
+  faceRead.source(src)
   stateEl.hidden = !!src
   lensState.prevGray = null
   lensState.motion = null

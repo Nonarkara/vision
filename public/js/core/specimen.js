@@ -2,11 +2,11 @@
 // one source and every bench on it reads from that, so ten lenses cost one
 // stream. The bar that controls it always names the camera and its owner.
 
-import { loadCatalog, pickReadable, camName, sourceName, shuffle, isReadable } from './catalog.js?v=1.35.2'
-import { openCamera, openWebcam, openPhoto, openLocalVideo, SourceError, canUseWebcam, countWebcams } from './source.js?v=1.35.2'
-import { t, bi, esc, onLang } from './i18n.js?v=1.35.2'
-import { assessPixels } from '../cv/quality.js?v=1.35.2'
-import { toast } from './site.js?v=1.35.2'
+import { loadCatalog, pickReadable, camName, sourceName, shuffle, isReadable } from './catalog.js?v=1.36.0'
+import { openCamera, openWebcam, openPhoto, openLocalVideo, SourceError, canUseWebcam, countWebcams } from './source.js?v=1.36.0'
+import { t, bi, esc, onLang } from './i18n.js?v=1.36.0'
+import { assessPixels } from '../cv/quality.js?v=1.36.0'
+import { toast } from './site.js?v=1.36.0'
 
 const STILL_REFRESH_MS = 20_000
 const LAST_CAMERA = 'vision.camera'
@@ -241,7 +241,7 @@ export function createSpecimen({ bar = null, prefer = 'video', refreshStills = t
     const ticket = ++request
     status(t('กำลังเปิดถนนของเล่น…', 'Opening the toy street…', '正在打开玩具街道…'))
     try {
-      const { openToyStreet } = await import('../drive/toy-street.js?v=1.35.2')
+      const { openToyStreet } = await import('../drive/toy-street.js?v=1.36.0')
       if (ticket !== request) return null
       const src = openToyStreet()
       src.onended = () => { if (source === src) setTimeout(() => { if (source === src) useToy() }, 300) }
@@ -282,8 +282,8 @@ export function createSpecimen({ bar = null, prefer = 'video', refreshStills = t
 
   function describe() {
     if (!source) return { name: t('เลือกภาพ', 'Choose a picture', '选择画面'), meta: '' }
-    if (source.kind === 'webcam') return { name: t('กล้องของคุณ', 'Your camera'), meta: t('ภาพอยู่ในเครื่องของคุณเท่านั้น ไม่ถูกส่งไปไหน', 'The picture stays on this device; nothing is sent anywhere') }
-    if (source.kind === 'photo') return { name: t('รูปของคุณ', 'Your photo'), meta: t('เปิดในเครื่องของคุณ ไม่ได้อัปโหลด', 'Opened on this device; not uploaded') }
+    if (source.kind === 'webcam') return { name: t('กล้องของคุณ', 'Your camera', '你的摄像头'), meta: t('ภาพอยู่ในเครื่องของคุณเท่านั้น ไม่ถูกส่งไปไหน', 'The picture stays on this device; nothing is sent anywhere', '画面只留在本机，不会发送到任何地方') }
+    if (source.kind === 'photo') return { name: t('รูปของคุณ', 'Your photo', '你的照片'), meta: t('เปิดในเครื่องของคุณ ไม่ได้อัปโหลด', 'Opened on this device; not uploaded', '在本机打开，没有上传') }
     if (source.kind === 'toy') return { name: t('ถนนของเล่น', 'Toy street', '玩具街道'), meta: t('ถนนที่เราสร้างขึ้นเอง ไม่มีคนจริงอยู่ในภาพ', 'A street we built. No real person is in it.', '我们搭建的街道，画面里没有真实的人。') }
     if (source.kind === 'practice') return { name: t('ภาพฝึกจากกล้องสาธารณะ', 'Public-camera practice footage', '公共摄像头练习画面'), meta: t('ภาพที่บันทึกไว้ ไม่ใช่ภาพสด · เลือกฉากรถแน่นหรือถนนโล่ง', 'Recorded frames, not live · choose busy or quiet scenes', '已录制的画面，并非直播；可选择繁忙或清静场景') }
     if (source.kind === 'localvideo') return { name: t('วิดีโอของคุณ', 'Your video'), meta: t('เปิดในเครื่อง ไม่อัปโหลด', 'Played locally; not uploaded') }

@@ -19,7 +19,7 @@ If you build on one of these, keep the author's name and licence notice with the
 | In the browser | Whether a visitor's tab could run it under this site's rules: self-hosted files, no upload, strict Content-Security-Policy. |
 | Use it when | The job it is actually good for, including the job it is the wrong tool for. |
 
-This site already runs three models, all self-hosted. [SSDLite MobileNetV2](reference/models.md) is about 18 MB, Apache-2.0. The MobileNetV2 embedder is about 14 MB, Apache-2.0. The Focus room's face landmarker is the MediaPipe float16 file, **3,758,596 bytes**, the same length as Google's copy of `face_landmarker.task`. TensorFlow.js in `public/vendor/tf.min.js` is **1,469,843 bytes**.
+This site already self-hosts its models (and, for “Guess about my face”, MediaPipe Selfie Multiclass, 16,371,837 bytes, Apache-2.0, and 429,708 bytes of age and gender weights from face-api, MIT). [SSDLite MobileNetV2](reference/models.md) is about 18 MB, Apache-2.0. The MobileNetV2 embedder is about 14 MB, Apache-2.0. The Focus room's face landmarker is the MediaPipe float16 file, **3,758,596 bytes**, the same length as Google's copy of `face_landmarker.task`. TensorFlow.js in `public/vendor/tf.min.js` is **1,469,843 bytes**.
 
 ---
 

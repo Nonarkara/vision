@@ -2944,3 +2944,9 @@ The four Try buttons sat in five columns and left an empty slot at the right. Th
 The home page held four lines of height for the words beside the picture, so a two-line view left a blank block above the button. Picture, Numbers, Edges and Moving now take only what they need; Guess still keeps room because its words change while it looks. The button moves a little when the view changes. An independent review passed it.
 
 Still wrong: between about 900 and 1024 px the right column runs taller than the picture and leaves a blank area under it (older than this change). On wide desktop screens the spare space sits at the bottom of the dark column, most in Chinese.
+
+### Release 1.36.0 — Guess about my face — 2027-01-02
+
+On the home page, with your own camera or photo, a button now guesses age, girl or boy, glasses and hair, and draws the box and hair tint on the picture. It runs only when pressed, on the device, keeps and sends nothing, and never appears for a road camera. First press downloads about 33 MB (two small networks, Apache 2.0 and MIT, listed beside the files). This is the one exception to "no age or gender inference", decided by the owner on 2026-12-29 and written into the blueprint. An independent review passed it after five faults were fixed, the last being a lost camera stuck on "Looking…".
+
+Not checked: a real phone, Safari, how often the guesses are right (above all for children). The Chinese privacy page does not yet carry the sentence about this button.
